@@ -1,16 +1,27 @@
 # Agent handoff — Player Framework / Survival Lab
 
-V0.32.0 · 2026-12-14 (Pacific). Continue the original project from the current source. Read the implementation before editing.
+V0.32.1 · 2026-12-14 (Pacific). Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.32.0 Git blob is `6cbb74ed1fe6f248e96691b73ffb8e8e29e9b92c`.
+- Work on `main` only. The training prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.32.1 Git blob is `0e5698cf74062106d8517bdf0699854c72b1d071`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
 - All medical, injury, armor and weapon mechanics here are fictional gameplay parameters; this project is a visual game prototype, not a real medical, ballistic or weapons training system.
+
+## V0.32.1 UI and Fogline 2.0.0
+
+The training baseline is `27617efb7af344b163b33e32afe63b8ec6133d48` (V0.32.0). Its original inline game script is byte-for-byte intact at the start of the root script. Keep its input bindings, independent actors, motion, inventory, sounds and physics. The new display helpers draw lane thumbnails, meters and a live crop of the existing observer in the animation workspace. The responsive layout covers the training views, mannequin, medical readouts, backpack, workbench, field guide and status controls.
+
+The user subsequently asked for a prominent entry to the extraction game, a way back and an upgraded mode on the main website. The separately maintained `main:fogline/` edition starts from the preserved c17fc6a9 source. The reference branch remains untouched. The root page opens `./fogline/index.html` on demand, or on entry via `#fogline`. Keep the `<!--fogline:offline-->` marker for the optional standalone bundle.
+
+- The host parks its animation loop at a frame boundary and resets frame timestamps on return. The embedded game stops its own animation and audio while hidden. The frames exchange visibility and return messages, never simulated inputs or saves. P or Esc opens the action pause menu. Return preserves an active raid only in the current tab until refresh or close.
+- Fogline is single-player PvE. North Ridge and Tidebreak share one local inventory and contract sequence. Each has an optional two-stop dispatch with a train or ferry, multiple exits and a route report. Keep the original save key and accept profiles without district, preset, radar or trip data. The historical V0.20.6 and V0.19.3 labs inside the mode are preserved snapshots.
+- Edit the sources in `fogline/`, then run `python fogline/build.py` from the repository root and commit the regenerated `fogline/index.html` too. For a standalone two-mode file use `python fogline/build.py --bundle ../Survival-Lab-Fogline.html`. The public root training file is still self-contained for training.
+- See [Fogline tests](fogline/README.md) for instructions. The bridge test checks both directions, pause, the older lab, settlement and a reload in an isolated browser. Local UI checks covered the original controls, medical self-tests, camera views, inventory, equipment, documentation and narrow screens. The route and contract suites use assisted simulation. Pointer lock and fullscreen are disabled in the headless browser tests. Physical pointer feel, device audio and native mobile performance still need player judgment.
 
 ## V0.32.0 implementation notes
 
@@ -127,11 +138,11 @@ Proposed Unreal movement defaults: 180 cm height, 34 cm radius, 80 kg mass, crou
 ## 3. Current browser layout and architecture
 
 Three tabs:
-1. Movement (default): shared real-coordinate gym; simultaneous first-person and rear/front live views, independent Medical dummy with optional pose mirroring; keyboard/mouse capture, equipment selection and animation clip buttons, obstacle controls and status, health doll.
+1. Training (Movement, default): shared real-coordinate gym; simultaneous first-person and rear/front live views, independent Medical dummy with optional pose mirroring; keyboard/mouse capture, equipment selection and animation clip buttons, obstacle controls and status, health doll.
 2. Medical: existing interactive survival/health simulator with its mannequin, forest view, armor, impacts, supplies, developer tests.
-3. Documentation: expandable sections and reference tables. Keep the player animation visible in its workspace instead of hiding it inside documentation.
+3. Field guide (Documentation): expandable sections and reference tables. Keep the player animation visible in its workspace instead of hiding it inside documentation.
 
-`switchPage` re-parents `sharedFps` and `sharedModel` into movement/medical mounts. Movement controls `runnerActor`. The range dummy and Medical tab use `patientActor`. Each actor owns its health, armor, equipment, motion, time, treatment and events. `enterActor` changes the active tab context and `withPatient` temporarily binds synchronous Medical calls, restoring the previous context in `finally`. Keep course position, camera and keyboard input on the player. Preserve DOM IDs referenced by code. The script initializes state, reset(), switches to movement, and runs requestAnimationFrame(frame). There is no build step, installed game engine, networked multiplayer or server in the current prototype.
+`switchPage` re-parents `sharedFps` and `sharedModel` into movement/medical mounts. Movement controls `runnerActor`. The range dummy and Medical tab use `patientActor`. Each actor owns its health, armor, equipment, motion, time, treatment and events. `enterActor` changes the active tab context and `withPatient` temporarily binds synchronous Medical calls, restoring the previous context in `finally`. Keep course position, camera and keyboard input on the player. Preserve DOM IDs referenced by code. The script initializes state, reset(), switches to movement, and runs requestAnimationFrame(frame). The training page has no build step, installed game engine, networked multiplayer or server in the current prototype.
 
 Key code:
 - `S`: simulation and health state; `A`: armor state; `K`: control/animation/equipment state; `G`: world position and gym state; `motion`, `phase`, `travel`: animation.
@@ -301,11 +312,11 @@ V0.23.2 checks in isolated Edge covered both hand preferences, handoff before an
 
 ## 10. How to continue safely
 
-1. Inspect main's current index.html and latest branch head. Read Fogline only when needed for reference; leave it unchanged.
+1. Inspect main's current index.html and latest branch head. The Fogline reference branch stays unchanged. Maintain the public edition in the main branch only.
 2. Identify the exact affected state/functions; prefer small, bounded changes. Preserve medical and docs separation, both views, wall persistence, browser-safe bindings and visual reference features.
 3. Update version labels and in-site documentation when behavior changes; keep this handoff up to date. Don't add fake completed features.
 4. Parse the script with a JS syntax check, run regression checks and targeted deterministic tests. For visuals, use real browser screenshots/video or manual input tests when accessible; if unavailable, explicitly disclose that.
-5. Commit only to main, with specific message. Check deployment status separately; if Pages publishes the wrong branch, explain how to select main / root. Don't move or delete Fogline.
+5. Commit only to main, with specific message. Check deployment status separately; if Pages publishes the wrong branch, explain how to select main / root. Never move or delete the Fogline reference branch.
 6. Report changes, tests, remaining issues and link. Avoid claims that a simulated test is proof of visual quality.
 
 Remaining visual checks include abrupt input changes on uneven frame rates, extreme camera angles, transitions on ledges and cosmetic clipping. Full Unreal implementation and detailed visual equipment and attachment systems remain planned.

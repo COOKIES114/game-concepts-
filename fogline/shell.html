@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>雾线撤离 · FOGLINE / Survival Lab</title>
+<style>/*STYLE*/</style></head><body>
+<canvas id="scene"></canvas>
+<div id="film"></div><div id="menu"></div>
+<section id="hud" hidden>
+<aside id="fieldLocation"><canvas id="radar" width="250" height="250" aria-label="局部路线图"></canvas><span id="districtStatus"></span></aside>
+<div id="compass"></div><div id="objective"></div><div id="clock"></div><div id="marker"></div>
+<div id="sight"><i></i><i></i><i></i><i></i></div><div id="confirm"></div>
+<div id="vital"></div><div id="ammo"></div><div id="interact"></div><div id="quick"></div><div id="hit"></div><div id="touch"></div></section>
+<section id="modal" hidden></section><div id="notice"></div>
+<section id="lab" hidden></section>
+<div id="loader"><div class="eyebrow">SURVIVAL LAB &nbsp; / &nbsp; FIELD DIVISION</div><h1>雾线撤离</h1><span>正在载入行动区域…</span><div class="loadbar"></div></div>
+<script>
+// Direct public links use the same two-mode host without starting a second save.
+if(self===top&&location.hostname==='cookies114.github.io'&&/^\/game-concepts-\/fogline\/(index\.html)?$/.test(location.pathname))location.replace('../#fogline');
+window.addEventListener('error',ev=>{if(ev.message){
+ if(!document.getElementById('loader').hidden&&parent!==window)parent.postMessage({channel:'fogline',kind:'failed'},window.origin==='null'||location.protocol==='file:'?'*':window.origin);let q=document.getElementById('loader');if(!q.hidden)q.querySelector('span').textContent='初始化失败 · '+ev.message}})
+</script><script>/*
+/*LICENSE*/
+*/
+/*THREE*/</script>
+<script>
+'use strict';
+const ORIGINAL=new TextDecoder().decode(Uint8Array.from(atob("BASE64_ORIGINAL"),c=>c.charCodeAt(0)));
+const CURRENT=new TextDecoder().decode(Uint8Array.from(atob("BASE64_CURRENT"),c=>c.charCodeAt(0)));
+const labDocument = new DOMParser().parseFromString(ORIGINAL,'text/html');
+const Lab=(function(document){
+/*LAB*/
+})(labDocument);
+/*CODE*/
+</script></body></html>
