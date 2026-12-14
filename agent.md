@@ -1,18 +1,27 @@
 # Agent handoff — Player Framework / Survival Lab
 
-V0.28.0 · 2026-12-13 (Pacific). Continue the original project from the current source. Read the implementation before editing.
+V0.29.0 · 2026-12-13 (Pacific). Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.28.0 Git blob is `2b953b1edb4ae08d5f49900b345ec86be3e709b4`.
+- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.29.0 Git blob is `4894fb7c2d61dd1d84f4042cadff236d043a5853`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
 - All medical, injury, armor and weapon mechanics here are fictional gameplay parameters; this project is a visual game prototype, not a real medical, ballistic or weapons training system.
 
-## V0.28.0 implementation notes
+## V0.29.0 implementation notes
+
+This release builds on 83de0067. The current walk and character proportions supersede the historical notes below.
+
+- Set walkTempo to 1.08 for ordinary standing walks. Keep the distance cycle, planted feet, preview and mirrored motions aligned. New foot placements track closer to the center on straight walks. Less lift, bounce, lateral sway and arm swing give the walk a lighter feel. Walking audio follows foot contact. Other gaits keep their cadence.
+- Both actors start in their base clothes with every armor switch off. Independent armor in Medical controls the dummy. Reviving and the Movement panel's Reset dummy keep selected gear. Reset in Medical restores the default patient. A complete reset clears both loadouts.
+- Both anime models use new jaw and cheek sections, lips, upper and lower lids, brows and layered irises clipped to the lid curves. The neck is 10% shorter and the fitted head and its pick proxies move together. Compare faces has an adjusted collar. Shoulder socket spacing went from 278 to 240 mm, waist width from 195 to 171 mm in local model space. Narrower legs, guards and boots accompany a fuller jacket chest and adjusted equipment clearance. Keep pose copying independent of inventory and avoid mutating the source rig.
+- Local Chromium tests checked both renderers, portraits, Medical armor selection, reset and revival, stances, mirrored motion and gear. Flat-ground forward walking at 30, 60 and 120 FPS held 2.1 m/s with 8% higher cadence, no measured stance slip and matching footfall events. Sharp turns, crowded obstacles and all equipment combinations have not been exhaustively tested.
+
+## V0.28.0 implementation notes (historical)
 
 This release builds on 7a2ea125. It refines the proportions of both anime characters. Classic mode retains the original figures.
 
