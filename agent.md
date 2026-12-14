@@ -1,12 +1,12 @@
 # Agent handoff — Player Framework / Survival Lab
 
-Snapshot: V0.21.0, 2026-12-13. This is a handoff for a coding model continuing the original project, not a proposal to start over. Read the current source before changing anything.
+V0.22.0 · 2026-12-13. Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. Current application is `index.html`, a standalone HTML/CSS/JavaScript prototype. V0.21.0 index.html blob is `e308b1f2206cd966f9a2bdd62070df4e956a8a8a`.
+- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.22.0 Git blob is `5fc31c52f7166e816e18d104e9e3fddbcd209622`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
@@ -48,7 +48,8 @@ Key code:
 - `characterRig`, `normalRig`, `climbRig`, `blendRig`, `solveChain`, `footTrack`, `contactCycle`, `bodyMesh`: procedural skeleton and joint constraints. Rig +X is anatomical left; player +X is right; `playerToRig(x)=-x`. Do not accidentally mirror controls.
 - `gymLocal` converts local rig points to world coordinates; `gymCamera`, `gymViewPoint`, `gymWorldMesh`, `gymTriangles`, `gymGL`, `gymDrawView`, `gymRender`: shared geometry and perspective. WebGL depth buffer with 2D fallback. First and third views must render the same state, not run separate simulations.
 - `gymSolid`, `gymRecoverOverlap`, `gymMove`, `gymSupport`, `gymGravity`, `gymNearWall`, `gymBeginTraversal`, `gymTraversalPosition`, `gymEndTraversal`, `gymCancelTraversal`.
-- `previewGrip`, `previewPropPose`, `gymSpawnTrail`, `gymTrailMesh`: cosmetic AK pose/effect.
+- `previewGrip`, `previewPropPose`, `changePose`, `armProjector`, `wallFold` and `looseMesh` drive the same prop and timed actions across both views. `advanceEquipment` changes state once per animation frame.
+- `gymSpawnTrail` resolves contact even when trails are hidden. `mirrorSpace` and `mirrorContact` map the camera ray into the shared posed mesh. `impact` owns patient and armor changes. `labRound` reads the Medical controls and supplies both visual previews.
 - `kEnable`, `kDown`, `kUp`, `kPlay`, `kPreview`, `setHeldEquipment`: input and action states.
 - `gymMouseCapture` / `gymReleaseMouse`: native browser pointer lock, not system-wide mouse control.
 
@@ -68,22 +69,23 @@ Key code:
 | Sprint + W + hold Space near obstacle | Faster sprint-assisted traversal |
 | Q/E | Lean left/right (player perspective) |
 | Alt+Q/E | Slow lean including prone |
-| Alt+A/D | Lateral lunge left/right, no translation of world root |
+| Alt+A/D | Standing or crouched lunge, prone side peek. The movement root stays fixed |
 | Prone+Q/E+Space | Dodge left/right |
 | MMB | Freelook |
-| Alt+MMB | Cosmetic independent one-handed pointing |
+| MMB+RMB | Hold in either order for one-handed hip view. The head and arms follow the mouse while the body keeps its heading. Release MMB for normal aim or RMB for free look |
+| Alt+MMB | Independent point preview |
 | C | Cycle first person, rear and front. First-person feed stays visible |
 | 1–4 | Equipment slot previews; fourth slot is empty hands |
 | RMB | Hold aim, release to lower. In Movement this selects the primary preview if empty-handed |
-| LMB | Cosmetic fire |
-| R / double R | Reload / quick reload preview |
-| B | Single/burst/auto/safe cosmetic modes |
+| LMB | Fire in the lab. Hits on the visible mirror affect the shared Medical patient |
+| R / double R | Regular or quick reload. Quick drops one visible magazine. Auto reload on empty is optional |
+| B | Cycle Single, Burst, Auto and Safe. The on-screen buttons use the same state |
 | G | Grenade preview |
 | Tab | Backpack preview |
 | F | Interact preview |
 | T / V / X | Inspect / melee / quick melee, provisional bindings |
 
-Original Ctrl sprint was deliberately replaced because browsers reserve Ctrl+W and close the tab. Never restore Ctrl sprint in browser without solving this at a platform level; a web page cannot reliably intercept it. Original prone+Alt+A/D step-peek was requested in early plans, but V0.21.0 intentionally disables the new lunge while prone, falling, traversing or standing on a wall; prone-specific step/peek needs a separate animation if pursued. Don't misrepresent this as implemented. Documentation text may still be stale. C no longer hides either view.
+Keep Caps Lock and double W for sprint. Browsers reserve Ctrl+W for closing a tab. C keeps both views visible. Standing and crouched lunges use the original planted-foot sequence. The prone peek uses a separate elbow and shoulder shift. Both actions return through neutral on direction changes and are unavailable on a ledge, during traversal or while falling.
 
 ## 5. Movement, camera and animation requirements
 
@@ -93,11 +95,12 @@ Original Ctrl sprint was deliberately replaced because browsers reserve Ctrl+W a
 - Walking must not glide. V0.20.7 measures actual `G.walkDist`, `walkDX`, `walkDZ`, `walkSpeed`, `gaitLength`; phase advances according to actual distance, stops when blocked, directional contact track uses real displacement. V0.21.0 stores feet in G.contacts, updates planted positions once per tick in updatePlants and tracks support hands in G.palms while crawling. Reset contacts on teleports or pose changes. Keep gait, heel-to-toe contact, step cadence, sprint lean, limping weight shift, crawling arm pulls and sitting transitions.
 - Q/E anatomical direction was corrected; retain mapping. Slow lean and lateral lunge are distinct.
 - V0.20.8 latest lunge: Alt+A loads left leg, right leg straightens/extends, opposite foot stays fixed; Alt+D mirrors. Stage weight transfer, lift lead foot, reach, plant, lower hips, hold; reverse smoothly on release, return through neutral before changing sides. Actual body root remains stationary. Standing: 0.65 m extra lead-foot reach, 0.19 m extra hip drop; crouching: 0.77 m reach, 0.10 m drop. Timings entry 1.05 s, return .95 s. Lead knee roughly 104–105 degrees standing and 69 crouched, opposite knee 162/151 degrees. Eight simulated standing/crouching, left/right, armed/unarmed cases had zero measured opposite ankle drift. The lunge should deepen the side knee bend with the other leg extending without moving its foot.
-- Scope and AK visual clipping complaints remain high priority. Current close-wall workaround hides the lowered prop on direct approach in first person; replace with a natural cosmetic transition when doing visual polish. Existing simplified prop may intersect hands/torso or appear disconnected. Do not promise physical correctness; verify pictures/motion in a browser. Current shot trails are temporary cosmetic streaks only, visible in both cameras, not projectiles or damage/ballistics.
+- First person projects the common upper arms, shoulder caps, forearms, hands and prop into a near field, separate from the scene camera. `guardEye` and `wallFold` protect the view on close approaches. Check both views when changing these transforms. Extreme pitch, diagonal approaches and transitions can still expose cosmetic intersections.
+- The mirror is a second display of the Medical patient. Visibility, body state, armor surfaces and wall occlusion matter. A hit selects a region and passes a triangle contact to the original Medical event path. Contact feedback and Medical surface marks share identifiers. Hidden trails suppress only the visual effect. Keep a single health pool.
 
 ## 6. Shared gym and traversal
 
-Current gym: 20 m x 20 m, tiled floor, boundary rails and four corner pillars. Player spawns (X=0, Y=0, Z=-5.2), yaw forward +Z. A standard wall is already present at world (0,0). Generate wall places selected obstacle 2.5 m ahead; wall stays at fixed world coordinates; remove and face wall buttons. It must not follow the player. Camera and geometry use shared coordinates. Gym movement uses normalized directions and browser tuning walk 2.1 m/s, sprint 4.2, crouch 1.25, prone .65 before health modifiers. Current base collision radius .42 m, prone .63; movement substeps <= .035 m. Gym boundary 9.5 m; collision includes pillars. These are prototype values.
+Current gym: 20 m x 20 m, tiled floor, boundary rails and four corner pillars. Player spawns (X=0, Y=0, Z=-5.2), yaw forward +Z. The four obstacles below coexist at startup. The standard wall stays at the origin. Lane shortcuts move the player to a clear approach. Generate and Remove operate on the selected lane. Restore four obstacles resets the course. Obstacles stay at fixed world positions. Camera and geometry use shared coordinates. Gym movement uses normalized directions and browser tuning walk 2.1 m/s, sprint 4.2, crouch 1.25, prone .65 before health modifiers. Current base collision radius .42 m, prone .63; movement substeps <= .035 m. Gym boundary 9.5 m; collision includes pillars. These are prototype values.
 
 | Obstacle | Height | Width | Depth | Behavior | Normal duration |
 |---|---:|---:|---:|---|---:|
@@ -114,7 +117,9 @@ V0.20.4 fixed collision trapping via nearest valid overlap recovery (including s
 
 User wants a single AK as the starter for all their planned weapon animations, not multiple distinct weapon assets yet. Preserve original input contract above. Planned visual/gameplay abstraction includes equip/unequip, ready/aim transitions, reload and quick reload, inspect, mode selection, one-handed pointing and freelook, melee/quick melee, grenade animation (pin/throw), tactical-device and attachment UI/animation, inventory and interaction previews. Earlier planning also mentioned empty reload, ammo/chamber check animations, durability/malfunction presentation, audio and locomotion overlays as future placeholders; not verified as complete. The full attachment system and weapon animation bank remain unfinished. T/V/X provisional, don't invent user-approved bindings.
 
-Current implementation has AK/empty hands simplified polygon props, separate animation banks, aim overlay, cosmetic ammo counters and modes, timed reload, cosmetic shot streaks (~.42 s), equip/inspect/other timed previews. No functional real-world weapon model or ballistic simulation. Keep work within fictional visual animation and interface scope. Do not describe this as a complete weapon system.
+The browser build includes simplified polygon props, separate animation banks, hip and scope overlays, mode buttons, ammo and progress readouts, timed reloads, optional auto reload and a short-lived effect using the Medical round profile. Quick reload releases one visual part that settles and expires. Switching slots or pages cannot credit a cancelled reload. Auto reload refills an empty slot after its animation and requires a fresh press to resume. Impacts can incapacitate the patient. Reset restarts the simulation. All values are fictional game parameters.
+
+MMB + RMB is a separate hip pose. `K.oneHand` is the input intent, `K.oneBlend` animates the pose, and `K.lx` / `K.ly` turn the head. The initial visual kick is 2.85 times the two-hand value and settles more slowly. Free look, Alt+MMB, RMB alone, the four mode buttons and the animation previews remain available. The one-hand preview button can demonstrate the pose without capturing a pointer.
 
 ## 8. Medical and survival system (do not regress)
 
@@ -153,8 +158,11 @@ Seven baseline regression checks:
 - V0.20.7 separate centered CSS scope/crosshair; keep tilt; actual-distance gait, climb blends, partial visual AK clipping workaround.
 - V0.20.8 deeper mirrored lateral lunge, eight planted-foot tests passed.
 - V0.21.0 unified scope controls, quick prone, distance-driven foot and hand contacts, front observer and mirror mannequin. The mirror begins 3.5 m ahead, faces the player at placement, copies the posed mesh and equipment at a fixed location, and has no separate AI, physics or health. Place ahead checks for a clear path. Front view hides the wall and mirror to keep the player visible. The rear camera shows the scene.
+- V0.22.0 restores prone Alt+A/D, adds the joint middle/right gesture, visible shoulders, timed magazine changes, mode controls and shared Medical impacts. The scope uses the camera center. Hip spread responds to movement, posture, handling and recent recoil. Four fixed test lanes share collision, contact and rendering geometry. Single-surface wall caps and a gradual edge departure replace overlapping faces and abrupt sideways recovery.
 
-Local Chromium verification used WebGL and forced Canvas 2D fallback. Tested right-click capture and release, camera cycling, narrow-screen reticle center, both sprint methods, eight planted-foot cases, mannequin visibility and placement, wall climb and seven built-in regression checks. Desktop WebGL screenshots were inspected. Check GitHub Pages separately before claiming the public site is current.
+V0.21.0 baseline verification. Local Chromium verification used WebGL and forced Canvas 2D fallback. Tested right-click capture and release, camera cycling, narrow-screen reticle center, both sprint methods, eight planted-foot cases, mannequin visibility and placement, wall climb and seven built-in regression checks. Desktop WebGL screenshots were inspected. Check GitHub Pages separately before claiming the public site is current.
+
+V0.22.0 local verification used isolated headless Edge, WebGL and forced Canvas 2D. Checked 12 lunge/peek combinations, 12 stance and mouse chord orders, 16 obstacle approaches, 12 descents, mode and reload states, interruption, occlusion, shared health and armor, restart, all seven Medical checks, both sprint bindings and camera switching. Nine viewport widths from 360 to 1440 px kept the sight centered. Inspected rendered views and exercised the running animation loop as well as deterministic frame steps. Tests used synthetic input with pointer lock disabled. Physical mouse feel and real capture remain separate manual checks. Verify Pages against the published blob after pushing.
 
 ## 10. How to continue safely
 
