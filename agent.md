@@ -1,12 +1,12 @@
 # Agent handoff — Player Framework / Survival Lab
 
-Snapshot: V0.20.8, 2026-12-13. This is a handoff for a coding model continuing the original project, not a proposal to start over. Read the current source before changing anything.
+Snapshot: V0.21.0, 2026-12-13. This is a handoff for a coding model continuing the original project, not a proposal to start over. Read the current source before changing anything.
 
 ## 1. Repository and non-negotiable boundaries
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. Current application is `index.html`, a standalone HTML/CSS/JavaScript prototype. At this snapshot the V0.20.8 code commit is `5eaac0b09604c01de2c84f7ceb8d7735a5ec3d79`; index.html blob is `dc31d4b939bc23768138e007c86ffdb6c4980c8f`.
+- Work on `main` only. Current application is `index.html`, a standalone HTML/CSS/JavaScript prototype. V0.21.0 index.html blob is `e308b1f2206cd966f9a2bdd62070df4e956a8a8a`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
@@ -36,7 +36,7 @@ Proposed Unreal movement defaults: 180 cm height, 34 cm radius, 80 kg mass, crou
 ## 3. Current browser layout and architecture
 
 Three tabs:
-1. Movement (default): shared real-coordinate gym; simultaneous first-person and third-person live views; keyboard/mouse capture, equipment selection and animation clip buttons, obstacle controls and status, health doll.
+1. Movement (default): shared real-coordinate gym; simultaneous first-person and rear/front live views, mirror mannequin; keyboard/mouse capture, equipment selection and animation clip buttons, obstacle controls and status, health doll.
 2. Medical: existing interactive survival/health simulator with its mannequin, forest view, armor, impacts, supplies, developer tests.
 3. Documentation: expandable sections and reference tables. Keep the player animation visible in its workspace instead of hiding it inside documentation.
 
@@ -62,7 +62,7 @@ Key code:
 | Caps Lock | Toggle sprint |
 | Double tap W and hold | Sprint while held; release W ends temporary sprint |
 | Shift | Toggle crouch; slide while sprinting |
-| Z | Toggle prone |
+| Z | Toggle prone, quick drop from an active sprint (~.28 s vs ~1.04 s). Continues crawling with directional input and clears sprint. |
 | Space tap | Jump animation |
 | Hold Space near obstacle | Vault low barrier or climb higher obstacle |
 | Sprint + W + hold Space near obstacle | Faster sprint-assisted traversal |
@@ -72,9 +72,9 @@ Key code:
 | Prone+Q/E+Space | Dodge left/right |
 | MMB | Freelook |
 | Alt+MMB | Cosmetic independent one-handed pointing |
-| C | Select camera focus; both live views remain visible |
+| C | Cycle first person, rear and front. First-person feed stays visible |
 | 1–4 | Equipment slot previews; fourth slot is empty hands |
-| RMB | Hold aim; release to lower |
+| RMB | Hold aim, release to lower. In Movement this selects the primary preview if empty-handed |
 | LMB | Cosmetic fire |
 | R / double R | Reload / quick reload preview |
 | B | Single/burst/auto/safe cosmetic modes |
@@ -83,21 +83,21 @@ Key code:
 | F | Interact preview |
 | T / V / X | Inspect / melee / quick melee, provisional bindings |
 
-Original Ctrl sprint was deliberately replaced because browsers reserve Ctrl+W and close the tab. Never restore Ctrl sprint in browser without solving this at a platform level; a web page cannot reliably intercept it. Original prone+Alt+A/D step-peek was requested in early plans, but current V0.20.8 intentionally disables the new lunge while prone, falling, traversing or standing on a wall; prone-specific step/peek needs a separate animation if pursued. Don't misrepresent this as implemented. Documentation text may still be stale. C no longer hides either view.
+Original Ctrl sprint was deliberately replaced because browsers reserve Ctrl+W and close the tab. Never restore Ctrl sprint in browser without solving this at a platform level; a web page cannot reliably intercept it. Original prone+Alt+A/D step-peek was requested in early plans, but V0.21.0 intentionally disables the new lunge while prone, falling, traversing or standing on a wall; prone-specific step/peek needs a separate animation if pursued. Don't misrepresent this as implemented. Documentation text may still be stale. C no longer hides either view.
 
 ## 5. Movement, camera and animation requirements
 
 - Full-body shared rig, empty hands by default; separate unarmed/AK preview banks. Keep relaxed arms when unarmed; armed carry, aim, walk/crouch/prone variants. Equipment is a visual placeholder.
 - First-person and third-person exist simultaneously and follow the same world position, stance, motion and health state. Preserve the light camera/crosshair tilt effect, but keep the visual reticle centered and independent of the legacy overlay. The user reported missing scope multiple times; V0.20.7 added an independent HTML/CSS sight ring (`gymReticle`, `gymHipMark`, `gymScopeMark`) with explicit stacking. Verify on a real browser, not just opacity in mocks.
 - Pointer Lock: click game viewport or capture button, Escape releases. Keyboard/mouse state clears on release/blur. Do not trap the user.
-- Walking must not glide. V0.20.7 measures actual `G.walkDist`, `walkDX`, `walkDZ`, `walkSpeed`, `gaitLength`; phase advances according to actual distance, stops when blocked, directional contact track uses real displacement. Still lacks persistent world-space planted-foot IK during general walking; solve as a future visual animation task. Keep gait, heel-to-toe contact, step cadence, sprint lean, limping weight shift, crawling arm pulls and sitting transitions.
+- Walking must not glide. V0.20.7 measures actual `G.walkDist`, `walkDX`, `walkDZ`, `walkSpeed`, `gaitLength`; phase advances according to actual distance, stops when blocked, directional contact track uses real displacement. V0.21.0 stores feet in G.contacts, updates planted positions once per tick in updatePlants and tracks support hands in G.palms while crawling. Reset contacts on teleports or pose changes. Keep gait, heel-to-toe contact, step cadence, sprint lean, limping weight shift, crawling arm pulls and sitting transitions.
 - Q/E anatomical direction was corrected; retain mapping. Slow lean and lateral lunge are distinct.
-- V0.20.8 latest lunge: Alt+A loads left leg, right leg straightens/extends, opposite foot stays fixed; Alt+D mirrors. Stage weight transfer, lift lead foot, reach, plant, lower hips, hold; reverse smoothly on release, return through neutral before changing sides. Actual body root remains stationary. Standing: 0.65 m extra lead-foot reach, 0.19 m extra hip drop; crouching: 0.77 m reach, 0.10 m drop. Timings entry 1.05 s, return .95 s. Lead knee roughly 104–105 degrees standing and 69 crouched, opposite knee 162/151 degrees. Eight simulated standing/crouching, left/right, armed/unarmed cases had zero measured opposite ankle drift. User's latest requirement: deepen the side knee bend with the other leg extending without moving its foot.
-- Scope and AK visual clipping complaints remain high priority. Current close-wall workaround hides AK on direct approach; replace with a natural cosmetic transition when doing visual polish. Existing simplified prop may intersect hands/torso or appear disconnected. Do not promise physical correctness; verify pictures/motion in a browser. Current shot trails are temporary cosmetic streaks only, visible in both cameras, not projectiles or damage/ballistics.
+- V0.20.8 latest lunge: Alt+A loads left leg, right leg straightens/extends, opposite foot stays fixed; Alt+D mirrors. Stage weight transfer, lift lead foot, reach, plant, lower hips, hold; reverse smoothly on release, return through neutral before changing sides. Actual body root remains stationary. Standing: 0.65 m extra lead-foot reach, 0.19 m extra hip drop; crouching: 0.77 m reach, 0.10 m drop. Timings entry 1.05 s, return .95 s. Lead knee roughly 104–105 degrees standing and 69 crouched, opposite knee 162/151 degrees. Eight simulated standing/crouching, left/right, armed/unarmed cases had zero measured opposite ankle drift. The lunge should deepen the side knee bend with the other leg extending without moving its foot.
+- Scope and AK visual clipping complaints remain high priority. Current close-wall workaround hides the lowered prop on direct approach in first person; replace with a natural cosmetic transition when doing visual polish. Existing simplified prop may intersect hands/torso or appear disconnected. Do not promise physical correctness; verify pictures/motion in a browser. Current shot trails are temporary cosmetic streaks only, visible in both cameras, not projectiles or damage/ballistics.
 
 ## 6. Shared gym and traversal
 
-Current gym: 20 m x 20 m, tiled floor, boundary rails and four corner pillars. Player spawns (X=0, Y=0, Z=-3), yaw forward +Z. A standard wall is already present at world (0,0). Generate wall places selected obstacle 2.5 m ahead; wall stays at fixed world coordinates; remove and face wall buttons. It must not follow the player. Camera and geometry use shared coordinates. Gym movement uses normalized directions and browser tuning walk 2.1 m/s, sprint 4.2, crouch 1.25, prone .65 before health modifiers. Current base collision radius .42 m, prone .63; movement substeps <= .035 m. Gym boundary 9.5 m; collision includes pillars. These are prototype values.
+Current gym: 20 m x 20 m, tiled floor, boundary rails and four corner pillars. Player spawns (X=0, Y=0, Z=-5.2), yaw forward +Z. A standard wall is already present at world (0,0). Generate wall places selected obstacle 2.5 m ahead; wall stays at fixed world coordinates; remove and face wall buttons. It must not follow the player. Camera and geometry use shared coordinates. Gym movement uses normalized directions and browser tuning walk 2.1 m/s, sprint 4.2, crouch 1.25, prone .65 before health modifiers. Current base collision radius .42 m, prone .63; movement substeps <= .035 m. Gym boundary 9.5 m; collision includes pillars. These are prototype values.
 
 | Obstacle | Height | Width | Depth | Behavior | Normal duration |
 |---|---:|---:|---:|---|---:|
@@ -152,8 +152,9 @@ Seven baseline regression checks:
 - V0.20.6 restored SVG sight overlay; user still could not see scope.
 - V0.20.7 separate centered CSS scope/crosshair; keep tilt; actual-distance gait, climb blends, partial visual AK clipping workaround.
 - V0.20.8 deeper mirrored lateral lunge, eight planted-foot tests passed.
+- V0.21.0 unified scope controls, quick prone, distance-driven foot and hand contacts, front observer and mirror mannequin. The mirror begins 3.5 m ahead, faces the player at placement, copies the posed mesh and equipment at a fixed location, and has no separate AI, physics or health. Place ahead checks for a clear path. Front view hides the wall and mirror to keep the player visible. The rear camera shows the scene.
 
-Current source and commit were verified on main; actual deployment and visual quality of V0.20.8 were not verified. Mocked JS tests do not prove WebGL, browser pointer lock, CSS stacking, full collision or animation quality. Built-in Documentation tab still includes older statements such as preview-only traversal and prone lunge; reconcile with actual code, do not undo later implementation to match stale prose. Latest user request before this handoff was the lateral lunge; it is implemented and committed, pending user visual review.
+Local Chromium verification used WebGL and forced Canvas 2D fallback. Tested right-click capture and release, camera cycling, narrow-screen reticle center, both sprint methods, eight planted-foot cases, mannequin visibility and placement, wall climb and seven built-in regression checks. Desktop WebGL screenshots were inspected. Check GitHub Pages separately before claiming the public site is current.
 
 ## 10. How to continue safely
 
@@ -164,6 +165,4 @@ Current source and commit were verified on main; actual deployment and visual qu
 5. Commit only to main, with specific message. Check deployment status separately; if Pages publishes the wrong branch, explain how to select main / root. Don't move or delete Fogline.
 6. Report changes, tests, remaining issues and link. Avoid claims that a simulated test is proof of visual quality.
 
-Recommended next visual verification: scope visibility and centered tilt in both narrow and wide viewport; mouse capture/escape; AK prop clipping in idle/aim/crouch/prone/near wall; general gait foot contact; climb entry and exit for each obstacle; lateral lunge with both sides standing/crouched armed/unarmed and release/reversal. Check planted ankle coordinates, actual root position, finite IK joints and collision recovery. Preserve medical checks.
-
-Unresolved: user's earlier sentence “make a existing” was cut off and never clarified; don't guess what was meant. Full original Unreal implementation and detailed visual equipment/attachment system are planned, not delivered. This document summarizes verified source plus recovered prior design requirements; it is not a replacement for source code.
+Remaining visual checks include abrupt input changes on uneven frame rates, extreme camera angles, transitions on ledges and cosmetic clipping. Full Unreal implementation and detailed visual equipment and attachment systems remain planned.
