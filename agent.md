@@ -1,18 +1,27 @@
 # Agent handoff — Player Framework / Survival Lab
 
-V0.27.0 · 2026-12-13 (Pacific). Continue the original project from the current source. Read the implementation before editing.
+V0.28.0 · 2026-12-13 (Pacific). Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.27.0 Git blob is `82d3f82f44b18bd702b953828eb5a398c414b0fe`.
+- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.28.0 Git blob is `2b953b1edb4ae08d5f49900b345ec86be3e709b4`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
 - All medical, injury, armor and weapon mechanics here are fictional gameplay parameters; this project is a visual game prototype, not a real medical, ballistic or weapons training system.
 
-## V0.27.0 implementation notes
+## V0.28.0 implementation notes
+
+This release builds on 7a2ea125. It refines the proportions of both anime characters. Classic mode retains the original figures.
+
+- The standing models measure about 7.28 head lengths from crown to ground, excluding the stray hair lock. The crown, jaw, nose, lids and fringe have been reshaped. In local mesh coordinates the face width is 158 mm, shoulder span including sleeves 397 mm, waist 195 mm and hips 323 mm. These are artistic proportions for the game.
+- fitCharacter moves hip sockets inward with a smaller correction at the knees and no change at the ankles. Keep sleeve caps, arm trim, jacket, guard panels, pouches, collar, boots and fittedHeadFrame synchronized. Medical selection keeps the original head proxies.
+- Compare faces uses the in-game heads on neutral shoulders, player left and dummy right. It only hides helmets in that view. Click again for Front view. C still cycles the three gameplay cameras. Clearing Anime style exits comparison.
+- Local Chromium checks include standing measurements, portrait and full views, mobile width, both renderers, equipment changes, mirrored stances, dummy fall and revive. Equipment overlap can still occur during extreme movements.
+
+## V0.27.0 implementation notes (historical)
 
 This release builds on 5c77f696. The character fitting below supersedes the earlier description of shared proportions.
 
