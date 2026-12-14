@@ -1,0 +1,4 @@
+* text=auto eol=lf
+original/*.html -text
+vendor/* -text
+index.html -text
