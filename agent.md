@@ -1,12 +1,12 @@
 # Agent handoff — Player Framework / Survival Lab
 
-V0.23.0 · 2026-12-14. Continue the original project from the current source. Read the implementation before editing.
+V0.23.1 · 2026-12-14. Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.23.0 Git blob is `7705235d2b0c650aa176fd58d0a3725b5c0d0be5`.
+- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.23.1 Git blob is `c09d1962842afc34206365be49ddd8adfce6880d`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
@@ -74,7 +74,7 @@ Key code:
 | Alt+A/D | Standing or crouched lunge, prone side peek. The movement root stays fixed |
 | Prone+Q/E+Space | Dodge left/right |
 | MMB | Freelook on the ground. During an equipped slide it fires in the current mode. While climbing with the preview equipped, hold MMB to aim independently without zoom |
-| Hold MMB, then RMB | Prepare the selected throwable. A stationary release keeps the item ready. Swipe and release RMB to throw, or G to cancel. Reversing the order never prepares or throws. One-hand hip stays selectable in the toolbar. Climb and slide keep their special MMB actions. |
+| Hold MMB, then RMB | Prepare the selected throwable. Keep RMB down through the two-hand motion. Releasing RMB does not throw. After the motion, hold LMB, flick and release LMB to throw. G cancels. Reversing the order never prepares or throws. One-hand hip stays selectable in the toolbar. Climb and slide keep their special MMB actions. |
 | Alt+MMB | Independent point preview |
 | C | Cycle first person, rear and front. First-person feed stays visible |
 | 1–4 | Equipment slot previews; fourth slot is empty hands |
@@ -82,7 +82,7 @@ Key code:
 | LMB | Fire in the lab. Only the Medical mannequin takes damage |
 | R / double R | Exchange for a compatible spare in rig or pockets. Double R drops the outgoing magazine. Optional automatic exchange uses the same inventory |
 | B | Cycle Single, Burst, Auto and Safe. The on-screen buttons use the same state |
-| G | Open throw choices or cancel before release. 1 selects frag and 2 selects flash. Swipe with LMB for high or RMB for low. Side mouse buttons 3/4 also prepare a frag or flash. On touch or with a side button, choose the arc in the toolbar. |
+| G | Open throw choices or cancel before release. 1 selects frag and 2 selects flash. Use the wheel or toolbar for high and low arcs. Side mouse buttons 3/4 also prepare a frag or flash. On touch, hold until ready, swipe and release. |
 | N | Quick throw of the selected type and arc without a swipe. The button is also available when keyboard capture is off. |
 | H | Change hands while standing, crouched, prone, stepping, aiming or climbing. Changes requested during a reload wait for the animation to end |
 | Tab | Open or close the session backpack in Movement or Medical. Escape cancels a drag, dismisses menus, or closes the pack |
@@ -137,7 +137,7 @@ V0.22.2 adds a damped response to the first-person view during ADS. It never rew
 
 V0.22.3 uses a unique ID and visible serial for each game magazine. `K.ammo` reads the mounted magazine on each equipment slot. `finishExchange` atomically trades the reserved spare for the old magazine or creates a persistent ground item. The transient `G.loose` visuals can expire independently of `G.dropped`. A valid spare in the rig or pockets is required, even for automatic exchange. Use Tab to stow the current magazine, choose an individual spare, or move training rounds between a stack and a magazine. Filling and emptying run over time and can stop partway. Range purchases debit the movement session balance.
 
-The airborne indicator uses the same projection as the camera. Grounded aim stays centered. Both fictional training orbs use the shared inventory, arm pose and scene contacts. Manual input is a view-relative swipe. Only the release animation spends an item. Floor and wall contacts change motion without activating the effect. A fixed-step clock handles the 2.25 s delay. The orange pulse wounds the Medical dummy and may trigger bleeding, death and articulated collapse. The blue pulse dazes the dummy for three seconds. The first-person view shows a directional wash and a fading afterimage, with a reduced effect option. Neither pulse changes player health.
+The airborne indicator uses the same projection as the camera. Grounded aim stays centered. Both fictional training orbs use the shared inventory, arm pose and scene contacts. Hold RMB to complete the prepare motion. The hand follows the camera. A manual throw commits once on LMB release using the final first-person view and closing swipe speed. The separate N quick throw still spends the item on its animation event. Floor and wall contacts change motion without activating the effect. A fixed-step clock handles the 2.25 s delay. The orange pulse wounds the Medical dummy and may trigger bleeding, death and articulated collapse. The blue pulse dazes the dummy for three seconds. The first-person view shows a directional wash and a fading afterimage, with a reduced effect option. Neither pulse changes player health.
 
 ## 8. Medical and survival system (do not regress)
 
@@ -190,6 +190,7 @@ Seven baseline regression checks:
 - V0.22.3 adds persistent session magazines, loose training rounds, recoverable drops, jump fire with visible dispersion and two inventory-backed throwable types with high and low animations.
 - V0.22.4 adds momentum, sprint braking, slide firing, configurable quick throws, timed bouncing orbs, a reduced flash option, a centered open sight and a nine-region Health page.
 - V0.23.0 adds the Ridge 06 yard, articulated player equipment and dummy styling, solid 3D visual markers, and a prepare-only MMB then RMB shortcut. N remains the independent quick throw.
+- V0.23.1 separates preparation from release. Right holds the ready animation, the throwing arm follows the view and left release launches the selected item. The last movement controls the power.
 
 V0.21.0 baseline verification. Local Chromium verification used WebGL and forced Canvas 2D fallback. Tested right-click capture and release, camera cycling, narrow-screen reticle center, both sprint methods, eight planted-foot cases, mannequin visibility and placement, wall climb and seven built-in regression checks. Desktop WebGL screenshots were inspected. Check GitHub Pages separately before claiming the public site is current.
 
@@ -204,6 +205,8 @@ V0.22.3 was exercised in isolated Edge. Checks included conservation across tran
 V0.22.4 local verification used isolated headless Edge. Simulated 30, 60 and 120 Hz play checked stopping distance, sprint cancellation, sliding in four modes, 24 timed throw combinations, swipe speed and direction, both chord orders, cover, flash expiry and close dummy collapse. Browser checks included dragging treatments onto the map, all nine selectors and regressions for traversal, planted feet, reloads, stepping and magazine counts. The tests disabled OS pointer capture and fullscreen. Physical mouse side-button routing remains device-dependent.
 
 V0.23.0 was verified locally in isolated Edge. The two cameras were checked for shared geometry and the projected center during standing, crouching, prone, leaning, jumping and hand changes. Movement tests used both press orders, stationary and moving release, cancel, keyboard quick throw and focus loss. Gameplay regression covered traversal, movement, revivals, inventory, timed pulses, Health, and nine responsive widths. Physical pointer lock and hardware button interception were not exercised.
+
+V0.23.1 checks used isolated Edge for both release orders, early and unprepared clicks, side buttons, touch cancel, G cancel, short or delayed presses, the separate N action, closing speed, arm follow-through, fixed release heading, and delayed game effects. Real mouse capture was disabled.
 
 ## 10. How to continue safely
 
