@@ -1,16 +1,24 @@
 # Agent handoff — Player Framework / Survival Lab
 
-V0.30.0 · 2026-12-13 (Pacific). Continue the original project from the current source. Read the implementation before editing.
+V0.31.0 · 2026-12-14 (Pacific). Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.30.0 Git blob is `9cac3847334847419ef4e602f709d6a73d641d20`.
+- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.31.0 Git blob is `18c259088b624c3e13650c39819b44f2dfbb313b`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
 - All medical, injury, armor and weapon mechanics here are fictional gameplay parameters; this project is a visual game prototype, not a real medical, ballistic or weapons training system.
+
+## V0.31.0 implementation notes
+
+Based on b779ef94. Silver H is now the default player and dummy head. The Original pair option retains the previous styles. Turning off Anime style still selects the classic mannequins.
+
+- The head, lashes, ponytail and accessories come from the approved Silver H bust. The single HTML file embeds a reduced mesh of 15,004 vertices and 27,915 triangles. Keep the original game body, rig and invisible contact surfaces. The head marker carries four frame points for world transforms. Exclude it from normal polygon batches and the first-person player's visible geometry.
+- WebGL draws the indexed mesh in the shadow and color passes. The Canvas fallback and Medical use a small depth buffer and draw the ponytail separately. The two render paths share skin artwork and the same geometry. Keep cap and pack adjustments in sync between silverGPU and silverCanvas.
+- Local Chromium checks covered three portrait angles, first, front and rear views, helmet and pack, original and classic options and Medical, with WebGL and forced Canvas. Extreme gear and pose combinations can still clip, especially with Canvas painter ordering. Check the live site separately after pushing.
 
 ## V0.30.0 implementation notes
 
