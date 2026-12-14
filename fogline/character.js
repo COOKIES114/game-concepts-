@@ -102,17 +102,12 @@ const clothMaterial=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{envTint:ac
  }`,
  fragmentShader:`varying vec4 surface;varying vec3 axis;varying vec3 local;
  uniform vec3 envTint;
+ ${Ridge.frostGL}
  void main(){
-  vec3 n=normalize(axis);if(n.z<0.)n=-n;
+  vec3 n=axis;if(n.z<0.)n=-n;
   vec3 key=normalize(vec3(-.53,.84,.54));
-  float u=dot(n,key),edge=pow(1.-clamp(n.z,0.,1.),3.);
-  float skin=step(.70,surface.a);
-  float trim=step(.25,surface.a)*(1.-skin);
-  float shade=.75+.17*smoothstep(-.29,-.06,u)+.13*smoothstep(.18,.46,u)+.04*u;
-  shade=mix(shade,.88+.15*smoothstep(-.28,.53,u),skin);
-  vec3 rgb=surface.rgb*shade;
-  float spec=pow(max(0.,dot(n,normalize(key+vec3(0,0,1)))),24.);
-  rgb+=vec3(.075,.091,.119)*edge+vec3(.093,.098,.104)*(trim*spec);
+  float code=floor(surface.a*255.+.5);
+  vec3 rgb=frostLight(surface.rgb,n,vec3(0.,0.,1.),key,1.,code);
   rgb*=mix(.70,1.,smoothstep(.005,.29,local.y));
   gl_FragColor=vec4(rgb*envTint,1.);
  }`});
@@ -140,11 +135,15 @@ function finishPage(page,count){
 function writeSkin(faces,parent,pages){
  let page=pages[0]||makePage(parent,pages),index=0,count=0,head;
  const e1=V(),e2=V();
- for(const f of faces){
+ const {shadeWeave,clothNormals,weaveIndex,softIndex,shadeRing}=Ridge.design;
+ let soft,columns;
+ for(let fi=0;fi<faces.length;fi++){
+  const f=faces[fi];if(f.grid)columns=shadeWeave(faces,fi,f.grid);
+  if(f.ring)soft=shadeRing(faces,fi,f.ring);
   if(f.proxy)continue;
   if(f.silver){head=f;continue}
   const a=f.v,col=f.c;
-  const mat=f.toon===12||f.id.startsWith('anime-')?255:f.k||/^(ruck|clip|comms|boot|belt|guard|strap)/.test(f.id)?128:0;
+  const mat=f.finish||(f.toon===12||f.id.startsWith('anime-')?8:f.k||/^(ruck|clip|comms|boot|belt|guard|strap)/.test(f.id)?2:1);
   for(let j=2;j<a.length;j++){
    if(count===pageLimit){
     finishPage(page,count);page=pages[++index]||makePage(parent,pages);count=0
@@ -156,7 +155,14 @@ function writeSkin(faces,parent,pages){
    const {p,n,c}=page;
    for(let i=0;i<3;i++){
     const q=i===0?A:i===1?B:D,at=count*3,k=count*4;
-    p[at]=q[0];p[at+1]=q[1];p[at+2]=q[2];n[at]=e1.x;n[at+1]=e1.y;n[at+2]=e1.z;
+    p[at]=q[0];p[at+1]=q[1];p[at+2]=q[2];
+    if(f.stitch){
+     const ix=weaveIndex(f.stitch,columns,i===0?0:i===1?j-1:j);
+     n[at]=127*clothNormals[ix];n[at+1]=127*clothNormals[ix+1];n[at+2]=127*clothNormals[ix+2]
+    }else if(f.fillet){
+     const ix=softIndex(f.fillet,i===0?0:i===1?j-1:j);
+     n[at]=127*soft[ix];n[at+1]=127*soft[ix+1];n[at+2]=127*soft[ix+2]
+    }else{n[at]=e1.x;n[at+1]=e1.y;n[at+2]=e1.z}
     c[k]=col[0];c[k+1]=col[1];c[k+2]=col[2];c[k+3]=mat;count++
    }
   }
@@ -174,13 +180,17 @@ function syncProp(){
 }
 function poseProp(frame){
  fieldProp.visible=!!frame;if(!frame)return;
- const {hand,across,upward,axis,attached,offset}=frame;
- fieldProp.position.fromArray(hand).addScaledVector(V(...axis),-.073).addScaledVector(V(...upward),.045);
+ const {hand,across,upward,axis,attached,offset,palm}=frame;
+ // Align the local hand centre in the artwork with the glove socket of
+ // the live animation, including the short pose and both handednesses.
+ const scale=.654;
+ fieldProp.position.fromArray(hand).addScaledVector(V(...axis),palm[2]-.097*scale)
+  .addScaledVector(V(...upward),palm[1]+.103*scale);
  fieldProp.quaternion.setFromRotationMatrix(matrix.makeBasis(V(...across).negate(),V(...upward),V(...axis).negate()));
- fieldProp.scale.setScalar(.69);
+ fieldProp.scale.setScalar(scale);
  if(fieldCell){
   fieldCell.visible=!!attached;
-  const [x,y,z]=offset||[0,0,0];fieldCell.position.set(-x,y,-z).multiplyScalar(1/.69)
+  const [x,y,z]=offset||[0,0,0];fieldCell.position.set(-x,y,-z).multiplyScalar(1/scale)
  }
 }
 function skinAvatar(r,studio=false){

@@ -1,4 +1,4 @@
-# 雾线撤离 / FOGLINE 3.1.0
+# 雾线撤离 / FOGLINE 3.2.0
 
 [从训练基地进入](https://cookies114.github.io/game-concepts-/)　·　[直接进入雾线撤离](https://cookies114.github.io/game-concepts-/#fogline)
 
@@ -11,6 +11,8 @@
 网站需要支持 WebGL 的浏览器。要离线切换两个模式，请使用下方命令构建双模式单文件。单独下载本目录的 [index.html](index.html) 也能离线运行撤离模式和两版历史实验室，返回当前训练基地还需要上一级的首页。
 
 ### 角色与视角
+
+在「角色整备」选择「轻装预览」可暂时收起装备，查看衣装和动作。选择「武器鉴赏」能分别查看岚隼、回声、流萤和短波。拖动可以从各个方向看模型，双击切换全貌和细节。预览未拥有的款式不会解锁物资，也不会改变出击配置。
 
 点「角色整备」或「仓库」可以查看这次出击的 3D 角色。横向拖动或用左右键旋转，双击切换远近，右上角的放大按钮打开大窗口。支持全身、近景、背面和五种动作。隐藏头盔只影响预览，穿脱装备请用「独立护甲」。出击视角会保存在本机，旧存档默认第一人称，局内按 N 或点「视」临时切换。
 
@@ -85,7 +87,7 @@ COOKIES114 的 [game-concepts-](https://github.com/COOKIES114/game-concepts-) �
 | [original/current.html](original/current.html) | [V0.20.6](https://github.com/COOKIES114/game-concepts-/commit/bdf6a5aee32b2f9f855a5c6c756f5a1b0752c559)，含双视角训练场 |
 | [original/index.html](original/index.html) | [V0.19.3](https://github.com/COOKIES114/game-concepts-/commit/321c8396115b07025c39506cfc8605dee59e6485)，开始开发时的基线 |
 
-构建时从仓库根目录的 [训练页](../index.html) 读取 V0.32.3 的人物模型、服装、表情、步态、转身、姿势、换手与攀爬代码。ridge_source.py 按声明检查边界，源代码结构变化时需要重新核对。performer.js 将碰撞后的实际位移和角色状态传给这些函数。character.js 用 Three.js 绘制结果，portrait.js 与 portrait.css 在整备页复用同一个角色和画布。页面运行时无需联网下载模型。
+构建时从仓库根目录的 [训练页](../index.html) 读取 V0.32.4 的人物模型、服装、表情、步态、转身、姿势、换手与攀爬代码。ridge_source.py 按声明检查边界，源代码结构变化时需要重新核对。performer.js 将碰撞后的实际位移和角色状态传给这些函数。character.js 用 Three.js 绘制结果，portrait.js 与 portrait.css 在整备页复用同一个角色和画布。页面运行时无需联网下载模型。
 
 9 个身体部位、12 件护甲和伤情模拟仍通过 adapter.js 在 V0.19.3 的隔离文档上运行。两个原版快照作为完整页面嵌入，与行动存档分开。每次构建都会检查快照的 Git 对象哈希。
 
@@ -108,6 +110,7 @@ node tests/logic.cjs regression
 node tests/logic.cjs mouse
 node tests/logic.cjs practice
 node tests/logic.cjs character
+node tests/logic.cjs atelier
 node tests/logic.cjs performer
 node tests/logic.cjs transitions
 node tests/logic.cjs air
@@ -119,7 +122,7 @@ node tests/logic.cjs instruments
 node tests/logic.cjs freight
 ```
 
-以下浏览器测试另需 Playwright 和 Edge。它们使用临时无头浏览器环境，提前禁用指针锁定和全屏并静音。portrait 检查旋转放大、姿势、换手、出击视角存档和穿戴隔离。bridge 用实际页面按钮和键盘事件检查训练页、正式局、历史实验室、返回与重开。final 检查两版实验室与界面，normal 用页面内事件按实际时间走完一次搜箱、撤离和重开。后者会受到机器帧率及随机巡逻的影响。
+以下浏览器测试另需 Playwright 和 Edge。它们使用临时无头浏览器环境，提前禁用指针锁定和全屏并静音。portrait 检查四款外观鉴赏、轻装预览、旋转放大、姿势、换手、出击视角存档和穿戴隔离。bridge 用实际页面按钮和键盘事件检查训练页、正式局、历史实验室、返回与重开。final 检查两版实验室与界面，normal 用页面内事件按实际时间走完一次搜箱、撤离和重开。后者会受到机器帧率及随机巡逻的影响。
 
 ```sh
 node tests/run.cjs bridge

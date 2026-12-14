@@ -18,7 +18,7 @@ def js(s):
     return s.replace('</script', '<\\/script')
 training = (root.parent/'index.html').read_text(encoding='utf-8')
 avatar = performer(training, src('performer.js'))
-sources = ('model','world','freight','performer','character','portrait','districts','aurora','transit','expedition','instruments','air','sound','play','field','atlas','interface','bridge','main')
+sources = ('model','world','freight','performer','character','atelier','portrait','districts','aurora','transit','expedition','instruments','air','sound','play','field','atlas','interface','bridge','main')
 app = '\n'.join(avatar if file == 'performer' else src(file+'.js') for file in sources)
 release = src('shell.html').replace('/*STYLE*/',src('style.css')+'\n'+src('field.css')+'\n'+src('summit.css')+'\n'+src('portrait.css')).replace('/*LICENSE*/',src('vendor/LICENSE')).replace('/*THREE*/',js(src('vendor/three.min.js'))).replace('BASE64_ORIGINAL',base64.b64encode(original).decode('ascii')).replace('BASE64_CURRENT',base64.b64encode(current).decode('ascii')).replace('/*LAB*/',js(runtime+'\n'+src('adapter.js'))).replace('/*CODE*/',js(app))
 bundle = len(sys.argv) == 3 and sys.argv[1] == '--bundle'

@@ -77,7 +77,7 @@ function landing(){
  ${!loadOK(k)?'<small class="badText">超出负重、背包格数或保费不足，请先整备。</small>':''}
  <div class="altplay">${btn('loan','免费补给出击','loan',false,'不带仓库装备，仅带短波、止血包和绷带')}${btn('practice','无损练习','loan',false,'全流程试跑，不修改任何仓库物资或结算进度')}</div></div>
  </div>
- <footer><div class="rank"><b>LV ${Math.floor(p.xp/600)+1}</b>${gauge((p.xp%600)/600)}<small>${p.xp%600} / 600 XP</small></div><span>撤离 ${s.wins} / ${s.raids}　 ·　 击毁 ${s.kills}</span><small>${(!canSave||brokenSave)?'⚠ 临时进度 · 请导出':'本机存档　•　离线可玩'}　 /　 V3.1.0</small></footer></div>`
+ <footer><div class="rank"><b>LV ${Math.floor(p.xp/600)+1}</b>${gauge((p.xp%600)/600)}<small>${p.xp%600} / 600 XP</small></div><span>撤离 ${s.wins} / ${s.raids}　 ·　 击毁 ${s.kills}</span><small>${(!canSave||brokenSave)?'⚠ 临时进度 · 请导出':'本机存档　•　离线可玩'}　 /　 V3.2.0</small></footer></div>`
 }
 function heading(title,sub,extra=''){return `<div class="pageTitle"><div><div class="eyebrow">${sub}</div><h2>${title}</h2></div>${extra}${btn('nav:base','返回行动 '+icon('go'))}</div>`}
 function tile(id,n,act='',cls='',detail=''){
@@ -361,7 +361,7 @@ function processButton(code){
   p.settings.follow=id==='follow';save();
   showStartView();return
  }
- if(k==='portrait'||k==='motion'){selectPortrait(k,id);return}
+ if(k==='portrait'||k==='motion'||k==='inspect'){selectPortrait(k,id);return}
  if(expeditionMenu(k,id))return;
  if(k==='training'){goTraining();return}
  if(k==='district'&&state==='lobby'&&!raid&&Object.hasOwn(districts,id)){
@@ -541,5 +541,6 @@ function updateHud(force=false){
  else if(r.mode===3)display='<kbd>B</kbd> 解除锁定';
  else if(!r.mag[r.slot])display=isTouch?'点「装」装填 · 点「切」换备用':'<kbd>R</kbd> 装填 / <kbd>2</kbd> 备用';
  hudHTML(el('interact'),display);el('interact').hidden=!display;
+ el('quick').classList.toggle('closeView',Lab.ads>.24||r.inspect>0);
  hudHTML(el('quick'),`<div class="lockHelp">${locked?'L 释放':'<kbd>L</kbd> 锁定鼠标 · 拖动环视'}</div><div><kbd>H</kbd> 急救 ${(r.bag.aid||0)+(r.bag.band||0)+(r.bag.cat||0)+(r.bag.splint||0)}</div><div><kbd>G</kbd> 震荡 ${r.bag.emp||0}</div><div><kbd>Tab</kbd> 背包</div><div><kbd>M</kbd> 地图</div><div><kbd>N</kbd> 视角</div><div><kbd>P</kbd> 暂停</div>`)
 }

@@ -2,10 +2,11 @@
 // panel while in the loadout menu. No second renderer, animation loop or save.
 const fitting={
  stage:null,node:null,last:0,drag:null,visible:true,avatar:null,
- target:-.45,angle:-.45,pose:'rest',view:'body',bare:false,distance:0,zoom:null
+ target:-.45,angle:-.45,pose:'rest',view:'body',bare:false,distance:0,zoom:null,preview:null,tilt:0,detail:false,light:false,kit:null
 };
 const poseList={rest:'待机',walk:'行走',run:'奔跑',low:'蹲伏',crawl:'匍匐'};
-const framing={body:'全身',face:'近景',back:'背面'};
+const framing={body:'全身',face:'近景',back:'背面',gear:'武器鉴赏'};
+const studyLabels=Object.fromEntries(Object.entries(guns).map(([id,[name]])=>[id,name.split(' · ')[0]]));
 function startViewControls(){
  return `<div class="startView" role="group" aria-label="出击视角">
   <small>出击视角</small>${btn('startView:first','第一人称')}${btn('startView:follow','跟随视角')}
@@ -36,18 +37,22 @@ function dressingRoom(k){
  const buttons=(action,list,val)=>Object.entries(list).map(([key,label])=>
   btn(action+':'+key,label,key===val?'active':'')).join('');
  return `<section id="studioPanel"><div class="studioBand">
-  <div><span class="studioLamp"></span>行动员 <small id="studioName">FOGLINE</small></div>
-  <div>${btn('portrait:cap',fitting.bare?'显示头盔':'隐藏头盔','studioCap',!k.armor.helmet,'仅调整预览中的头盔显示')}
+  <div><span class="studioLamp"></span><span id="studioRole">行动员</span> <small id="studioName">FOGLINE</small></div>
+  <div>${btn('portrait:outfit','轻装预览','studioOutfit studioCap',false,'仅在此处隐藏武器、护甲和背包')}
+  ${btn('portrait:cap',fitting.bare?'显示头盔':'隐藏头盔','studioCap',!k.armor.helmet,'仅调整预览中的头盔显示')}
+  ${btn('portrait:detail','放大细节','studioDetail studioCap',false,'切换模型远近')}
   ${btn('portrait:zoom',icon('full',17),'studioZoomButton',false,'放大预览')}</div>
  </div>
  <div class="studioSpace">
   <div id="mannequin" tabIndex="0" aria-label="角色预览。左右拖动或用方向键旋转，双击切换远近"></div>
+  <div class="studioLabel" aria-hidden="true"><small>北岭工坊　/　外观预览</small><strong id="studyName"></strong></div>
   <div class="studioOrbit" aria-hidden="true">${icon('turntable',16)} 拖动旋转</div>
   <div id="rotationReadout" aria-hidden="true"></div>
  </div>
  <div class="studioTools">
   <div class="studioCameras" role="group" aria-label="观察角度">${buttons('portrait',framing,fitting.view)}</div>
   <div class="studioPoses" role="group" aria-label="动作预览">${buttons('motion',poseList,fitting.pose)}</div>
+  <div class="studioStudies" role="group" aria-label="仅预览装备外观">${buttons('inspect',studyLabels,fitting.preview)}</div>
  </div></section><dialog id="studioZoom" aria-label="放大角色预览"></dialog>`
 }
 function makeStudio(){
@@ -95,7 +100,7 @@ function makeStudio(){
     gl_FragColor=vec4(col,1.-smoothstep(.77,1.72,r));
    }`,transparent:true,depthWrite:false}));
  deck.rotation.x=-PI/2;deck.scale.setScalar(6);deck.renderOrder=-10;room.add(deck);
- return {room,cam}
+ return {room,cam,deck}
 }
 function resizePortrait(){
  if(!fitting.node)return;
@@ -108,12 +113,25 @@ function resizePortrait(){
 function refreshPortrait(){
  const f=fitting,look=Ridge.look();
  if(!f.node)return;
- el('studioName').textContent=look.animeHeads?(look.headStyle==='silver'?'SILVER H':'ORIGINAL'):'STANDARD';
+ const gear=f.view==='gear';
+ actorRoot.visible=!gear;f.stage.deck.visible=!gear;
+ if(f.stage.study)f.stage.study.pivot.visible=gear;
+ el('studioPanel').classList.toggle('inspecting',gear);
+ el('studioRole').textContent=gear?'外观':'行动员';
+ el('studyName').textContent=gear?guns[f.preview][0]:'';
+ el('mannequin').setAttribute('aria-label',gear?'外观预览。拖动或用方向键旋转，双击切换细节':'角色预览。左右拖动或用方向键旋转，双击切换远近');
+ const detail=el('studioPanel').querySelector('[data-a="portrait:detail"]');
+ detail.textContent=f.detail?'完整外观':'放大细节';detail.setAttribute('aria-pressed',String(f.detail));
+ el('studioName').textContent=gear?'ATELIER':look.animeHeads?(look.headStyle==='silver'?'SILVER H':'ORIGINAL'):'STANDARD';
+ const change=el('studioPanel').querySelector('[data-a="portrait:outfit"]');
+ change.textContent=f.light?'恢复装备':'轻装预览';
+ change.setAttribute('aria-pressed',String(f.light));
  const helmet=el('menu').querySelector('[data-a="portrait:cap"]');
- helmet.textContent=helmet.disabled?'未戴头盔':f.bare?'显示头盔':'隐藏头盔';
+ helmet.disabled=f.light||!f.kit.armor.helmet;
+ helmet.textContent=f.light?'轻装中':helmet.disabled?'未戴头盔':f.bare?'显示头盔':'隐藏头盔';
  Lab.A.helmet.on=!helmet.disabled&&!f.bare;
  for(const b of el('menu').querySelectorAll('.studioTools button')){
-  const [kind,id]=b.dataset.a.split(':'),on=id===(kind==='motion'?f.pose:f.view);
+  const [kind,id]=b.dataset.a.split(':'),on=id===(kind==='motion'?f.pose:kind==='inspect'?f.preview:f.view);
   b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))
  }
 }
@@ -121,15 +139,32 @@ function selectPortrait(kind,id){
  const f=fitting;
  if(state!=='lobby'||!f.node)return;
  if(kind==='motion'&&Object.hasOwn(poseList,id))f.pose=id;
+ if(kind==='inspect'&&f.view==='gear'&&Object.hasOwn(guns,id))setStudy(id);
  if(kind==='portrait'){
   if(id==='zoom'){zoomPortrait(!f.zoom);return}
-  if(id==='cap')f.bare=!f.bare;
+  if(id==='outfit'&&f.view!=='gear'){
+   f.light=!f.light;dressPreview(f)
+  }else if(id==='cap'&&f.view!=='gear')f.bare=!f.bare;
+  else if(id==='detail'&&f.view==='gear')f.detail=!f.detail;
+  else if(id==='gear'){
+   if(f.view!=='gear'){
+    f.previous=f.view;f.view='gear';setStudy(plan().primary||'side')
+   }
+  }
   else if(Object.hasOwn(framing,id)){
+   if(f.view==='gear'){f.distance=0;f.angle=id==='back'?PI:id==='face'?-.18:-.45}
    f.view=id;
    f.target+=turn((id==='back'?PI:id==='face'?-.18:-.45)-f.target)
   }
  }
  refreshPortrait()
+}
+function dressPreview(f){
+ const kit=f.kit;
+ Lab.init(f.light?{}:kit.armor,profile.level.pack,kit.primary?1:3);
+ if(f.light)Ridge.unladen();
+ f.avatar={time:0,p:{x:0,z:0,air:0,vy:0,pitch:0,yaw:0,sprinting:false}};
+ f.distance=0
 }
 function mountPortrait(kit){
  const f=fitting,node=el('mannequin');
@@ -137,26 +172,28 @@ function mountPortrait(kit){
  f.node=node;f.stage??=makeStudio();f.last=0;f.visible=true;
  f.stage.room.add(actorRoot);actorRoot.position.set(0,0,0);actorRoot.visible=true;
  node.appendChild(canvas);
- Lab.init(kit.armor,profile.level.pack,kit.primary?1:3);
- equipment(kit.primary||'side');
- f.avatar={time:0,p:{x:0,z:0,air:0,vy:0,pitch:0,yaw:0,sprinting:false}};
- f.distance=0;
+ f.kit=kit;dressPreview(f);equipment(kit.primary||'side');
  showStartView();refreshPortrait();resizePortrait();
  node.onpointerdown=e=>{
   if(e.button!==0||!e.isPrimary)return;
   node.setPointerCapture(e.pointerId);
-  f.drag={id:e.pointerId,x:e.clientX,origin:f.target}
+  f.drag={id:e.pointerId,x:e.clientX,y:e.clientY,tilt:f.tilt,origin:f.target}
  };
  node.onpointermove=e=>{
-  if(f.drag?.id===e.pointerId)f.target=f.drag.origin+(e.clientX-f.drag.x)*5/node.clientWidth
+  if(f.drag?.id!==e.pointerId)return;
+  f.target=f.drag.origin+(e.clientX-f.drag.x)*5/node.clientWidth;
+  if(f.view==='gear')f.tilt=clamp(f.drag.tilt+(e.clientY-f.drag.y)*3.2/node.clientHeight,-1.55,1.55)
  };
  node.onpointercancel=node.onlostpointercapture=node.onpointerup=e=>{
   if(f.drag?.id===e.pointerId)f.drag=null
  };
  node.onkeydown=e=>{
+  if(f.view==='gear'&&(e.key==='ArrowUp'||e.key==='ArrowDown')){
+   e.preventDefault();f.tilt=clamp(f.tilt+(e.key==='ArrowDown'?.16:-.16),-1.55,1.55)
+  }
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();f.target+=e.key==='ArrowLeft'?-.26:.26}
  };
- node.ondblclick=()=>selectPortrait('portrait',f.view==='face'?'body':'face');
+ node.ondblclick=()=>selectPortrait('portrait',f.view==='gear'?'detail':f.view==='face'?'body':'face');
  if(window.ResizeObserver){f.observer=new ResizeObserver(resizePortrait);f.observer.observe(node)}
  if(window.IntersectionObserver){
   f.watcher=new IntersectionObserver(a=>{if(a[0].target===f.node)f.visible=a[0].isIntersecting});
@@ -169,15 +206,22 @@ function leavePortrait(){
  if(!f.node)return;
  if(f.zoom)zoomPortrait(false);
  f.observer?.disconnect();f.watcher?.disconnect();
- f.avatar=f.node=f.drag=null;
+ if(f.stage.study)f.stage.study.pivot.visible=false;
+ if(f.view==='gear')f.view=f.previous||'body';
+ f.light=false;f.kit=f.avatar=f.node=f.drag=null;
  document.body.insertBefore(canvas,el('film'));
  actorRoot.visible=false;world.add(actorRoot);resize()
 }
 function drawPortrait(t){
  const f=fitting;if(!f.node||!f.visible||document.hidden)return;
- const {room,cam}=f.stage,{p:v}=f.avatar;
+ lacquerPhase.value=t;
+ const {cam}=f.stage,{p:v}=f.avatar;
  const elapsed=f.last?clamp(t-f.last,.001,.115):.016;
  f.last=t;
+ f.angle=damp(f.angle,f.target,f.drag?30:13,elapsed);
+ if(f.view==='gear'){
+  studyFrame(f,cam);paintStudio(f);return
+ }
  const moving=f.pose==='run'||f.pose==='walk'||f.pose==='crawl';
  v.sprinting=f.pose==='run';
  Lab.K.stance=f.pose==='low'?'crouch':f.pose==='crawl'?'prone':'stand';
@@ -187,7 +231,6 @@ function drawPortrait(t){
   v.z+=dz;f.avatar.time+=dt;
   Ridge.advance(dt,v,0,dz,axis)
  }
- f.angle=damp(f.angle,f.target,f.drag?30:13,elapsed);
  actorRoot.rotation.y=f.angle;
  const pose=skinAvatar(f.avatar,true);
  const face=f.view==='face',crawl=Ridge.prone;
@@ -208,6 +251,35 @@ function drawPortrait(t){
  const lift=face?.025:.095+.29*crawl;
  cam.position.set(f.x,f.y+lift*f.distance,f.z+f.distance);
  cam.lookAt(f.x,f.y,f.z);
+ paintStudio(f)
+}
+// Inspect the field meshes without equipping, buying or hiding inventory.
+function setStudy(id){
+ const f=fitting,stage=f.stage;
+ const {shell,cell}=makeRelic(id);
+ if(!stage.study){
+  const pivot=group(stage.room),mount=group(pivot);
+  const body=new T.Mesh(shell,lacquerMaterial),gem=new T.Mesh(cell,lacquerMaterial);
+  mount.add(body,gem);
+  stage.study={pivot,mount,body,gem}
+ }
+ const s=stage.study;
+ s.body.geometry=shell;s.gem.geometry=cell;
+ const bounds=shell.boundingBox.clone().union(cell.boundingBox);
+ s.span=bounds.getSize(V());bounds.getCenter(s.mount.position).negate();
+ s.pivot.visible=true;f.preview=id;
+ f.tilt=.14;f.target=f.angle=-1.32;f.detail=false;
+}
+function studyFrame(f,cam){
+ const {pivot,span}=f.stage.study;
+ pivot.rotation.set(f.tilt,f.angle,.114,'ZXY');
+ const box=Math.max((span.z+.12*span.x)*1.146/cam.aspect,span.y*1.23+.141*span.z,span.z*.52);
+ const dist=box*(f.detail?.69:1)/(2*Math.tan(cam.fov*PI/360));
+ cam.position.set(0,0,dist);
+ cam.lookAt(0,0,0)
+}
+function paintStudio(f){
+ const {room,cam}=f.stage;
  const value=String(Math.round((f.angle*180/PI%360+360)%360)%360).padStart(3,'0')+'°';
  if(el('rotationReadout').textContent!==value)el('rotationReadout').textContent=value;
  renderer.clear();renderer.render(room,cam)

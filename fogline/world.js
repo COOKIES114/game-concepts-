@@ -465,38 +465,13 @@ function dressSleeves(short){
 }
 function equipment(id){
  fittings.clear();flame.clear();clip.clear();handL.clear();handR.clear();deviceReadout=-1;
- const shell=id==='pulse'?0xb18e54:id==='echo'?0xc3cabc:id==='drift'?0x478a8b:0x8e6551,black=0x1b2124,steel=0x404b50,rim=0x75807b,light=glow(0x81f4e8),short=id==='side',length=short?.28:id==='echo'?.81:.62;
- function part(c,x,y,z,w,h,d,...a){return block(fittings,c,x,y,z,w,h,d,...a)}
- part(black,0,0,-length/2,.152,.138,length);
- part(shell,0,.025,-length*.55,.165,.121,length*.71);
- part(steel,0,-.009,-.062,.178,.151,.127);
- part(black,0,-.001,.004,.145,.091,.016);
- mesh(fittings,planeGeo,displayMat,0,-.002,.014,.118,.046,1);
- part(black,0,.091,-.18,.13,.032,.287);
- part(steel,0,-.104,-.123,.108,.14,.127,.12);
- for(let u of [-1,1]){
-  part(rim,u*.083,.028,-.059,.016,.111,.067);
-  part(steel,u*.088,-.012,-length*.52,.018,.072,length*.49);
-  part(light,u*.099,.003,-length*.54,.006,.014,length*.29);
-  for(let j=0;j<5;j++)part(black,u*.077,.078,-.147-j*.025,.017,.025,.011,0,0,u*.19);
- }
- for(let j=0;j<(short?2:6);j++)part(j%2?steel:black,0,.027,-length+j*.022,.186,.15,.018);
- part(black,0,.005,-length-.04,.14,.11,.12);part(rim,0,.005,-length-.104,.102,.09,.015);
- part(light,0,.005,-length-.116,.061,.055,.013);
- for(let u of [-1,1]){
-  part(black,.072*u,.16,-.197,.014,.122,.042);
-  part(steel,.066*u,.22,-.197,.024,.028,.042,0,0,u*.6);
-  part(light,u*.043,.117,-.171,.013,.011,.007)
- }
- part(black,0,.232,-.197,.127,.014,.04);
- part(steel,0,.104,-.197,.168,.021,.064);
- if(!short){part(shell,-.11,.021,-.315,.071,.109,.228);part(black,-.154,.012,-.315,.016,.088,.187);part(light,-.165,.01,-.315,.007,.02,.14)}
- block(clip,steel,0,-.113,-.243,.107,.2,.111,-.1);block(clip,shell,0,-.194,-.253,.115,.056,.122,-.1);
+ const short=id==='side',length=rigRelic(id);
  dressSleeves(short);
  flame.position.set(0,.005,-length-.156);
  for(let j=0;j<3;j++)block(flame,glow(j===0?0xfffadb:0x72f7ff),0,0,0,.3,.022,.194,0,0,j*PI/3);flame.visible=false;syncProp()
 }
 function viewModel(r){
+ lacquerPhase.value=r.time;
  let v=r.p,aim=Lab.ads,k=Lab.K,m=Lab.motion,s=r.slot,ammo=r.mag[s],sprint=v.sprinting?1:0;
  if(deviceReadout!==ammo){
   deviceReadout=ammo;let b=display.image.getContext('2d');b.fillStyle='#112024';b.fillRect(0,0,256,100);b.fillStyle=ammo<5?'#ff9266':'#a3f7df';b.font='bold 88px monospace';b.fillText(String(ammo).padStart(2,'0'),13,80);b.font='bold 21px monospace';b.fillText('FL // 19',132,41);for(let i=0;i<8;i++){b.fillStyle=i<ammo/guns[s][4]*8?'#a3f7df':'#47585c';b.fillRect(134+i*13,57,9,16)}display.needsUpdate=true
@@ -510,10 +485,19 @@ function viewModel(r){
  }
  let motion=Math.min(1,Math.abs(m.sway)+.25)*(1-aim),drop=r.use||Lab.job||Lab.med||Lab.ext||v.traverse&&!Lab.K.oneHand||!Lab.awake()?1:0;
  v.lower=damp(v.lower,drop,10,r.frame||.016);v.run=damp(v.run,sprint,8,r.frame||.016);
- const tuck=Math.min(1,eye.aspect/1.5);
- fpsRig.position.set((.251*tuck+m.sway*.006+v.sway*.03)*(1-aim)-check*.066,-.254+.086*aim+m.bob*.004*(1-aim)-reload*.095-v.lower*.42-sw*.33-v.run*.071+v.kick*.024+check*.08,-.525+.189*aim+v.kick*.069-.045*check);
+ // Give the held mesh its own framing on small screens. The world
+ // camera and the reticle keep the exact same projection.
+ const compact=(innerWidth<=760||isTouch)?clamp((1.65-eye.aspect)*2.6,0,1):0;
+ const portrait=compact*clamp((.94-eye.aspect)/.32,0,1);
+ const tuck=Math.min(1,eye.aspect/1.5)*(1-compact*.18-.72*portrait);
+ fpsRig.position.set((.251*tuck+m.sway*.006+v.sway*.03)*(1-aim)-check*.066,-.254+.086*aim+m.bob*.004*(1-aim)-reload*.095-v.lower*.42-sw*.33-v.run*.071+v.kick*.024+check*.08,-.525+.189*aim+v.kick*.069-.045*check-compact*(.154+portrait*clamp(145/innerHeight,.108,.264))*(1-aim)*(1-check));
  fpsRig.rotation.set(.043*(1-aim)+v.kick*.092-reload*.33-v.lower*.31-v.run*.28+check*.14,.202*(1-aim)*tuck+v.run*.49+check*.61,-.034*(1-aim)+.48*reload-.36*check+motion*.006*Math.cos(r.time*3.6)+v.sway*.042);
  fpsRig.position.x*=Math.cos(PI*h);
+ if(portrait){
+  const rest=portrait*(1-aim)*(1-check);
+  fpsRig.position.x-=.019*rest;
+  fpsRig.position.y-=.022*rest
+ }
  fpsRig.position.y-=.36*pass+Ridge.step.drop*.26+Lab.K.oneBlend*.08;
  fpsRig.rotation.z=(fpsRig.rotation.z+pass*.29)*side;
  fpsRig.rotation.y*=side;

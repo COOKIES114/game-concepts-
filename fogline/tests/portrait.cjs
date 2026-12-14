@@ -23,7 +23,32 @@ module.exports=async({p,ev,wait})=>{
  assert.ok(await ev(()=>plan().armor.helmet>0));
  await p.keyboard.press('Escape');
  await p.waitForFunction(()=>view==='box'&&!fitting.zoom&&canvas.parentElement===el('mannequin'));
- await use('portrait:back');
+ await use('portrait:outfit');
+ await p.waitForFunction(()=>fitting.light&&!fieldProp.visible&&Lab.K.slot===4);
+ assert.ok(await ev(()=>!Object.values(Lab.A).some(a=>a.on)&&plan().armor.helmet>0));
+ await use('portrait:gear');await use('portrait:zoom');
+ const original=await ev(()=>plan().primary||'side');
+ assert.equal(await ev(()=>fitting.preview),original);
+ for(const id of ['side','echo','drift','pulse']){
+  await use('inspect:'+id);
+  const state=await ev(id=>{
+   const s=fitting.stage.study,item=makeRelic(id);
+   return [s.pivot.visible,!actorRoot.visible,s.body.geometry===item.shell,s.gem.geometry===item.cell,
+      !fieldProp.visible,el('studyName').textContent===guns[id][0],!document.pointerLockElement]
+  },id);
+  assert.ok(state.every(Boolean),id+' studio isolation');
+ }
+ await p.locator('#mannequin').focus();
+ const prev=await ev(()=>[fitting.target,fitting.tilt]);
+ await p.keyboard.press('ArrowRight');await p.keyboard.press('ArrowDown');
+ await use('portrait:detail');
+ assert.ok(await ev(([t,a])=>fitting.target>t&&fitting.tilt>a&&fitting.detail,prev));
+ await use('portrait:zoom');await use('portrait:back');
+ await p.waitForFunction(()=>fitting.light&&actorRoot.visible&&!fitting.stage.study.pivot.visible);
+ await use('portrait:outfit');
+ await p.waitForFunction(()=>fieldProp.visible&&Lab.K.slot<4);
+ assert.ok(await ev(()=>!Lab.A.helmet.on&&plan().armor.helmet>0));
+ assert.equal(await saved(),start,'studies never change equipped items or save data');
  await p.waitForFunction(()=>Math.cos(fitting.angle)<-.98);
  for(const pose of ['walk','run','low','crawl','rest']){
   await use('motion:'+pose);
@@ -40,9 +65,15 @@ module.exports=async({p,ev,wait})=>{
    return [m.scrollWidth-m.clientWidth,Math.abs(canvas.width/canvas.height-box.width/box.height),
     box.left>=0&&box.right<=innerWidth&&box.y<innerHeight&&box.height>240]
   });
-  assert.ok(inside&&ratio<.016&&overflow<2,JSON.stringify({width,height,overflow,ratio,inside}))
+  assert.ok(inside&&ratio<.016&&overflow<2,JSON.stringify({width,height,overflow,ratio,inside}));
+  const fits=await ev(()=>Array.from(el('studioPanel').querySelectorAll('button')).every(b=>{
+   const r=b.getBoundingClientRect();
+   return !r.width||(r.left>=0&&r.right<=innerWidth&&b.scrollWidth<=b.clientWidth+1)
+  }));
+  assert.ok(fits,'fitting room control width '+width)
  }
- await use('nav:base');
+ await use('portrait:gear');await use('inspect:side');await use('nav:base');
+ assert.equal(await saved(),start,'leaving an unowned study preserves the inventory');
  assert.deepEqual(await verify(),[1,false,false,false]);
  await use('nav:box');await use('startView:follow');
  await p.reload();await use('nav:box');
@@ -51,11 +82,17 @@ module.exports=async({p,ev,wait})=>{
  assert.equal(await ev(()=>!!plan().armor.helmet),false);
  await use('wear:helmet');await use('equip:echo');await wait(140);
  assert.ok(await ev(()=>plan().primary==='echo'&&plan().armor.helmet&&!Lab.A.helmet.on));
+ await use('portrait:gear');await use('inspect:drift');
+ assert.equal(await ev(()=>plan().primary),'echo');
+ await use('portrait:body');await use('portrait:outfit');
+ await p.waitForFunction(()=>fitting.light&&!fieldProp.visible);
  await use('deploy');
  await p.waitForFunction(()=>raid?.time>.1);
  assert.deepEqual(await ev(()=>[canvas.parentElement===document.body,actorRoot.parent===world,
    Lab.A.helmet.on,raid.slot,!!document.pointerLockElement,Lab.K.stance]),[true,true,true,'echo',false,'stand']);
  await p.waitForFunction(()=>raid.third&&actorRoot.visible&&silverRig.face.visible);
+ assert.ok(await ev(()=>!fitting.light&&!fitting.stage.study.pivot.visible&&fieldProp.visible&&
+   fieldProp.getObjectByName('atelier-echo').geometry===makeRelic('echo').shell));
  await p.keyboard.press('Alt+h');
  await p.waitForFunction(()=>Lab.K.handProgress===1);
  await p.mouse.move(603,465);
@@ -68,5 +105,5 @@ module.exports=async({p,ev,wait})=>{
  await p.waitForFunction(()=>!actorRoot.visible&&Lab.K.handProgress===0);
  await p.keyboard.press('Escape');
  assert.ok(await ev(()=>state==='pause'&&profile.pending&&!document.pointerLockElement));
- console.log('PASS single canvas, loadout isolation, orbit, five poses, resize',sizes.length,'loadout to field, free view and hand transfer')
+ console.log('PASS single canvas, four equipment studies, outfit isolation, orbit, five poses, resize',sizes.length,'loadout to field, free view and hand transfer')
 }

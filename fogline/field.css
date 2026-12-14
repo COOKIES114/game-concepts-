@@ -321,3 +321,26 @@ button.secureBtn:hover:enabled{color:#ddfff1;background:#27584e}
 @media(pointer:coarse) and (min-width:761px) and (max-width:829px){
  #fieldLocation #radar{display:none}
 }
+/* Leave both lower corners clear for the reversible carried model. The
+   existing compact and touch layouts keep their own visibility rules. */
+@media(min-width:761px) and (min-height:551px) and (pointer:fine){
+ #quick{display:grid;grid-template-columns:repeat(4,max-content);bottom:2.7vh;gap:3px;justify-content:center}
+ #quick>div{text-align:center;padding:4px 6px}
+ #quick .lockHelp{grid-column:span 2}
+ #quick.closeView{opacity:0}
+}
+@media(min-width:761px) and (max-width:1180px) and (min-height:551px) and (pointer:fine){
+ #quick .lockHelp{grid-column:1/-1;justify-self:center}
+ #quick>div{font-size:11px;padding:3px 5px}
+}
+@media(min-width:761px) and (min-height:551px) and (pointer:fine){
+ #hud #echoHud{bottom:calc(3vh + 72px)}
+}
+@media(min-width:761px) and (max-aspect-ratio:5/3) and (min-height:551px) and (pointer:fine){
+ #ammo,#vital{bottom:13.5vh}
+ #hud #deviceHud{bottom:calc(13.5vh + 144px)}
+}
+@media(min-width:761px) and (max-width:870px) and (min-height:551px) and (pointer:fine){
+ #quick{column-gap:2px}
+ #quick>div{padding-inline:3px}
+}

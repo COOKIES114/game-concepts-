@@ -106,3 +106,38 @@
  #hud #touch .touchMain{gap:5px;right:2.3%}
  #hud #touch .touchMain button{width:clamp(36px,11vw,45px);height:clamp(36px,11vw,45px)}
 }
+/* A model inspection lens. Distinguish the four studies from equipped gear. */
+#studioPanel:not(.inspecting) :is(.studioStudies,.studioDetail,.studioLabel),
+#studioPanel.inspecting :is(.studioPoses,.studioCap:not(.studioDetail)){display:none}
+.studioTools .studioCameras button:last-child{flex-grow:1.4;color:#ffdba7}
+.studioTools .studioCameras button:last-child[aria-pressed=true]{background:#594329;border-color:#ac844d;color:#ffdcaa}
+.studioTools .studioStudies button{letter-spacing:.1em}
+.studioTools .studioStudies button:not([aria-pressed=true]){background:transparent;border-color:transparent}
+.studioLabel{position:absolute;pointer-events:none;left:6%;top:7%;display:grid;gap:4px;
+ color:#edf5f4;text-shadow:0 1px 8px #07152088}
+.studioLabel small{font-size:11px;color:#aff2e8;letter-spacing:.14em}
+.studioLabel strong{font-size:clamp(15px,1.4vw,21px);font-weight:600;letter-spacing:.04em}
+#studioZoom .inspecting .studioSpace{height:clamp(165px,63vw,calc(93svh - 145px));max-height:685px}
+#studioZoom:has(.inspecting){width:min(1110px,94vw)}
+#studioZoom .studioLabel strong{font-size:clamp(17px,2.1vw,29px)}
+#studioZoom .studioLabel small{font-size:12px}
+@media(max-height:495px){
+ .studioLabel small{display:none}
+ .studioLabel{top:4%;left:4%}
+ #studioZoom .studioLabel strong{font-size:13px}
+}
+@media(max-width:595px) and (orientation:portrait){
+ #studioZoom .inspecting .studioSpace{height:calc(88svh - 160px)}
+}
+#studioPanel{container-type:inline-size}
+.studioOutfit[aria-pressed=true]{background:#214743;color:#c1fff5;border-color:#72d1c2}
+@container(max-width:350px){
+ #studioPanel:not(.inspecting) .studioBand #studioName{display:none}
+ .studioBand>div{gap:5px}
+ .studioBand .studioCap{font-size:12px;padding:5px}
+}
+@container(max-width:270px){
+ .studioBand>div{font-size:12px;letter-spacing:0}
+ .studioLamp{display:none}
+ .studioBand .studioCap{font-size:11px;padding:4px 3px}
+}

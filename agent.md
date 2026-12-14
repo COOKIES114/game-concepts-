@@ -1,16 +1,26 @@
 # Agent handoff — Player Framework / Survival Lab
 
-V0.32.3 · 2026-12-14 (Pacific). Continue the original project from the current source. Read the implementation before editing.
+V0.32.4 · 2026-12-14 (Pacific). Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. The training prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.32.3 Git blob is `15ab33a00e20db345e35a2e18cad39eb8cdb6b87`.
+- Work on `main` only. The training prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.32.4 Git blob is `f02acb592204e5f1dd95112b6f983bcc9e09f2fa`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
 - All medical, injury, armor and weapon mechanics here are fictional gameplay parameters; this project is a visual game prototype, not a real medical, ballistic or weapons training system.
+
+## V0.32.4 · Alpine collection and Fogline 3.2.0
+
+Based on `b1440f34da9f8fb6c2314d361b7829a67d5c830d`. The player requested an original, high-detail anime look for the actor and held props, with the training inputs left intact.
+
+- Keep the root page as the editable standalone source for the shared character. `plumeMesh` extends the embedded head with sculpted locks and accessories. The eye layers, hair and face share the head lighting path. `alpineCoat`, `alpineSleeve` and `alpineTails` follow the existing torso sections, joints and posture. The separate patient still uses the medical shell. `artProp` dresses the training models on the existing transforms. No training key bindings or action timings changed.
+- Smooth fabric and curved edges use the same grid and ring order on both renderers. Keep contiguous faces, grid extents and normal buffer capacities in sync. `frostLight` distinguishes fabric, lacquer, metal and stone. `fogline/ridge_source.py` extracts the shared art at build time. Rebuild with `python fogline/build.py` after editing the root or any extraction source. Commit the generated `fogline/index.html` too.
+- `fogline/atelier.js` creates four fictional models. The first-person, field and inspection views share the same geometry. `portrait.js` keeps the inspection selection and light outfit local to the preview. You can view every design regardless of ownership. The equipment plan still determines what enters a raid. Leave the preview via the body presets or close it before switching modes. The compact view changes only the presentation of the held mesh and HUD.
+- See `fogline/README.md` for the build, controls and tests. `tests/atelier.cjs` covers geometry, material attributes, hand placement and garment clearance. `tests/portrait.cjs` checks the model viewer, dressing, preview isolation, switching views and responsive layout. Headless tests do not measure physical mouse feel or real-device mobile performance.
+
 
 ## V0.32.3 · Shared player model and Fogline 3.1.0
 

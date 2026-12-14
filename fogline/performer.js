@@ -75,7 +75,7 @@ const Ridge=(()=>{
  const grips=new Map();
  function fitGlove(m,a){
   const {kind,frame,index,center}=a.grasp;
-  const key=kind+':'+(index===2)+':'+a.sg;
+  const key=kind+':'+(index===2)+':'+a.sg+':'+animeHeads.checked;
   let grip=grips.get(key);
   if(!grip){
    grip={panels:[]};
@@ -125,6 +125,11 @@ const Ridge=(()=>{
  }
  // G and the training character use forward +Z. Fogline uses north -Z.
  // Read the resolved movement after collision to keep contacts in world space.
+ // Called only on a fresh lobby instance. The field always resets from
+ // the real loadout before its first frame.
+ function unladen(){
+  K.slot=4;K.equipment='none';depot.wear.pack=depot.wear.rig=-1
+ }
  function advance(dt,v,dx,dz,axis){
   held.clear();for(const key of axis)held.add(key);
   seated=!!Lab.med;
@@ -248,11 +253,12 @@ const Ridge=(()=>{
  function frame(v){
   synchronizeWalls(v);const pose=rig();
   const faces=fitToScene(bodyMesh(pose));
+  if(faces.mount)faces.mount.palm=artwork[activeIndex()].grip;
   return {faces,pose,mount:faces.mount}
  }
- return {version,look,dress,reset,advance,rig,frame,contact,traverse,mountLedge,climbFront,entry:normalRig,forearm,fit:fitCharacter,mesh:bodyMesh,
+ return {version,look,dress,reset,advance,rig,frame,contact,unladen,traverse,mountLedge,climbFront,entry:normalRig,forearm,fit:fitCharacter,mesh:bodyMesh,
   get motion(){return motion},get prone(){return crawlPose},get sit(){return pose},
   get phase(){return phase},get course(){return G},get yaw(){return G.yaw},
   get time(){return visual},get step(){return stepPhase()},
-  silverData,vertex:`/*RIDGE_HEAD*/`,fragment:`/*RIDGE_FACE*/`}
+  silverData,frostGL,design:{shadeWeave,clothNormals,weaveIndex,softIndex,shadeRing,facet,enamel,jewel,piping,compass,plumage},vertex:`/*RIDGE_HEAD*/`,fragment:`/*RIDGE_FACE*/`}
 })();

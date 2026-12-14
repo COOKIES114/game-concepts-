@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>雾线撤离 · FOGLINE 3.1 / Survival Lab</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>雾线撤离 · FOGLINE 3.2 / Survival Lab</title>
 <style>:root{color-scheme:dark;--bg:#0f191b;--ink:#edf0e9;--dim:#a3b1af;--gold:#efb75d;--teal:#89d6bc;--line:rgba(192,216,206,.16);--plate:#162224dd;--mono:Consolas,"Courier New",monospace;--pad:clamp(26px,5.2vw,114px)}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#0c1415;color:var(--ink);overflow:hidden;font:14px/1.5 "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif}body{user-select:none;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}h1,h2,h3,p,small{margin:0}h2{font-size:clamp(22px,2vw,32px);letter-spacing:.06em;font-weight:750}h3{font-size:15px;font-weight:650;display:flex;gap:7px;align-items:center;letter-spacing:.04em}small,.dim{display:block;color:var(--dim);font-size:12px;line-height:1.55;font-weight:400}p{margin:12px 0;color:#bcc9c6;line-height:1.85}em{font:600 13px var(--mono);color:var(--gold)}svg{vertical-align:middle;flex-shrink:0}button{font:inherit;letter-spacing:.02em;min-height:34px;display:inline-flex;align-items:center;gap:8px;justify-content:center;color:var(--ink);background:#8a9c9b11;border:1px solid #abc0be42;cursor:pointer;padding:8px 14px;transition:background .16s,color .16s,transform .16s,border-color .16s;white-space:nowrap}button:hover:not(:disabled),button:focus-visible{background:#a7d1bf20;border-color:var(--teal);color:white;outline:none}button:active:not(:disabled){transform:translateY(1px)}button:disabled{opacity:.42;cursor:default}button.active,.active{background:#70ccaa14;color:var(--teal);border-color:#77d4b66b}button.danger{color:#ff9c81;border-color:#da70574d}.badText,.loss{color:#ff987c!important}.win{color:var(--teal)}.row,.split,.modalHead,.pageTitle{display:flex;align-items:center;gap:10px}.row{flex-wrap:wrap}.split,.modalHead,.pageTitle{justify-content:space-between}.grow{flex:1}.square{padding:8px;background:none;border:none;color:#ced6d1}.lineBtn{color:var(--gold);border-color:#e6ac574f}.cta{display:flex;width:100%;min-height:52px;gap:14px;padding:12px 21px;border:none;color:#17201b;font-weight:750;background:linear-gradient(100deg,#f8c775,#e4a64f);box-shadow:0 4px 28px #be7b2323;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}.cta:hover:not(:disabled),.cta:focus-visible{color:#0c1a16;background:#ffdb93}.cta strong{font-size:19px;letter-spacing:.1em}.cta small{font:700 11px var(--mono);color:#433720;letter-spacing:.16em}.cta svg{margin-left:auto}.track{height:4px;width:100%;background:#bfdacc26;overflow:hidden}.track b{display:block;height:100%}.eyebrow,.english{font:600 12px/1.3 var(--mono);letter-spacing:.16em;color:var(--gold);display:flex;align-items:center;gap:12px}.flare{width:28px;height:3px;display:block;background:var(--gold)}
@@ -364,6 +364,29 @@ button.secureBtn:hover:enabled{color:#ddfff1;background:#27584e}
 @media(pointer:coarse) and (min-width:761px) and (max-width:829px){
  #fieldLocation #radar{display:none}
 }
+/* Leave both lower corners clear for the reversible carried model. The
+   existing compact and touch layouts keep their own visibility rules. */
+@media(min-width:761px) and (min-height:551px) and (pointer:fine){
+ #quick{display:grid;grid-template-columns:repeat(4,max-content);bottom:2.7vh;gap:3px;justify-content:center}
+ #quick>div{text-align:center;padding:4px 6px}
+ #quick .lockHelp{grid-column:span 2}
+ #quick.closeView{opacity:0}
+}
+@media(min-width:761px) and (max-width:1180px) and (min-height:551px) and (pointer:fine){
+ #quick .lockHelp{grid-column:1/-1;justify-self:center}
+ #quick>div{font-size:11px;padding:3px 5px}
+}
+@media(min-width:761px) and (min-height:551px) and (pointer:fine){
+ #hud #echoHud{bottom:calc(3vh + 72px)}
+}
+@media(min-width:761px) and (max-aspect-ratio:5/3) and (min-height:551px) and (pointer:fine){
+ #ammo,#vital{bottom:13.5vh}
+ #hud #deviceHud{bottom:calc(13.5vh + 144px)}
+}
+@media(min-width:761px) and (max-width:870px) and (min-height:551px) and (pointer:fine){
+ #quick{column-gap:2px}
+ #quick>div{padding-inline:3px}
+}
 
 /* Fogline 3 · Alpine transport atlas */
 #menu.home{background:linear-gradient(90deg,#081218de,#08151c7a 35%,#06121c0a 61%,#06141c70),linear-gradient(0deg,#06121bca,transparent 38%,transparent 83%,#0b141bc9)}
@@ -665,6 +688,41 @@ button.secureBtn:hover:enabled{color:#ddfff1;background:#27584e}
  #hud #touch #pad{left:2.8%;height:clamp(85px,25vw,112px);width:clamp(85px,25vw,112px)}
  #hud #touch .touchMain{gap:5px;right:2.3%}
  #hud #touch .touchMain button{width:clamp(36px,11vw,45px);height:clamp(36px,11vw,45px)}
+}
+/* A model inspection lens. Distinguish the four studies from equipped gear. */
+#studioPanel:not(.inspecting) :is(.studioStudies,.studioDetail,.studioLabel),
+#studioPanel.inspecting :is(.studioPoses,.studioCap:not(.studioDetail)){display:none}
+.studioTools .studioCameras button:last-child{flex-grow:1.4;color:#ffdba7}
+.studioTools .studioCameras button:last-child[aria-pressed=true]{background:#594329;border-color:#ac844d;color:#ffdcaa}
+.studioTools .studioStudies button{letter-spacing:.1em}
+.studioTools .studioStudies button:not([aria-pressed=true]){background:transparent;border-color:transparent}
+.studioLabel{position:absolute;pointer-events:none;left:6%;top:7%;display:grid;gap:4px;
+ color:#edf5f4;text-shadow:0 1px 8px #07152088}
+.studioLabel small{font-size:11px;color:#aff2e8;letter-spacing:.14em}
+.studioLabel strong{font-size:clamp(15px,1.4vw,21px);font-weight:600;letter-spacing:.04em}
+#studioZoom .inspecting .studioSpace{height:clamp(165px,63vw,calc(93svh - 145px));max-height:685px}
+#studioZoom:has(.inspecting){width:min(1110px,94vw)}
+#studioZoom .studioLabel strong{font-size:clamp(17px,2.1vw,29px)}
+#studioZoom .studioLabel small{font-size:12px}
+@media(max-height:495px){
+ .studioLabel small{display:none}
+ .studioLabel{top:4%;left:4%}
+ #studioZoom .studioLabel strong{font-size:13px}
+}
+@media(max-width:595px) and (orientation:portrait){
+ #studioZoom .inspecting .studioSpace{height:calc(88svh - 160px)}
+}
+#studioPanel{container-type:inline-size}
+.studioOutfit[aria-pressed=true]{background:#214743;color:#c1fff5;border-color:#72d1c2}
+@container(max-width:350px){
+ #studioPanel:not(.inspecting) .studioBand #studioName{display:none}
+ .studioBand>div{gap:5px}
+ .studioBand .studioCap{font-size:12px;padding:5px}
+}
+@container(max-width:270px){
+ .studioBand>div{font-size:12px;letter-spacing:0}
+ .studioLamp{display:none}
+ .studioBand .studioCap{font-size:11px;padding:4px 3px}
 }
 </style></head><body>
 <canvas id="scene"></canvas>
@@ -1850,38 +1908,13 @@ function dressSleeves(short){
 }
 function equipment(id){
  fittings.clear();flame.clear();clip.clear();handL.clear();handR.clear();deviceReadout=-1;
- const shell=id==='pulse'?0xb18e54:id==='echo'?0xc3cabc:id==='drift'?0x478a8b:0x8e6551,black=0x1b2124,steel=0x404b50,rim=0x75807b,light=glow(0x81f4e8),short=id==='side',length=short?.28:id==='echo'?.81:.62;
- function part(c,x,y,z,w,h,d,...a){return block(fittings,c,x,y,z,w,h,d,...a)}
- part(black,0,0,-length/2,.152,.138,length);
- part(shell,0,.025,-length*.55,.165,.121,length*.71);
- part(steel,0,-.009,-.062,.178,.151,.127);
- part(black,0,-.001,.004,.145,.091,.016);
- mesh(fittings,planeGeo,displayMat,0,-.002,.014,.118,.046,1);
- part(black,0,.091,-.18,.13,.032,.287);
- part(steel,0,-.104,-.123,.108,.14,.127,.12);
- for(let u of [-1,1]){
-  part(rim,u*.083,.028,-.059,.016,.111,.067);
-  part(steel,u*.088,-.012,-length*.52,.018,.072,length*.49);
-  part(light,u*.099,.003,-length*.54,.006,.014,length*.29);
-  for(let j=0;j<5;j++)part(black,u*.077,.078,-.147-j*.025,.017,.025,.011,0,0,u*.19);
- }
- for(let j=0;j<(short?2:6);j++)part(j%2?steel:black,0,.027,-length+j*.022,.186,.15,.018);
- part(black,0,.005,-length-.04,.14,.11,.12);part(rim,0,.005,-length-.104,.102,.09,.015);
- part(light,0,.005,-length-.116,.061,.055,.013);
- for(let u of [-1,1]){
-  part(black,.072*u,.16,-.197,.014,.122,.042);
-  part(steel,.066*u,.22,-.197,.024,.028,.042,0,0,u*.6);
-  part(light,u*.043,.117,-.171,.013,.011,.007)
- }
- part(black,0,.232,-.197,.127,.014,.04);
- part(steel,0,.104,-.197,.168,.021,.064);
- if(!short){part(shell,-.11,.021,-.315,.071,.109,.228);part(black,-.154,.012,-.315,.016,.088,.187);part(light,-.165,.01,-.315,.007,.02,.14)}
- block(clip,steel,0,-.113,-.243,.107,.2,.111,-.1);block(clip,shell,0,-.194,-.253,.115,.056,.122,-.1);
+ const short=id==='side',length=rigRelic(id);
  dressSleeves(short);
  flame.position.set(0,.005,-length-.156);
  for(let j=0;j<3;j++)block(flame,glow(j===0?0xfffadb:0x72f7ff),0,0,0,.3,.022,.194,0,0,j*PI/3);flame.visible=false;syncProp()
 }
 function viewModel(r){
+ lacquerPhase.value=r.time;
  let v=r.p,aim=Lab.ads,k=Lab.K,m=Lab.motion,s=r.slot,ammo=r.mag[s],sprint=v.sprinting?1:0;
  if(deviceReadout!==ammo){
   deviceReadout=ammo;let b=display.image.getContext('2d');b.fillStyle='#112024';b.fillRect(0,0,256,100);b.fillStyle=ammo<5?'#ff9266':'#a3f7df';b.font='bold 88px monospace';b.fillText(String(ammo).padStart(2,'0'),13,80);b.font='bold 21px monospace';b.fillText('FL // 19',132,41);for(let i=0;i<8;i++){b.fillStyle=i<ammo/guns[s][4]*8?'#a3f7df':'#47585c';b.fillRect(134+i*13,57,9,16)}display.needsUpdate=true
@@ -1895,10 +1928,19 @@ function viewModel(r){
  }
  let motion=Math.min(1,Math.abs(m.sway)+.25)*(1-aim),drop=r.use||Lab.job||Lab.med||Lab.ext||v.traverse&&!Lab.K.oneHand||!Lab.awake()?1:0;
  v.lower=damp(v.lower,drop,10,r.frame||.016);v.run=damp(v.run,sprint,8,r.frame||.016);
- const tuck=Math.min(1,eye.aspect/1.5);
- fpsRig.position.set((.251*tuck+m.sway*.006+v.sway*.03)*(1-aim)-check*.066,-.254+.086*aim+m.bob*.004*(1-aim)-reload*.095-v.lower*.42-sw*.33-v.run*.071+v.kick*.024+check*.08,-.525+.189*aim+v.kick*.069-.045*check);
+ // Give the held mesh its own framing on small screens. The world
+ // camera and the reticle keep the exact same projection.
+ const compact=(innerWidth<=760||isTouch)?clamp((1.65-eye.aspect)*2.6,0,1):0;
+ const portrait=compact*clamp((.94-eye.aspect)/.32,0,1);
+ const tuck=Math.min(1,eye.aspect/1.5)*(1-compact*.18-.72*portrait);
+ fpsRig.position.set((.251*tuck+m.sway*.006+v.sway*.03)*(1-aim)-check*.066,-.254+.086*aim+m.bob*.004*(1-aim)-reload*.095-v.lower*.42-sw*.33-v.run*.071+v.kick*.024+check*.08,-.525+.189*aim+v.kick*.069-.045*check-compact*(.154+portrait*clamp(145/innerHeight,.108,.264))*(1-aim)*(1-check));
  fpsRig.rotation.set(.043*(1-aim)+v.kick*.092-reload*.33-v.lower*.31-v.run*.28+check*.14,.202*(1-aim)*tuck+v.run*.49+check*.61,-.034*(1-aim)+.48*reload-.36*check+motion*.006*Math.cos(r.time*3.6)+v.sway*.042);
  fpsRig.position.x*=Math.cos(PI*h);
+ if(portrait){
+  const rest=portrait*(1-aim)*(1-check);
+  fpsRig.position.x-=.019*rest;
+  fpsRig.position.y-=.022*rest
+ }
  fpsRig.position.y-=.36*pass+Ridge.step.drop*.26+Lab.K.oneBlend*.08;
  fpsRig.rotation.z=(fpsRig.rotation.z+pass*.29)*side;
  fpsRig.rotation.y*=side;
@@ -2075,7 +2117,7 @@ function truckDetails(x,z,c){
 // Rendering boundary. Only cosmetic values may enter from the training host.
 // The rig never owns a second simulation, input listener, save or game loop.
 const Ridge=(()=>{
- const version='V0.32.3';
+ const version='V0.32.4';
  const controls={animeHeads:{checked:true},headStyle:{value:'silver'},
   commsOn:{checked:true},skirtOn:{checked:true},activity:{value:'rest'}};
  const $=key=>controls[key],C=(n,a=0,b=100)=>Math.max(a,Math.min(b,n));
@@ -2092,7 +2134,7 @@ const Ridge=(()=>{
  function render(){dirty=true}
  function sfx(){}
 
- const colors=[[240,240,233],[194,199,197],[76,82,86],[20,23,24]],add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,n)=>a.map(v=>v*n),mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/(Math.hypot(...a)||1)),dot=(a,b)=>a.reduce((n,v,i)=>n+v*b[i],0),rgb=(a,l=1)=>'rgb('+a.map(v=>Math.round(C(v*l,0,255))).join(',')+')';
+ const colors=[[240,240,233],[194,199,197],[76,82,86],[20,23,24]],add=(a,b)=>a.length===3&&Array.isArray(a)?[a[0]+b[0],a[1]+b[1],a[2]+b[2]]:a.map((v,i)=>v+b[i]),sub=(a,b)=>a.length===3&&Array.isArray(a)?[a[0]-b[0],a[1]-b[1],a[2]-b[2]]:a.map((v,i)=>v-b[i]),mul=(a,n)=>a.length===3&&Array.isArray(a)?[a[0]*n,a[1]*n,a[2]*n]:a.map(v=>v*n),mix=(a,b,t)=>a.length===3&&Array.isArray(a)?[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]:a.map((v,i)=>v+(b[i]-v)*t),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/(Math.hypot(...a)||1)),dot=(a,b)=>a.reduce((n,v,i)=>n+v*b[i],0),rgb=(a,l=1)=>'rgb('+a.map(v=>Math.round(C(v*l,0,255))).join(',')+')';
 function face(m,v,c,id,i=-1,k='',tex=null){m.push({v,c,id,i,k,tex})}
 function tube(m,r,c,id,i=-1,k='',n=20,cap=true){let a=r.map(q=>Array.from({length:n},(_,j)=>[q[0]+q[3]*Math.cos(j*2*Math.PI/n),q[1],q[2]+q[4]*Math.sin(j*2*Math.PI/n)]));for(let l=0;l<a.length-1;l++)for(let j=0;j<n;j++)face(m,[a[l][j],a[l][(j+1)%n],a[l+1][(j+1)%n],a[l+1][j]],c,id+'-'+l+'-'+j,i,k);if(cap){face(m,a[0],c,id+'-base',i,k);face(m,a[a.length-1],c,id+'-end',i,k)}}
 function box(m,x,y,z,w,h,d,c,id,i=-1,k=''){let a=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(p=>[x+p[0]*w/2,y+p[1]*h/2,z+p[2]*d/2]);[[0,1,2,3],[4,7,6,5],[0,4,5,1],[3,2,6,7],[0,3,7,4],[1,5,6,2]].forEach((q,j)=>face(m,q.map(t=>a[t]),c,id+'-'+j,i,k))}
@@ -2448,7 +2490,7 @@ function climbRig(){
  const lean=vault?.06+.48*arc:climbTrack(t,[[0,[.03+.20*run]],[.21,[.62]],[.50,[1.05]],[.65,[.91]],[.86,[.31]],[1,[.03]]])[0];
  const hip=[vault?0:.048*Math.sin(Math.PI*ease(.29,.83,t)),hipY,0];
  const up=[0,Math.cos(lean),Math.sin(lean)],right=[1,0,0],front=cross(right,up),chest=add(hip,mul(up,.35));
- const f=([x,y,z])=>add(chest,add(mul(right,x),add(mul(up,y),mul(front,z))));
+ const f=p=>[chest[0]+(right[0]*p[0]+(up[0]*p[1]+front[0]*p[2])),chest[1]+(right[1]*p[0]+(up[1]*p[1]+front[1]*p[2])),chest[2]+(right[2]*p[0]+(up[2]*p[1]+front[2]*p[2]))];
  const neck=f([0,.18,.006]),head=add(neck,[0,.13,0]),headMap=p=>{
   const tilt=K.oneBlend*.74*C(G.pitch+K.ly,-1.15,1.51);
   const [x,y,z]=rigYaw(p,-K.lx*(.6+.35*K.oneBlend));
@@ -2633,7 +2675,7 @@ function normalRig(){
   const up=unit([roll,Math.cos(lean),Math.sin(lean)]);
   const right=unit(cross(up,rigYaw([twist+.07*prone,-Math.sin(lean),Math.cos(lean)],pivot?.torso||0)));
   const front=unit(cross(right,up)),chest=add(hip,mul(up,.35+.005*breath));
-  const f=([x,y,z])=>add(chest,add(mul(right,x),add(mul(up,y),mul(front,z))));
+  const f=p=>[chest[0]+(right[0]*p[0]+(up[0]*p[1]+front[0]*p[2])),chest[1]+(right[1]*p[0]+(up[1]*p[1]+front[1]*p[2])),chest[2]+(right[2]*p[0]+(up[2]*p[1]+front[2]*p[2]))];
   let neck=f([0,.18,.006]);
   let headTilt=lean*.38+.035*g*beat+.056*s-K.ly*.22;
   headTilt=lerp(headTilt,.13*k+.74*C(G.pitch+K.ly,-1.15,1.51)-.027*K.recoil,K.oneBlend);
@@ -2794,12 +2836,107 @@ function carryRig(rig){
  });
  return {...rig,arms,carry:frame}
 }
+// Each finger is one continuous loft over its curved centreline, including a
+// padded knuckle, a seam, a tapered end and a separate soft thumb. Cache only
+// the local mould. No posed vertex or wrist transform is shared between hands.
+const wovenGloves=new Map();
+function silkGlove(sign,kind,small){
+ const key=sign+':'+kind+':'+small;
+ if(wovenGloves.has(key))return wovenGloves.get(key);
+ const m=[],{carbon,ink,blue,midnight,moon,ice,silver,gold,teal}=plumage;
+ const make=(x,y,z)=>[x*sign,y,z];
+ const place=(z,y,d)=>[d*sign,y,z];
+ const palm=(rows)=>{
+  let prev;
+  for(const [z,x,y,w,h] of rows){
+   const round=a=>Math.sign(a)*Math.pow(Math.abs(a),.74);
+   const row=Array.from({length:12},(_,j)=>make(x+w*round(Math.cos(tau*j/12)),y+h*round(Math.sin(tau*j/12)),z));
+   if(prev)for(let j=0;j<row.length;j++){
+    const n=(j+1)%row.length;
+    facet(m,[prev[j],row[j],row[n],prev[n]],j>=7?midnight:carbon,'glove-leather',2)
+   }else facet(m,row,midnight,'glove-base',2);
+   if(prev)rolled(m,12,true,true);
+   prev=row
+  }
+  facet(m,prev,midnight,'glove-base',2)
+ };
+ const thread=(path,pole,size=1)=>{
+  let prev;
+  for(let i=0;i<path.length;i++){
+   const q=path[i],A=path[Math.max(i-1,0)],B=path[Math.min(i+1,path.length-1)];
+   const d=unit(sub(B,A)),v=unit(cross(pole,d)),u=cross(d,v);
+   const r=q[3]*size;
+   const row=Array.from({length:8},(_,j)=>{
+    const t=j*tau/8,ax=.945*r*Math.cos(t),ay=r*Math.sin(t);
+    return make(q[0]+u[0]*ax+v[0]*ay,q[1]+u[1]*ax+v[1]*ay,q[2]+u[2]*ax+v[2]*ay)
+   });
+   if(prev)for(let j=0;j<8;j++){
+    const n=(j+1)%8;
+    const seam=i===4&&j>=2&&j<6;
+    const dye=seam?silver:i<4?(j>2&&j<5?carbon:blue):j===3?carbon:midnight;
+    facet(m,[prev[j],row[j],row[n],prev[n]],dye,seam?'glove-stitch':'glove-finger',seam?3:2)
+   }else facet(m,row,midnight,'glove-tip',2);
+   if(prev)rolled(m,8,true,true);
+   prev=row
+  }
+  facet(m,prev,midnight,'glove-tip',2)
+ };
+ const rondel=(x,y,z,l)=>{
+  const f=(u,v,d)=>place(x+u*l,y+v*l,z+d);
+  enamel(m,f,[[-.028,-.008],[-.016,.019],[.012,.024],[.024,.011],[.025,-.012],[.002,-.024]],-.005,.008,.003,midnight,'glove-polish',2);
+  enamel(m,f,[[-.023,-.004],[-.012,.016],[.008,.019],[.018,.011],[.016,-.007],[.001,-.016]],.003,.004,.002,sign>0?blue:moon,'glove-polish',5);
+  piping(m,f,[[-.017,-.005,.0072],[.001,-.015,.0072],[.012,-.009,.0072]],.002,gold,'glove-fillet');
+  jewel(m,f,.004,.003,.0074,.009,.016,.0012,ink,'glove-pin',2);
+  jewel(m,f,.004,.003,.0089,.006,.011,.0012,gold,'glove-pin',4);
+  jewel(m,f,.004,.003,.0103,.004,.007,.0017,teal,'glove-pin')
+ };
+ if(kind==='fore'){
+  palm([[-.049,.044,-.017,.008,.012],[-.038,.043,-.023,.014,.023],[-.016,.043,-.026,.018,.028],
+   [.012,.044,-.027,.018,.029],[.031,.044,-.024,.014,.026],[.039,.044,-.021,.008,.017]]);
+  for(let i=0;i<4;i++){
+   const z=(i-1.5)*.018,w=[.86,.97,1,.95][i],dx=i===0?.005:0;
+   thread([[.052,-.033,z,.009],[.044,-.045,z,.011],[.026,-.052,z,.009],
+     [.006,-.051,z,.009],[.002,-.051,z,.009],[-.02+dx,-.049,z,.009],[-.036+dx,-.04,z,.008],
+     [-.041+dx,-.023,z,.0078],[-.039+dx,-.013,z,.005],[-.038+dx,-.011,z,.002]],[0,0,1],w)
+  }
+  thread([[.046,-.023,.014,.014],[.049,-.01,.023,.014],[.045,.004,.028,.012],[.041,.019,.031,.011],
+    [.04,.021,.031,.011],[.037,.03,.026,.01],[.035,.035,.021,.005],[.035,.036,.02,.002]],[0,0,1]);
+  rondel(-.007,-.022,.061,.94)
+ }else{
+  const cup=kind==='cup',mag=kind==='mag'&&!small,free=kind==='free';
+  const r=free?0:cup?.035:mag?.03:.025,z=mag?.041:.031;
+  palm([[-.047,r+.014,-.004,.008,.017],[-.038,r+.013,-.003,.013,.028],[-.025,r+.012,-.003,.016,.034],
+   [-.002,r+.012,0,.017,.04],[.012,r+.012,0,.015,.039],[.023,r+.014,.003,.01,.033]]);
+  for(let i=0;i<4;i++){
+   const y=.028-.018*i,dx=[0,-.004,0,.006][i],w=[.98,1,.96,.84][i],d=z-.006*i*i/10;
+   thread([[r+.014,y,-.002,.01],[r+.014,y,d-.016,.0105],[r+.012,y,d,.0097],
+    [r+.002,y,d+.01,.009],[r-.001,y,d+.011,.009],[.004,y,d+.012,.009],
+    [-r-.002+dx,y-.002,d+.007,.008],[-r-.01+dx,y-.003,d-.006,.008],
+    [-r-.01+dx,y-.004,d-.015,.0055],[-r-.009+dx,y-.004,d-.017,.002]],[0,1,0],w)
+  }
+  thread([[r+.014,.009,-.016,.014],[r+.012,.02,-.028,.014],[r-.004,.025,-.039,.013],
+   [.01,.026,-.042,.012],[.005,.026,-.042,.012],[-.017,.024,-.037,.01],
+   [-.025,.022,-.029,.007],[-.028,.021,-.024,.003]],[0,1,0]);
+  rondel(-.011,.001,r+.029,1.04);
+  for(let j=0;j<4;j++){
+   const y=.028-.018*j;
+   enamel(m,place,[[.012,y],[.017,y+.006],[.026,y+.006],[.031,y],[.026,y-.006],[.015,y-.006]],
+    r+.016,.008,.003,j===0?gold:midnight,'glove-plate',j===0?4:2)
+  }
+ }
+ wovenGloves.set(key,m);return m
+}
 function gloveMesh(m,a){
  const {frame,kind,center,index}=a.grasp,sg=a.sg;
  const rubber=[33,44,43],cloth=[77,91,73],seam=[122,129,99],b=[];
  const cub=(x,y,z,w,h,d,c)=>bevel(b,sg*x,y,z,w,h,d,.004,c,'glove-panel');
  const fore=kind==='fore',cup=kind==='cup',mag=kind==='mag',small=index===2;
  let anchor;
+ if(animeHeads.checked){
+  const r=cup?.035:mag&&!small?.03:.025;
+  anchor=fore?[sg*.047,-.042,-.019]:kind==='free'?[sg*.012,-.009,-.015]:[sg*(r+.018),-.014,-.035];
+  b.push(...silkGlove(sg,kind,small))
+ }else
  if(fore){
   anchor=[sg*.047,-.042,-.019];
   cub(.048,-.024,-.004,.026,.051,.084,cloth);
@@ -2864,6 +3001,7 @@ function band(b,a,p,start,end,r,edge,c,id,n=12){
  });
  const x=ring(start,r),y=ring(end,edge);
  for(let i=0;i<n;i++){const j=(i+1)%n;face(b,[x[i],x[j],y[j],y[i]],c,id)}
+ if(n<=64&&/^(fore|glove-|upper|sleeve-)/.test(id))rolled(b,n);
 }
 // Shared wardrobe. Equipment selection and original body colliders stay independent.
 const ink={cloth:[36,37,44],panel:[49,50,59],shorts:[30,31,38],edge:[18,19,24],skin:[250,207,188],
@@ -2976,14 +3114,16 @@ function pleats(m,rig,dummy){
    }
   }
  }
+ if(!dummy)alpineTails(m,nodes,N,H,rig);
 }
 
 function styleSuit(m,dummy,start=0){
  for(let i=start;i<m.length;i++){
   const q=m[i],id=q.id;
   if(q.proxy||q.silver||id.startsWith('ak-'))continue;
+  if(!dummy&&!q.k&&(q.finish||alpineFinish(q))){if(q.swatch)q.c=q.swatch;q.toon=13;continue}
   if(!dummy&&id.startsWith('guard-'))q.c=ink.panel;
-  if(q.k)continue;
+  if(q.k){if(!dummy)alpineFinish(q);continue}
   if(!dummy){
    if(/^(sleeve-patch|fore-fold|collar|glove-panel|waist|belt-loop|cargo-|leg-|shin-|knee-shell)/.test(id))q.c=ink.panel;
    if(/^(glove-join|glove-cuff|glove-palm|upper-seam|fore-pad|yoke)/.test(id))q.c=ink.edge;
@@ -3092,9 +3232,243 @@ function trailHelmet(m,frame,d){
  }
  transform(m,b,frame)
 }
+const frostGL=`// A shared material response for the workbench and both field cameras.
+// The palette is authored in display space. Broad cut shadows describe cloth,
+// reflected sky and a narrow warm source describe curved metal and ceramics.
+vec3 frostLight(vec3 base,vec3 n,vec3 v,vec3 sun,float exposure,float code){
+ n*=inversesqrt(max(1.e-6,dot(n,n)));
+ if(dot(n,v)<0.)n=-n;
+ float edge=1.-clamp(dot(n,v),0.,1.);
+ float a=clamp(.78*dot(n,sun)+.22*n.y,-1.,1.);
+ float lit=smoothstep(-.15,-.075,a);
+ float soft=smoothstep(-.5,.70,a);
+ float key=(.70*lit+.30*soft)*(.44+.56*exposure);
+ vec3 tint=mix(vec3(.59,.62,.82),vec3(1.06,1.028,1.036),key);
+ vec3 r=reflect(-v,n);
+ float stripe=dot(r,vec3(.24,.87,.19));
+ float bevel=1.-smoothstep(.037,.108,abs(stripe-.48));
+ float window=smoothstep(.14,.21,stripe)-smoothstep(.53,.62,stripe);
+ float gloss=max(0.,dot(n,normalize(sun+v)));
+ float line=smoothstep(.71,.94,edge);
+ float glow=smoothstep(.26,.92,n.y+.31)*pow(edge,2.1);
+ vec3 rim=vec3(.23,.27,.45)*glow+vec3(.038,.035,.046)*line;
+ vec3 col=tint*base;
+ if(code==8.){
+  vec3 face=mix(vec3(.89,.714,.753),vec3(1.035,1.021,1.04),.34*soft+.66*lit);
+  col=base*face+vec3(.048,.031,.044)*line;
+ }else if(code==3.||code==4.){
+  vec3 lower=code==4.?vec3(.21,.114,.093):vec3(.065,.076,.146);
+  vec3 sky=code==4.?vec3(1.,.833,.53):vec3(.73,.81,.98);
+  float m=.20+.38*key+.39*smoothstep(-.08,.04,stripe)+.21*window;
+  col=mix(lower,base,m)+sky*(.31*bevel+.19*pow(gloss,15.)+.13*smoothstep(.62,.94,stripe));
+  col+=sky*(.15*line+.16*(1.-smoothstep(.003,.039,abs(stripe+.19))));
+ }else if(code==6.){
+  float shard=smoothstep(-.25,.16,r.y-r.x*.46);
+  col=base*(.39+shard*.57)+vec3(.12,.18,.22)*edge+vec3(.31,.66,.71)*(bevel+.37*window);
+ }else if(code==7.){
+  col=base*(.81+.25*key)+vec3(.11,.16,.15);
+ }else if(code==5.){
+  col=base*tint*(.90+.08*soft)+vec3(.068,.069,.08)*(bevel+.38*window)+.15*pow(gloss,35.)+rim*.66;
+ }else if(code==2.){
+  col=base*tint*(.87+.18*key)+vec3(.103,.119,.15)*(.40*window+.39*bevel+pow(gloss,30.))+rim*.68;
+ }else if(code==9.){
+  col=base*mix(vec3(.49,.48,.69),vec3(1.14,1.09,1.22),soft);
+  col+=vec3(.137,.128,.147)*pow(gloss,14.)+rim*.35;
+ }else{
+  float silk=code==10.?1.:.21;
+  col+=vec3(.079,.076,.128)*smoothstep(.68,.83,gloss)*silk;
+  col+=rim*(.42+.27*silk)+vec3(.035,.026,.064)*smoothstep(.66,.74,a);
+  // Preserve the cool fabric weave on the ivory shoulder under the key light.
+  float pearl=smoothstep(.68,.9,min(base.b,base.r));
+  col=mix(col,base*mix(vec3(.54,.65,.85),vec3(1.,1.,1.02),key)+.053*rim+.046*gloss,pearl);
+ }
+ if(code!=7.)col=mix(col,vec3(.048,.036,.099),.63*smoothstep(.865,.997,edge));
+ return clamp(col-.58*max(col-.944,vec3(0.)),0.,1.);
+}`;
+// The alpine collection uses the cut of a split feather, an offset kite and
+// thin rolled edges. Values are shared swatches, never a screen-space decal.
+const plumage={
+ midnight:[21,22,40],carbon:[39,44,63],ink:[14,16,29],blue:[64,75,119],
+ plum:[95,77,155],lilac:[155,151,224],ice:[159,199,221],moon:[227,231,245],
+ silver:[144,166,191],gold:[225,169,83],peach:[242,110,79],sea:[19,125,154],
+ teal:[46,206,212],light:[150,255,253],wine:[130,42,74]
+};
+function facet(out,v,c,id,finish=1){
+ out.push({v,c,id,i:-1,k:'',finish})
+}
+// Plane of the sketch = (a,b), thickness follows the last local axis.
+function enamel(out,map,outline,z,depth,lip,c,id,finish=5){
+ const n=outline.length;
+ let cx=0,cy=0;
+ for(const [x,y] of outline){cx+=x/n;cy+=y/n}
+ const scale=Math.max(...outline.map(([x,y])=>Math.hypot(x-cx,y-cy)));
+ const inset=C(lip/Math.max(scale,.00001),0,.39);
+ const loop=(k,h)=>outline.map(([x,y])=>map(x+(cx-x)*k,y+(cy-y)*k,h));
+ const back=loop(0,z),middle=loop(0,z+depth*.69),top=loop(inset,z+depth);
+ const wall=mul(c,.63),edge=mix(c,plumage.moon,.15);
+ for(let j=0;j<n;j++){
+  const i=(j+1)%n;
+  facet(out,[back[j],back[i],middle[i],middle[j]],wall,id,finish);
+  if(lip)facet(out,[middle[j],middle[i],top[i],top[j]],edge,id,finish)
+ }
+ facet(out,lip?top:middle,c,id,finish)
+}
+function piping(out,map,path,w,c,id,finish=4){
+ for(let i=1;i<path.length;i++){
+  const [x,y,z]=path[i-1],[X,Y,Z]=path[i];
+  const s=w*.5/Math.max(.00001,Math.hypot(X-x,Y-y)),u=(y-Y)*s,v=(X-x)*s;
+  facet(out,[map(x+u,y+v,z),map(X+u,Y+v,Z),map(X-u,Y-v,Z),map(x-u,y-v,z)],c,id,finish)
+ }
+}
+function jewel(out,map,x,y,z,w,h,depth,c,id,finish=6){
+ const pts=[[0,h],[-w,.14*h],[0,-h],[w,.14*h]].map(([u,v])=>map(x+u,y+v,z));
+ const peak=map(x-.1*w,y+.15*h,z+depth);
+ for(let j=0;j<4;j++)facet(out,[pts[j],pts[(j+1)%4],peak],mul(c,[1.07,.62,.88,1][j]),id,finish)
+}
+function compass(out,map,x,y,z,r,thick,c,id,finish=4,n=20,arc=tau,start=0){
+ let prev;
+ for(let j=0;j<=n;j++){
+  const angle=start+arc*j/n,u=Math.cos(angle),v=Math.sin(angle);
+  const a=map(x+r*u,y+r*v,z),b=map(x+(r-thick)*u,y+(r-thick)*v,z+.18*thick);
+  if(j)facet(out,[prev[0],prev[1],b,a],c,id,finish);
+  prev=[a,b]
+ }
+}
+function enamelBand(out,rows,c,id,finish,map=(x,y,z)=>[x,y,z],n=14){
+ let prev;
+ for(let i=0;i<rows.length;i++){
+  const [y,w,d,x=0,z=0]=rows[i];
+  const ring=Array.from({length:n},(_,j)=>map(x+w*Math.cos(j*tau/n),y,z+d*Math.sin(j*tau/n)));
+  if(prev)for(let j=0;j<n;j++){
+   const k=(j+1)%n;
+   facet(out,[prev[j],prev[k],ring[k],ring[j]],c,id,finish)
+  }
+  if(prev)rolled(out,n);
+  prev=ring
+ }
+}
 // The bag is cut around the back plate. Its local pattern is immutable:
+// Bands on soft surfaces have pairs of vertices along their length. Mark
+// the cyclic or open edge once. Compute their normals after pose, dressing,
+// wall clearance and projection into either camera have moved the vertices.
+function rolled(out,n,closed=true,turn=false){
+ const start=out.length-n;
+ for(let i=0;i<n;i++)out[start+i].fillet=(turn?-1:1)*(1+i);
+ out[start].ring=closed?n:-n
+}
+const loftFaces=new Float32Array(3*64),loftNormals=new Float32Array(3*65);
+function shadeRing(mesh,first,n){
+ const size=Math.abs(n);
+ for(let j=0;j<size;j++){
+  const k=j*3,[a,b,c]=mesh[first+j].v;
+  const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2];
+  const u=c[0]-a[0],v=c[1]-a[1],w=c[2]-a[2];
+  const i=y*w-z*v,l=z*u-x*w,r=x*v-y*u;
+  const inv=1/Math.sqrt(i*i+l*l+r*r+1e-20);
+  loftFaces[k]=i*inv;loftFaces[k+1]=l*inv;loftFaces[k+2]=r*inv
+ }
+ for(let j=0;j<=size;j++){
+  const k=j*3,a=j?k-3:n>0?size*3-3:0,b=j<size?k:n>0?0:k-3;
+  const x=loftFaces[a]+loftFaces[b],y=loftFaces[a+1]+loftFaces[b+1],z=loftFaces[a+2]+loftFaces[b+2];
+  const f=1/Math.sqrt(x*x+y*y+z*z+1e-20);
+  loftNormals[k]=x*f;loftNormals[k+1]=y*f;loftNormals[k+2]=z*f
+ }
+ return loftNormals
+}
+function softIndex(k,corner){
+ return 3*(k>0?k-1+ +(corner===1||corner===2):-k-1+ +(corner>1))
+}
+// Cloth cut in rows also curves vertically, so use the two tangents at
+// each fabric node instead of averaging the two triangles of each quad.
+const clothNormals=new Float32Array(3*28*20);
+function markWeave(mesh,start,rows,n,open=false){
+ for(let j=0;j<rows*n;j++)mesh[start+j].stitch=1+j;
+ mesh[start].grid=[rows,n,open]
+}
+function shadeWeave(mesh,start,grid){
+ const [rows,n,open]=grid,stride=open?n+1:n;
+ const pt=(j,k)=>{
+  const end=j===rows,right=k===n;
+  const f=mesh[start+(end?j-1:j)*n+(right?n-1:k)];
+  return f.v[end?right?2:3:right?1:0]
+ };
+ for(let j=0;j<=rows;j++)for(let i=0;i<stride;i++){
+  const a=pt(j,i?i-1:open?0:n-1),b=pt(j,open?Math.min(i+1,n):(i+1)%n);
+  const c=pt(j?j-1:0,i),d=pt(j<rows?j+1:rows,i);
+  const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2];
+  const l=d[0]-c[0],m=d[1]-c[1],h=d[2]-c[2];
+  const u=y*h-m*z,v=z*l-x*h,w=x*m-y*l;
+  const k=3*(j*stride+i),inv=1/Math.sqrt(u*u+v*v+w*w+1e-20);
+  clothNormals[k]=u*inv;clothNormals[k+1]=v*inv;clothNormals[k+2]=w*inv
+ }
+ return open?-n:n
+}
+function weaveIndex(stitch,n,corner){
+ if(n<0){
+  const first=stitch-1+Math.floor((stitch-1)/(-n));
+  return 3*(first+(corner>1?1-n:0)+(corner===1||corner===2?1:0))
+ }
+ const k=stitch-1+(corner>1?n:0);
+ return 3*(corner===1||corner===2?(k+1)%n===0?k+1-n:k+1:k)
+}
 // a wardrobe colour change or a second actor cannot deform the next copy.
 let ridgePattern;
+// Soft luggage. The swept flap follows the expanding side gusset. A low
+// sculpted metal tongue closes the lower pocket; the 06 patch stays legible.
+function alpinePack(b){
+ const {midnight,ink,moon,ice,gold,blue,silver,teal,light}=plumage;
+ const cap=(u,y,d)=>[u,y,-d+.36*u*u/.18];
+ const side=(s)=>(u,y,d)=>[s*d,y,-u];
+ for(const s of [-1,1]){
+  const f=(u,y,d)=>cap(u*s,y,d);
+  enamel(b,f,[[.008,.091],[.091,.092],[.164,.076],[.156,.117],[.069,.148],[.027,.14]],.111,.009,.004,blue,'ruck-cape',2);
+  enamel(b,f,[[.013,.118],[.068,.138],[.164,.111],[.109,.104],[.04,.108]],.120,.007,.005,ice,'ruck-mantle',5);
+  piping(b,f,[[.018,.099,.127],[.07,.096,.127],[.137,.084,.128]],.0047,gold,'ruck-fillet');
+  const a=side(s);
+  enamel(b,a,[[-.041,.08],[.024,.093],[.095,.049],[.117,-.011],[.05,-.05],[-.07,-.009]],.167,.013,.006,midnight,'ruck-flank',2);
+  enamel(b,a,[[-.045,.067],[.016,.08],[.079,.045],[.013,.038],[-.056,.024]],.18,.011,.006,blue,'ruck-flank',5);
+  piping(b,a,[[-.055,.013,.191],[.019,.03,.192],[.058,.025,.191]],.004,gold,'ruck-fillet');
+  enamel(b,a,[[-.047,-.10],[-.034,-.147],[.01,-.188],[.047,-.155],[.061,-.099]],.216,.01,.008,blue,'ruck-sideplate',5);
+  enamel(b,a,[[-.041,-.105],[-.006,-.14],[.049,-.111],[.016,-.16]],.226,.006,.006,ice,'ruck-sideplate',5);
+  jewel(b,a,.003,-.134,.233,.017,.024,.003,midnight,'ruck-pin',2);
+  jewel(b,a,.003,-.134,.236,.011,.018,.005,gold,'ruck-pin',4);
+  jewel(b,a,.003,-.134,.242,.006,.012,.002,teal,'ruck-pin');
+  const rear=(x,y,z)=>[s*x,y,-z+.132*x*x/.13];
+  enamel(b,rear,[[.007,-.139],[.084,-.119],[.127,-.148],[.11,-.191],[.033,-.181]],.16,.009,.006,blue,'ruck-scallop',2);
+  enamel(b,rear,[[.016,-.146],[.085,-.13],[.114,-.147],[.05,-.166]],.169,.006,.004,moon,'ruck-scallop',5);
+  piping(b,rear,[[.018,-.167,.177],[.051,-.181,.177],[.11,-.162,.177]],.0038,gold,'ruck-fillet');
+  for(let i=-1;i<=1;i++){
+   const x=.083+.015*i;
+   piping(b,rear,[[x,-.219,.162],[x+.011,-.194,.166]],.0036,i===0?teal:silver,'ruck-fillet',i?3:6)
+  }
+ }
+ const clasp=(x,y,d)=>[x,y,-d];
+ jewel(b,clasp,0,-.16,.175,.033,.051,.006,ink,'ruck-lock',2);
+ jewel(b,clasp,0,-.16,.182,.025,.044,.007,gold,'ruck-lock',4);
+ jewel(b,clasp,0,-.16,.19,.016,.029,.005,teal,'ruck-lock');
+ jewel(b,clasp,0,-.158,.196,.006,.017,.003,light,'ruck-lock',7)
+}
+// Lateral shell and heel follow the ankle through flexBoot. Keep the
+// existing sole so its point of contact remains unchanged on high steps.
+function alpineBoot(b,s){
+ const {midnight,carbon,blue,ink,ice,moon,gold,teal,silver}=plumage;
+ const flank=(z,y,d)=>[d*s,y,z];
+ enamel(b,flank,[[-.089,-.034],[-.076,.009],[-.033,.057],[.039,.055],[.092,-.022],[.034,-.038]],.059,.015,.006,midnight,'boot-panel',2);
+ enamel(b,flank,[[-.066,-.029],[-.017,.035],[.053,.027],[.032,-.024]],.074,.005,.004,blue,'boot-panel',5);
+ enamel(b,flank,[[-.015,.038],[.056,.031],[.094,-.017],[.056,-.012]],.079,.006,.004,moon,'boot-panel',5);
+ piping(b,flank,[[-.077,-.027,.077],[-.029,.014,.083],[.033,-.022,.083],[.11,-.029,.074]],.005,gold,'boot-fillet');
+ jewel(b,flank,-.025,.016,.083,.018,.026,.005,ink,'boot-clip',2);
+ jewel(b,flank,-.025,.016,.089,.013,.019,.003,gold,'boot-clip',4);
+ jewel(b,flank,-.025,.016,.093,.008,.012,.003,teal,'boot-clip');
+ for(const k of [-1,1]){
+  const heel=(u,y,d)=>[u*k,y,-d+u*u*6.9];
+  enamel(b,heel,[[0,-.04],[0,.021],[.039,.054],[.061,.017],[.058,-.029]],.096,.01,.005,carbon,'boot-counter',2);
+  piping(b,heel,[[0,-.007,.108],[.04,.017,.106],[.048,.024,.099]],.008,ice,'boot-binding',5);
+  const toe=(x,z,d)=>[k*x,d-.26*(z-.127)-x*x*5.1,z];
+  enamel(b,toe,[[0,.128],[.032,.114],[.061,.131],[.042,.164],[.009,.17]],-.003,.009,.006,blue,'boot-vamp',2);
+  piping(b,toe,[[.009,.153,.009],[.04,.135,.01],[.058,.105,.01]],.006,silver,'boot-vamp',3)
+ }
+}
 function ridgePack(out,back){
  if(!ridgePattern){
   const b=[],g=gearColor;
@@ -3113,6 +3487,7 @@ function ridgePack(out,back){
      const t=(i+1)%n;
      face(b,[p[i],q[i],q[t],p[t]],dye,name)
     }
+    rolled(b,n,true,true);
    }
    face(b,rings[0],mul(c,.69),name);face(b,rings.at(-1),mul(c,1.08),name)
   }
@@ -3156,6 +3531,7 @@ function ridgePack(out,back){
    const v=(x,y)=>[s*x,y-.179,-.165];
    face(b,[v(.009,.025),v(.064,-.001),v(.064,-.012),v(.009,.012)],light,'ruck-chevron')
   }
+  alpinePack(b);
   ridgePattern=b
  }
  transform(out,ridgePattern,([x,y,z])=>[x,y,z-back-.065])
@@ -3180,6 +3556,7 @@ function flexBoot(out,boot,origin,knee,fit){
 }
 function ankleTrim(b,sg){
  const {edge,panel,violet,silver}=ink;
+ alpineBoot(b,sg);
  // A reinforced heel counter, folded pull tab, toe panel and inset outsole.
  tube(b,[[0,-.047,-.046,.067,.059],[0,-.009,-.046,.069,.057],[0,.03,-.051,.056,.043]],panel,'boot-heel',-1,'',12);
  tube(b,[[0,-.047,.122,.066,.059],[0,-.023,.122,.066,.059],[0,-.008,.117,.061,.051]],panel,'boot-toe',-1,'',12);
@@ -3227,12 +3604,14 @@ function shellTrim(out,frame){
  }
  bevel(m,0,.042,.117,.042,.029,.007,.005,dark,'helmet-visible-emblem');
  for(const sg of [-1,1])beam(m,[0,.05,.122],[sg*.014,.036,.122],.003,ink.gold,'helmet-visible-stitch',5);
+ alpineCap(m);
  transform(out,m,frame)
 }
 // The elbow patch, cuff and second layer of each sleeve are built directly
 // along its bones. This keeps them in place in both close and follow views.
 function jacketTrim(m,sh,el,hand,sg,w){
  const {edge,silver,violet,gold}=ink;
+ alpineSleeve(m,sh,el,hand,sg,w);
  const blue=[54,66,85],slate=[67,76,94];
  band(m,sh,el,.27,.36,.08*w,.079*w,blue,'sleeve-hem');
  band(m,sh,el,.41,.47,.074*w,.067*w,edge,'sleeve-bound');
@@ -3282,39 +3661,7 @@ function chestTrim(b,front){
 // through the same chest and pelvis deformation as the underlying cloth.
 function ridgeJacket(t,cut){
  const {edge,silver,violet,gold}=ink,blue=[56,73,99],steel=[83,102,132];
- const point=(row,u,side,front,amount=.004)=>{
-  const [,y,z,w,d]=cut[row];
-  return [side*(w+amount)*u,y,z+front*(d+amount)*Math.sqrt(1-u*u)]
- };
- for(const side of [-1,1])for(const front of [-1,1]){
-  let last;
-  for(let j=2;j<=12;j++){
-   const v=j===12?.21:j===11?.38:j===10?.54:j===9?.63:j>=6?.73:.66;
-   const inner=front>0?v:v-.12;
-   const positions=[inner,inner+.055,(inner+1)*.5,.89,.982,1];
-   const row=positions.map(u=>point(j,u,side,front));
-   if(last)for(let k=0;k<positions.length-1;k++){
-    const shade=k===0?(j<9?steel:violet):k===4?edge:k===3?blue:j>=10?steel:blue;
-    face(t,[last[k],row[k],row[k+1],last[k+1]],shade,'jacket-inset')
-   }
-   last=row
-  }
-  if(front===1){
-   const cord=[point(12,.20,side,1,.007),point(11,.38,side,1,.008),point(10,.54,side,1,.008),point(9,.63,side,1,.007)];
-   for(let j=1;j<cord.length;j++)beam(t,cord[j-1],cord[j],.0032,silver,'jacket-seam',5);
-   // The zipper teeth finish above the belt. The pocket welts stop at
-   // the rib panel so they do not float when the character bends forward.
-   for(let i=3;i<=5;i++){
-    const u=.25+(i-3)*.11;
-    beam(t,point(i,u,side,1,.006),point(i+1,u+.11,side,1,.006),.0045,edge,'jacket-pocket',5)
-   }
-   beam(t,point(6,.58,side,1,.008),point(5,.57,side,1,.008),.0038,gold,'jacket-fob',5)
-  }else{
-   const p=point(11,.075,side,-1,.008),q=point(10,.49,side,-1,.009);
-   beam(t,p,q,.006,ink.silver,'jacket-back',5);
-   beam(t,point(10,.08,side,-1,.01),point(9,.48,side,-1,.01),.005,violet,'jacket-back',5)
-  }
- }
+ // Lapels and shoulder seams are now part of the outer coat.
  // A padded mandarin collar stands above the yoke.
  tube(t,[[0,.121,-.012,.108,.088],[0,.143,-.007,.094,.075],[0,.195,.003,.073,.067]],blue,'jacket-neck',-1,'',18,false);
  tube(t,[[0,.185,.003,.079,.071],[0,.196,.003,.075,.069]],steel,'jacket-neck-rim',-1,'',18,false);
@@ -3358,6 +3705,525 @@ function relaxedGlove(m,rig,a){
  beam(b,[.023,.014,0],[.043,.035,-.008],.011,leather,'glove-thumb',7);
  beam(b,[.043,.035,-.008],[.042,.061,-.019],.009,trim,'glove-thumb',7);
  transform(m,b,([x,z,y])=>pt([x,y,z]))
+}
+// Treat both leg chains as rounded surfaces in the horizontal plane.
+// Only the free part of the coat reacts. Never move the joint or hit proxy.
+function drapeLegs(point,legs,low,part){
+ if(low<.045)return;
+ let y=point[1];
+ for(let i=0;i<legs.length;i++){
+  const leg=legs[i];
+  for(let j=0;j<2;j++){
+   const a=j===0?leg.h:leg.knee,b=j===0?leg.knee:leg.ankle;
+   const dx=b[0]-a[0],dz=b[2]-a[2];
+   const h=point[0]-a[0],k=point[2]-a[2];
+   const t=C((dx*h+dz*k)/(dx*dx+dz*dz+1e-7),0,1);
+   const r=(j===0?.09-.021*t:.064-.004*t)+.017;
+   const x=h-dx*t,z=k-dz*t,d=Math.sqrt(x*x+z*z);
+   if(d>r+.065)continue;
+   const top=lerp(a[1],b[1],t)+r*Math.sqrt(Math.max(.1,1-d*d/(r*r)));
+   const w=1-ease(.84*r,r+.065,d);
+   y=Math.max(y,lerp(point[1],top,w))
+  }
+ }
+ point[1]=lerp(point[1],y,ease(.04,.68,low)*ease(.0,.28,part))
+}
+// Raised collar, split lapels and the small star clasp are cut on the same
+// chest section as the old jacket. They stay with the shoulder sockets.
+function alpineCoat(m,sections){
+ const {ink,carbon,blue,moon,ice,plum,lilac,silver,midnight,gold,light,teal}=plumage;
+ const point=(i,a,d)=>{const [,y,z,w,h]=sections[i];return [(w+d)*Math.sin(a),y,z+(h+d)*Math.cos(a)]};
+ for(const s of [-1,1]){
+  for(const front of [true,false]){
+   // Rows of the seam follow the collar bone and narrow towards the belt.
+   let prev;
+   const startOfMantle=m.length;
+   const seam=[.97,.83,.79,.67,.61,.63,.64,.64,.68,.65,.53,.43,.21];
+   for(let i=1;i<=12;i++){
+    const start=front?seam[i]:.09+.17*ease(5,11,i);
+    const side=front?1.571:Math.PI-1.571;
+    const line=[start,start+.039,start+.083,lerp(start,side,.29),lerp(start,side,.48),lerp(start,side,.68),lerp(start,side,.85),side].map((a,j)=>{
+     const d=.009+.003*(j<2)+.008*ease(7,12,i);
+     return point(i,s*(front?a:Math.PI-a),d)
+    });
+    if(prev)for(let j=0;j<7;j++){
+     const c=j===0?midnight:j===1?gold:j===6?ice:front?moon:i>8?(j===2?ice:moon):blue;
+     facet(m,[prev[j],prev[j+1],line[j+1],line[j]],c,'mantle-lapel',j===1?4:j===0?2:10)
+    }
+    prev=line
+   }
+   markWeave(m,startOfMantle,11,7,true)
+  }
+  // A double chevron follows the spine seam, flared over the shoulder blades.
+  const blade=(i,k,r=.025)=>point(i,s*(Math.PI-k),r);
+  for(const i of [9,10]){
+   const mid=blade(i,.021),second=blade(i,.29),high=blade(i+1,.73),edge=blade(i+1,.44);
+   facet(m,[mid,second,high,edge],i===9?lilac:midnight,'mantle-chevron',10);
+   beam(m,mid,edge,.0035,gold,'mantle-filament',5)
+  }
+  const f=(x,y,d)=>[s*x,y,d];
+  enamel(m,f,[[.027,.162],[.078,.162],[.139,.134],[.139,.098],[.074,.107]],.055,.012,.004,midnight,'mantle-fold',2);
+  enamel(m,f,[[.035,.16],[.072,.164],[.133,.14],[.085,.125]],.069,.008,.003,ice,'mantle-facing',10);
+  piping(m,f,[[.042,.162,.08],[.086,.131,.08],[.131,.141,.08]],.004,gold,'mantle-thread');
+ }
+ // Keep the braid on the actual varying sections all the way around the
+ // front, including the lift at the zipper and the curve below the collar.
+ const silk=(x,y,d)=>{
+  let i=1;while(i<sections.length-1&&sections[i][1]<y)i++;
+  const a=sections[i-1],b=sections[i],t=C((y-a[1])/(b[1]-a[1]),0,1);
+  const z=lerp(a[2],b[2],t),w=lerp(a[3],b[3],t),h=lerp(a[4],b[4],t);
+  return [x,y,z+(h+d)*Math.sqrt(Math.max(.01,1-(x/(w+d))**2))]
+ };
+ for(const s of [-1,1]){
+  const at=(x,y,d)=>silk(s*x,y,d);
+  const start=m.length;
+  let prev;
+  for(let j=1;j<=11;j++){
+   const [,y,z,w,r]=sections[j];
+   const pinch=ease(.013,.13,y);
+   const u=.48-.3*pinch-.22*(1-ease(-.25,-.095,y));
+   const row=[.004,.052,u-.049,u,u+.066,u+.091].map((k,i)=>at(w*k,y,i<2?.01:.013));
+   if(prev)for(let k=0;k<5;k++){
+    const dye=k===0?ink:k===1?midnight:k===2?blue:k===3?carbon:gold;
+    facet(m,[prev[k],prev[k+1],row[k+1],row[k]],dye,'mantle-pleat',k===4?4:k===0?2:10)
+   }
+   prev=row
+  }
+  markWeave(m,start,10,5,true);
+  for(let i=0;i<3;i++){
+   const y=-.158+i*.028,x=.064+.006*i;
+   piping(m,at,[[x-.024,y-.007,.022],[x,y+.01,.023],[x+.012,y+.033,.022]],.0046,
+     i===2?gold:lilac,'mantle-braid',i===2?4:10)
+  }
+  // Split silk cravat. These bands run past the pin under the collar.
+  let last;
+  const ends=[[.166,.019,.034],[.15,.018,.061],[.128,.007,.055],[.092,.004,.042],
+   [.041,.016,.029],[.008,.011,.017],[s===1?-.035:-.012,.004,.003]];
+  for(let j=0;j<ends.length;j++){
+   const [y,x,d]=ends[j];
+   const row=[0,.13,.52,.84,.92,1].map((v,i)=>at(x+d*v,y-.011*v,.02+(i===2?.014:i===3?.007:0)));
+   if(last)for(let k=0;k<5;k++){
+    const dye=[ink,s>0?blue:plum,s>0?plum:blue,gold,midnight][k];
+    facet(m,[last[k],last[k+1],row[k+1],row[k]],dye,'mantle-cravat',k===3?4:10)
+   }
+   last=row
+  }
+ }
+ // The large diamond pin sits over a two-part fastening. The back is
+ // curved, while individual facets keep sharp, independent highlights.
+ const base=(x,y,d)=>[x,y,d-.181*(y-.113)];
+ enamel(m,base,[[0,.155],[-.041,.115],[0,.064],[.041,.115]],.121,.039,.007,midnight,'mantle-pin',2);
+ jewel(m,base,0,.113,.161,.036,.051,.006,ink,'mantle-pin',2);
+ jewel(m,base,0,.113,.168,.029,.044,.004,gold,'mantle-pin',4);
+ jewel(m,base,0,.113,.174,.021,.037,.003,midnight,'mantle-pin',2);
+ jewel(m,base,0,.113,.178,.016,.03,.01,teal,'mantle-pin');
+ jewel(m,base,0,.113,.189,.005,.014,.002,light,'mantle-pin',7);
+ for(const s of [-1,1]){
+  const f=(x,y,d)=>base(s*x,y,d);
+  enamel(m,f,[[.014,.126],[.04,.141],[.086,.146],[.051,.132],[.027,.115]],.15,.012,.005,gold,'mantle-plume',4);
+  piping(m,f,[[.026,.11,.163],[.061,.122,.162],[.079,.135,.161]],.0056,ice,'mantle-tip',5)
+ }
+ // Crossed satin stand collar, with a contrasting inside edge.
+ const edges=[0,.09,.22,.65,.83,.91,1];
+ let prev;
+ for(let j=0;j<edges.length;j++){
+  const t=edges[j];
+  const row=Array.from({length:24},(_,i)=>{
+   const a=i*tau/24,x=Math.sin(a),z=Math.cos(a);
+   const h=.13+.068*t+.006*x+.011*Math.sin(a*2+.5*t)*(1-t);
+   return [( .133-.036*t+.008*Math.sin(t*3))*x,h,(.095-.017*t)*z-.002+.014*ease(.7,1,z)]
+  });
+  if(prev)for(let i=0;i<24;i++){
+   const k=(i+1)%24;
+   const dye=[ink,midnight,blue,[64,60,101],midnight,gold,midnight][j];
+   facet(m,[prev[i],prev[k],row[k],row[i]],dye,'stand-band',j===5?4:10)
+  }
+  if(prev)rolled(m,24);
+  prev=row
+ }
+}
+// The straps and soft side panels close the opening between the worn plates
+// and the waist. They never supply a hit surface.
+function alpineWebbing(b,front,back){
+ const {carbon,midnight,ink,moon,ice,blue,silver,lilac,gold,teal,light}=plumage;
+ enamelBand(b,[[.108,.149,.12,0,-.006],[.141,.137,.106,0,-.018],[.17,.126,.099,0,-.012],[.187,.119,.094,0,-.012]],midnight,'neckband',2);
+ enamelBand(b,[[.177,.124,.096,0,-.012],[.185,.12,.096,0,-.012],[.193,.116,.092,0,-.012]],gold,'neckband',4);
+ const hasFront=front>.131,hasBack=back>.131;
+ if(hasFront||hasBack||depot.wear.rig>=0){
+  const f=hasFront?front-.02:.114,bk=hasBack?back-.02:.125;
+  const rim=(f+bk)*.5,dz=(f-bk)*.5;
+  const rows=[[-.167,.166,rim*.85],[-.107,.191,rim],[-.026,.204,rim+.012],[.068,.196,rim+.007],[.113,.167,rim*.96],[.135,.139,rim*.86]];
+  const belts=rows.map(([y,w,d])=>[y,w,d,0,dz]);
+  enamelBand(b,belts,carbon,'mantle-carrier',2,(x,y,z)=>[x,y,z],24);
+  for(const s of [-1,1]){
+   for(const [y,dye,width] of [[-.121,midnight,.035],[-.042,midnight,.029],[-.04,blue,.011],[.047,midnight,.041]]){
+    const dx=y<-.1?.18:.201;
+    const low=[.133,y,front-.009],high=[.128,y,-back+.01];
+    let prev;
+    for(const [x,cy,z] of [low,[dx+.004,y,.108],[dx+.01,y,-.02],[dx+.002,y,-.116],high]){
+     const next=[[x*s,cy+width*.5,z],[x*s,cy-width*.5,z]];
+     if(prev)facet(b,[prev[0],prev[1],next[1],next[0]],dye,'mantle-wrap',2);
+     prev=next
+    }
+   }
+  }
+ }
+ for(const s of [-1,1]){
+  const at=(x,y,z)=>[x*s,y,z];
+  const rows=[[.04,.128,front+.024],[.105,.126,front+.009],[.157,.128,.121],[.184,.138,.046],[.183,.138,-.04],[.15,.127,-.103],[.096,.126,-back-.015]];
+  let last;
+  for(const [y,x,z] of rows){
+   const strip=[-.046,-.036,-.028,.019,.024,.044].map((u,j)=>[s*(x+u),y-.18*u+(j===2?.004:0),z]);
+   if(last)for(let i=0;i<5;i++)facet(b,[last[i],strip[i],strip[i+1],last[i+1]],[midnight,ice,carbon,gold,midnight][i],'webbing-canvas',i===3?4:2);
+   last=strip
+  }
+  if(depot.wear.rig>=0||hasFront){
+   const z=front+.034;
+   enamel(b,at,[[.007,.106],[.082,.115],[.111,.086],[.081,.06],[.019,.04]],z,.01,.006,carbon,'mantle-plume',2);
+   enamel(b,at,[[.017,.091],[.091,.105],[.087,.092],[.024,.067]],z+.011,.006,.007,moon,'mantle-plume',5);
+   enamel(b,at,[[.027,.059],[.077,.078],[.064,.061],[.026,.049]],z+.011,.005,.004,gold,'mantle-tip',4);
+   enamel(b,at,[[.111,.037],[.137,.038],[.147,.049],[.138,.063],[.105,.063]],front+.021,.007,.004,silver,'webbing-lock',3)
+  }
+ }
+ if(depot.wear.rig>=0||hasFront){
+  const at=(x,y,z)=>[x,y,z];
+  const z=front+.05;
+  jewel(b,at,0,.078,z,.039,.057,.006,midnight,'mantle-insignia',2);
+  jewel(b,at,0,.078,z+.006,.031,.048,.005,gold,'mantle-insignia',4);
+  jewel(b,at,0,.078,z+.012,.023,.036,.003,ink,'mantle-insignia',2);
+  jewel(b,at,0,.078,z+.016,.016,.027,.012,teal,'mantle-insignia',6);
+  jewel(b,at,0,.078,z+.028,.006,.013,.002,light,'mantle-insignia',7);
+  for(let j=-1;j<=1;j++){
+   const x=j*.095,f=(a,y,d)=>[x+a,y,d];
+   const d=front+.079;
+   enamel(b,f,[[-.044,-.054],[-.044,-.017],[.042,-.017],[.042,-.054],[0,-.074]],d,.005,.003,j?moon:blue,'pouch-shield',5);
+   piping(b,f,[[-.04,-.054,d+.007],[0,-.071,d+.007],[.04,-.054,d+.007]],.004,gold,'pouch-shield');
+   jewel(b,f,0,-.069,d+.01,.011,.019,.004,j?gold:teal,'pouch-clasp',j?4:6)
+  }
+ }
+}
+// Faceted guard that rides the shoulder seam and folds with the upper arm.
+// The slimmer cuff is built in the arm's frame for both camera modes.
+const sleeveCuts=[];
+function alpineSleeve(m,sh,el,hand,s,w){
+ const size=w/.6;
+ let pattern=sleeveCuts[s+1];
+ if(!pattern){
+  const point=bone=>(x,y,z)=>[x,y,z,bone];
+  const out=[],points=[],seen=new Map();
+  drawMantle(out,s,point(0),point(1));
+  const faces=out.map(({v,c,id,finish,fillet,ring,grid,stitch})=>{
+   const indices=v.map(p=>{
+    let index=seen.get(p);
+    if(index===undefined){index=points.length;points.push(p);seen.set(p,index)}
+    return index
+   });
+   return {c,id,finish,indices,fillet,ring,grid,stitch}
+  });
+  sleeveCuts[s+1]=pattern={points,faces}
+ }
+ // X and Z are distances off the bone, Y travels from one joint to
+ // the next. Only the two bases and the unique points move per frame.
+ function joint(a,b){
+  const axis=sub(b,a),d=unit(axis);
+  const n=unit(cross(d,Math.abs(d[0])>.92?[0,0,1]:[s,0,0]));
+  return {a,axis,n:mul(n,size),o:mul(unit(cross(n,d)),size)}
+ }
+ const map=[joint(sh,el),joint(el,hand)];
+ const projected=Array(pattern.points.length);
+ for(let i=0;i<projected.length;i++){
+  const p=pattern.points[i],{a,axis,n,o}=map[p[3]];
+  projected[i]=[a[0]+axis[0]*p[1]+n[0]*p[0]+o[0]*p[2],
+   a[1]+axis[1]*p[1]+n[1]*p[0]+o[1]*p[2],a[2]+axis[2]*p[1]+n[2]*p[0]+o[2]*p[2]]
+ }
+ for(const f of pattern.faces){
+  const v=Array(f.indices.length);
+  for(let j=0;j<v.length;j++)v[j]=projected[f.indices[j]];
+  facet(m,v,f.c,f.id,f.finish);
+  if(f.fillet)m[m.length-1].fillet=f.fillet;
+  if(f.ring)m[m.length-1].ring=f.ring;
+  if(f.stitch)m[m.length-1].stitch=f.stitch;
+  if(f.grid)m[m.length-1].grid=f.grid
+ }
+}
+function drawMantle(m,s,shoulder,fore){
+ const {moon,ice,midnight,ink,carbon,lilac,blue,gold,silver,teal}=plumage;
+ // The two sides have different hems. The longer one is edged with brass.
+ const jacket=s>0?moon:blue;
+ const panel=(f,rows,c,id,mat)=>{
+  const first=m.length;
+  let prev;
+  for(const [t,r,amount] of rows){
+   const line=Array.from({length:15},(_,i)=>{
+    const a=(i-7)*.349;
+    return f(Math.sin(a)*r,(t+amount*Math.cos(a)),Math.cos(a)*r)
+   });
+   if(prev)for(let j=0;j<14;j++)facet(m,[prev[j],prev[j+1],line[j+1],line[j]],c,id,mat);
+   prev=line
+  }
+  if(rows.length>2)markWeave(m,first,rows.length-1,14,true);
+  else rolled(m,14,false)
+ };
+ panel(shoulder,[[-.142,.015,.008],[-.127,.038,.009],[-.08,.056,.018],[.017,.065,.007],[.153,.066,.018],[.286,.058,.114]],jacket,'sleeve-mantle',10);
+ panel(shoulder,[[.264,.059,.116],[.297,.059,.115]],midnight,'sleeve-bias',2);
+ panel(shoulder,[[.295,.059,.116],[.314,.057,.115]],gold,'sleeve-bias',4);
+ const plate=(x,y,d)=>shoulder(x,.112-y*3.2,d);
+ jewel(m,plate,0,0,.066,.019,.038,.004,midnight,'sleeve-star',2);
+ jewel(m,plate,0,0,.071,.013,.029,.003,gold,'sleeve-star',4);
+ jewel(m,plate,0,0,.075,.008,.017,.003,s>0?blue:teal,'sleeve-star');
+ panel(fore,[[.03,.032,.07],[.07,.036,.056],[.22,.039,.014],[.46,.036,-.024],[.65,.033,-.08],[.673,.031,-.078]],s>0?blue:carbon,'fore-gauntlet',2);
+ panel(fore,[[.116,.037,.065],[.148,.039,.063]],s>0?gold:silver,'fore-braid',4);
+ panel(fore,[[.598,.034,-.072],[.645,.034,-.077]],s>0?ice:lilac,'fore-braid',5);
+ for(const k of [-1,1]){
+  const f=(x,t,z)=>fore(k*x,t,z);
+  enamel(m,f,[[.004,.166],[.024,.21],[.023,.355],[.009,.541],[.005,.377]],.032,.006,.004,k>0?moon:lilac,'fore-feather',5);
+  piping(m,f,[[.006,.195,.04],[.006,.337,.04],[.017,.419,.04]],.0026,gold,'fore-fillet')
+ }
+}
+// The overskirt borrows the actual pleat solver's top seven rings. Four free
+// rows trail behind each side of the hem. They fan out under acceleration,
+// wrap to the back as the thighs lift, and flatten in contact with the floor.
+function alpineTails(m,nodes,N,H,rig){
+ const {moon,midnight,carbon,ink,ice,lilac,plum,gold,blue,teal}=plumage;
+ const pelvis=rig.hips;
+ const o=pelvis([0,0,0]),x=unit(sub(pelvis([1,0,0]),o)),back=unit(sub(pelvis([0,0,-1]),o));
+ const stride=motion.stride||0,speed=motion.run*stride;
+ const flat=rig.collapsed?1:crawlPose;
+ const fold=C(Math.max(pose||0,flat),0,1);
+ const breeze=Math.sin(fabricClock*2.25)*.009;
+ const get=(j,i)=>nodes[j*N+(i%N+N)%N];
+ for(const s of [-1,1]){
+  const spread=s===1?.275:.358,anchor=s===1?0:16;
+  const strideWave=Math.sin(phase-.92)*stride*s;
+  let last,hem;
+  const ribs=[0,.062,.112,.18,.53,.74,.90,.955,1];
+  for(let j=0;j<=H+5;j++){
+   const group=[];
+   const fraction=Math.max(0,(j-H)/5),low=j>H;
+   for(let i=0;i<ribs.length;i++){
+    const t=ribs[i];
+    let p;
+    if(!low){
+     const shift=(t-.25)*(j/H)*1.6+(s>0?.12:.49),a=anchor-s*(t*5.95+shift);
+     const k=Math.floor(a),A=get(j,k),B=get(j,k+1);
+     const d=mix(A.n,B.n,a-k);
+     p=add(mix(A.x,B.x,a-k),mul(d,.006+.004*Math.sin(Math.PI*t)+.006*j/H))
+    }else{
+     const hang=spread*(.43+.57*(1-Math.abs(t-.59)*1.64));
+     const length=fraction*hang*(1-.34*fold);
+     const wave=.044*strideWave+.025*Math.sin(phase*2+t)*speed+breeze;
+     const push=.018+.053*fold+(wave+.039*speed)*fraction+.059*fraction*fraction;
+     const wind=mul(unit([back[0]*(1-flat),0,lerp(Math.min(-.1,back[2]),-1,flat)]),
+      fraction*push+length*(.065+.44*speed+.59*flat));
+     const flare=fraction*(.017+.044*speed+.024*flat+.012*Math.sin(t*5.3+fabricClock*2.32));
+     p=add(add(hem[i],wind),mul(x,s*(flare*(1.24-.98*t)+.023*fraction*fraction)));
+     p[1]-=length*(1-.31*speed-.54*flat);
+     drapeLegs(p,rig.legs,flat,fraction);
+     p[1]=Math.max(.012,p[1])
+    }
+    group.push(p)
+   }
+   if(j===H)hem=group;
+   if(j){
+    for(let i=0;i<ribs.length-1;i++){
+     const a=last[i],b=last[i+1],c=group[i+1],d=group[i];
+     const inner=s>0?moon:blue;
+     const tone=[midnight,gold,ice,inner,s>0?ice:plum,midnight,gold,ink][i];
+     const edge=i===1||i===6;
+     const color=edge?tone:mix(tone,midnight,.48*fraction*fraction);
+     facet(m,[a,b,c,d],color,'mantle-tail',edge?4:10);
+     if(j===H+4&&i>=2&&i<=5){
+      const lift=mul(x,s*(i>4?.0014:.0025));
+      const cut=(p,q,k)=>add(mix(p,q,k),lift);
+      facet(m,[cut(a,d,.26),cut(b,c,.26),cut(b,c,.34),cut(a,d,.34)],gold,'mantle-trace',4)
+     }
+    }
+   }
+   last=group
+  }
+  // A shorter silk wrap in front covers the waistband without locking the
+  // folded skirt onto the chest when crouching or climbing.
+  for(let i=0;i<6;i++){
+   const n=anchor+s*i;
+   for(let j=0;j<3;j++){
+    const at=(u,v)=>{
+     const q=get(j+v,n+s*u);
+     return add(q.x,mul(q.n,.013+.006*(i+u)/6))
+    };
+    if(i+j>5)continue;
+    const a=at(0,0),b=at(1,0),d=at(0,1),c=at(1,1);
+    const cloth=(i+j===5)?[a,b,d]:[a,b,c,d];
+    facet(m,cloth,j===0?midnight:s===1?blue:carbon,'mantle-wrap',10);
+    if(i+j===5){
+     facet(m,[b,d,mix(d,a,.115),mix(b,a,.115)],gold,'mantle-trace',4)
+    }
+   }
+  }
+ }
+}
+// A continuous shin piece shares the same axis as the ankle guard. The
+// shaped top scallop is lower behind the knee so the plates never hinge
+// through the back of the leg.
+function alpineGaiter(m,leg){
+ const {sg:s,ankle:base,knee:k,angle}=leg;
+ const {midnight,carbon,moon,ice,blue,plum,gold,silver,teal}=plumage;
+ const D=unit(sub(k,base)),side=[Math.cos(angle),0,-Math.sin(angle)];
+ let F=unit(cross(side,D));
+ if(Math.abs(dot(side,D))>.98)F=unit(cross([0,1,0],D));
+ const X=unit(cross(D,F)),r=Math.hypot(...sub(k,base));
+ const at=(a,t,radius)=>{
+  const q=add(mul(X,Math.sin(a)),mul(F,Math.cos(a)));
+  return add(mix(base,k,t),mul(q,radius))
+ };
+ const sections=[
+  [.06,.037,0],[.15,.041,0],[.28,.042,0],[.37,.04,.018],[.58,.048,.029],
+  [.66,.051,.048],[.706,.051,.057],[.733,.052,.060],[.752,.052,.065],[.765,.05,.065]
+ ];
+ let prev;
+ for(let j=0;j<sections.length;j++){
+  const [t,radius,curve]=sections[j];
+  const next=Array.from({length:16},(_,i)=>{
+   const a=i*tau/16;
+   return at(a,t+curve*Math.cos(a),radius*(1-.043*Math.abs(Math.sin(a))))
+  });
+  if(prev)for(let l=0;l<16;l++){
+   const u=(l+1)%16;
+   const front=Math.min(l,15-l),thread=j===8;
+   const c=thread?gold:j===7||j===9?midnight:front<2?s>0?blue:carbon:front===2?plum:midnight;
+   facet(m,[prev[l],prev[u],next[u],next[l]],c,'boot-gaiter',thread?4:2)
+  }
+  if(prev)rolled(m,16);
+  prev=next
+ }
+ const sideMark=(u,y,d)=>add(add(mix(base,k,.64+y/r),mul(F,u)),mul(X,d*s));
+ enamel(m,sideMark,[[-.033,.042],[.004,.075],[.028,.034],[.008,-.061],[-.015,-.086]],.047,.005,.004,midnight,'boot-fan',2);
+ enamel(m,sideMark,[[-.031,.039],[.002,.066],[.024,.032],[.002,.013]],.052,.003,.003,s>0?moon:ice,'boot-fan');
+ jewel(m,sideMark,0,.02,.056,.013,.033,.003,gold,'boot-clasp',4);
+ jewel(m,sideMark,0,.02,.059,.008,.018,.003,teal,'boot-clasp');
+ const tab=(u,y,d)=>add(add(mix(base,k,.50+y/r),mul(X,u)),mul(F,d));
+ enamel(m,tab,[[-.018,.064],[0,.106],[.018,.064],[0,-.06]],.046,.004,.004,s>0?carbon:blue,'boot-inlay',2);
+ piping(m,tab,[[0,.084,.052],[0,.034,.052],[0,-.026,.051]],.0031,gold,'boot-piping')
+}
+// All game-state surfaces retain their original IDs, region assignments,
+// visibility and hit proxies. This swatch pass affects only the player.
+const alpineDyes=new Map();
+function alpineFinish(q){
+ const id=q.id;
+ if(q.k){
+  q.finish=2;
+  if(id.startsWith('worn-')){
+   const low=id.includes('abd'),level=A[q.k]?.tier||1;
+   q.c=low?plumage.midnight:[plumage.carbon,plumage.blue,plumage.midnight,plumage.plum][Math.min(3,Math.max(0,level-1))]
+  }
+  return
+ }
+ let choice=alpineDyes.get(id);
+ if(choice===undefined){
+  const {midnight,carbon,blue,ink,moon,ice,plum,lilac,silver,gold,teal,light}=plumage;
+  const garment=id.split('-'),key=garment[0],style=garment[1],label=key+'-'+style;
+  if(key==='ruck'){
+   const tags={body:[blue,2],side:[carbon,2],hood:[moon,5],zip:[ink,2],face:[ice,2],lower:[midnight,2],
+    band:[ice,5],reflector:[teal,6],pull:[gold,4],tab:[gold,4],handle:[midnight,2],id:[moon,5],
+    chevron:[gold,4],clasp:[ink,2],tail:[plum,2],badge:[midnight,2]};
+   choice=tags[style]||[carbon,2]
+  }else if(/^thigh[56]$|^calf[78]$/.test(key)||id.startsWith('knee-skin')){
+   const thigh=key.startsWith('thigh'),j=+style;
+   if(thigh&&j<=4)choice=[midnight,2];
+   else if(thigh&&j===5)choice=[ink,2];
+   else if(thigh&&j===6)choice=[blue,9];
+   else choice=[[59,53,74],9]
+  }else if(key==='helmet'&&style==='visible'){
+   const kind=garment[2]||'';
+   choice=kind==='shell'?[carbon,5]:kind==='panel'?[blue,5]:/stud|tuck|stitch/.test(kind)?[gold,4]:kind==='brim'?[ice,3]:[midnight,2]
+  }else{
+   const schemes={
+    'collar':[carbon,2],'collar-piping':[gold,4],'collar-inset':[ink,2],
+    'pouch':[midnight,2],'pouch-lid':[blue,2],'pouch-pull':[gold,4],'pouch-binding':[carbon,2],'pouch-welt':[silver,3],
+    'pouch-grip':[ink,2],'pouch-fold':[teal,6],'webbing':[midnight,2],'webbing-thread':[ice,3],
+    'webbing-trim':[gold,4],'webbing-bound':[carbon,2],'clip':[carbon,2],'loop':[gold,4],
+    'clip-side':[silver,3],'clip-base':[silver,3],'belt-case':[carbon,2],'flap':[blue,5],'tab':[gold,4],
+    'boot-trim':[gold,4],'boot-welt':[silver,3],'boot-lace':[ice,1],'boot-wing':[moon,5],
+    'sleeve-bar':[ice,3],'sleeve-piping':[gold,4],'fore-trim':[gold,4],'fore-border':[midnight,2],
+    'glove-cuff':[midnight,2],'glove-edge':[gold,4],'fore-lens':[teal,6],'fore-dial':[light,7],
+    'skirt-hem':[midnight,2],'skirt-stripe':[gold,4],'plate-stripe':[gold,4],
+    'skirt':[+style===0?ink:(+garment[2]%2?carbon:blue),10]
+   };
+   choice=schemes[label]||schemes[key]||null
+  }
+  alpineDyes.set(id,choice)
+ }
+ if(choice){q.c=q.swatch=choice[0];q.finish=choice[1];return true}
+}
+// Visor and comms share a swept crest and an off-axis inlaid disc on each ear.
+function alpineCap(m){
+ const {moon,midnight,carbon,blue,ink,ice,gold,teal,light,silver}=plumage;
+ const rows=[[-.027,.109,.112,-.003],[.012,.114,.115,-.009],[.065,.111,.108,-.012],[.11,.08,.082,-.014],[.136,.038,.039,-.014],[.143,.005,.005,-.014]];
+ const edge=(i,a,d)=>{const [y,w,r,z]=rows[i];return [Math.sin(a)*(w+d),y+d*.39,z+(r+d)*Math.cos(a)]};
+ for(const s of [-1,1]){
+  let prev;
+  for(let j=0;j<rows.length;j++){
+   const ring=[0,.26,.41,.55,.674+.068*j,.712+.066*j,.957+.045*j,1.212+.039*j,1.49+.043*j,1.71+.027*j,1.96,2.21,2.374,2.54,2.58,2.76,2.98,Math.PI].map((a,l)=>{
+    const p=edge(j,a*s,l===6?.007:.005);
+    if(j===0)p[1]+=.013+.013*Math.cos(a);
+    return p
+   });
+   if(prev)for(let i=0;i<ring.length-1;i++){
+    const bright=i===4&&j<=4||i===13&&j<3,white=j===1&&i>4&&i<9||j===2&&i===5;
+    const dye=bright?gold:white?(j===2?ice:moon):j===1?midnight:i<4?carbon:i<6||i>13?blue:midnight;
+    facet(m,[prev[i],prev[i+1],ring[i+1],ring[i]],dye,'crown-overlay',bright?4:white?5:2)
+   }
+   if(prev)rolled(m,ring.length-1,false);
+   prev=ring
+  }
+  // Swept cheek winds and a second ridge break up the dome without a
+  // vertical racing stripe. The dark undercut belongs to the lower rim.
+  const fin=(z,y,d)=>[s*(.099+d-.26*Math.max(0,y-.025)),y,-z];
+  enamel(m,fin,[[-.058,.031],[.008,.028],[.068,.045],[.113,.095],[.057,.079]],.009,.009,.004,midnight,'crown-cheek',2);
+  enamel(m,fin,[[-.042,.039],[.016,.047],[.092,.08],[.065,.049],[.022,.042]],.018,.005,.004,ice,'crown-feather');
+  enamel(m,fin,[[.014,.061],[.042,.073],[.088,.088],[.047,.064]],.015,.006,.004,blue,'crown-feather',5);
+  piping(m,fin,[[-.04,.034,.023],[.024,.038,.024],[.065,.051,.023],[.096,.079,.021]],.0021,gold,'crown-deboss');
+  for(let k=0;k<3;k++){
+   const d=.01+.008*k;
+   jewel(m,fin,d,.032,.025,.0028,.0047,.0016,k===1?teal:gold,'crown-rivet',k===1?7:4)
+  }
+  const arc=(u,y,z)=>[s*u,y,z-.61*u*u/.12];
+  enamel(m,arc,[[0,.019],[.069,.028],[.098,.042],[.076,.001],[.041,-.004],[0,.001]],.112,.009,.004,midnight,'crown-shade',2);
+  piping(m,arc,[[0,.003,.122],[.036,.003,.122],[.066,.01,.122],[.092,.028,.122]],.0027,gold,'crown-arch');
+  piping(m,arc,[[.024,.013,.124],[.052,.016,.124],[.065,.021,.124]],.0021,teal,'crown-light',7);
+  const crest=(a,y,d)=>[s*(.106+d),y,-a-.007];
+  enamel(m,crest,[[-.05,.007],[.013,.014],[.085,.08],[.042,.015],[-.009,-.006]],.009,.007,.005,midnight,'crown-fin',2);
+  enamel(m,crest,[[-.015,.012],[.009,.018],[.082,.077],[.042,.028]],.017,.005,.004,moon,'crown-fin');
+  piping(m,crest,[[.001,.001,.021],[.036,.019,.021],[.073,.062,.021]],.004,gold,'crown-fillet');
+  const wing=(x,y,d)=>[x*s,y,d-.45*x*x/.108];
+  enamel(m,wing,[[.012,.055],[.041,.056],[.092,.076],[.067,.079],[.028,.069]],.11,.005,.002,gold,'crown-gilt',4);
+  enamel(m,wing,[[.018,.049],[.087,.063],[.073,.047],[.025,.036]],.114,.004,.002,moon,'crown-spur')
+ }
+ const center=(x,y,z)=>[x,y,z];
+ jewel(m,center,0,.049,.124,.026,.04,.005,midnight,'crown-clasp',2);
+ jewel(m,center,0,.049,.129,.019,.031,.004,gold,'crown-clasp',4);
+ jewel(m,center,0,.049,.133,.012,.022,.003,teal,'crown-clasp');
+ jewel(m,center,0,.049,.136,.005,.011,.002,light,'crown-clasp',7)
+}
+function alpineComms(m,s,p){
+ const {moon,midnight,blue,ice,gold,teal,light}=plumage;
+ const side=(x,y,z)=>p(z,y,x*.87);
+ compass(m,side,0,0,.016,.038,.005,midnight,'ear-hoop',2,24);
+ compass(m,side,0,0,.019,.035,.0023,gold,'ear-ring',4,24);
+ compass(m,side,0,0,.022,.029,.004,ice,'ear-ring',5,16,4.91,1.55);
+ compass(m,side,0,0,.023,.024,.002,teal,'ear-glass',6,22);
+ for(let j=0;j<5;j++){
+  const a=(j+.4)*.21;
+  compass(m,side,0,0,.025,.032,.0067,j===1?light:blue,'ear-notches',j===1?7:5,2,.13,a)
+ }
+ jewel(m,side,0,0,.027,.014,.022,.002,midnight,'ear-pin',2);
+ jewel(m,side,0,0,.03,.012,.018,.002,gold,'ear-pin',4);
+ jewel(m,side,0,0,.033,.007,.012,.004,teal,'ear-pin');
+ if(s<0){
+  const fin=(x,y,d)=>p(.008+d,y,-x);
+  enamel(m,fin,[[.008,.012],[.032,.041],[.084,.059],[.054,.027],[.029,.008]],0,.008,.005,moon,'ear-lapel');
+  enamel(m,fin,[[.017,.006],[.041,.027],[.073,.025],[.029,-.002]],.003,.008,.002,blue,'ear-lapel',2);
+  piping(m,fin,[[.031,.018,.013],[.045,.03,.013],[.073,.047,.013]],.0024,gold,'ear-edge')
+ }
 }
 function rigOutfit(m,f,d){
  const b=[],g=gearColor;
@@ -3418,6 +4284,7 @@ function rigOutfit(m,f,d){
  chestTrim(b,front);
  if(depot.wear.pack>=0)ridgePack(b,back);
  styleWear(b,front);
+ if(animeHeads.checked)alpineWebbing(b,front,back);
  const hasRig=depot.wear.rig>=0,hasPack=depot.wear.pack>=0;
  transform(m,b.filter(p=>p.id.startsWith('ruck')?hasPack:/^(webbing|clip|loop)(-|$)/.test(p.id)?hasRig||hasPack:/^(belt-case|flap|tab|id-plate|tag|pouch)/.test(p.id)?hasRig:true),f)
 }
@@ -3447,12 +4314,14 @@ function fieldLeg(out,a,b,part,pants,trim){
    const k=(i+1)%n;
    face(out,[prev[i],prev[k],ring[k],ring[i]],c,id+'-'+(j-1)+'-'+i,part)
   }
+  if(prev)rolled(out,n);
   prev=ring
  }
  face(out,prev,profile.at(-1)[2],id+'-end',part);
  if(!thigh){
   const joint=[];
-  tube(joint,[-1.43,-.85,-.34,.24,.84,1.43].map(x=>[0,.0396*Math.sin(x),0,.0396*Math.cos(x),.0396*Math.cos(x)]),knee,'knee-skin'+part,part,'',12);
+  tube(joint,[-1.43,-.85,-.34,.24,.84,1.43].map(x=>[0,.0396*Math.sin(x),0,.0396*Math.cos(x),.0396*Math.cos(x)]),knee,'knee-skin'+part,part,'',16);
+  if(actor!==patientActor)markWeave(joint,0,5,16);
   transform(out,joint,p=>add(a,p))
  }
 }
@@ -3506,6 +4375,7 @@ function commsMesh(m,home,cap){
    link(p(.027,-.009,0),p(.027,0,s*.007),.0018,gold)
   }
   link(p(.009,.055,0),p(cap?-.004:.005,.068,-.013),.006,edge);
+  alpineComms(parts,sg,p);
   if(sg===1){
    const path=[p(.013,-.017,.023),p(.014,-.037,.052),[.088,-.067,.093],[.043,-.073,.113]];
    for(let j=1;j<path.length;j++)link(path[j-1],path[j],.0036,edge);
@@ -3538,7 +4408,7 @@ function fineHair(verts,count){
   }
   if(part===14){
    x*=.936;z*=.921;
-   y=y*.947+(1-ease(-1900,7000,y))*1840
+   y=y*.947+(1-ease(-1900,7000,y))*2320
   }
   if(part>=15){x*=.94;z*=.94;y*=.95}
   data[j]=Math.round(x);data[j+1]=Math.round(y);data[j+2]=Math.round(z)
@@ -3595,22 +4465,28 @@ const silverPaint=lid=>{
  const eye='M17.5 21 C22.2 10.6 29.8 6.1 39 6.1 C48 6.1 55.2 11.6 59 19.65 C55.8 25.1 48.4 27.3 40.2 27.3 C29.1 27.3 22.1 24.3 17.5 21Z';
  shape(eye,gradient(7,25,[[0,'#c1a2a1'],[.4,'#f0dedd'],[.79,'#fff9f4'],[1,'#fff7ed']]));
  c.save();c.clip(new Path2D(eye)); c.translate(38.2,16.45);
- oval(0,0,11.9,11.98,gradient(-10,11.6,[[0,'#26131d'],[.57,'#4f2c24'],[1,'#694131']]));
- oval(0,0,10.98,11.25,gradient(-10,11.25,[[0,'#251721'],[.28,'#39202a'],[.53,'#73412d'],[.74,'#ab724a'],[.9,'#dfa66d'],[1,'#ffdaa2']]));
- glow(0,8.3,9.8,5.6,'#ffda95',.90);
- for(let i=-8;i<=8;i++){
-  let a=i*.167,r0=6.4+.68*Math.sin(i*9),r1=9.8+.52*Math.cos(i*7);
-  c.save();c.rotate(a);shape('M-.31 '+r0+' L0 '+r1+' L.34 '+r0+'Z','#fff6c62a'); c.restore()
+ // Ink rim, faceted amber iris, occluded upper arc and warm reflected sky.
+ oval(0,0,12.55,12.93,gradient(-9,12,[[0,'#21172d'],[.51,'#351e35'],[.94,'#974638'],[1,'#eca45d']]));
+ oval(0,.1,11.47,11.69,gradient(-10,12,[[0,'#21192e'],[.27,'#39223a'],[.46,'#814046'],[.69,'#bf6845'],[.82,'#fda847'],[1,'#ffe784']]));
+ glow(.25,8.7,11.2,5.2,'#ffcb67',.85);
+ for(let i=-12;i<=12;i++){
+  const a=i*.127,r0=5.5+.74*Math.sin(i*9),r1=10.6+.33*Math.cos(i*7);
+  c.save();c.rotate(a);
+  shape('M-.25 '+r0+' L0 '+r1+' L.38 '+(r1-.9)+' L.17 '+r0+'Z',i%3?'#fff6c744':'#99343163'); c.restore()
  }
- oval(0,-.33,4.85,5.85,gradient(-5.9,6,[[0,'#281521'],[.8,'#4b231b'],[1,'#583025']]));
- glow(0,8,5.6,2.9,'#fff6d3',.54);
- glow(-5.35,-4.45,5.6,5.6,'#fff7f2',.23);
- oval(-5.35,-4.45,2.56,2.64,'#fffdf9');
- oval(3.95,-5.21,.86,.8,'#fff2df');
- stroke('M-4 8.35 Q-.8 10.08 3.45 8.67','#ffe69c',.77);
- oval(6.6,3.8,1.13,1.14,'#ffefda');
- oval(-7.1,3.95,1.02,.96,'#fff7e6');
- oval(-5.55,5.56,.48,.48,'#ffebca');
+ oval(0,-.66,4.68,6.22,gradient(-7,6,[[0,'#20152c'],[.63,'#3f1d2d'],[1,'#963d29']]));
+ stroke('M-7.9 3.75 Q-.38 14.6 8.2 2.75','#ffc255',.65);
+ stroke('M-6.1 6.1 Q-.7 11.38 5.55 6.9','#ffeb96',.81);
+ glow(.1,7.85,5.2,2.53,'#ffefd3',.61);
+ shape('M-11 -2 Q-7.5 -6 -1 -5.1 C4 -4.8 8.7 -2 11 -3 L13 -12 L-12 -12Z','#39274d6b');
+ glow(-5.85,-4.96,5.91,6.24,'#f6e8ff',.34);
+ oval(-5.64,-4.58,2.13,2.18,'#fffdf9');
+ oval(-3.1,-5.56,.64,.66,'#fff2df');
+ oval(4.31,-4.92,.97,.72,'#ffdece');
+ glow(7.46,3.28,3.48,3.17,'#ffe6d7',.31);
+ shape('M7.3 .45 L7.79 2.38 L9.82 3.04 L7.83 3.46 L7.26 5.9 L6.74 3.5 L4.84 3.07 L6.74 2.56Z','#fff7ce');
+ oval(-8.1,3.2,.82,.82,'#fff0ca');oval(-6.72,5.3,.46,.46,'#ffecb8');
+ shape('M0 3.5 L1.48 6.76 L0 8.32 L-1.4 6.76Z','#ffedae');
  c.restore();
  // faint liner anchors the three-dimensional eyelash meshes
  shape('M17.3 21.3 C20.8 11.4 28.25 3.9 39.12 3.9 C49.5 3.9 56.8 9.5 60.45 17.6 L63.1 20.5 Q60.9 20.7 58.7 21.5 C54.1 12.4 47.5 7.45 39 7.45 C29 7.45 22.4 12.9 17.3 21.3Z','#301a22');
@@ -3625,6 +4501,136 @@ const silverPaint=lid=>{
  c.putImageData(l,128,736);
  return canvas
 };
+// Sweep hand-authored locks in head space. Width, depth and colour all taper
+// independently. Pack once alongside the original sculpture, so the live
+// renderer, the shadow pass and the software preview see the same silhouette.
+function plumeMesh(source,index,count,skins){
+ const extra=[],tri=[];
+ const put=(point,normal,color,id)=>{
+  const n=count+extra.length;
+  extra.push([point,normal,color,id]);return n
+ };
+ function lock(path,front,id=18,dye=[205,201,244],steps=4,sides=10){
+  const l=path.length-1,rings=l*steps;
+  function sample(f){
+   const t=C(f,0,1)*l,i=Math.min(l-1,Math.floor(t)),s=t-i;
+   const a=path[Math.max(0,i-1)],b=path[i],c=path[i+1],d=path[Math.min(l,i+2)];
+   return b.map((v,j)=>v+.5*s*(c[j]-a[j]+s*(2*a[j]-5*v+4*c[j]-d[j]+s*(3*v-3*c[j]+d[j]-a[j]))))
+  }
+  let old,previous;
+  for(let k=0;k<=rings;k++){
+   const t=k/rings,row=sample(t),p=row.slice(0,3);
+   const dir=unit(sub(sample(t+.001).slice(0,3),sample(t-.001).slice(0,3)));
+   const w=Math.max(.07,row[3]),h=Math.max(.06,row[4]);
+   let u=unit(cross(front,dir));
+   if(previous){
+    if(dot(u,previous)<0)u=mul(u,-1);
+    // Prevent a strand from rolling over at the arch of the tail.
+    u=unit(cross(unit(cross(dir,unit(mix(previous,u,.31)))),dir))
+   }
+   previous=u;
+   const v=unit(cross(dir,u)),points=[];
+   for(let a=0;a<sides;a++){
+    const angle=a*Math.PI*2/sides,X=Math.cos(angle),Y=Math.sin(angle);
+    const pos=add(p,add(mul(u,w*X),mul(v,h*Y)));
+    const norm=unit(add(add(mul(u,X*h),mul(v,Y*w)),mul(dir,h*.045*(t*2-1))));
+    const satin=id===18||id===11||id===13;
+    const lum=satin?.66+.28*Math.abs(Y)+.085*Math.sin(t*3.7)+.036*Math.cos(3.1*angle):1;
+    const color=dye.map((c,j)=>C(c*lum+(satin&&j===2?7:0),0,255));
+    points.push(put(pos,norm,color,id))
+   }
+   if(old)for(let j=0;j<sides;j++){
+    const b=(j+1)%sides;tri.push(old[j],points[j],points[b],old[j],points[b],old[b])
+   }
+   old=points
+  }
+ }
+ const pearl=[217,219,253],frost=[194,196,243],shade=[136,135,199];
+ const ink=[38,35,69],alloy=[229,174,99],ice=[89,229,239],ivory=[250,228,163];
+ // The front parting tucks left. A second, off-centre parting lets the
+ // eyebrows read through. The two wisps in front of the ears are unpaired.
+ const bangs=[
+  [[-21,137,34,1,.6],[-7,117,87,14,6],[2,79,117,18,8],[4,43,126,14,6],[-3,18,124,7,3],[-15,4,115,.1,.08]],
+  [[-14,130,54,1,.6],[15,114,94,14,5],[34,78,113,16,6],[36,44,120,12,6],[24,21,121,7,3],[12,-2,113,.13,.06]],
+  [[-24,132,62,1,1],[-30,114,92,13,5],[-32,86,112,14,5],[-24,57,122,16,7],[-22,27,124,11,5],[-30,8,118,1,.3],[-32,3,113,.08,.06]],
+  [[-35,120,55,.3,.35],[-53,97,99,14,5],[-53,63,112,16,6],[-48,35,117,13,5],[-53,16,111,6,2],[-65,6,99,.1,.1]],
+  [[6,136,45,.6,.25],[33,107,91,11,5],[56,70,107,17,5],[61,44,110,14,4],[53,22,112,8,3],[41,9,110,.2,.12]],
+  [[-21,135,49,1,.5],[-56,110,81,12,6],[-77,79,89,15,7],[-84,44,91,12,6],[-77,14,88,8,4],[-65,-12,85,.1,.06]],
+  [[18,130,39,1,1],[58,112,70,13,6],[73,88,90,16,7],[81,52,92,12,5],[81,30,83,7,3],[88,7,69,.14,.07]]
+ ];
+ bangs.forEach((q,i)=>lock(q,[q[2][0]*.007,.04,1],18,i%3?frost:pearl,5,12));
+ const accented=[
+  [[-43,103,98,1,.5],[-43,77,118,3,1.25],[-36,50,127,3.6,1.8],[-35,24,127,2.2,1],[-45,3,111,.08,.08]],
+  [[23,96,113,.5,.3],[18,72,124,2,1],[17,41,132,3,1.22],[9,18,125,1.6,.9],[-3,6,121,.05,.06]],
+  [[-83,67,91,1,.5],[-72,37,102,2.3,1],[-65,9,108,2.1,.8],[-69,-18,86,.1,.08]],
+  [[52,90,104,.4,.2],[70,69,104,2.6,1],[67,37,111,3,1],[58,14,113,1.7,.74],[49,4,105,.05,.05]]
+ ];
+ for(const strand of accented)lock(strand,[0,0,1],18,[228,234,255],5,6);
+ for(const sg of [-1,1]){
+  const mirrored=p=>p.map(([x,...a])=>[x*sg,...a]);
+  const temple=[.67*sg,0,.79];
+  lock(mirrored([[53,82,86,1,.3],[73,49,91,12,5],[78,21,88,10,5],
+   [76,-3,81,9,4],[74,-24,76,7.4,3],[68,-46,68,.14,.08]]),temple,11,pearl,5);
+  lock(mirrored([[44,64,97,.5,.3],[63,27,97,7,4],[64,4,94,5.5,1.9],
+   [69,-11,89,2.6,1.3],[73,-29,79,.1,.05]]),temple,11,frost,5,8);
+  lock(mirrored([[55,99,78,.5,.5],[82,57,92,9,4],[87,16,75,11,5],[82,-26,67,9,4],[77,-73,58,7,3],[83,-118,54,6,2],[98,-157,60,.08,.06]]),temple,11,frost);
+  lock(mirrored([[79,42,81,1,.6],[90,13,67,5,2],[91,-28,61,4,2],[86,-96,59,5,2],[88,-133,71,3,1.5],[102,-162,93,.1,.1]]),temple,11,pearl);
+  lock(mirrored([[79,-8,64,.9,.4],[74,-41,65,2.3,.9],[76,-97,49,2.3,.8],[66,-148,52,1,.5],[58,-173,64,.09,.05]]),temple,11,shade,4,6);
+  lock(mirrored([[66,86,51,.4,.6],[95,70,33,12,5],[98,39,12,16,6],[99,11,-32,15,4],[83,-30,-68,8,3],[77,-64,-88,.1,.1]]),[sg,0,0],18,frost);
+  lock(mirrored([[58,84,-81,.8,.8],[82,53,-77,14,6],[94,7,-65,11,6],[77,-44,-48,10,5],[82,-90,-44,.1,.06]]),[sg,0,-.7],11,shade);
+  lock(mirrored([[53,32,-95,.6,.6],[72,-17,-78,6,3],[69,-65,-65,6,2],[79,-102,-66,.1,.04]]),[sg,0,-.7],11,frost);
+  lock(mirrored([[30,112,-75,1,.4],[71,85,-72,5,2],[94,42,-56,6,3],[94,9,-62,3,1.5],[104,-13,-54,.05,.04]]),[sg,0,-1],18,pearl);
+  // Interleaved secondary locks wrap around the ponytail.
+  for(let i=0;i<3;i++){
+   const span=26+i*10,S=i%2===0?1:-1;
+   lock(mirrored([[0,63,-123,2,2],[span*.37,97-i*6,-163,6,5],[span*.71,129-i*12,-211+S*14,9,6],
+    [span,95,-240+S*20,10,6],[span-4,38,-251+S*23,9,5],
+    [span*.64,-37,-246+S*14,7,3.7],[span*.46+i*5,-107,-222-i*8,5,2.5],
+    [span*.37+i*9,-168-i*9,-187-i*8,1.9,1.2],[span*.63+i*13,-207-i*8,-173-i*12,.08,.06]]),[sg,0,S*.67],13,i===2?pearl:frost,4,8)
+  }
+  lock(mirrored([[6,67,-125,.5,.5],[20,100,-161,3.3,2],[39,121,-199,3.2,2],[51,95,-237,4,2.5],[64,32,-252,3.5,2],[56,-74,-260,3.2,2],[42,-144,-233,1.1,.4],[53,-186,-219,.07,.12]]),[sg,0,.6],13,pearl,4,6);
+ }
+ // A faceted brooch locks the right front parting. A narrow ribbon from
+ // the same set follows the original hair tie through its existing poses.
+ const pinNormal=[.65,.02,.79];
+ const gem=(x,y,z,w,h,id,col)=>{
+  lock([[x,y+h,z,.08,.06],[x,y+h*.25,z,w*.73,w*.35],[x,y,z,w,w*.63],[x,y-h*.4,z,w*.57,w*.37],[x,y-h,z,.07,.07]],pinNormal,id,col,1,6)
+ };
+ gem(91,26,86,14,23,20,ink);
+ gem(92,26,88,12,20,19,alloy);
+ gem(94,26,90,8.5,14,20,ink);
+ gem(96,26,92,5.6,10.4,21,ice);
+ for(let j=0;j<3;j++){
+  const p=[[85+j*3,24+j*3,95-j*4,.5,.45],[94+j*4,36+j*3,87-j*6,4.1,1.8],
+   [104+j*5,49+j*3,80-j*6,3.6,1.1],[114+j*5,76-j*6,66-j*7,.2,.12]];
+  lock(p,pinNormal,19,j===1?ivory:alloy,3,6)
+ }
+ lock([[92,34,82,2,1],[85,39,91,2.5,1.6],[79,44,101,2.1,1.5],[70,51,111,1,1]],pinNormal,19,ivory,3,6);
+ for(const s of [-1,1]){
+  const piece=(p,id,c)=>lock(p.map(q=>[q[0]*s,...q.slice(1)]),[s*.61,.3,.63],id,c,3,8);
+  piece([[9,64,-119,.5,.5],[25,68,-128,11,4],[39,85,-130,11,3.8],[51,107,-128,6,2],[64,128,-127,.2,.12]],22,ink);
+  piece([[16,66,-119,.2,.15],[31,77,-122,3,2.6],[48,103,-123,2,1],[60,120,-125,.14,.1]],23,alloy);
+  piece([[16,68,-130,5,4],[31,65,-146,12,4],[53,32,-149,14,3],[58,-8,-158,11,2.8],[66,-53,-176,9,2],[59,-103,-196,7,1.5],[42,-156,-217,.22,.2]],22,ink);
+  piece([[23,65,-126,1,1],[41,53,-140,1.6,1],[58,26,-146,1.4,1],[62,-7,-155,1.5,1],[70,-52,-175,1.6,.9],[64,-103,-197,1,.8],[43,-154,-216,.15,.1]],23,alloy);
+ }
+ const total=count+extra.length;
+ if(total>65535)throw Error('Silver H index overflow');
+ const verts=new Uint8Array(total*14),indices=new Uint16Array(index.length+tri.length);
+ const coords=new Int16Array(verts.buffer);
+ verts.set(source);
+ for(let i=0;i<extra.length;i++){
+  const [p,n,c,mat]=extra[i],k=i+count;
+  for(let j=0;j<3;j++){
+   if(!Number.isFinite(p[j]+n[j]+c[j])||Math.abs(p[j])>327)throw Error('Invalid lock '+i);
+   coords[7*k+j]=Math.round(p[j]*100);
+   verts[14*k+6+j]=Math.round(127*n[j]);
+   verts[14*k+9+j]=Math.round(c[j])
+  }
+  verts[14*k+12]=mat
+ }
+ indices.set(index);indices.set(tri,index.length);
+ return {verts,indices,count:total,skins,pixels:[]}
+}
 let silverAsset;
 function silverData(){
  if(silverAsset)return silverAsset;
@@ -3637,7 +4643,7 @@ function silverData(){
   const ctx=c.getContext('2d');ctx.imageSmoothingQuality='high';
   ctx.drawImage(silverPaint(lid),0,0,1024,1024);return c
  });
- return silverAsset={verts,indices,count,skins,pixels:[]}
+ return silverAsset=plumeMesh(verts,indices,count,skins)
 }
 const headCache=new Map();
 const animeHeads=$('animeHeads');
@@ -3999,6 +5005,11 @@ function fitCharacter(rig){
   const depth=z*(.82-.105*waist-.10*collar);
   // Space for the jacket under the front panel and harness.
   const room=.047*ease(.072,.126,z)*ease(-.212,-.16,y)*(1-ease(.14,.182,y));
+  if(actor!==patientActor){
+   const curve=Math.min(1,x*x*29);
+   const inset=z>0?(.047+.021*curve)*ease(.125,.298,z):-.031*ease(.174,.349,-z);
+   return f([x*(width-.043*ease(.08,.22,Math.abs(z))),y*(.92+.08*waist)-.022*collar,depth+room-inset])
+  }
   return f([x*width,y*(.92+.08*waist)-.022*collar,depth+room])
  };
  // Shorten along the neck so face, selection proxies and helmet move together.
@@ -4034,6 +5045,7 @@ function tailoredSuit(m,rig,cloth,pants,trim){
   [0,.154,-.009,.102,.069],[0,.17,-.006,.067,.056]
  ];
  tube(t,cut,cloth,'torso',1,'',24);
+  if(!pale)markWeave(t,0,cut.length-1,24);
  // Contrast panels follow the side seam and shoulder blades.
  for(const q of t){
   const [,row,j]=q.id.split('-').map(Number);
@@ -4043,6 +5055,7 @@ function tailoredSuit(m,rig,cloth,pants,trim){
  }
  tube(t,[[0,-.355,-.01,.185,.121],[0,-.302,-.005,.174,.113],[0,-.23,.005,.145,.096]],pants,'abdomen',2,'',24);
  tube(t,[[0,-.254,.005,.16,.108],[0,-.213,.006,.15,.1]],trim,'belt',2,'',24);
+ if(pale){
  // Center zip and paired seam lines follow the jacket profile.
  for(let i=2;i<cut.length;i++){
   const seam=([x,y,z,w,d],f)=>[w*f,y,z+d*Math.sqrt(1-f*f)+.002];
@@ -4066,13 +5079,15 @@ function tailoredSuit(m,rig,cloth,pants,trim){
   beam(t,a,b,.0038,ink.gold,'jacket-clasp');beam(t,b,c,.0038,ink.gold,'jacket-clasp');
   face(t,[a,b,c],pale?g.orange:ink.violet,'jacket-enamel')
  }
+ }
  for(const s of [-1,1]){
   // Stitched yoke on the back of the jacket.
-  beam(t,[s*.121,.106,-.073],[s*.072,.063,-.108],.0045,g.joint,'yoke');
-  beam(t,[s*.072,.063,-.108],[0,.045,-.116],.0045,g.joint,'yoke');
+  if(pale)beam(t,[s*.121,.106,-.073],[s*.072,.063,-.108],.0045,g.joint,'yoke');
+  if(pale)beam(t,[s*.072,.063,-.108],[0,.045,-.116],.0045,g.joint,'yoke');
   bevel(t,s*.079,-.238,.093,.021,.06,.017,.005,g.buck,'belt-loop')
  }
  if(!pale)ridgeJacket(t,cut);
+  if(!pale)alpineCoat(t,cut);
  transform(m,t,jacket);
  tube(hips,[[0,-.086,-.003,.057,.048],[0,-.077,-.006,.126,.072],
   [0,-.056,-.013,.179,.109],
@@ -4122,6 +5137,7 @@ function bodyMesh(rig=characterRig()){
       return add(ft,[x*Math.cos(angle)+t*Math.sin(angle),y*Math.cos(tilt)+z*Math.sin(tilt),t*Math.cos(angle)-x*Math.sin(angle)]);
     };
     if(fitted&&!dummy&&!equipped('foot'))flexBoot(m,b,ft,kn,shoeFrame);else transform(m,b,shoeFrame);
+    if(shorts&&!dummy&&!equipped("foot"))alpineGaiter(m,{sg,ankle:ft,knee:kn,angle});
     if(shorts)continue;
     let pad=[],dir=unit(sub(kn,ft)),across=unit(cross(dir,rigYaw([sg*k*.4,-k,1-k],rig.pelvis||0)));
     if(across[0]<0)across=mul(across,-1);
@@ -4145,20 +5161,22 @@ for(let sg of [-1,1]){if(equipped('side')){let t=.016+A.side.max*.00030;for(let 
   // Round the shoulder junction in the common mesh, including the Medical view.
   const armStart=m.length,sleeve=[],sc=mix(sh,el,.105);
   tube(sleeve,[[0,-.083,0,.044,.055],[0,-.036,0,.085,.087],[0,.027,0,.091,.095],[0,.065,0,.073,.077],[0,.082,0,.04,.043]],
-       dummy?g.shell:fitted?ink.panel:[105,124,106],'sleeve'+i,i,'',12);
+       dummy?g.shell:fitted?(sg>0?plumage.moon:plumage.blue):[105,124,106],'sleeve'+i,i,'',fitted&&!dummy?18:12);
+  if(fitted&&!dummy)markWeave(sleeve,0,4,18);
   const width=fitted?.60:1;
   if(fitted){
    // Round each sleeve into the sloping shoulder in the local chest frame.
    const center=mix(sh,el,.065),root=rig.f([0,0,0]);
    transform(m,sleeve,([x,y,z])=>add(center,sub(rig.f([
-    x*width-sg*.008*ease(.01,.08,y),y*.72-sg*x*.155,z*.63
+    x*width-sg*.008*ease(.01,.08,y),y*(dummy?.72:.69)-sg*x*(dummy?.155:.141),z*(dummy?.63:.59)
    ]),root)))
   }else transform(m,sleeve,p=>add(sc,p));
   limb(m,sh,el,.073*width,.05*width,cloth,'upper'+i,i);
   limb(m,el,hand,.052*width,.034*width,cloth,'fore'+i,i);
   if(fitted){
    const jointMesh=[];
-   tube(jointMesh,[-1.5,-.85,-.35,.35,.85,1.5].map(t=>[0,.032*Math.sin(t),0,.032*Math.cos(t),.032*Math.cos(t)]),trim,'fore-elbow',i,'',10);
+   tube(jointMesh,[-1.5,-.85,-.35,.35,.85,1.5].map(t=>[0,.032*Math.sin(t),0,.032*Math.cos(t),.032*Math.cos(t)]),trim,'fore-elbow',i,'',16);
+   if(!dummy)markWeave(jointMesh,0,5,16);
    transform(m,jointMesh,p=>add(el,p))
   }
   const joint=arms[sg===1?0:1];
@@ -4537,7 +5555,7 @@ function fitToScene(mesh){
  const grips=new Map();
  function fitGlove(m,a){
   const {kind,frame,index,center}=a.grasp;
-  const key=kind+':'+(index===2)+':'+a.sg;
+  const key=kind+':'+(index===2)+':'+a.sg+':'+animeHeads.checked;
   let grip=grips.get(key);
   if(!grip){
    grip={panels:[]};
@@ -4587,6 +5605,11 @@ function fitToScene(mesh){
  }
  // G and the training character use forward +Z. Fogline uses north -Z.
  // Read the resolved movement after collision to keep contacts in world space.
+ // Called only on a fresh lobby instance. The field always resets from
+ // the real loadout before its first frame.
+ function unladen(){
+  K.slot=4;K.equipment='none';depot.wear.pack=depot.wear.rig=-1
+ }
  function advance(dt,v,dx,dz,axis){
   held.clear();for(const key of axis)held.add(key);
   seated=!!Lab.med;
@@ -4725,13 +5748,14 @@ function fitToScene(mesh){
  function frame(v){
   synchronizeWalls(v);const pose=rig();
   const faces=fitToScene(bodyMesh(pose));
+  if(faces.mount)faces.mount.palm=artwork[activeIndex()].grip;
   return {faces,pose,mount:faces.mount}
  }
- return {version,look,dress,reset,advance,rig,frame,contact,traverse,mountLedge,climbFront,entry:normalRig,forearm,fit:fitCharacter,mesh:bodyMesh,
+ return {version,look,dress,reset,advance,rig,frame,contact,unladen,traverse,mountLedge,climbFront,entry:normalRig,forearm,fit:fitCharacter,mesh:bodyMesh,
   get motion(){return motion},get prone(){return crawlPose},get sit(){return pose},
   get phase(){return phase},get course(){return G},get yaw(){return G.yaw},
   get time(){return visual},get step(){return stepPhase()},
-  silverData,vertex:`vec3 p=pos*.00001;
+  silverData,frostGL,design:{shadeWeave,clothNormals,weaveIndex,softIndex,shadeRing,facet,enamel,jewel,piping,compass,plumage},vertex:`vec3 p=pos*.00001;
   local=p;part=mat;tint=col;
   if(mat==2.||mat==3.)p.y=mix(p.y,-.026,lid*.31);
   // Shape the cheeks and jaw after capturing the texture coordinates.
@@ -4744,10 +5768,10 @@ function fitToScene(mesh){
    }else p.x*=1.+.068*cheek*(1.-smoothstep(.072,.158,-p.y));
   }
   bool cap=pose.w>.5;
-  if((closed&&(mat==2.||mat==3.))||(cap&&(mat==8.||mat==9.||mat>=15.))){
+  if((closed&&(mat==2.||mat==3.))||(cap&&(mat==8.||mat==9.||(mat>=15.&&mat<22.)))){
    gl_Position=vec4(2.,2.,2.,1.);return;
   }
-  if(mat==12.||mat==13.){
+  if(mat==12.||mat==13.||mat>=22.){
    float f=max(0.,-p.z-.13);
    p.xy+=pose.xy*f*(.59+.52*smoothstep(.02,.17,f));
    if(cap)p.y-=.115;
@@ -4765,29 +5789,65 @@ function fitToScene(mesh){
   }else if(cap){
    if(mat==14.)p.z*=1.-.45*smoothstep(-.006,.036,p.y);
    p*=mix(vec3(1.),vec3(.90,.82,.83),smoothstep(-.035,.046,p.y));
+   if(mat==11.||mat==14.)p.xz*=1.-(mat==11.?.108:.205)*smoothstep(-.009,.029,local.y);
   }`,fragment:`vec3 n=normalize(axis);
+  float code=floor(part+.5);
   if(n.z<0.)n=-n;
   float l=dot(n,normalize(vec3(-.48,.76,.53)));
   vec3 rgb=tint;
+  float rim=1.-clamp(n.z,0.,1.);
+  float glint=clamp(dot(n,normalize(vec3(-.21,.35,.91))),0.,1.);
   if(part<1.5){
    vec2 uv=vec2(.5)+local.xy*vec2(1.,-1.)/.256;
    vec2 offset=(vec2(abs(local.x),-local.y)-vec2(.0382,.01645))*1000.;
    float iris=(1.-smoothstep(9.,17.8,abs(offset.x)))*(1.-smoothstep(5.,11.,abs(offset.y)));
    uv-=gaze*iris/256.;
-   rgb=local.z>.030?texture2D(skin,uv).rgb:vec3(.973,.80,.749);
-   rgb*=.90+.11*smoothstep(-.6,.72,l);
+   rgb=local.z>.030?texture2D(skin,uv).rgb:vec3(.975,.80,.769);
+   // The nose and brow use an authored face-space shadow, so they don't
+   // fragment into tiny triangles when the head turns past the key light.
+   float cheek=smoothstep(.056,.087,abs(local.x));
+   float brow=local.y+.008+.0029*sin(local.x*163.)+.006*cos(local.x*69.);
+   float fringe=smoothstep(-.004,.001,brow)*smoothstep(.005,.08,local.z);
+   float jaw=smoothstep(.078,.112,-local.y)*(1.-smoothstep(-.4,.22,n.y));
+   float dark=clamp(.67*fringe+.53*cheek+.59*jaw+.26*(1.-smoothstep(-.24,.02,l)),0.,1.);
+   rgb=mix(rgb*vec3(1.015,1.032,1.025),rgb*vec3(.90,.724,.802),dark*(1.-.60*iris));
+   rgb+=vec3(.048,.024,.026)*pow(rim,2.);
+   rgb+=vec3(.084,.066,.061)*(1.-smoothstep(.001,.005,length(local.xy-vec2(-.001,-.046))))*step(.085,local.z);
+   rgb=mix(rgb,vec3(.32,.143,.22),.54*smoothstep(.80,.98,rim));
   }else if(part>7.5){
-   float toon=.74+.12*smoothstep(-.4,-.32,l)+.103*smoothstep(.06,.15,l)+.04*smoothstep(.6,.85,l);
-   rgb*=vec3(.93,.92,1.)*(toon+.015)+vec3(.052,.05,.012);
-   rgb+=pow(max(0.,1.-n.z),3.)*.072;
-   if(part<14.5){
-    // Anisotropic bands follow the swept fringe and the ponytail.
-    float a=local.y+.26*local.x*local.x/.11;
-    float strand=sin(local.x*479.+sin(local.y*52.)+local.z*157.);
-    float gleam=pow(clamp(dot(n,normalize(vec3(-.31,.67,.68))),0.,1.),8.);
-    rgb*=1.+.019*strand;
-    rgb+=vec3(.10,.092,.068)*gleam*(.68+.32*strand);
-    rgb+=vec3(.042,.038,.029)*(1.-smoothstep(.001,.014,abs(a-.048)))*max(n.z,0.);
+   if(code==16.||code==17.||code==19.||code==23.){
+    vec3 gilt=mix(vec3(.46,.206,.092),vec3(1.,.845,.476),smoothstep(-.24,.18,l));
+    rgb=mix(gilt,tint,.17)+vec3(.7,.61,.43)*smoothstep(.73,.82,glint);
+   }else if(code==20.||code==22.){
+    rgb=tint*(.68+.42*smoothstep(.11,.16,l))+vec3(.115,.14,.325)*smoothstep(.44,.78,rim);
+   }else if(code==21.){
+    rgb=mix(vec3(.017,.28,.36),vec3(.437,1.,.966),smoothstep(-.22,.28,l))+.51*smoothstep(.51,.72,glint);
+   }else{
+    float tail=1.-step(.4,abs(part-13.));
+    float wisps=step(10.5,part);
+    float light=dot(n,normalize(vec3(-.36,.88,.37)));
+    float key=.14+.56*smoothstep(-.22,-.134,light)+.30*smoothstep(.28,.40,light);
+    float lift=clamp((local.y+.14)*3.7,0.,1.);
+    float hue=clamp((tint.b+tint.r-.77)*1.05,0.,1.);
+    vec3 deep=mix(vec3(.174,.138,.318),vec3(.412,.387,.637),hue);
+    vec3 pale=mix(vec3(.414,.378,.63),vec3(.793,.794,.956),hue);
+    rgb=mix(deep,pale,key*(.71+.29*lift));
+    rgb+=vec3(.049,.057,.062)*smoothstep(.065,.138,local.y);
+    // Directional bands, broken along the parting and around the swept tips.
+    float along=local.y+.43*local.x*local.x/.11+.13*local.z;
+    float arc=along-.072+tail*.052;
+    float grain=sin(372.*local.x+187.*local.z+sin(41.*local.y));
+    float hairline=sin(823.*local.x+242.*local.z+1.13*sin(63.*local.y));
+    float crest=1.-smoothstep(.001,.015,abs(arc+.003*grain));
+    float streak=smoothstep(.06,.74,glint)*(.74+.15*grain+.11*hairline);
+    float broken=smoothstep(.22,.71,.35*grain+glint);
+    rgb+=vec3(.123,.141,.16)*crest*streak;
+    rgb+=vec3(.094,.095,.092)*(1.-smoothstep(.001,.0038,abs(arc+.0019*grain)))*broken;
+    rgb+=vec3(.054,.055,.06)*pow(glint,14.);
+    rgb+=vec3(.12,.20,.25)*smoothstep(.51,.87,rim)*smoothstep(.01,.36,n.y+.12);
+    rgb+=.010*(grain+.45*hairline)*wisps;
+    rgb-=.62*max(vec3(0.),rgb-.84);
+    rgb=mix(rgb,vec3(.232,.17,.386),smoothstep(.86,.98,rim)*.61);
    }
   }`}
 })();
@@ -4896,17 +5956,12 @@ const clothMaterial=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{envTint:ac
  }`,
  fragmentShader:`varying vec4 surface;varying vec3 axis;varying vec3 local;
  uniform vec3 envTint;
+ ${Ridge.frostGL}
  void main(){
-  vec3 n=normalize(axis);if(n.z<0.)n=-n;
+  vec3 n=axis;if(n.z<0.)n=-n;
   vec3 key=normalize(vec3(-.53,.84,.54));
-  float u=dot(n,key),edge=pow(1.-clamp(n.z,0.,1.),3.);
-  float skin=step(.70,surface.a);
-  float trim=step(.25,surface.a)*(1.-skin);
-  float shade=.75+.17*smoothstep(-.29,-.06,u)+.13*smoothstep(.18,.46,u)+.04*u;
-  shade=mix(shade,.88+.15*smoothstep(-.28,.53,u),skin);
-  vec3 rgb=surface.rgb*shade;
-  float spec=pow(max(0.,dot(n,normalize(key+vec3(0,0,1)))),24.);
-  rgb+=vec3(.075,.091,.119)*edge+vec3(.093,.098,.104)*(trim*spec);
+  float code=floor(surface.a*255.+.5);
+  vec3 rgb=frostLight(surface.rgb,n,vec3(0.,0.,1.),key,1.,code);
   rgb*=mix(.70,1.,smoothstep(.005,.29,local.y));
   gl_FragColor=vec4(rgb*envTint,1.);
  }`});
@@ -4934,11 +5989,15 @@ function finishPage(page,count){
 function writeSkin(faces,parent,pages){
  let page=pages[0]||makePage(parent,pages),index=0,count=0,head;
  const e1=V(),e2=V();
- for(const f of faces){
+ const {shadeWeave,clothNormals,weaveIndex,softIndex,shadeRing}=Ridge.design;
+ let soft,columns;
+ for(let fi=0;fi<faces.length;fi++){
+  const f=faces[fi];if(f.grid)columns=shadeWeave(faces,fi,f.grid);
+  if(f.ring)soft=shadeRing(faces,fi,f.ring);
   if(f.proxy)continue;
   if(f.silver){head=f;continue}
   const a=f.v,col=f.c;
-  const mat=f.toon===12||f.id.startsWith('anime-')?255:f.k||/^(ruck|clip|comms|boot|belt|guard|strap)/.test(f.id)?128:0;
+  const mat=f.finish||(f.toon===12||f.id.startsWith('anime-')?8:f.k||/^(ruck|clip|comms|boot|belt|guard|strap)/.test(f.id)?2:1);
   for(let j=2;j<a.length;j++){
    if(count===pageLimit){
     finishPage(page,count);page=pages[++index]||makePage(parent,pages);count=0
@@ -4950,7 +6009,14 @@ function writeSkin(faces,parent,pages){
    const {p,n,c}=page;
    for(let i=0;i<3;i++){
     const q=i===0?A:i===1?B:D,at=count*3,k=count*4;
-    p[at]=q[0];p[at+1]=q[1];p[at+2]=q[2];n[at]=e1.x;n[at+1]=e1.y;n[at+2]=e1.z;
+    p[at]=q[0];p[at+1]=q[1];p[at+2]=q[2];
+    if(f.stitch){
+     const ix=weaveIndex(f.stitch,columns,i===0?0:i===1?j-1:j);
+     n[at]=127*clothNormals[ix];n[at+1]=127*clothNormals[ix+1];n[at+2]=127*clothNormals[ix+2]
+    }else if(f.fillet){
+     const ix=softIndex(f.fillet,i===0?0:i===1?j-1:j);
+     n[at]=127*soft[ix];n[at+1]=127*soft[ix+1];n[at+2]=127*soft[ix+2]
+    }else{n[at]=e1.x;n[at+1]=e1.y;n[at+2]=e1.z}
     c[k]=col[0];c[k+1]=col[1];c[k+2]=col[2];c[k+3]=mat;count++
    }
   }
@@ -4968,13 +6034,17 @@ function syncProp(){
 }
 function poseProp(frame){
  fieldProp.visible=!!frame;if(!frame)return;
- const {hand,across,upward,axis,attached,offset}=frame;
- fieldProp.position.fromArray(hand).addScaledVector(V(...axis),-.073).addScaledVector(V(...upward),.045);
+ const {hand,across,upward,axis,attached,offset,palm}=frame;
+ // Align the local hand centre in the artwork with the glove socket of
+ // the live animation, including the short pose and both handednesses.
+ const scale=.654;
+ fieldProp.position.fromArray(hand).addScaledVector(V(...axis),palm[2]-.097*scale)
+  .addScaledVector(V(...upward),palm[1]+.103*scale);
  fieldProp.quaternion.setFromRotationMatrix(matrix.makeBasis(V(...across).negate(),V(...upward),V(...axis).negate()));
- fieldProp.scale.setScalar(.69);
+ fieldProp.scale.setScalar(scale);
  if(fieldCell){
   fieldCell.visible=!!attached;
-  const [x,y,z]=offset||[0,0,0];fieldCell.position.set(-x,y,-z).multiplyScalar(1/.69)
+  const [x,y,z]=offset||[0,0,0];fieldCell.position.set(-x,y,-z).multiplyScalar(1/scale)
  }
 }
 function skinAvatar(r,studio=false){
@@ -5020,14 +6090,505 @@ function shoulderCamera(r,dir,pitch){
  return actorRoot.visible
 }
 
+// Northern sky collection. All four props are original silhouette sculptures.
+// Distances below are art-space coordinates on the existing camera rig. The
+// animation and the numerical game tables never consult the display mesh.
+const works=new Map();
+const lacquerPhase={value:0};
+const lacquerMaterial=new T.ShaderMaterial({
+ side:T.DoubleSide,uniforms:{time:lacquerPhase},
+ vertexShader:`attribute vec4 foil;varying vec4 paint;varying vec3 axis,local,view;
+ void main(){
+  vec4 p=modelViewMatrix*vec4(position,1.);
+  paint=foil;local=position;axis=normalMatrix*normal;view=-p.xyz;
+  gl_Position=projectionMatrix*p;
+ }`,
+ fragmentShader:`varying vec4 paint;varying vec3 axis,local,view;
+ uniform float time;
+ ${Ridge.frostGL}
+ void main(){
+  vec3 v=normalize(view),n=normalize(axis);
+  if(dot(n,v)<0.)n=-n;
+  float code=floor(paint.a+.5);
+  vec3 light=normalize(vec3(-.48,.78,.69));
+  vec3 rgb=frostLight(paint.rgb,n,v,light,1.,code);
+  float glancing=abs(dot(v,n));
+  float edge=smoothstep(.76,.98,1.-glancing);
+  float signal=fract(-local.z*.81+local.y*.27-time*.24);
+  float glint=1.-smoothstep(.0,.085,abs(signal-.53));
+  if(code==7.)rgb+=paint.rgb*(.07*sin(time*2.4)+.3*glint);
+  if(code==6.)rgb+=vec3(.11,.19,.23)*glint;
+  if(code==3.||code==4.||code==5.){
+   vec3 r=reflect(-v,n);
+   float sweep=r.y-.37*r.x+.31*local.z+.17*local.x;
+   float band=1.-smoothstep(.002,.076,abs(sweep-.37));
+   rgb+=vec3(.102,.13,.176)*band;
+   rgb+=.038*smoothstep(-.19,.25,r.y)*vec3(.72,.83,1.);
+  }
+  if(code!=7.){
+   float height=smoothstep(-.12,.075,local.y);
+   vec3 sky=mix(vec3(.55,.52,.76),vec3(1.01,1.,1.),height);
+   float crown=smoothstep(.031,.057,abs(local.x));
+   float shade=.11*(1.-crown)*(1.-smoothstep(.03,.17,abs(local.z+.193)));
+   rgb*=sky*(1.-shade);
+   float roll=dot(reflect(-v,n),vec3(.45,.73,.12))-.09*local.z;
+   float soft=1.-smoothstep(.08,.43,abs(roll-.34));
+   float key=1.-smoothstep(.0,.041,abs(roll-.265));
+   rgb+=vec3(.09,.109,.145)*soft*soft+vec3(.105,.099,.073)*key;
+   rgb+=vec3(.135,.181,.197)*smoothstep(.55,.93,n.y)*pow(1.-clamp(glancing,0.,1.),2.);
+   rgb=mix(rgb,rgb*vec3(.49,.48,.66),smoothstep(.80,.94,1.-glancing));
+   rgb-=.69*max(rgb-vec3(.91),vec3(0.));
+  }
+  gl_FragColor=vec4(mix(rgb,vec3(.062,.057,.106),edge*.33),1.);
+ }`
+});
+function artSurface(panels){
+ const pos=[],normal=[],paint=[],seams=new Map();
+ const d=V(),e=V();
+ for(const f of panels){
+  const [a,...path]=f.v;
+  for(let i=1;i<path.length;i++){
+   const b=path[i-1],c=path[i];
+   d.set(b[0]-a[0],b[1]-a[1],b[2]-a[2]);
+   e.set(c[0]-a[0],c[1]-a[1],c[2]-a[2]);
+   d.cross(e);
+   if(d.lengthSq()<1.e-20)continue;
+   d.normalize();
+   for(const p of [a,b,c]){
+    if(f.finish<6){
+     if(!seams.has(p))seams.set(p,[]);
+     seams.get(p).push(pos.length)
+    }
+    pos.push(p[0],p[1],-p[2]);normal.push(d.x,d.y,-d.z);
+    paint.push(f.c[0]/255,f.c[1]/255,f.c[2]/255,f.finish)
+   }
+  }
+ }
+ // Share highlights on gently curved facets without blurring ridges or
+ // gemstone cuts. This runs once per sculpt, never during a pose update.
+ const source=normal.slice();
+ for(const row of seams.values())for(const i of row){
+  let x=0,y=0,z=0;
+  for(const j of row){
+   const c=source[i]*source[j]+source[i+1]*source[j+1]+source[i+2]*source[j+2];
+   if(c<.82)continue;
+   x+=source[j];y+=source[j+1];z+=source[j+2]
+  }
+  const w=1/Math.sqrt(x*x+y*y+z*z);
+  normal[i]=x*w;normal[i+1]=y*w;normal[i+2]=z*w
+ }
+ const g=new T.BufferGeometry();
+ g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+ g.setAttribute('normal',new T.Float32BufferAttribute(normal,3));
+ g.setAttribute('foil',new T.Float32BufferAttribute(paint,4));
+ g.computeBoundingSphere();g.computeBoundingBox();
+ return g
+}
+function makeRelic(kind){
+ if(works.has(kind))return works.get(kind);
+ const {facet,enamel,jewel,piping,compass,plumage}=Ridge.design;
+ const {carbon,midnight,ink,blue,ice,moon,silver,teal,light,gold,plum,lilac,peach}=plumage;
+ const short=kind==='side',long=kind==='echo',twin=kind==='drift';
+ const [body,edge,trim,accent,shine]={
+  pulse:[moon,[60,71,111],gold,teal,light],
+  echo:[[44,41,77],lilac,[240,189,113],[171,83,213],[249,194,255]],
+  drift:[[36,129,139],[163,212,217],[170,218,233],[70,219,196],[157,255,216]],
+  side:[[154,49,71],[238,221,201],[230,161,91],[237,87,50],[255,189,134]]
+ }[kind];
+ const hull=[],crystal=[],id='relic';
+ let out=hull;
+ const end=short?.28:long?.81:.62;
+ const mark=short?.111:long?.309:twin?.251:.264;
+ const color=(c,k)=>c.map(x=>Math.min(255,x*k));
+ // A loft of clipped octagons gives the silhouette a sloping spine and
+ // chamfered shoulders. The second bevel catches a much thinner highlight.
+ const hullLoft=(stations,c,mat=2)=>{
+  let prev;
+  for(const [z,w,h,y=0,x=0,corner=.39] of stations){
+   const row=[[1,1-corner],[1-corner,1],[-1+corner,1],[-1,1-corner],[-1,-1+corner],[-1+corner,-1],[1-corner,-1],[1,-1+corner]]
+    .map(([u,v])=>[x+w*u,y+h*v,z]);
+   if(!prev)facet(out,row,color(c,.87),id,mat);
+   else for(let i=0;i<8;i++){
+    const j=(i+1)%8;
+    facet(out,[prev[i],prev[j],row[j],row[i]],color(c,[1.03,1.065,1.03,1,.84,.73,.84,1][i]),id,mat)
+   }
+   prev=row
+  }
+  facet(out,prev,c,id,mat)
+ };
+ const panel=(f,points,d,h,c,k=5,lip=.008)=>enamel(out,f,points,d,h,lip,c,id,k);
+ const strand=(f,path,w,c=trim,k=4)=>piping(out,f,path,w,c,id,k);
+ const brooch=(f,x,y,z,w,h,c,d=.005,k=6)=>jewel(out,f,x,y,z,w,h,d,c,id,k);
+ const orbit=(f,x,y,z,r,width,c,k=4,start=0,sweep=2*Math.PI,n=24)=>compass(out,f,x,y,z,r,width,c,id,k,n,sweep,start);
+ const tail=(x,y,z)=>[x,y,-z],nose=(x,y,z)=>[x,y,z],roof=(x,z,y)=>[x,y,z];
+ const plate=(w,h,r,x=0,y=0)=>[[w-r,h],[-w+r,h],[-w,h-r],[-w,-h+r],[-w+r,-h],[w-r,-h],[w,-h+r],[w,h-r]].map(([a,b])=>[x+a,y+b]);
+ hullLoft([[.003,.071,.051],[.025,.074,.064],[.068,.075,.071,.004],[.148,.072,.066,.006],
+  [mark,.066,.061,.003],[end-.035,.051,.045,.009],[end+.042,.046,.046,.007]],carbon,2);
+ hullLoft([[.002,.061,.046],[.013,.072,.055],[.045,.073,.057],[.055,.071,.055]],midnight,2);
+ hullLoft([[.051,.073,.056],[.057,.076,.059],[.066,.076,.059],[.07,.073,.057]],trim,4);
+ // Set the live status tablet into a black glass recess. The scene still
+ // owns its readout, so first and third person never show different counts.
+ panel(tail,plate(.074,.05,.017),-.004,.007,edge,5);
+ panel(tail,plate(.069,.039,.011,0,-.002),.003,.004,ink,2);
+ panel(tail,plate(.064,.031,.007,0,-.002),.007,.003,midnight,6);
+ for(const s of [-1,1]){
+  const p=(x,y,z)=>tail(s*x,y,z);
+  panel(p,[[.063,.027],[.075,.044],[.089,.033],[.085,-.029],[.066,-.048],[.063,-.041]],-.009,.015,body,5,.004);
+  strand(p,[[.067,.019,.007],[.078,.033,.007],[.081,.031,.007],[.078,-.016,.007]],.0029,trim);
+  strand(p,[[.069,-.024,.009],[.068,-.038,.009]],.003,shine,7);
+  brooch(p,.057,.038,.008,.005,.006,trim,.002,4)
+ }
+ panel(tail,[[0,.076],[-.043,.051],[-.025,.038],[.025,.038],[.043,.051]],-.024,.026,midnight,2);
+ brooch(tail,0,.054,.004,.014,.018,trim,.002,4);
+ brooch(tail,0,.054,.007,.009,.012,accent,.003);
+ brooch(tail,0,.054,.011,.002,.007,shine,.001,7);
+ // A cut-out arc floats inside a crescent of inlaid alloy.
+ const cy=.171;
+ const halo=(side,offset,rad,inner,depth,colour,mat,start=0,arc=Math.PI)=>{
+  const n=long?27:twin?15:24;
+  let prev;
+  for(let i=0;i<=n;i++){
+   const a=start+i/n*arc,u=Math.sin(a)*side,v=Math.cos(a);
+   const row=[[rad-.004,-depth],[rad,-depth+.004],[rad,depth-.005],[rad-.005,depth],[inner+.004,depth],[inner,depth-.004],[inner,-depth+.002],[inner+.003,-depth]].map(([r,h])=>[u*r,cy+v*r*.89,offset+h]);
+   if(prev)for(let j=0;j<8;j++){
+    const k=(j+1)%8;
+    facet(out,[prev[j],row[j],row[k],prev[k]],j===5?ink:j===0?trim:colour,id,j===0?4:mat)
+   }
+   if(i===0||i===n)facet(out,row,colour,id,mat);
+   prev=row
+  }
+ };
+ for(const s of [-1,1]){
+  if(long){
+   halo(s,.209,.088,.071,.027,carbon,2);
+   halo(s,.23,.093,.086,.023,body,5,.44,2.14);
+   halo(s,.163,.09,.085,.009,trim,4,.19,1.84)
+  }else if(twin){
+   halo(s,.199,.084,.071,.013,midnight,2,.31,Math.PI-.31);
+   halo(s,.22,.094,.087,.029,body,5,.48,2.18)
+  }else if(short)halo(s,.198,.084,.073,.015,body,5,1.14,Math.PI-1.14);
+  else{
+   halo(s,.198,.089,.069,.018,midnight,2);
+   halo(s,.207,.095,.089,.024,edge,5,.61,1.95)
+  }
+  if(!short)orbit((x,y,d)=>[x,cy+.89*y,(twin?.183:.179)-d],0,0,0,twin?.08:.084,.0027,trim,4,s===1?-.85:Math.PI-.85,1.7,16);
+  orbit((x,y,d)=>[x,cy+.89*y,(twin?.183:.179)-d],0,0,0,.074,.0028,shine,7,s===1?-.39:Math.PI-.39,.78,9);
+  const f=(x,y,z)=>[s*x,y,.167-z];
+  panel(f,[[.023,.072],[.058,.069],[.09,.116],[.085,.164],[.068,.151],[.066,.127]],-.045,.035,edge,5);
+  panel(f,[[.034,.077],[.076,.11],[.084,.149],[.065,.124]],-.012,.009,body,5,.004);
+  strand(f,[[.036,.082,.001],[.068,.112,.001],[.071,.128,.001]],.003,trim);
+  brooch(f,.064,.102,.004,.006,.009,shine,.002,7)
+ }
+ hullLoft([[.105,.031,.016,.075],[.131,.047,.021,.077],[.215,.058,.023,.076],[.244,.04,.018,.072]],midnight,3);
+ for(const s of [-1,1])strand(roof,[[s*.031,.032,.064],[s*.043,.078,.076],[s*.043,.129,.075]],.003,trim);
+ // Across the flanks the wing changes silhouette with the item. The small
+ // piece looks like folded lacquer, the long piece splits into two quills.
+ for(const s of [-1,1]){
+  const side=(z,y,d)=>[s*d,y,z];
+  const badge=short?.132:.169;
+  panel(side,[[.005,-.034],[.009,.038],[.046,.065],[badge,.063],[badge+.04,.009],[badge-.025,-.057],[.041,-.056]],.062,.018,edge,5);
+  panel(side,[[.026,.031],[.052,.053],[badge-.02,.052],[badge,.032],[badge-.038,.011],[.052,.013]],.08,.009,body);
+  strand(side,[[.024,.015,.090],[.049,.004,.090],[badge-.041,.004,.090]],.0037,trim);
+  for(let i=0;i<3;i++){
+   const z=.049+.021*i;
+   panel(side,[[z,-.013],[z+.012,-.013],[z+.003,-.037],[z-.01,-.037]],.081,.004,i===0?accent:midnight,i?2:6,.002)
+  }
+  const md=short?.151:mark;
+  panel(side,[[md-.082,-.039],[md-.046,.052],[md+.028,.074],[md+.092,.021],[md+.06,-.054],[md-.03,-.063]],.058,.027,midnight,2);
+  if(short){
+   panel(side,[[.136,.044],[.174,.078],[.296,.08],[.341,.039],[.277,.02],[.199,.02]],.052,.027,body);
+   panel(side,[[.175,-.038],[.255,-.071],[.324,-.016],[.224,-.005]],.051,.025,edge);
+   strand(side,[[.165,.059,.082],[.286,.07,.082],[.32,.043,.082]],.004);
+   brooch(side,.26,.039,.081,.032,.011,trim,.006,4)
+  }else if(long){
+   panel(side,[[.317,.056],[.419,.10],[.648,.10],[.807,.034],[.472,.028]],.038,.026,body);
+   panel(side,[[.335,.042],[.427,.083],[.649,.087],[.741,.05],[.531,.055]],.064,.008,edge);
+   panel(side,[[.359,-.047],[.393,-.086],[.572,-.061],[.747,.021],[.53,-.001]],.046,.021,body);
+   panel(side,[[.66,.029],[.736,.068],[.852,.043],[.912,.075],[.841,-.004],[.755,-.011]],.037,.024,moon);
+   strand(side,[[.429,.085,.075],[.647,.085,.075],[.759,.048,.075]],.004);
+   strand(side,[[.381,-.045,.072],[.57,-.033,.072],[.74,.018,.072]],.005,shine,7);
+   for(let i=0;i<3;i++){
+    const z=.454+.055*i;
+    brooch(side,z,.067,.077,.017,.011,trim,.004,4)
+   }
+  }else if(twin){
+   panel(side,[[.256,.047],[.348,.089],[.594,.046],[.394,.027]],.057,.024,body);
+   panel(side,[[.317,-.061],[.351,-.085],[.577,-.03],[.46,-.015]],.044,.032,edge);
+   for(let j=0;j<3;j++){
+    const h=.075-j*.043,k=.408+j*.072;
+    panel(side,[[k-.057,h],[k+.033,h+.014],[k+.13,h-.006],[k+.057,h-.022],[k-.017,h-.018]],.076,.013,j===1?body:ice);
+    strand(side,[[k-.028,h-.008,.091],[k+.045,h-.008,.091],[k+.09,h-.003,.091]],.0032,j===1?shine:blue,j===1?7:3)
+   }
+  }else{
+   panel(side,[[.222,.023],[.328,.082],[.48,.095],[.696,.045],[.46,.029],[.315,.003]],.057,.022,body);
+   panel(side,[[.321,.044],[.433,.081],[.633,.048],[.44,.052]],.079,.007,trim,4,.004);
+   panel(side,[[.29,-.034],[.38,-.067],[.489,-.05],[.602,-.003],[.442,-.008]],.055,.021,edge);
+   panel(side,[[.405,-.011],[.574,.034],[.663,.013],[.593,-.012],[.453,-.034]],.051,.016,moon);
+   strand(side,[[.301,-.008,.082],[.443,.015,.082],[.616,.016,.082]],.006,shine,7);
+   strand(side,[[.324,-.04,.082],[.386,-.055,.082],[.473,-.042,.082]],.004,trim);
+   for(let i=0;i<3;i++){
+    const z=.369+.043*i;
+    panel(side,[[z,.043],[z+.013,.046],[z+.038,.024],[z+.02,.023]],.082,.006,blue,2,.002)
+   }
+  }
+  // Recessed compass medallion and inlaid four point stone.
+  const radius=short?.04:.061;
+  const cy=.009;
+  const cloud=Array.from({length:20},(_,j)=>[md+radius*Math.cos(j*Math.PI*.1),cy+radius*Math.sin(j*Math.PI*.1)]);
+  panel(side,cloud,.084,.01,carbon,2,.006);
+  if(long){
+   // Eclipse, with a fine graduated rim and a narrow floating lozenge.
+   orbit(side,md,cy,.096,radius*.94,.0047,trim);
+   orbit(side,md,cy,.097,radius*.73,.012,body,5);
+   orbit(side,md,cy,.098,radius*.71,.002,shine,7,1.73,3.96,31);
+   for(let j=0;j<20;j++){
+    const a=j*Math.PI/10;
+    orbit(side,md,cy,.098,radius*.89,j%5?.004:.012,j%5?edge:trim,4,a,.044,1)
+   }
+   brooch(side,md,cy,.099,.023,.078,trim,.005,4);
+   brooch(side,md,cy,.104,.018,.059,midnight,.004,2);
+   brooch(side,md,cy,.109,.013,.043,accent,.009);
+   brooch(side,md,cy,.119,.006,.024,shine,.002,7);
+   for(const i of [-1,1])brooch(side,md+i*.028,cy,.101,.007,.009,trim,.002,4)
+  }else if(twin){
+   // Two polished leaves cross the orbit at an angle.
+   for(const dir of [-1,1]){
+    const leaf=(x,y,z)=>side(md+dir*x,cy+dir*y,z);
+    orbit(leaf,0,0,.096,radius*.94,.0054,edge,3,-.18,2.72);
+    orbit(leaf,0,0,.098,radius*.82,.002,shine,7,-.2,2.32);
+    panel(leaf,[[.007,-.005],[.014,.019],[.025,.025],[.066,.028],[.038,.003]],.098,.009,trim,3,.002);
+    panel(leaf,[[.015,.004],[.019,.015],[.046,.019],[.034,.011]],.107,.004,body,5,.001);
+    brooch(leaf,-.03,.025,.101,.009,.012,accent,.004)
+   }
+   brooch(side,md,cy,.103,.024,.045,body,.008,5);
+   brooch(side,md,cy,.112,.016,.034,accent,.01);
+   brooch(side,md,cy,.123,.006,.017,shine,.002,7)
+  }else if(short){
+   // Eight-sided signet and a small fire-coloured rosette.
+   orbit(side,md,cy,.096,.037,.0054,trim,4,.393,2*Math.PI,8);
+   orbit(side,md,cy,.097,.028,.0019,edge,3,.393,2*Math.PI,8);
+   for(let i=0;i<5;i++){
+    const a=(.5+.4*i)*Math.PI,u=Math.cos(a),v=Math.sin(a);
+    const petal=(x,y,z)=>side(md+x*v+y*u,cy+y*v-x*u,z);
+    brooch(petal,0,.018,.1,.009,.018,trim,.006,4);
+    brooch(petal,0,.017,.107,.005,.009,accent,.003)
+   }
+   brooch(side,md,cy,.112,.014,.016,body,.006);
+   brooch(side,md,cy,.119,.008,.011,shine,.002,7)
+  }else{
+   orbit(side,md,cy,.095,radius*.92,.006,trim);
+   orbit(side,md,cy,.096,radius*.71,.003,edge,3);
+   for(const a of [.25,3.4])orbit(side,md,cy,.097,radius*.62,.0027,shine,7,a,2.36,15);
+   for(let j=0;j<8;j++)orbit(side,md,cy,.099,radius*.81,.007,trim,4,j*Math.PI*.25-.035,.07,2);
+   brooch(side,md,cy,.098,radius*.96,radius*.35,trim,.007,4);
+   brooch(side,md,cy,.099,radius*.41,radius*.86,trim,.008,4);
+   brooch(side,md,cy,.108,radius*.34,radius*.56,accent,.015);
+   brooch(side,md,cy,.123,radius*.111,radius*.27,shine,.002,7)
+  }
+  for(const j of [-1,1]){
+   const p=md+radius*j*.71;
+   brooch(side,p,cy+radius*.667,.089,.005,.005,trim,.004,4)
+  }
+ }
+ const aft=end-.049;
+ hullLoft([[aft,.054,.05,.008],[end+.025,.056,.056,.008],[end+.052,.05,.056,.008],[end+.069,.044,.044,.008]],edge,5);
+ hullLoft([[end+.052,.052,.057,.008],[end+.061,.053,.057,.008],[end+.066,.046,.05,.008]],trim,4);
+ hullLoft([[end+.067,.042,.043,.008],[end+.084,.041,.043,.008],[end+.096,.037,.037,.008]],midnight,2);
+ panel(nose,plate(.032,.032,.017,0,.008),end+.096,.003,ink,2,.002);
+ orbit(nose,0,.008,end+.101,.031,.004,accent,6);
+ orbit(nose,0,.008,end+.102,.025,.0017,shine,7);
+ brooch(nose,0,.008,end+.102,.016,.021,accent,.002);
+ brooch(nose,0,.008,end+.105,.007,.013,shine,.001,7);
+ hullLoft([[.064,.034,.046,-.079],[.078,.038,.059,-.095],[.121,.036,.071,-.092],[.149,.033,.05,-.076]],midnight,2);
+ hullLoft([[.221,.032,.033,-.055],[short?.253:.33,.04,.038,-.05]],carbon,2);
+ // A folded quill has a dark underside, a bevel along either edge and
+ // a central ridge that interrupts the reflection. Sides are real surfaces.
+ const plume=(fn,chain,c,edgeColor=trim,tip=shine,mat=5)=>{
+  let prev;
+  for(let k=0;k<chain.length;k++){
+   const [x,y,d,w,th=.01]=chain[k];
+   const A=chain[Math.max(0,k-1)],B=chain[Math.min(chain.length-1,k+1)];
+   const dx=B[0]-A[0],dy=B[1]-A[1],g=w/Math.max(.00001,Math.hypot(dx,dy));
+   const at=(v,h)=>fn(x-dy*g*v,y+dx*g*v,d+h*th);
+   const row=[at(-.90,-.6),at(-1,0),at(-.78,.46),at(.22,1),at(.75,.58),at(1,0),at(.85,-.6)];
+   if(prev)for(let j=0;j<row.length;j++){
+    const i=(j+1)%row.length;
+    const lit=j===1&&k>1&&k<chain.length-1;
+    const dye=[carbon,lit?tip:edgeColor,color(c,.78),c,edgeColor,carbon,midnight][j];
+    facet(out,[prev[j],row[j],row[i],prev[i]],dye,id,
+      j===1||j===4?lit?7:4:j===2||j===3?mat:2)
+   }
+   if(!k||k===chain.length-1)facet(out,row,c,id,mat);
+   prev=row
+  }
+ };
+ // The sculpted arcs and curved pen strokes belong to the same material
+ // swatches as the costume. Their width actually falls off to the end.
+ const curl=(fn,a,b,c,wf,colour,k=4,n=12)=>{
+  let previous;
+  for(let j=0;j<=n;j++){
+   const t=j/n,u=1-t;
+   const v=a.map((p,axis)=>p*u*u+2*b[axis]*u*t+t*t*c[axis]);
+   const dx=(b[0]-a[0])*u+(c[0]-b[0])*t;
+   const dy=(b[1]-a[1])*u+(c[1]-b[1])*t;
+   const ratio=wf*(.15+.85*Math.sin(t*2.83+.24))/Math.max(.00001,Math.hypot(dx,dy));
+   const pair=[-1,1].map(m=>fn(v[0]+m*dy*ratio,v[1]-m*dx*ratio,v[2]));
+   if(previous)facet(out,[...previous,pair[1],pair[0]],colour,id,k);
+   previous=pair
+  }
+ };
+ // Set the trailing feathers below the tablet and clear of the character's
+ // cheek. Small and long variants use different rhythm and open space.
+ for(const s of [-1,1]){
+  const side=(z,y,d)=>[s*d,y,z];
+  const back=long?-.36:twin?-.16:short?-.094:-.29;
+  if(short){
+   plume(side,[[.104,-.01,.061,.022],[.048,-.024,.069,.024],[-.032,-.066,.052,.019],[-.093,-.046,.044,.001]],body);
+   plume(side,[[.024,-.03,.06,.009],[-.013,-.1,.054,.013],[-.082,-.129,.029,.0008]],edge);
+   plume(side,[[.157,.049,.084,.006],[.255,.073,.076,.015],[.37,.074,.049,.011],[.45,.047,.01,.0009]],body);
+   curl(side,[.192,.032,.086],[.276,.012,.088],[.37,.041,.062],.0023,trim);
+   for(let n=0;n<4;n++){
+    const x=.205+n*.026;
+    brooch(side,x,.012+Math.cos(n*.79)*.006,.085,.008,.004,n%2?accent:shine,.002,7)
+   }
+  }else{
+   const z=back,depth=long?.056:.045;
+   const a=twin?.027:long?.047:.034;
+   // Two open loops follow opposing paths. The swept rear is pierced,
+   // leaving a band of background between the two curved fins.
+   plume(side,[[.071,-.013,.067,.024],[.016,-.03,.075,.025],
+     [z*.21,-.046,.062,.018],[z*.52,-.052,.045,.014],
+     [z*.86,-a-.007,depth,.024],[z,-a-.038,depth,.002]],body);
+   plume(side,[[.065,-.046,.059,.014],[.023,-.061,.057,.013],
+     [z*.30,-.102,.044,.011],[z*.5,-.107,.038,.007],
+     [z*.8,-.075,depth,.016],[z*.96,-a-.027,depth,.0008]],edge);
+   const cap=(x,y,d)=>[x,y,z*.83-d];
+   if(!twin){
+    if(s>0)hullLoft([[z*.945,.048,.01,-.074],[z*.85,.053,.03,-.071],[z*.807,.042,.026,-.073]],midnight,2);
+    if(s>0)panel(cap,plate(.038,.02,.012,0,-.07),.014,.018,carbon,2);
+    if(long){
+     plume(side,[[z*.52,-.05,.044,.004],[z*.79,-.036,.062,.01],[z*.97,-.017,.055,.011],[z*1.11,-.028,.029,.0007]],edge);
+     curl(side,[-.019,-.07,.044],[-.11,-.079,.05],[z*.87,-.062,.051],.0027,trim)
+    }else{
+     plume(side,[[.056,-.029,.073,.009],[z*.22,-.054,.077,.012],[z*.58,-.042,.062,.007],[z*.71,-.016,.039,.0007]],edge);
+     brooch(side,z*.86,-.056,.067,.016,.013,trim,.003,4);
+     brooch(side,z*.86,-.056,.071,.01,.008,accent,.004)
+    }
+   }else{
+    plume(side,[[.146,-.03,.068,.012],[.015,-.058,.086,.016],[-.048,-.118,.069,.021],[-.085,-.16,.025,.0009]],edge);
+    if(s>0)hullLoft([[-.137,.03,.009,-.06],[-.121,.044,.027,-.06],[-.11,.032,.017,-.06]],carbon,3)
+   }
+   const n=long?5:3;
+   for(let j=0;j<n;j++){
+    const t=j/n;
+    const x=.044-.066*t;
+    curl(side,[x,-.039-t*.008,.084],[x-.01,-.044-t*.01,.081],[x-.025,-.064-t*.012,.065],.0029,j===1?shine:trim,j===1?7:4,5)
+   }
+  }
+  // A vein of lighter enamel and narrow pins over the thick shoulder.
+  const x=short?.122:.153;
+  curl(side,[.032,.033,.091],[.056,.063,.091],[x,.036,.091],.0027,trim,4);
+  curl(side,[.051,.021,.091],[.1,.026,.091],[x,.036,.091],.0016,ink,2);
+  for(let j=0;j<2;j++){
+   const y=.022- .059*j;
+   orbit(side,.025,y,.083,.0058,.0018,midnight,2,0,Math.PI*2,10);
+   brooch(side,.025,y,.085,.0036,.004,trim,.001,4)
+  }
+  if(long){
+   // A long lilac bird broken by a crescent of empty space.
+   plume(side,[[.316,.02,.082,.009],[.453,.014,.078,.019],[.647,.033,.074,.018],[.882,.084,.072,.02],[1.075,.057,.013,.001]],edge);
+   plume(side,[[.33,-.019,.069,.012],[.493,-.062,.089,.022],[.647,-.071,.084,.024],[.869,-.037,.07,.011],[.986,.023,.031,.0007]],body);
+   plume(side,[[.477,-.059,.087,.004],[.648,-.096,.069,.007],[.747,-.094,.069,.009],[.869,-.054,.054,.0008]],edge);
+   curl(side,[.432,-.043,.092],[.626,-.082,.094],[.831,-.04,.088],.0021,shine,7,23);
+   for(let j=0;j<=4;j++){
+    const v=.66+j*.04;
+    brooch(side,v,-.025+.007*j,.09,.015,.006,j===3?shine:trim,.002,j===3?7:4)
+   }
+  }else if(twin){
+   // Curved paired wings break out of the volume of the centre.
+   for(const sign of [-1,1]){
+    const a=sign;
+    plume(side,[[.29,a*.017,.076,.008],[.392,a*.06,.099,.017],[.566,a*.111,.087,.021],[.666,a*.094,.055,.017],[.738,a*.034,.032,.001]],body);
+    plume(side,[[.319,a*.03,.083,.012],[.439,a*.067,.108,.021],[.588,a*.08,.074,.011],[.703,a*.046,.026,.002]],edge);
+    curl(side,[.319,a*.039,.086],[.453,a*.075,.12],[.575,a*.079,.084],.0017,shine,7)
+   }
+   for(let n=0;n<3;n++){
+    const x=.619+.021*n;
+    orbit(side,x,.005,.068,.027-.004*n,.0021,trim,3,-1.2,2.5,9)
+   }
+  }else if(!short){
+   plume(side,[[.242,.012,.065,.017],[.348,.062,.093,.019],[.523,.087,.079,.027],[.696,.066,.064,.017],[.824,.008,.02,.0005]],body);
+   plume(side,[[.276,-.02,.088,.013],[.344,-.046,.09,.019],[.412,-.082,.084,.022],[.523,-.091,.061,.011],[.644,-.045,.028,.001]],edge);
+   plume(side,[[.409,-.067,.074,.005],[.542,-.052,.069,.015],[.67,-.007,.067,.01],[.757,.002,.033,.0005]],body);
+   curl(side,[.306,.015,.096],[.468,.092,.1],[.713,.048,.074],.0029,trim);
+   curl(side,[.43,-.014,.092],[.562,-.033,.082],[.709,.028,.067],.0019,shine,7)
+  }
+  // Thumb-sized carved link between the two darker forms below the crest.
+  plume(side,[[.072,-.121,.032,.013],[.086,-.165,.038,.01],[.137,-.18,.033,.007],[.19,-.159,.039,.006],[.208,-.079,.043,.008]],midnight,trim,accent,2);
+  panel(side,[[.065,-.062],[.116,-.056],[.135,-.127],[.104,-.155],[.078,-.14]],.03,.009,carbon,2,.003);
+  curl(side,[.077,-.076,.04],[.082,-.094,.04],[.091,-.132,.04],.0022,trim);
+  for(let j=0;j<4;j++){
+   const y=-.083-j*.014;
+   strand(side,[[.089,y,.041],[.111+j*.003,y+.005,.041]],.004,midnight,2)
+  }
+ }
+ // The carried crystal is its own child of the existing animation node.
+ out=crystal;
+ for(const s of [-1,1]){
+  const field=(z,y,d)=>[d*s,y,z];
+  panel(field,[[.188,-.033],[.277,-.034],[.316,-.176],[.294,-.216],[.205,-.198],[.184,-.116]],0,.044,midnight,2,.007);
+  panel(field,[[.196,-.088],[.284,-.076],[.306,-.16],[.254,-.171],[.211,-.139]],.041,.008,edge,5,.006);
+  panel(field,[[.203,-.165],[.313,-.189],[.302,-.21],[.205,-.195]],.042,.008,body);
+  strand(field,[[.207,-.157,.05],[.306,-.18,.05]],.004);
+  strand(field,[[.224,-.102,.051],[.235,-.136,.051],[.277,-.149,.051]],.004,shine,7)
+ }
+ hullLoft([[.19,.038,.045,-.127],[.208,.04,.071,-.127],[.293,.039,.082,-.128],[.31,.034,.03,-.157]],carbon,2);
+ // The four stones have distinct cuts and sizes.
+ for(const s of [-1,1]){
+  const fn=(z,y,d)=>[s*d,y,z];
+  const origin=[.263,-.139,.056];
+  const a=(x,y,z)=>fn(origin[0]+x,origin[1]+y,origin[2]+z);
+  brooch(a,0,0,0,.028,.034,midnight,.004,2);
+  brooch(a,0,0,.004,.021,.029,trim,.003,4);
+  brooch(a,0,0,.008,.013,.021,accent,.005);
+  brooch(a,0,0,.014,.0033,.013,shine,.002,7);
+  for(let j=0;j<5;j++){
+   const z=.213+.02*j;
+   strand(fn,[[z,-.178-j*.004,.055],[z+.006,-.183-j*.004,.055]],.0025,ink,2)
+  }
+ }
+ if(short||twin||long){
+  // Resize each unique vertex once, including faces sharing a cut edge.
+  const edited=new Set();
+  for(const f of crystal)for(const p of f.v)if(!edited.has(p)){
+   edited.add(p);
+   if(short){p[2]=.104+(p[2]-.23)*.86;p[1]=p[1]*.97;p[0]*=1.014}
+   else if(twin){p[2]+=.015;p[1]*=.78}
+   else{p[2]+=.025+.17*p[1];p[1]*=1.22;p[0]*=.92}
+  }
+ }
+ const value={shell:artSurface(hull),cell:artSurface(crystal),end};
+ works.set(kind,value);return value
+}
+function rigRelic(kind){
+ const model=makeRelic(kind);
+ const body=new T.Mesh(model.shell,lacquerMaterial);
+ const accent=new T.Mesh(model.cell,lacquerMaterial);
+ body.name='atelier-'+kind;accent.name='atelier-crystal';
+ fittings.add(body);clip.add(accent);
+ mesh(fittings,planeGeo,displayMat,0,.003,.014,.114,.043,1);
+ return model.end
+}
+
 // A second camera on the deployed character. The field canvas visits this
 // panel while in the loadout menu. No second renderer, animation loop or save.
 const fitting={
  stage:null,node:null,last:0,drag:null,visible:true,avatar:null,
- target:-.45,angle:-.45,pose:'rest',view:'body',bare:false,distance:0,zoom:null
+ target:-.45,angle:-.45,pose:'rest',view:'body',bare:false,distance:0,zoom:null,preview:null,tilt:0,detail:false,light:false,kit:null
 };
 const poseList={rest:'待机',walk:'行走',run:'奔跑',low:'蹲伏',crawl:'匍匐'};
-const framing={body:'全身',face:'近景',back:'背面'};
+const framing={body:'全身',face:'近景',back:'背面',gear:'武器鉴赏'};
+const studyLabels=Object.fromEntries(Object.entries(guns).map(([id,[name]])=>[id,name.split(' · ')[0]]));
 function startViewControls(){
  return `<div class="startView" role="group" aria-label="出击视角">
   <small>出击视角</small>${btn('startView:first','第一人称')}${btn('startView:follow','跟随视角')}
@@ -5058,18 +6619,22 @@ function dressingRoom(k){
  const buttons=(action,list,val)=>Object.entries(list).map(([key,label])=>
   btn(action+':'+key,label,key===val?'active':'')).join('');
  return `<section id="studioPanel"><div class="studioBand">
-  <div><span class="studioLamp"></span>行动员 <small id="studioName">FOGLINE</small></div>
-  <div>${btn('portrait:cap',fitting.bare?'显示头盔':'隐藏头盔','studioCap',!k.armor.helmet,'仅调整预览中的头盔显示')}
+  <div><span class="studioLamp"></span><span id="studioRole">行动员</span> <small id="studioName">FOGLINE</small></div>
+  <div>${btn('portrait:outfit','轻装预览','studioOutfit studioCap',false,'仅在此处隐藏武器、护甲和背包')}
+  ${btn('portrait:cap',fitting.bare?'显示头盔':'隐藏头盔','studioCap',!k.armor.helmet,'仅调整预览中的头盔显示')}
+  ${btn('portrait:detail','放大细节','studioDetail studioCap',false,'切换模型远近')}
   ${btn('portrait:zoom',icon('full',17),'studioZoomButton',false,'放大预览')}</div>
  </div>
  <div class="studioSpace">
   <div id="mannequin" tabIndex="0" aria-label="角色预览。左右拖动或用方向键旋转，双击切换远近"></div>
+  <div class="studioLabel" aria-hidden="true"><small>北岭工坊　/　外观预览</small><strong id="studyName"></strong></div>
   <div class="studioOrbit" aria-hidden="true">${icon('turntable',16)} 拖动旋转</div>
   <div id="rotationReadout" aria-hidden="true"></div>
  </div>
  <div class="studioTools">
   <div class="studioCameras" role="group" aria-label="观察角度">${buttons('portrait',framing,fitting.view)}</div>
   <div class="studioPoses" role="group" aria-label="动作预览">${buttons('motion',poseList,fitting.pose)}</div>
+  <div class="studioStudies" role="group" aria-label="仅预览装备外观">${buttons('inspect',studyLabels,fitting.preview)}</div>
  </div></section><dialog id="studioZoom" aria-label="放大角色预览"></dialog>`
 }
 function makeStudio(){
@@ -5117,7 +6682,7 @@ function makeStudio(){
     gl_FragColor=vec4(col,1.-smoothstep(.77,1.72,r));
    }`,transparent:true,depthWrite:false}));
  deck.rotation.x=-PI/2;deck.scale.setScalar(6);deck.renderOrder=-10;room.add(deck);
- return {room,cam}
+ return {room,cam,deck}
 }
 function resizePortrait(){
  if(!fitting.node)return;
@@ -5130,12 +6695,25 @@ function resizePortrait(){
 function refreshPortrait(){
  const f=fitting,look=Ridge.look();
  if(!f.node)return;
- el('studioName').textContent=look.animeHeads?(look.headStyle==='silver'?'SILVER H':'ORIGINAL'):'STANDARD';
+ const gear=f.view==='gear';
+ actorRoot.visible=!gear;f.stage.deck.visible=!gear;
+ if(f.stage.study)f.stage.study.pivot.visible=gear;
+ el('studioPanel').classList.toggle('inspecting',gear);
+ el('studioRole').textContent=gear?'外观':'行动员';
+ el('studyName').textContent=gear?guns[f.preview][0]:'';
+ el('mannequin').setAttribute('aria-label',gear?'外观预览。拖动或用方向键旋转，双击切换细节':'角色预览。左右拖动或用方向键旋转，双击切换远近');
+ const detail=el('studioPanel').querySelector('[data-a="portrait:detail"]');
+ detail.textContent=f.detail?'完整外观':'放大细节';detail.setAttribute('aria-pressed',String(f.detail));
+ el('studioName').textContent=gear?'ATELIER':look.animeHeads?(look.headStyle==='silver'?'SILVER H':'ORIGINAL'):'STANDARD';
+ const change=el('studioPanel').querySelector('[data-a="portrait:outfit"]');
+ change.textContent=f.light?'恢复装备':'轻装预览';
+ change.setAttribute('aria-pressed',String(f.light));
  const helmet=el('menu').querySelector('[data-a="portrait:cap"]');
- helmet.textContent=helmet.disabled?'未戴头盔':f.bare?'显示头盔':'隐藏头盔';
+ helmet.disabled=f.light||!f.kit.armor.helmet;
+ helmet.textContent=f.light?'轻装中':helmet.disabled?'未戴头盔':f.bare?'显示头盔':'隐藏头盔';
  Lab.A.helmet.on=!helmet.disabled&&!f.bare;
  for(const b of el('menu').querySelectorAll('.studioTools button')){
-  const [kind,id]=b.dataset.a.split(':'),on=id===(kind==='motion'?f.pose:f.view);
+  const [kind,id]=b.dataset.a.split(':'),on=id===(kind==='motion'?f.pose:kind==='inspect'?f.preview:f.view);
   b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))
  }
 }
@@ -5143,15 +6721,32 @@ function selectPortrait(kind,id){
  const f=fitting;
  if(state!=='lobby'||!f.node)return;
  if(kind==='motion'&&Object.hasOwn(poseList,id))f.pose=id;
+ if(kind==='inspect'&&f.view==='gear'&&Object.hasOwn(guns,id))setStudy(id);
  if(kind==='portrait'){
   if(id==='zoom'){zoomPortrait(!f.zoom);return}
-  if(id==='cap')f.bare=!f.bare;
+  if(id==='outfit'&&f.view!=='gear'){
+   f.light=!f.light;dressPreview(f)
+  }else if(id==='cap'&&f.view!=='gear')f.bare=!f.bare;
+  else if(id==='detail'&&f.view==='gear')f.detail=!f.detail;
+  else if(id==='gear'){
+   if(f.view!=='gear'){
+    f.previous=f.view;f.view='gear';setStudy(plan().primary||'side')
+   }
+  }
   else if(Object.hasOwn(framing,id)){
+   if(f.view==='gear'){f.distance=0;f.angle=id==='back'?PI:id==='face'?-.18:-.45}
    f.view=id;
    f.target+=turn((id==='back'?PI:id==='face'?-.18:-.45)-f.target)
   }
  }
  refreshPortrait()
+}
+function dressPreview(f){
+ const kit=f.kit;
+ Lab.init(f.light?{}:kit.armor,profile.level.pack,kit.primary?1:3);
+ if(f.light)Ridge.unladen();
+ f.avatar={time:0,p:{x:0,z:0,air:0,vy:0,pitch:0,yaw:0,sprinting:false}};
+ f.distance=0
 }
 function mountPortrait(kit){
  const f=fitting,node=el('mannequin');
@@ -5159,26 +6754,28 @@ function mountPortrait(kit){
  f.node=node;f.stage??=makeStudio();f.last=0;f.visible=true;
  f.stage.room.add(actorRoot);actorRoot.position.set(0,0,0);actorRoot.visible=true;
  node.appendChild(canvas);
- Lab.init(kit.armor,profile.level.pack,kit.primary?1:3);
- equipment(kit.primary||'side');
- f.avatar={time:0,p:{x:0,z:0,air:0,vy:0,pitch:0,yaw:0,sprinting:false}};
- f.distance=0;
+ f.kit=kit;dressPreview(f);equipment(kit.primary||'side');
  showStartView();refreshPortrait();resizePortrait();
  node.onpointerdown=e=>{
   if(e.button!==0||!e.isPrimary)return;
   node.setPointerCapture(e.pointerId);
-  f.drag={id:e.pointerId,x:e.clientX,origin:f.target}
+  f.drag={id:e.pointerId,x:e.clientX,y:e.clientY,tilt:f.tilt,origin:f.target}
  };
  node.onpointermove=e=>{
-  if(f.drag?.id===e.pointerId)f.target=f.drag.origin+(e.clientX-f.drag.x)*5/node.clientWidth
+  if(f.drag?.id!==e.pointerId)return;
+  f.target=f.drag.origin+(e.clientX-f.drag.x)*5/node.clientWidth;
+  if(f.view==='gear')f.tilt=clamp(f.drag.tilt+(e.clientY-f.drag.y)*3.2/node.clientHeight,-1.55,1.55)
  };
  node.onpointercancel=node.onlostpointercapture=node.onpointerup=e=>{
   if(f.drag?.id===e.pointerId)f.drag=null
  };
  node.onkeydown=e=>{
+  if(f.view==='gear'&&(e.key==='ArrowUp'||e.key==='ArrowDown')){
+   e.preventDefault();f.tilt=clamp(f.tilt+(e.key==='ArrowDown'?.16:-.16),-1.55,1.55)
+  }
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();f.target+=e.key==='ArrowLeft'?-.26:.26}
  };
- node.ondblclick=()=>selectPortrait('portrait',f.view==='face'?'body':'face');
+ node.ondblclick=()=>selectPortrait('portrait',f.view==='gear'?'detail':f.view==='face'?'body':'face');
  if(window.ResizeObserver){f.observer=new ResizeObserver(resizePortrait);f.observer.observe(node)}
  if(window.IntersectionObserver){
   f.watcher=new IntersectionObserver(a=>{if(a[0].target===f.node)f.visible=a[0].isIntersecting});
@@ -5191,15 +6788,22 @@ function leavePortrait(){
  if(!f.node)return;
  if(f.zoom)zoomPortrait(false);
  f.observer?.disconnect();f.watcher?.disconnect();
- f.avatar=f.node=f.drag=null;
+ if(f.stage.study)f.stage.study.pivot.visible=false;
+ if(f.view==='gear')f.view=f.previous||'body';
+ f.light=false;f.kit=f.avatar=f.node=f.drag=null;
  document.body.insertBefore(canvas,el('film'));
  actorRoot.visible=false;world.add(actorRoot);resize()
 }
 function drawPortrait(t){
  const f=fitting;if(!f.node||!f.visible||document.hidden)return;
- const {room,cam}=f.stage,{p:v}=f.avatar;
+ lacquerPhase.value=t;
+ const {cam}=f.stage,{p:v}=f.avatar;
  const elapsed=f.last?clamp(t-f.last,.001,.115):.016;
  f.last=t;
+ f.angle=damp(f.angle,f.target,f.drag?30:13,elapsed);
+ if(f.view==='gear'){
+  studyFrame(f,cam);paintStudio(f);return
+ }
  const moving=f.pose==='run'||f.pose==='walk'||f.pose==='crawl';
  v.sprinting=f.pose==='run';
  Lab.K.stance=f.pose==='low'?'crouch':f.pose==='crawl'?'prone':'stand';
@@ -5209,7 +6813,6 @@ function drawPortrait(t){
   v.z+=dz;f.avatar.time+=dt;
   Ridge.advance(dt,v,0,dz,axis)
  }
- f.angle=damp(f.angle,f.target,f.drag?30:13,elapsed);
  actorRoot.rotation.y=f.angle;
  const pose=skinAvatar(f.avatar,true);
  const face=f.view==='face',crawl=Ridge.prone;
@@ -5230,6 +6833,35 @@ function drawPortrait(t){
  const lift=face?.025:.095+.29*crawl;
  cam.position.set(f.x,f.y+lift*f.distance,f.z+f.distance);
  cam.lookAt(f.x,f.y,f.z);
+ paintStudio(f)
+}
+// Inspect the field meshes without equipping, buying or hiding inventory.
+function setStudy(id){
+ const f=fitting,stage=f.stage;
+ const {shell,cell}=makeRelic(id);
+ if(!stage.study){
+  const pivot=group(stage.room),mount=group(pivot);
+  const body=new T.Mesh(shell,lacquerMaterial),gem=new T.Mesh(cell,lacquerMaterial);
+  mount.add(body,gem);
+  stage.study={pivot,mount,body,gem}
+ }
+ const s=stage.study;
+ s.body.geometry=shell;s.gem.geometry=cell;
+ const bounds=shell.boundingBox.clone().union(cell.boundingBox);
+ s.span=bounds.getSize(V());bounds.getCenter(s.mount.position).negate();
+ s.pivot.visible=true;f.preview=id;
+ f.tilt=.14;f.target=f.angle=-1.32;f.detail=false;
+}
+function studyFrame(f,cam){
+ const {pivot,span}=f.stage.study;
+ pivot.rotation.set(f.tilt,f.angle,.114,'ZXY');
+ const box=Math.max((span.z+.12*span.x)*1.146/cam.aspect,span.y*1.23+.141*span.z,span.z*.52);
+ const dist=box*(f.detail?.69:1)/(2*Math.tan(cam.fov*PI/360));
+ cam.position.set(0,0,dist);
+ cam.lookAt(0,0,0)
+}
+function paintStudio(f){
+ const {room,cam}=f.stage;
  const value=String(Math.round((f.angle*180/PI%360+360)%360)%360).padStart(3,'0')+'°';
  if(el('rotationReadout').textContent!==value)el('rotationReadout').textContent=value;
  renderer.clear();renderer.render(room,cam)
@@ -7294,7 +8926,7 @@ function landing(){
  ${!loadOK(k)?'<small class="badText">超出负重、背包格数或保费不足，请先整备。</small>':''}
  <div class="altplay">${btn('loan','免费补给出击','loan',false,'不带仓库装备，仅带短波、止血包和绷带')}${btn('practice','无损练习','loan',false,'全流程试跑，不修改任何仓库物资或结算进度')}</div></div>
  </div>
- <footer><div class="rank"><b>LV ${Math.floor(p.xp/600)+1}</b>${gauge((p.xp%600)/600)}<small>${p.xp%600} / 600 XP</small></div><span>撤离 ${s.wins} / ${s.raids}　 ·　 击毁 ${s.kills}</span><small>${(!canSave||brokenSave)?'⚠ 临时进度 · 请导出':'本机存档　•　离线可玩'}　 /　 V3.1.0</small></footer></div>`
+ <footer><div class="rank"><b>LV ${Math.floor(p.xp/600)+1}</b>${gauge((p.xp%600)/600)}<small>${p.xp%600} / 600 XP</small></div><span>撤离 ${s.wins} / ${s.raids}　 ·　 击毁 ${s.kills}</span><small>${(!canSave||brokenSave)?'⚠ 临时进度 · 请导出':'本机存档　•　离线可玩'}　 /　 V3.2.0</small></footer></div>`
 }
 function heading(title,sub,extra=''){return `<div class="pageTitle"><div><div class="eyebrow">${sub}</div><h2>${title}</h2></div>${extra}${btn('nav:base','返回行动 '+icon('go'))}</div>`}
 function tile(id,n,act='',cls='',detail=''){
@@ -7578,7 +9210,7 @@ function processButton(code){
   p.settings.follow=id==='follow';save();
   showStartView();return
  }
- if(k==='portrait'||k==='motion'){selectPortrait(k,id);return}
+ if(k==='portrait'||k==='motion'||k==='inspect'){selectPortrait(k,id);return}
  if(expeditionMenu(k,id))return;
  if(k==='training'){goTraining();return}
  if(k==='district'&&state==='lobby'&&!raid&&Object.hasOwn(districts,id)){
@@ -7758,6 +9390,7 @@ function updateHud(force=false){
  else if(r.mode===3)display='<kbd>B</kbd> 解除锁定';
  else if(!r.mag[r.slot])display=isTouch?'点「装」装填 · 点「切」换备用':'<kbd>R</kbd> 装填 / <kbd>2</kbd> 备用';
  hudHTML(el('interact'),display);el('interact').hidden=!display;
+ el('quick').classList.toggle('closeView',Lab.ads>.24||r.inspect>0);
  hudHTML(el('quick'),`<div class="lockHelp">${locked?'L 释放':'<kbd>L</kbd> 锁定鼠标 · 拖动环视'}</div><div><kbd>H</kbd> 急救 ${(r.bag.aid||0)+(r.bag.band||0)+(r.bag.cat||0)+(r.bag.splint||0)}</div><div><kbd>G</kbd> 震荡 ${r.bag.emp||0}</div><div><kbd>Tab</kbd> 背包</div><div><kbd>M</kbd> 地图</div><div><kbd>N</kbd> 视角</div><div><kbd>P</kbd> 暂停</div>`)
 }
 
