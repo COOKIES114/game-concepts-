@@ -1,18 +1,27 @@
 # Agent handoff — Player Framework / Survival Lab
 
-V0.29.0 · 2026-12-13 (Pacific). Continue the original project from the current source. Read the implementation before editing.
+V0.30.0 · 2026-12-13 (Pacific). Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.29.0 Git blob is `4894fb7c2d61dd1d84f4042cadff236d043a5853`.
+- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.30.0 Git blob is `9cac3847334847419ef4e602f709d6a73d641d20`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
 - All medical, injury, armor and weapon mechanics here are fictional gameplay parameters; this project is a visual game prototype, not a real medical, ballistic or weapons training system.
 
-## V0.29.0 implementation notes
+## V0.30.0 implementation notes
+
+This release builds on 79db46dd. Both anime figures use the same posture fitting after animation. Classic mode is unchanged.
+
+- In a neutral stance the visual hips rise by 47 mm and knees by 23 mm. The feet retain their original positions. The jacket, waist and gear follow the modified torso. The upper body lifts and the shoulders draw back about 25 mm. The extra upright posture fades with forward lean. Keep physical contacts, gameplay camera and movement speed independent of these changes.
+- The original heads have new profile sections, nose bridge, tip, lip contour and chin. The new upper lash silhouette and layered irises use a shared opening for each eye. Side locks and pins sit farther back. No external game assets are included.
+- Compare faces now reveals a selector for straight, three-quarter and side views. It rotates the portrait geometry only. Return to Front view by clicking Compare faces again.
+- Local Chromium checks covered the three angles in both renderers, front and side body views, mirrored poses, gear, Medical resets and revival. Straight walking checks at 30, 60 and 120 FPS retained the previous tempo and foot contacts. Extreme pose and equipment combinations are not exhaustively covered.
+
+## V0.29.0 implementation notes (historical)
 
 This release builds on 83de0067. The current walk and character proportions supersede the historical notes below.
 

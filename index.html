@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23131d22'/%3E%3Cpath d='M2 25 14 4l4 7-8 14zm12 0 8-14 8 14h-7l-1-3-2 3z' fill='%23ff974e'/%3E%3C/svg%3E"><title>Player Framework V0.29.0 — Survival Lab</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23131d22'/%3E%3Cpath d='M2 25 14 4l4 7-8 14zm12 0 8-14 8 14h-7l-1-3-2 3z' fill='%23ff974e'/%3E%3C/svg%3E"><title>Player Framework V0.30.0 — Survival Lab</title><style>
 *{box-sizing:border-box}body{margin:0;background:#141b20;color:#dce6eb;font:13px system-ui,sans-serif}main{max-width:1250px;margin:auto;padding:14px}header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.grow{flex:1}h1{font-size:20px;margin:0}h2{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#a8bec9;margin:0 0 10px}small,.muted{font-size:11px;color:#a0b4bf}button,input,select{font:inherit;color:inherit;background:#293840;border:1px solid #465b66;border-radius:5px;padding:6px;min-width:0;color-scheme:dark}button{cursor:pointer}button:hover:not(:disabled){background:#41565f}button:disabled{opacity:.35;cursor:default}input[type=range]{width:100%;accent-color:#9fc4b4;padding:0}input[type=number]{width:65px}input[type=checkbox]{accent-color:#9fc4b4}button.danger{background:#733e36;border-color:#bb7464}.panel{background:#202b32;border:1px solid #384c56;border-radius:7px;padding:10px;min-width:0}.layout{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:9px;margin-top:9px}.stack{display:grid;gap:9px;align-content:start}.sub{border-top:1px solid #3c4d56;padding-top:9px;margin-top:9px}.view{height:220px;background:#57646a;position:relative;overflow:hidden;border-radius:7px;border:1px solid #506771;margin-top:10px}.view svg{width:100%;height:100%;position:absolute}.overlay{position:absolute;inset:0;pointer-events:none}.hud{position:absolute;inset:10px;font:12px monospace;text-shadow:0 1px 3px #000;pointer-events:none}.hp{position:absolute;bottom:0;left:0}.stab{position:absolute;bottom:0;right:0;text-align:right}.big{font-size:30px;font-weight:bold}.icons{position:absolute;top:36px;right:10px;display:flex;gap:5px;flex-wrap:wrap;max-width:80%;justify-content:flex-end}.fx{position:relative;display:grid;place-items:center;width:30px;height:30px;border:1px solid currentColor;background:#17242be8;border-radius:4px;font-size:17px}.fx b{position:absolute;right:-3px;bottom:-3px;background:#151c21;color:white;font:10px monospace;padding:2px}.death{position:absolute;inset:0;background:#170f12f4;display:none;place-items:center;text-align:center}.death strong{font-size:32px;letter-spacing:5px;color:#f19a8b}.bar{height:6px;background:#11191f;overflow:hidden;border-radius:3px;flex:1}.bar i{display:block;height:100%;background:#8fbdab}.stat{display:flex;gap:6px;align-items:center;margin:6px 0;font-size:11px}.stat span{width:84px}.stat b{width:45px;text-align:right;font:11px monospace}.limb{padding:2px 5px;cursor:pointer}.selected{background:#3b515d;border-radius:4px}canvas{width:100%;aspect-ratio:400/465;display:block;background:radial-gradient(ellipse at center,#455b66,#19252d 75%);border:1px solid #425a65;border-radius:6px;touch-action:none;cursor:crosshair}.shop{display:grid;grid-template-columns:1fr 1fr;gap:5px}.shop button{text-align:left}
 #m-splint{grid-column:1/-1;padding:9px 10px}
 #m-splint:enabled{border-color:#d6ac6c;background:#403a2e}
@@ -432,8 +432,8 @@ body:has(#movementPage.wide){overflow:hidden}
 #movementPage button[aria-pressed=true],#movementPage button.on,#wide{background:#495345;border-color:#8f9b81;color:#f2f0e7}
 #playerVitals,#locationCue{background:#161912d9;border-color:#b2ab90;color:#ebe8dc}
 #vitalBar{background:#abc19a}
-</style></head><body><main><header><div><small>PLAYER FRAMEWORK / V0.29.0</small><h1>Player Framework</h1></div><span class="grow"></span><div class="audioBar"><button id="mixToggle" aria-pressed="false">Enable sound</button><button id="mixTest" title="Play a three-note audio check">Test sound</button><input id="mixLevel" type="range" aria-label="Sound volume" min="0" max="100" value="72"></div><button id="openCheat" title="Sandbox resupply">Cheats</button><button class="openKit" id="openKit"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 6V3h6v3M5 20V10q0-4 5-4h4q5 0 5 4v10H5ZM8 19v-6h8v6M9 10h6M2 13v5m20-5v5"/></svg> Backpack <kbd>Tab</kbd></button><b id="clock" class="value" style="font-size:20px">00:00</b><button id="run">▶ Start</button><select id="speed"><option value="1">1×</option><option value="5">5×</option><option value="20">20×</option><option value="60">60×</option></select><button id="reset">↻ Reset</button></header>
-<nav class="pageNav" aria-label="Framework pages"><button id="tabMovement" type="button" aria-controls="movementPage" aria-pressed="true">Movement &amp; Animations</button><button id="tabMedical" type="button" aria-controls="medicalPage" aria-pressed="false">Medical System</button><button id="tabDocs" type="button" aria-controls="documentationPage" aria-pressed="false">Documentation</button><span class="grow"></span><small id="pageLabel">Movement workspace</small></nav><section id="movementPage" class="appPage"><div class="row gym-toolbar"><button id="gymFirst" aria-pressed="true">First person</button><button id="gymThird" aria-pressed="false">Rear view</button><button id="gymFront" aria-pressed="false">Front view</button><button id="compareFaces" title="Player on the left and dummy on the right, with helmets hidden" aria-pressed="false">Compare faces</button><label title="Switch between anime characters and the original mannequins"><input type="checkbox" id="animeHeads" checked> Anime style</label><label><input type="checkbox" id="mirrorRig" checked> Medical dummy</label><label title="Copy the movement pose only"><input type="checkbox" id="copyPose"> Mirror pose</label><button id="placeMirror" title="Place the mannequin 3.5 m ahead, facing you">Place ahead</button><button id="captureMouse">Capture mouse</button><small id="mouseStatus">Click to capture · Esc releases</small><button id="gymReset">Reset position</button><small id="mirrorStatus" role="status"></small><span class="grow"></span><small id="gymCoordinates">World position</small></div><div class="gymHints"><span><kbd>RMB</kbd> Aim · auto-equip</span><span><kbd>MMB + RMB</kbd> <span id="chordHint">Prepare</span></span><span><kbd>MB4 / MB5</kbd> Equip throwable</span><span><kbd>Caps Lock</kbd> or <kbd>W W</kbd> Sprint</span><span><kbd>Sprint + Z</kbd> Quick prone</span><span><kbd>Space</kbd> Tap to jump · hold to climb</span><span><kbd>C</kbd> Cycle cameras</span><span><kbd>Alt + A / D</kbd> Step or prone peek</span></div><div class="rangeBar" aria-label="Movement equipment">
+</style></head><body><main><header><div><small>PLAYER FRAMEWORK / V0.30.0</small><h1>Player Framework</h1></div><span class="grow"></span><div class="audioBar"><button id="mixToggle" aria-pressed="false">Enable sound</button><button id="mixTest" title="Play a three-note audio check">Test sound</button><input id="mixLevel" type="range" aria-label="Sound volume" min="0" max="100" value="72"></div><button id="openCheat" title="Sandbox resupply">Cheats</button><button class="openKit" id="openKit"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 6V3h6v3M5 20V10q0-4 5-4h4q5 0 5 4v10H5ZM8 19v-6h8v6M9 10h6M2 13v5m20-5v5"/></svg> Backpack <kbd>Tab</kbd></button><b id="clock" class="value" style="font-size:20px">00:00</b><button id="run">▶ Start</button><select id="speed"><option value="1">1×</option><option value="5">5×</option><option value="20">20×</option><option value="60">60×</option></select><button id="reset">↻ Reset</button></header>
+<nav class="pageNav" aria-label="Framework pages"><button id="tabMovement" type="button" aria-controls="movementPage" aria-pressed="true">Movement &amp; Animations</button><button id="tabMedical" type="button" aria-controls="medicalPage" aria-pressed="false">Medical System</button><button id="tabDocs" type="button" aria-controls="documentationPage" aria-pressed="false">Documentation</button><span class="grow"></span><small id="pageLabel">Movement workspace</small></nav><section id="movementPage" class="appPage"><div class="row gym-toolbar"><button id="gymFirst" aria-pressed="true">First person</button><button id="gymThird" aria-pressed="false">Rear view</button><button id="gymFront" aria-pressed="false">Front view</button><button id="compareFaces" title="Player on the left and dummy on the right, with helmets hidden" aria-pressed="false">Compare faces</button><select id="portraitAngle" aria-label="Face angle" hidden><option value="0">Straight on</option><option value="50">Three-quarter</option><option value="90">Side profile</option></select><label title="Switch between anime characters and the original mannequins"><input type="checkbox" id="animeHeads" checked> Anime style</label><label><input type="checkbox" id="mirrorRig" checked> Medical dummy</label><label title="Copy the movement pose only"><input type="checkbox" id="copyPose"> Mirror pose</label><button id="placeMirror" title="Place the mannequin 3.5 m ahead, facing you">Place ahead</button><button id="captureMouse">Capture mouse</button><small id="mouseStatus">Click to capture · Esc releases</small><button id="gymReset">Reset position</button><small id="mirrorStatus" role="status"></small><span class="grow"></span><small id="gymCoordinates">World position</small></div><div class="gymHints"><span><kbd>RMB</kbd> Aim · auto-equip</span><span><kbd>MMB + RMB</kbd> <span id="chordHint">Prepare</span></span><span><kbd>MB4 / MB5</kbd> Equip throwable</span><span><kbd>Caps Lock</kbd> or <kbd>W W</kbd> Sprint</span><span><kbd>Sprint + Z</kbd> Quick prone</span><span><kbd>Space</kbd> Tap to jump · hold to climb</span><span><kbd>C</kbd> Cycle cameras</span><span><kbd>Alt + A / D</kbd> Step or prone peek</span></div><div class="rangeBar" aria-label="Movement equipment">
   <div class="handPair"><button id="rangeGear" aria-pressed="false">Visit Armory</button><button id="swapSide" title="Switch hands (H)" aria-pressed="false">H · Right</button></div>
   <div class="modeGroup" role="group" aria-label="Fire mode">
     <kbd>B</kbd><button data-mode="0" aria-pressed="true">Single</button><button data-mode="1" aria-pressed="false">Burst</button><button data-mode="2" aria-pressed="false">Auto</button><button data-mode="3" aria-pressed="false">Safe</button>
@@ -461,9 +461,9 @@ body:has(#movementPage.wide){overflow:hidden}
 <div id="botRow"><label><input id="botAuto" type="checkbox" checked> Auto-revive dummy</label><b id="botTimer">5 s</b></div><section id="lanes" aria-label="Obstacle shortcuts"><div class="courseTitle"><b>OBSTACLE COURSE</b><small>Pick a lane · hold W + Space</small></div><div id="laneButtons"></div></section></section></div><section id="studio" class="panel"><div class="row"><div><h2>Player animation workspace</h2><small>Shared 3D movement gym · player-relative controls</small></div><span class="grow"></span><button id="keyFocus">Enable keyboard &amp; mouse</button><button id="keyStop">Stop / stand</button></div><div class="studio-grid"><div id="movementModelMount"><div id="sharedModel"><div class="character-pair"><canvas id="body" width="400" height="465"></canvas><div class="health-doll"><div class="health-doll-head">Dummy health</div><svg id="healthDoll" viewBox="0 0 180 402" role="group" aria-label="Interactive body health map, front view"><text class="orientation" x="31" y="16">R</text><text class="orientation" x="149" y="16">L</text><g data-part="0" id="dollPart0" role="button" tabindex="0" aria-label="Head"><title id="dollTitle0">Head</title><path id="dollShape0" class="health-shape" d="M75 21 Q90 14 105 21 Q116 31 113 49 L107 63 Q90 72 73 63 L67 49 Q64 31 75 21Z" fill="#c9d2d5"/><text id="dollHP0" class="doll-hp" x="90" y="44" fill="#172229"></text><text id="dollFX0" class="doll-fx" x="90" y="58"></text></g><g data-part="1" id="dollPart1" role="button" tabindex="0" aria-label="Thorax"><title id="dollTitle1">Thorax</title><path id="dollShape1" class="health-shape" d="M56 77 L76 70 L104 70 L124 77 Q132 88 125 109 L117 135 L63 135 L55 109 Q48 88 56 77Z" fill="#c9d2d5"/><text id="dollHP1" class="doll-hp" x="90" y="101" fill="#172229"></text><text id="dollFX1" class="doll-fx" x="90" y="118"></text></g><g data-part="2" id="dollPart2" role="button" tabindex="0" aria-label="Abdomen"><title id="dollTitle2">Abdomen</title><path id="dollShape2" class="health-shape" d="M63 141 L117 141 L123 174 Q119 189 109 195 L71 195 Q61 189 57 174Z" fill="#c9d2d5"/><text id="dollHP2" class="doll-hp" x="90" y="164" fill="#172229"></text><text id="dollFX2" class="doll-fx" x="90" y="181"></text></g><g data-part="3" id="dollPart3" role="button" tabindex="0" aria-label="Left arm"><title id="dollTitle3">Left arm</title><path id="dollShape3" class="health-shape" d="M132 80 Q145 76 151 89 L159 117 L165 146 L167 177 L159 188 L147 184 L146 163 L135 135 L127 107 Q123 89 132 80Z" fill="#c9d2d5"/><text id="dollHP3" class="doll-hp" x="147" y="122" fill="#172229"></text><text id="dollFX3" class="doll-fx" x="147" y="137"></text></g><g data-part="4" id="dollPart4" role="button" tabindex="0" aria-label="Right arm"><title id="dollTitle4">Right arm</title><path id="dollShape4" class="health-shape" d="M48 80 Q35 76 29 89 L21 117 L15 146 L13 177 L21 188 L33 184 L34 163 L45 135 L53 107 Q57 89 48 80Z" fill="#c9d2d5"/><text id="dollHP4" class="doll-hp" x="33" y="122" fill="#172229"></text><text id="dollFX4" class="doll-fx" x="33" y="137"></text></g><g data-part="5" id="dollPart5" role="button" tabindex="0" aria-label="Left thigh"><title id="dollTitle5">Left thigh</title><path id="dollShape5" class="health-shape" d="M94 201 L111 197 Q121 197 125 212 L123 248 L117 281 Q107 290 96 280 L91 245Z" fill="#c9d2d5"/><text id="dollHP5" class="doll-hp" x="108" y="237" fill="#172229"></text><text id="dollFX5" class="doll-fx" x="108" y="253"></text></g><g data-part="6" id="dollPart6" role="button" tabindex="0" aria-label="Right thigh"><title id="dollTitle6">Right thigh</title><path id="dollShape6" class="health-shape" d="M86 201 L69 197 Q59 197 55 212 L57 248 L63 281 Q73 290 84 280 L89 245Z" fill="#c9d2d5"/><text id="dollHP6" class="doll-hp" x="72" y="237" fill="#172229"></text><text id="dollFX6" class="doll-fx" x="72" y="253"></text></g><g data-part="7" id="dollPart7" role="button" tabindex="0" aria-label="Left calf"><title id="dollTitle7">Left calf</title><path id="dollShape7" class="health-shape" d="M96 287 Q106 293 117 287 L121 310 L116 339 L115 366 L127 379 Q129 388 120 390 L97 390 Q90 386 94 376 L97 346 L93 316Z" fill="#c9d2d5"/><text id="dollHP7" class="doll-hp" x="107" y="325" fill="#172229"></text><text id="dollFX7" class="doll-fx" x="107" y="341"></text></g><g data-part="8" id="dollPart8" role="button" tabindex="0" aria-label="Right calf"><title id="dollTitle8">Right calf</title><path id="dollShape8" class="health-shape" d="M84 287 Q74 293 63 287 L59 310 L64 339 L65 366 L53 379 Q51 388 60 390 L83 390 Q90 386 86 376 L83 346 L87 316Z" fill="#c9d2d5"/><text id="dollHP8" class="doll-hp" x="73" y="325" fill="#172229"></text><text id="dollFX8" class="doll-fx" x="73" y="341"></text></g></svg><div id="dollSelected">Select a region</div><div class="doll-legend"><span><b>H</b> Heavy</span><span><b>B</b> Bleed</span><span><b>F</b> Fracture</span><span><b>S</b> Swelling</span><span><b>×</b> Lost</span></div></div></div><div class="row" style="margin-top:6px"><button id="front">Front</button><button id="back">Back</button><button id="side">Side</button><span class="grow"></span><button id="minus">−</button><button id="plus">+</button></div><label><input type="checkbox" id="direct" checked> Direct impact</label> <label><input type="checkbox" id="colors" checked> Health-based text colors</label><br><small>Drag to orbit; click a visible surface.</small><div class="row"><label><input type="checkbox" id="marksOn" checked> Hit markers</label><label><input type="checkbox" id="fxOn" checked> Red particles</label><button id="clearMarks">Clear marks</button></div><div class="contactread" id="contactread">LAST CONTACT / Awaiting impact</div><p class="muted">Drag to orbit. Click a body region or health map to inspect it.</p></div></div><div class="studio-side"><div class="panel"><h2>Animation state</h2><label>Hold RMB to aim · Sprint + Z to drop fast</label><label>Held equipment <select id="heldEquipment"><option value="none" selected>Empty hands</option><option value="ak">Equipped slot</option></select></label><div class="keylog" id="keyReadout" style="margin:8px 0"></div><label>Replace selected obstacle with <select id="keyObstacle"><option value="low">Low barrier · 0.48 m</option><option value="high" selected>Standard wall · 0.95 m</option><option value="tall">Tall wall · 1.45 m</option><option value="platform">Wide platform · 1.15 m</option></select></label><div class="row" style="margin-top:8px"><button id="generateWall">Generate wall</button><button id="removeWall" disabled>Remove wall</button><button id="wallView" disabled>Face wall</button></div><small id="wallStatus"></small><button id="restoreCourse">Restore four obstacles</button></div><div class="panel"><h2>Animation preview buttons</h2><div class="row" style="margin-bottom:8px"><button id="bankNone" aria-pressed="true">Empty hands</button><button id="bankAK" aria-pressed="false">Armed animations</button></div><small id="bankLabel">Unarmed movement / relaxed arms</small><div id="noneClips" class="clips" ><button data-bank="none" data-clip="idle">Idle</button><button data-bank="none" data-clip="walk">Walk forward</button><button data-bank="none" data-clip="backward">Walk backward</button><button data-bank="none" data-clip="strafeL">Strafe left</button><button data-bank="none" data-clip="strafeR">Strafe right</button><button data-bank="none" data-clip="sprint">Sprint</button><button data-bank="none" data-clip="crouch">Crouch idle</button><button data-bank="none" data-clip="crouchWalk">Crouch walk</button><button data-bank="none" data-clip="crouchBack">Crouch backward</button><button data-bank="none" data-clip="crouchL">Crouch left</button><button data-bank="none" data-clip="crouchR">Crouch right</button><button data-bank="none" data-clip="prone">Prone idle</button><button data-bank="none" data-clip="crawl">Prone crawl</button><button data-bank="none" data-clip="crawlBack">Crawl backward</button><button data-bank="none" data-clip="jump">Jump</button><button data-bank="none" data-clip="vault">Vault</button><button data-bank="none" data-clip="climb">Climb wall</button><button data-bank="none" data-clip="slide">Slide</button><button data-bank="none" data-clip="leanL">Lean left (Q)</button><button data-bank="none" data-clip="leanR">Lean right (E)</button><button data-bank="none" data-clip="peekL">Step L</button><button data-bank="none" data-clip="peekR">Step R</button><button data-bank="none" data-clip="dodgeL">Dodge L</button><button data-bank="none" data-clip="dodgeR">Dodge R</button><button data-bank="none" data-clip="melee">Melee</button><button data-bank="none" data-clip="interact">Interact</button></div><div id="akClips" class="clips" hidden><button data-bank="ak" data-clip="idle">Low-ready idle</button><button data-bank="ak" data-clip="walk">Walk forward</button><button data-bank="ak" data-clip="backward">Walk backward</button><button data-bank="ak" data-clip="strafeL">Strafe left</button><button data-bank="ak" data-clip="strafeR">Strafe right</button><button data-bank="ak" data-clip="sprint">Sprint</button><button data-bank="ak" data-clip="crouch">Crouch idle</button><button data-bank="ak" data-clip="crouchWalk">Crouch walk</button><button data-bank="ak" data-clip="crouchBack">Crouch backward</button><button data-bank="ak" data-clip="crouchL">Crouch left</button><button data-bank="ak" data-clip="crouchR">Crouch right</button><button data-bank="ak" data-clip="prone">Prone idle</button><button data-bank="ak" data-clip="crawl">Prone crawl</button><button data-bank="ak" data-clip="crawlBack">Crawl backward</button><button data-bank="ak" data-clip="jump">Jump</button><button data-bank="ak" data-clip="vault">Vault</button><button data-bank="ak" data-clip="climb">Climb wall</button><button data-bank="ak" data-clip="slide">Slide</button><button data-bank="ak" data-clip="leanL">Lean left (Q)</button><button data-bank="ak" data-clip="leanR">Lean right (E)</button><button data-bank="ak" data-clip="peekL">Step L</button><button data-bank="ak" data-clip="peekR">Step R</button><button data-bank="ak" data-clip="dodgeL">Dodge L</button><button data-bank="ak" data-clip="dodgeR">Dodge R</button><button data-bank="ak" data-clip="aim">Aim / lower slot</button><button id="previewShot">Preview shot</button><label style="grid-column:1/-1"><input id="showShotTrails" type="checkbox" checked> Show shot trails (visual only)</label><button data-bank="ak" data-clip="reload">Reload</button><button data-bank="ak" data-clip="quick">Quick reload</button><button data-bank="ak" data-clip="inspect">Inspect</button><button data-bank="ak" data-clip="melee">Melee</button><button data-bank="ak" data-clip="oneHand" title="Independent aim preview">One-hand hip</button><button data-bank="ak" data-clip="point">Alt point</button><button data-bank="ak" data-clip="interact">Interact</button></div></div><details id="keySettings"><summary>Input settings</summary><label>Look sensitivity <input id="keySens" type="range" min=".2" max="2.5" step=".1" value="1"></label><label><input id="keyInvert" type="checkbox"> Invert Y</label><p class="muted">Esc releases input. Text fields retain ordinary keyboard controls.</p></details><details id="keyBag"><summary>Backpack / equipment</summary><div id="keyBagContent" class="keylog"></div><small><button class="openKit" id="openSlotKit">Open backpack <kbd>Tab</kbd></button></small></details><details><summary>Keybind reference</summary><table><tr><td><kbd>WASD</kbd></td><td>Walk around the shared 3D gym</td></tr><tr><td><kbd>C</kbd></td><td>Cycle first person, rear and front views</td></tr><tr><td><kbd>Caps Lock</kbd> / <kbd>W W</kbd></td><td>Toggle sprint / double-tap and hold W to sprint</td></tr><tr><td><kbd>Shift</kbd></td><td>Crouch / sprint slide</td></tr><tr><td><kbd>Z</kbd></td><td>Toggle prone · press during a sprint for a quick drop</td></tr><tr><td><kbd>Space</kbd></td><td>Tap to jump · hold while approaching an edge to vault or climb</td></tr><tr><td><kbd>Q / E</kbd></td><td>Lean left / right (player perspective)</td></tr><tr><td><kbd>Alt+Q/E</kbd></td><td>Slow lean, including prone</td></tr><tr><td><kbd>Alt+A/D</kbd></td><td>Standing or crouched lunge / prone side peek · Shift changes height while stepping</td></tr><tr><td><kbd>Prone+Q/E+Space</kbd></td><td>Dodge</td></tr><tr><td><kbd>MMB</kbd></td><td>Freelook; body turns at head limit</td></tr><tr><td><kbd>MMB+RMB</kbd></td><td>Hold middle and right for independent aiming; left fires. Body follows at head yaw limit.</td></tr><tr><td><kbd>H</kbd></td><td>Switch hands, including on a climb</td></tr><tr><td><kbd>Alt+MMB</kbd></td><td>Independent point</td></tr><tr><td><kbd>1–4</kbd></td><td>AK / M4A1 / Glock 19X / free hands. Collect all three slots in the Armory.</td></tr><tr><td><kbd>RMB / LMB</kbd></td><td>Hold to aim (auto-equip) / fire at the Medical dummy</td></tr><tr><td><kbd>R / double R</kbd></td><td>Reload / quick reload with visible drop</td></tr><tr><td><kbd>B</kbd></td><td>Cycle Single / Burst / Auto / Safe · Glock only cycles Semi / Safe</td></tr><tr><td><kbd>MB4 / MB5</kbd></td><td>Equip frag / flash exclusively; hold LMB, release to throw</td></tr><tr><td><kbd>Tab</kbd></td><td>Open or close backpack · drag, R to rotate, Ctrl + click to transfer</td></tr><tr><td><kbd>Esc</kbd></td><td>Settings and release input</td></tr><tr><td><kbd>F</kbd></td><td>Collect gear, open a station or recover a dropped magazine</td></tr><tr><td><kbd>J</kbd></td><td>Expand or shrink the active camera</td></tr><tr><td><kbd>T / V / X</kbd></td><td>Inspect / melee / quick melee (provisional)</td></tr></table></details></div></div></section></section><section id="medicalPage" class="appPage" hidden><div class="row pageHeading"><div><h2>Medical system · Range mannequin</h2><small>Inspect injuries, armor and treatment on the practice dummy. Your movement character is separate.</small></div><span class="grow"></span><button id="hideMedical">Hide medical system</button><button id="expandMedical">Expand all</button><button id="collapseMedical">Collapse all</button></div><div id="medicalFpsMount"></div><div class="layout medical-layout"><div class="stack"><section class="panel"><h2>Mannequin &amp; equipment</h2><div id="medicalModelMount"></div></section><details class="panel labPanel" open><summary>Selected region & limb integrity</summary><div class="inside"><div class="sub" id="limbs"></div><div class="sub"><h2 id="selected"></h2><div id="local"></div></div></div></details><details class="panel labPanel" open><summary>Mannequin capabilities</summary><div class="inside"><div id="flags" class="log"></div></div></details></div>
 <div class="stack"><details class="panel labPanel" open><summary>Fictional impact test</summary><div class="inside"><div class="row">Penetration <span class="grow"></span><b id="penval" class="value"></b></div><input id="pen" type="range" min="0" max="50" value="28"><div class="row">Base damage <span class="grow"></span><b id="dmgval" class="value"></b></div><input id="dmg" type="range" min="1" max="80" value="34"><div class="preview"><h2>Cartridge · 3D</h2><canvas id="cartridge" width="400" height="210"></canvas><div class="row"><button id="cside">Side</button><button id="ctip">Tip</button><button id="cbase">Base</button><button id="cspin">Auto orbit</button></div><small>Drag to rotate. Base damage uniformly enlarges or shrinks the entire cartridge without changing its proportions. Fictional visual parameters.</small></div><div class="row"><select id="target" class="grow"></select><select id="surface" class="grow"></select></div><label><input id="through" type="checkbox"> Explicit through-body test</label><button id="hit" class="danger" style="width:100%;margin-top:6px">Apply impact</button><p id="result" class="muted"></p><div class="sub"><h2>Physical condition</h2><div id="vitals"></div></div><div class="sub"><h2>Head / mental condition</h2><div id="mental"></div><small id="special"></small></div></div></details><details class="panel labPanel" open><summary>Medical supplies · Buy &amp; use</summary><div class="inside"><button class="openKit" id="openMedKit">Use packed supplies <kbd>Tab</kbd></button><select id="woundselect" style="width:100%"></select><p id="woundinfo" class="muted"></p><div class="shop" id="shop"></div><p id="treatment" class="muted"></p><div class="bar"><i id="progress"></i></div><div class="row" style="margin-top:6px"><button id="cancel">Cancel treatment</button><button id="advance">+5s</button></div></div></details><details class="panel station labPanel" open><summary>Bloodpack station · 2,500 CR</summary><div class="inside"><small>Seated, no active bleeding. 30 seconds, up to 60 HP. Food, water, painkiller and cigarette can be used during treatment.</small><div class="bar" style="margin:8px 0"><i id="stationbar"></i></div><div class="row"><button id="station" class="grow">Begin bloodpack</button><button id="interrupt">Interrupt</button></div><small id="stationstatus"></small></div></details></div>
 <div class="stack third"><details class="panel labPanel" open><summary>Independent armor</summary><div class="inside"><div class="row"><span id="weight" class="value"></span><span class="grow"></span><button id="repair">Restore all</button></div><small>Front/rear durability independent. Zero HP removes armor.</small><div class="preview"><h2>Armor · 3D inspection</h2><canvas id="plate" width="400" height="210"></canvas><select id="plateChoice" style="width:100%"></select><small>Drag to orbit. Thickness follows max durability; T1 white → T4 black.</small></div><div class="armorline"><small>Equipment</small><small>Tier</small><small>HP</small><small>Max</small></div><div id="armor"></div><div class="row"><small>Helmet ricochet chance</small><span class="grow"></span><b id="ricval" class="value"></b></div><input id="ric" type="range" min="0" max="100" value="25"></div></details><details class="panel labPanel" open><summary>Wound history</summary><div class="inside"><div id="wounds" style="max-height:240px;overflow:auto"></div><div class="sub"><h2>Treated wounds</h2><div class="log" id="treated"></div></div><div class="sub"><h2>Event telemetry</h2><div class="log" id="events"></div></div></div></details><details class="panel labPanel" open><summary>Team assistance</summary><div class="inside"><label><input id="team" type="checkbox"> Teammate available</label><div class="row"><button id="carry">Carry dummy</button><button id="revive">Assist recovery</button><button id="extract">Extract</button></div></div></details></div></div>
-<details class="panel labPanel" style="margin-top:9px" open><summary>Developer controls</summary><div class="inside"><div class="row"><button id="light">+ Light bleed</button><button id="heavy">+ Heavy bleed</button><button id="fracture">Fracture</button><button id="blackpart">Black out region</button><button id="agewound">Age wound 20m</button><button id="swelling">Force swelling</button></div><div class="row" style="margin-top:6px"><button id="bounce">Ricochet</button><button id="rare">Rare 1%</button><button id="positive">Overdrive</button><button id="negative">Blackout</button><label>Global HP <input id="sethp" type="number" min="1" max="100" value="40"></label><button id="applyhp">Set</button><label>Region max <input id="setmax" type="number" min="1" max="200" value="40"></label><button id="applymax">Set</button><button id="checks">Run checks</button></div><div class="log" id="checklog"></div></div></details></section><section id="documentationPage" class="appPage" hidden><details class="docroot" id="frameworkDocs" open><summary>Framework documentation</summary><details open class="inside"><summary>V0.29.0 · Ridge 06</summary>
+<details class="panel labPanel" style="margin-top:9px" open><summary>Developer controls</summary><div class="inside"><div class="row"><button id="light">+ Light bleed</button><button id="heavy">+ Heavy bleed</button><button id="fracture">Fracture</button><button id="blackpart">Black out region</button><button id="agewound">Age wound 20m</button><button id="swelling">Force swelling</button></div><div class="row" style="margin-top:6px"><button id="bounce">Ricochet</button><button id="rare">Rare 1%</button><button id="positive">Overdrive</button><button id="negative">Blackout</button><label>Global HP <input id="sethp" type="number" min="1" max="100" value="40"></label><button id="applyhp">Set</button><label>Region max <input id="setmax" type="number" min="1" max="200" value="40"></label><button id="applymax">Set</button><button id="checks">Run checks</button></div><div class="log" id="checklog"></div></div></details></section><section id="documentationPage" class="appPage" hidden><details class="docroot" id="frameworkDocs" open><summary>Framework documentation</summary><details open class="inside"><summary>V0.30.0 · Ridge 06</summary>
 <p>Standing walks use 8% quicker steps at the same ground speed. Try Walk forward and Mirror pose to see both characters. Normal walking sounds follow the landing foot.</p>
-<p>Anime style gives both characters slimmer silhouettes, tapered sleeves, fitted gear and original faces. The player wears a silver ponytail and the dummy has an auburn bob. Use Front view for the whole character or Compare faces for a close-up of both without helmets. The player is on the left and the dummy is on the right. Clear Anime style for the original look. In anime mode, unarmored legs show field shorts and boots. Collect Leg guards at the Armory and use the backpack to put them on or take them off. Medical has a separate Leg guards setting for the dummy.</p>
+<p>Anime style gives both characters slimmer silhouettes, tapered sleeves, fitted gear and original faces. The player wears a silver ponytail and the dummy has an auburn bob. Use Front view for the whole character or Compare faces for a close-up of both without helmets. The player is on the left and the dummy is on the right. Use the angle selector next to Compare faces to see both profiles. Clear Anime style for the original look. In anime mode, unarmored legs show field shorts and boots. Collect Leg guards at the Armory and use the backpack to put them on or take them off. Medical has a separate Leg guards setting for the dummy.</p>
 <p>You start with empty pockets. Choose Armory above the view, press F, then take individual supplies before choosing a weapon. Parkour caches are a second source of gear. Reset clears your inventory and restores the pickups. The dummy also starts without armor. Use Medical System → Independent armor to customize it. Auto-revive and the Movement panel’s Reset dummy button keep your selection. Medical reset clears dummy armor. Full reset clears both loadouts.</p>
 <p>Drawing and stowing take time, including drawing a throwable. Let the progress bar finish before using it. B cycles the current slot. The Glock has Semi and Safe only. Red dot and holographic sights unlock at the Armory. Test sound plays three notes and restores audible volume.</p>
 <p>J expands the active camera. C changes views. Look down from the right eye to inspect your worn gear. Audio starts with interaction. Use the header to mute or change volume.</p>
@@ -2025,9 +2025,13 @@ function sculptHead(dummy,cap,closed){
  function patch(v,c,part='skin'){face(m,v,c,'anime-'+part)}
  // Cross sections around the jaw are flatter towards the front.
  const jaw=dummy?2:0;
- const rows=[[-110,4,53,10],[-107,14,45,23],[-101,25+jaw,34,39],[-91,39+jaw,23,55],
- [-77,55+jaw,12,71],[-60,69+jaw,4,83],[-42,79+jaw,-1,93],[-24,85,-2,97],
- [-6,88,-3,98],[16,89,-4,97],[43,89,-5,94],[77,76,-6,80],[103,49,-8,51],[113,5,-8,5]];
+ // Local cross sections provide the forehead, recessed eye line,
+ // lip break and chin. The front meridian follows the nose profile.
+ const rows=[[-110,4,49,13],[-107,14,42,26],[-101,25+jaw,32,41],[-91,39+jaw,23,55],
+ [-80,52+jaw,14,69],[-74,58+jaw,10,76],[-69,62+jaw,8,78],[-65,65+jaw,6,82],
+ [-57,72+jaw,3,86],[-50,76+jaw,1,90],[-44,79+jaw,-1,93],[-34,83,-2,95],
+ [-21,86,-3,96],[-7,88,-3,98],[16,89,-4,99],[43,89,-5,94],
+ [77,76,-6,80],[103,49,-8,51],[113,5,-8,5]];
  const depth=u=>Math.sqrt(Math.max(0,1-.64*u*u-.36*u**6));
  function front(x,y,raise=0){
   let j=1;while(j<rows.length-1&&y>rows[j][0])j++;
@@ -2036,11 +2040,12 @@ function sculptHead(dummy,cap,closed){
   return [x,y,lerp(z(a),z(b),u)+raise]
  }
  const rings=rows.map(([y,w,o,d])=>Array.from({length:24},(_,i)=>{
-  const t=i*tau/24;return [w*Math.sin(t),y,o+d*depth(Math.sin(t))*Math.sign(Math.cos(t))]
+  const t=i*tau/24;
+  return [w*Math.sin(t),y,o+d*depth(Math.sin(t))*Math.sign(Math.cos(t))]
  }));
  for(let i=1;i<rows.length;i++)for(let j=0;j<24;j++){
   const n=(j+1)%24,shade=Math.abs(Math.sin(tau*(j+.5)/24));
-  const col=i<=1?[224,148,132]:i>9?[236,167,147]:shade>.91?[228,156,141]:shade>.77?[248,190,167]:skin;
+  const col=i<=1?[224,148,132]:i>14?[236,167,147]:shade>.91?[228,156,141]:shade>.77?[248,190,167]:skin;
   patch([rings[i-1][j],rings[i-1][n],rings[i][n],rings[i][j]],col)
  }
  patch(rings[0],lip);
@@ -2056,68 +2061,86 @@ function sculptHead(dummy,cap,closed){
   patch(vs,c,'line')
  }
  for(const s of [-1,1]){
-  // Both eyes use the same lid contour for the sclera, liner and iris clipping.
-  const tilt=dummy?1.5:4, x=dummy?37:36, y=dummy?-22:-21;
-  const dark=dummy?[66,26,44]:[42,28,62];
-  const lid=(t,upper)=>{
-   const arc=Math.sin(Math.PI*t)**.77;
-   return -24.5+tilt*t+(upper?(dummy?14:13)*arc:(dummy?-10:-9)*arc)+2*t*(1-t)
+  // Draw the aperture in cheek coordinates. The same boundaries clip
+  // the iris layers and hold the upper lash line throughout the turn.
+  const x=dummy?38:37, y=dummy?-22:-21,inkTop=dummy?[55,24,46]:[32,23,50];
+  const contour=dummy?
+   [[14,-26,-26],[18,-20,-29],[24,-15,-32],[32,-12,-34],[42,-11,-34],[51,-12,-32],[58,-15,-28],[63,-18,-22],[64,-19,-19]]:
+   [[14,-25,-25],[19,-20,-28],[25,-16,-30],[33,-13,-32],[43,-12,-32],[52,-12,-30],[59,-14,-26],[63,-16,-21],[64,-17,-17]];
+  const bounds=u=>{
+   let i=1;while(i<contour.length-1&&u>contour[i][0])i++;
+   const a=contour[i-1],b=contour[i],t=sat((u-a[0])/(b[0]-a[0]));
+   return [lerp(a[1],b[1],t),lerp(a[2],b[2],t)]
   };
-  const edge=t=>15+47*t;
-  const track=Array.from({length:13},(_,j)=>j/12);
-  stroke([[16,1,.3],[25,4,1.9],[38,7,2.7],[48,8,2.3],[58,6,1.5],[65,3,0]],2,hair[0],2.6,s);
-  stroke(track.map(t=>[edge(t),lid(t,true)+6,1.25*Math.sin(Math.PI*t)]),1,[205,125,117],2,s);
-  for(let j=0;j<3;j++)stroke([[50+j*4,-41+j],[53+j*4,-38+j]],1.15,[251,162,150],1.8,s);
+  stroke([[15,.5,0],[25,3,2.2],[41,6,2.9],[53,6.3,2.3],[64,3,.1]],2,hair[0],2.3,s);
+  stroke([[17,-16,0],[27,-9,1.2],[41,-6,1.5],[53,-6,1.15],[61,-8,0]],1,[208,133,124],1.6,s);
   if(closed){
-   stroke([[15,-23,.3],[27,-27,2],[39,-28,3.3],[53,-25,4.3],[62,-20,3],[69,-16,0]],3,dark,3,s);
-   stroke([[56,-23,3],[65,-24,0]],2,dark,3,s);continue
+   stroke([[14,-24,.25],[27,-28,2],[39,-29,3.8],[53,-27,4.4],[62,-23,4],[71,-17,0]],3,inkTop,3,s);
+   stroke([[55,-26,2.8],[64,-27,0]],2,inkTop,3,s);continue
   }
-  for(let j=1;j<track.length;j++){
-   const p=(t,k)=>front(s*edge(t),lerp(lid(t,true),lid(t,false),k),2);
-   const a=track[j-1],b=track[j];
-   patch([p(a,0),p(b,0),p(b,.32),p(a,.32)],[215,205,225],'line');
-   patch([p(a,.32),p(b,.32),p(b,1),p(a,1)],[255,253,250],'line')
-  }
-  // Slice the iris vertically to tuck the upper rim under the lashes.
-  const irisBand=(rx,ry,cy,z,c)=>{
-   const pair=a=>{
-    const u=x+rx*Math.sin(a),v=ry*Math.cos(a),t=(u-15)/47;
-    return [front(s*u,Math.min(cy+v,lid(t,true)),z),front(s*u,Math.max(cy-v,lid(t,false)),z)]
-   };
-   let prev=pair(-Math.PI/2);
-   for(let j=1;j<=12;j++){
-    const next=pair(Math.PI*(j/12-.5));
-    patch([prev[0],next[0],next[1],prev[1]],c,'line');
-    prev=next
-   }
+  const panel=(a,b,z,c)=>{
+   const p=([u,t,v],k)=>front(s*u,lerp(t,v,k),z);
+   patch([p(a,0),p(b,0),p(b,1),p(a,1)],c,'line')
   };
-  irisBand(12.4,13.3,y+1,3,dark);
-  irisBand(11.1,12.3,y+1,3.55,iris[0]);
-  irisBand(10.25,9.5,y-1.5,4,iris[1]);
-  irisBand(9.1,5.5,y-5.4,4.5,iris[2]);
-  oval(x,y+1.1,7.2,8.5,iris[0],4.9,s,16);
-  oval(x,y+1.8,4.7,7.2,ink,5.35,s,14);
-  // Crescent light at the base and two reflections under one light source.
-  stroke([[-7,-7,0],[-4,-9,1.7],[0,-9.4,2.1],[4,-8.9,1.3],[7,-7,0]].map(([u,v,w])=>[x+u,y+v,w]),1,iris[3],5.5,s);
-  oval(x-5*s,y+4.9,3.4,2.65,[255,255,255],5.92,s,12);
-  oval(x-8.5*s,y+1.3,1.2,1.15,[247,249,255],6,s,8);
-  oval(x+5.9*s,y-5.7,1.6,1.55,[255,251,224],6,s,8);
-  const lash=track.map(t=>[edge(t),lid(t,true)+.25,.25+4.7*Math.sin(t*2.15)**1.55]);
-  stroke([...lash,[69,-13+tilt,.1]],3,dark,6.55,s);
-  stroke([[49,lid(34/47,true),2.5],[58,-12+tilt,0]],2,dark,6.6,s);
-  stroke([[55,lid(40/47,true),3],[65,-11+tilt,0]],2,dark,6.65,s);
-  stroke([[58,lid(43/47,true),3.6],[62,-23+tilt,3],[66,-22+tilt,0]],2,dark,6.5,s);
-  stroke(track.map(t=>[edge(t),lid(t,false),.15+1.05*t]),1,[129,74,81],5.85,s);
-  stroke([[54,lid(39/47,false),1.4],[60,lid(39/47,false)-1,0]],1,dark,6,s)
+  for(let j=1;j<contour.length;j++){
+   const a=contour[j-1],b=contour[j],top=([u,t,v])=>[u,t,lerp(t,v,.31)];
+   panel(a,b,1.55,[255,253,248]);panel(top(a),top(b),1.97,[210,201,219])
+  }
+  function lens(rx,ry,cy,z,col){
+   const edge=a=>{
+    const u=x+rx*Math.sin(a),h=ry*Math.cos(a),[top,low]=bounds(u);
+    return [u,C(cy+h,low,top),C(cy-h,low,top)]
+   };
+   let a=edge(-Math.PI/2);
+   for(let j=1;j<=14;j++){
+    const b=edge(Math.PI*(j/14-.5));
+    panel(a,b,z,col);a=b
+   }
+  }
+  const r=dummy?14.4:14;
+  lens(r,15.6,y+1,2.5,inkTop);
+  lens(r-1.6,14,y+1,3.05,iris[0]);
+  lens(r-2.2,10.3,y-3.4,3.55,iris[1]);
+  lens(r-3.7,6.35,y-6.9,4.05,iris[2]);
+  lens(r-5.4,4.45,y-8.9,4.55,iris[3]);
+  lens(6.2,9.6,y+3.7,4.9,iris[0]);
+  lens(4.25,8.2,y+2.1,5.2,inkTop);
+  const shine=(u,v,w,h,c,z)=>{
+   const point=(a,b)=>front(s*(x+u+a*w),y+v+b*h,z);
+   patch([point(0,1),point(1,0),point(0,-1),point(-1,0)],c,'line')
+  };
+  shine(0,-.6,2.3,5.4,iris[2],5.6);
+  shine(0,-1,1,3,iris[3],5.92);
+  oval(x-7*s,y+3.75,2.85,2.37,[255,255,255],6,s,9);
+  shine(7*s,-5.6,1.4,2.1,[255,255,245],5.8);
+  const liner=contour.map(([u,t],j)=>[u,t+.1,[.45,1.96,3.24,4,4.56,5.21,5.95,5.2,4.25][j]]);
+  stroke([...liner,[72,dummy?-13:-10,0]],3,inkTop,6.2,s);
+  stroke([[52,liner[5][1],4],[59,liner[5][1]+6,0]],3,inkTop,6.25,s);
+  stroke([[58,liner[6][1],4.5],[67,liner[6][1]+5.5,0]],3,inkTop,6.3,s);
+  stroke([[59,liner[6][1],5],[63,-21,3.25],[67,-22,0]],3,inkTop,6.35,s);
+  stroke(contour.slice(3).map(([u,t,v],j)=>[u,v,.13+j*.29]),1,[102,56,78],5.75,s);
+  for(const u of [51,55,58]){
+   const low=bounds(u)[1];
+   stroke([[u,low,1.6],[u+3.1,low-2.75,0]],1,inkTop,5.91,s)
+  }
  }
- // A small bridge gives the nose a profile in three-quarter view.
- const bridge=front(0,-32,.5),nose=[0,-47,97],base=front(0,-51,.7);
+ // An arched bridge, tip and turned-under base share their rim with
+ // the cheeks. Keep the edge tones light so the front stays understated.
+ const ridge=[[-20,4,93.4],[-32,6.4,96],[-41,7,100],[-46,7,104.5],[-48,6.5,104],[-52,5.8,96],[-55,4,90.3]];
  for(const s of [-1,1]){
-  const side=front(s*4.5,-46,.6);
-  patch([bridge,side,nose],s<0?skin:mix(skin,[240,170,150],.19),'line');
-  patch([side,base,nose],s<0?[246,188,172]:[216,137,127],'line')
+  const strip=([y,w,z])=>{
+   const side=front(s*w,y,.45);
+   return [[0,y,z],[s*w*.36,y,lerp(z,side[2],.36)],side]
+  };
+  for(let j=1;j<ridge.length;j++){
+   const a=strip(ridge[j-1]),b=strip(ridge[j]);
+   for(let k=0;k<2;k++){
+    const shade=j<4?(s<0?.018:.085):j===4?.23:j===5?.48:.24;
+    patch([a[k],b[k],b[k+1],a[k+1]],mix(skin,[207,122,114],shade*(k?.6:1)),'line')
+   }
+  }
  }
- const smile=dummy?2.5:1;
+ const smile=dummy?2.4:.8;
  stroke([[-17,-68+smile,0],[-11,-68.5,1.7],[-4,-69.2,1.65],[1,-69,1.15],[8,-69,1.55],[14,-68+smile*.5,1.1],[17,-67+smile,0]],2,lip,2.4);
  stroke([[-10,-70,0],[0,-71,2.5],[10,-70,0]],2,[249,169,158],1.8);
  stroke([[-5,-72,0],[-1,-72.2,1.4],[5,-72,0]],1,[255,248,235],2);
@@ -2177,8 +2200,8 @@ function sculptHead(dummy,cap,closed){
  }
  // Face framing locks and swept fringe.
  for(const s of [-1,1]){
-  lock([[s*74,cap?21:62,cap?59:68,16],[s*87,-11,66,15],[s*88,-66,61,12],[s*85,-111,69,9],[s*(dummy?69:83),dummy?-132:-167,75,0]],[s*.76,0,-.65],[s*.65,0,.76],3);
-  lock([[s*82,cap?5:50,61,11],[s*81,-28,76,10],[s*73,-61,79,7],[s*(dummy?82:65),-108,76,0]],[s*.76,0,-.65],[s*.65,0,.76],3)
+  lock([[s*74,cap?21:62,cap?59:68,16],[s*89,-11,44,14],[s*89,-66,42,12],[s*85,-111,44,9],[s*(dummy?69:83),dummy?-132:-167,55,0]],[s*.76,0,-.65],[s*.65,0,.76],3);
+  lock([[s*82,cap?5:50,61,11],[s*85,-28,51,9],[s*77,-61,52,7],[s*(dummy?82:65),-99,41,0]],[s*.76,0,-.65],[s*.65,0,.76],3)
  }
  const fringe=[
   [[-30,92,68,26],[-58,52,81,22],[-73,12,77,16],[-83,-36,69,0]],
@@ -2203,14 +2226,18 @@ function sculptHead(dummy,cap,closed){
  // Fine ridges follow the curve of the side locks.
  for(const s of [-1,1]){
   const u=[.68*s,0,-.73],v=[s*.73,0,.68];
-  lock([[76*s,cap?13:52,72,6],[86*s,-23,76,8],[90*s,-59,74,5],
-   [92*s,-90,73,3],[s*(dummy?107:83),dummy?-123:-142,78,0]],u,v,3);
+  lock([[76*s,cap?13:52,72,6],[86*s,-23,52,8],[90*s,-59,50,5],
+   [92*s,-90,53,3],[s*(dummy?107:83),dummy?-123:-142,56,0]],u,v,3);
   lock([[86*s,cap?12:62,46,7],[104*s,-15,42,10],[107*s,-64,39,8],
    [s*100,-102,48,6],[s*(dummy?88:95),-132,59,0]],u,v,2)
  }
  // Mirrored enamel hairpins with a split gold rim and a faceted center.
  const side=dummy?-1:1;
- const pin=(x,y,z=0)=>[side*(83+x),y+(cap?-15:18),90-x*.56+z];
+ // Seat the pin on a swept lock so the far temple stays attached in profile.
+ const py=cap?-12:18,pz=cap?62:71;
+ lock([[side*64,py+23,pz+2,12],[side*80,py,pz-3,17],[side*87,py-20,pz-15,11],[side*85,py-52,pz-23,0]],
+  [side*.68,0,-.73],[side*.73,0,.68],3);
+ const pin=(x,y,z=0)=>[side*(83+.76*x+z*.64),y+py,pz+2-.72*x+z*.74];
  const gold=[248,186,93],light=[255,235,167],rim=[117,66,51];
  for(const dir of [-1,1]){
   patch([pin(0,-2),pin(dir*19,dir*11),pin(dir*13,dir*3),pin(0,-5)],dir===1?gold:light,'line');
@@ -2273,19 +2300,34 @@ function putHead(mesh,rig,dummy,portrait=false){
 // so all changed joints are copied. Grounded hands and held items stay put.
 function fitCharacter(rig){
  const right=unit(sub(rig.f([1,0,0]),rig.chest)),up=unit(sub(rig.f([0,1,0]),rig.chest));
+ // Shift the hips and knees up along the body axis. Leave contacts,
+ // camera, collision and locomotion on the original physical skeleton.
+ const forward=unit(sub(rig.f([0,0,1]),rig.chest));
+ const rise=rig.collapsed?0:ease(.45,.83,rig.hip[1])*ease(.62,.94,up[1]);
+ const lift=mul(up,.047*rise),hip=add(rig.hip,lift);
+ const hips=p=>add(rig.hips?rig.hips(p):add(rig.hip,rigYaw(p,rig.pelvis||0)),lift);
+ // Open the shoulders and lift the sternum. Fade out into a forward lean.
+ const poise=rise*(1-ease(.09,.29,up[2]));
+ const f=([x,y,z])=>{
+  const lower=1-ease(-.35,.012,y),upper=ease(-.18,.02,y);
+  const pitch=.104*poise*upper;
+  return rig.f([x,y+.047*rise*lower+.006*poise*upper+z*Math.sin(pitch),
+   z*Math.cos(pitch)+(.008-y*.104)*poise*upper])
+ };
  // Narrow the sockets along the pelvic axis. Ease the correction out
  // toward the ankle so the planted feet still match the original stride.
  const axis=unit(sub(rig.legs[0].h,rig.legs[1].h));
  const legs=rig.legs.map(l=>{
   const inset=mul(axis,-l.sg*.031);
-  return {...l,h:add(l.h,inset),knee:add(l.knee,mul(inset,.78))}
+  return {...l,h:add(add(l.h,inset),lift),knee:add(add(l.knee,mul(inset,.78)),mul(lift,.48))}
  });
  const arms=rig.arms.map(a=>{
   const {sg}=a;
-  const sh=sub(a.sh,add(mul(right,sg*.092),mul(up,.006)));
+  const retract=mul(forward,.023*poise);
+  const sh=sub(add(a.sh,sub(f([0,.10,0]),rig.f([0,.10,0]))),add(mul(right,sg*.092),add(mul(up,.006),retract)));
 
   // Retain a little outward flare to clear the belt as the arms swing.
-  const el=add(add(sh,mul(sub(a.el,a.sh),.90)),mul(right,sg*.023));
+  const el=add(add(sh,mul(sub(a.el,a.sh),.90)),sub(mul(right,sg*.023),mul(retract,.53)));
   const hand=add(el,mul(sub(a.hand,a.el),.9));
   const held=a.grasp||rig.orbGrip||traversalActive()||rig.carry;
   const planted=held?1:1-ease(.065,.19,a.hand[1]);
@@ -2300,11 +2342,13 @@ function fitCharacter(rig){
   const depth=z*(.80-.088*waist-.08*collar);
   // Space for the jacket under the front panel and harness.
   const room=.031*ease(.072,.126,z)*ease(-.212,-.16,y)*(1-ease(.14,.182,y));
-  return rig.f([x*width,y*(.92+.08*waist),depth+room])
+  return f([x*width,y*(.92+.08*waist),depth+room])
  };
  // Shorten along the neck so face, selection proxies and helmet move together.
- const drop=mul(sub(rig.neck,rig.head),.10);
- return {...rig,arms,legs,outfit,head:add(rig.head,drop),headMap:p=>add(rig.headMap(p),drop)}
+ const shift=sub(f([0,.18,0]),rig.f([0,.18,0]));
+ const drop=add(shift,mul(sub(rig.neck,rig.head),.10));
+ return {...rig,arms,legs,outfit,f,hip,hips,chest:f([0,0,0]),neck:add(rig.neck,shift),
+  head:add(rig.head,drop),headMap:p=>add(rig.headMap(p),drop)}
 }
 function tailoredSuit(m,rig,cloth,pants,trim){
  const t=[],hips=[],g=gearColor;
@@ -3237,6 +3281,7 @@ function gymLocal(p){let F=gymForward(),Rr=gymRight();return [G.x-p[0]*Rr[0]+p[2
 function gymSetView(v){
  G.portraits=v==='portraits'&&animeHeads.checked;
  $('compareFaces').setAttribute('aria-pressed',String(G.portraits));
+ $('portraitAngle').hidden=!G.portraits;
  G.view=v==='first'?'first':'third';if(v!=='first')G.front=v==='front'||G.portraits;$('gymFirst').setAttribute('aria-pressed',String(G.view==='first'));$('gymThird').setAttribute('aria-pressed',String(!G.front&&G.view==='third'));
  $('gymFront').setAttribute('aria-pressed',String(G.view==='third'&&!!G.front&&!G.portraits));
  document.querySelector('.gymObserver .gymLabel').textContent=G.portraits?'PLAYER  /  DUMMY':G.front?'FRONT VIEW · PLAYER ONLY':'REAR VIEW · LIVE';$('gymThirdCanvas').classList.toggle('focusView',G.view==='third');
@@ -4421,7 +4466,9 @@ function comparePortraits(w,h){
  const scene=[],g=gearColor;
  const lens=Math.min(h*5.9,w*3.48);
  const cam={eye:[0,1.705,2.42],forward:[0,0,-1],right:[1,0,0],up:[0,1,0],roll:0};
+ const yaw=Number($('portraitAngle').value)*Math.PI/180;
  const portrait=(x,dummy)=>{
+  const start=scene.length;
   const origin=[x,1.75,0],headMap=p=>add(origin,p);
   const f=p=>headMap(add(p,[0,-.3006,0]));
   const rig={headMap,f,hip:f([0,-.35,0])};
@@ -4430,16 +4477,22 @@ function comparePortraits(w,h){
   limb(scene,f([0,.15,0]),origin,.037,.036,g.deep,'neck',1);
   tube(scene,[[x,1.568,-.012,.086,.075],[x,1.626,-.012,.056,.065],[x,1.638,-.012,.054,.06]],trim,'collar',-1,'',18);
   for(const sg of [-1,1]){
-   const sh=f([sg*.12,.094,0]),el=f([sg*.17,-.168,0]);
+   const sh=f([sg*.12,.094,-.027]),el=f([sg*.17,-.168,-.043]);
    limb(scene,sh,el,.048,.032,cloth,'upper',1);
    const joint=[];
    tube(joint,[[0,-.055,0,.037,.039],[0,-.011,0,.055,.054],[0,.026,0,.051,.048],[0,.043,0,.035,.039],[0,.051,0,.016,.018]],cloth,'sleeve',1,'',14);
    transform(scene,joint,p=>add(sh,p))
   }
-  putHead(scene,rig,dummy,true)
+  putHead(scene,rig,dummy,true);
+  if(yaw){
+   // Compensate for the offset from the optical axis at each seat.
+   const a=(dummy?-1:1)*(yaw+Math.atan(Math.abs(x)/cam.eye[2]));
+   const rotate=p=>add(origin,rigYaw(sub(p,origin),a));
+   for(let j=start;j<scene.length;j++)scene[j].v=scene[j].v.map(rotate)
+  }
  };
  // Keep a clear margin around the temples even on narrow screens.
- const spacing=.213;
+ const spacing=yaw?.153:.213;
  portrait(-spacing,false);withPatient(()=>portrait(spacing,true));
  return {scene,cam,lens}
 }
@@ -4469,6 +4522,7 @@ $('gymThirdCanvas').addEventListener('mousedown',e=>{
 
 $('gymFirst').onclick=()=>gymSetView('first');$('gymThirdCanvas').oncontextmenu=e=>e.preventDefault();
  $('gymThird').onclick=()=>{gymSetView('third')};
+ $('portraitAngle').onchange=()=>{dirty=true;lastF=-100;render()};
  $('compareFaces').onclick=()=>gymSetView(G.portraits?'front':'portraits');
  $('gymFront').onclick=()=>{gymSetView('front')};$('gymReset').onclick=gymResetPosition;
 
