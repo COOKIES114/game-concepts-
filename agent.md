@@ -1,16 +1,25 @@
 # Agent handoff — Player Framework / Survival Lab
 
-V0.31.1 · 2026-12-14 (Pacific). Continue the original project from the current source. Read the implementation before editing.
+V0.32.0 · 2026-12-14 (Pacific). Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.31.1 Git blob is `cc600c389385205e83b24894bdf660557140bdc2`.
+- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.32.0 Git blob is `6cbb74ed1fe6f248e96691b73ffb8e8e29e9b92c`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
 - All medical, injury, armor and weapon mechanics here are fictional gameplay parameters; this project is a visual game prototype, not a real medical, ballistic or weapons training system.
+
+## V0.32.0 implementation notes
+
+Based on 383842f8. This update keeps the Silver H facial sculpt, legacy pair and classic mannequins. Silver H has a slightly larger head, lighter hair, synchronized gaze motion and four lid positions. Headset and Skirt are independent cosmetic toggles for anime characters and are on by default. The headset changes suspension under a helmet. The skirt covers the shorts or leg armor. It has no inventory or protection effects.
+
+- The fitted pelvis follows spine pitch and the leg axis through prone transitions. Longer standing legs preserve planted feet. The black jacket, shaped shoulders, neckline, visible knee sections and high boots use a common character lighting palette. The dummy retains a pale jacket. The yard has softer shadow bands and atmospheric color.
+- Fitted arms attach the wrist to the glove after shoulder fitting. The close camera moves proximal portions of the sleeves down as the player goes prone. Some distant reaches extend the forearm, and extreme poses or large accessories can still overlap.
+- The pleated overskirt uses a per-actor Verlet mesh with constrained substeps. The waistband is pinned. Moving thigh envelopes and a local floor bound support the panels. This is a lightweight clothing simulation without full environment or cloth self-collision. Keep fabricClock updates once per visual tick and reuse the state across camera passes.
+- Chromium checks covered the portrait angles, blinking, headgear, first-person and external views, mirrored pose geometry, transitions, and the Medical and Canvas paths. Simulated standing, crouching, quick prone and recovery at 30, 60 and 120 Hz. Checked the fitted glove anchors across 432 samples. This measures wrist alignment, without guaranteeing collision-free animation.
 
 ## V0.31.1 implementation notes
 
