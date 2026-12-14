@@ -19,7 +19,10 @@ module.exports=async({ev})=>{
    const art=makeRelic(id),{shell,cell}=art;
    ok(art===makeRelic(id),'stationary buffer '+id);
    for(const g of [shell,cell]){
-    const {position,normal,foil}=g.attributes;
+    const {position,normal,foil,grain}=g.attributes;
+    ok(grain.itemSize===3&&grain.count===position.count,'object-space pigment '+id);
+    checkData(grain.array,id+' pigment');
+    ok(foil.array.every((v,j)=>j%4===3||v>=0&&v<=1),'display gamut '+id);
     ok(position.count>100&&position.count%3===0,'triangulation '+id);
     ok(position.count===normal.count&&foil.count===position.count,'attribute lengths '+id);
     for(const a of [position,normal,foil])checkData(a.array,id);
@@ -28,9 +31,25 @@ module.exports=async({ev})=>{
      ok(foil.getW(i)>=1&&foil.getW(i)<=10,'swatch '+id)
     }
    }
+   const idx={pulse:0,echo:3,drift:1,side:2}[id];
+   const {form,trim,panel,rear}=Ridge.design.fieldSculpture(idx,true);
+   const swatches=new Set();
+   for(const part of [form,trim,panel,rear]){
+    for(const f of part){
+     swatches.add(f.surface);
+     ok(f.v.length===f.local.length,'point correspondence '+id);
+     if(f.dye)ok(f.v.length===f.dye.length&&f.dye.every(t=>t.length===3&&t.every(Number.isFinite)),'baked shade '+id)
+    }
+   }
+   ok(swatches.has(2)&&swatches.has(3)&&swatches.has(4)===(id==='pulse'),'material collection '+id);
    const bounds=shell.boundingBox.clone().union(cell.boundingBox);
    spans.add(bounds.getSize(V()).z.toFixed(2));
    equipment(id);
+   const short=id==='side';
+   for(const [g,sign,anchor] of [[handR,-1,[0,-.103,-.097]],[handL,1,short?[-.024,-.136,-.092]:[0,.038,-.419]]]){
+    const center=g.userData.socket.clone().add(V(...Ridge.forearm(sign,short).gripPoint));
+    ok(center.distanceTo(V(...anchor))<.00001,'first-person hand registration '+id)
+   }
    for(const instance of [fittings,fieldProp])ok(instance.getObjectByName('atelier-'+id)?.geometry===shell,'shared surface '+id);
    for(const instance of [clip,fieldCell])ok(instance.getObjectByName('atelier-crystal')?.geometry===cell,'shared crystal '+id);
    detail[id]=(shell.attributes.position.count+cell.attributes.position.count)/3
@@ -51,6 +70,9 @@ module.exports=async({ev})=>{
     const ids=new Set(faces.map(f=>f.id));
     ok(ids.has('mantle-pin')&&ids.has('sleeve-mantle')&&ids.has('boot-vamp'),'clothing '+stance);
     ok(ids.has('ruck-lock')===!lite,'pack visibility');
+    for(const part of ['collar-skin','sleeve-lining','mantle-tuck','mantle-tie','hose-thigh','boot-yoke']){
+     ok(ids.has(part),'costume section '+part+' '+stance)
+    }
     for(let line=0;line<faces.length;line++){
      const f=faces[line];
      if(f.ring)for(let j=0;j<Math.abs(f.ring);j++){
@@ -59,7 +81,7 @@ module.exports=async({ev})=>{
      if(f.grid)for(let j=0;j<f.grid[0]*f.grid[1];j++){
       ok(faces[line+j].v.length===4&&faces[line+j].stitch===j+1,'weave '+f.id)
      }
-     if(f.id==='mantle-tail')for(const v of f.v)ok(v[1]>.001,'hem below floor')
+     if(['mantle-tail','mantle-tie','mantle-tuck'].includes(f.id))for(const v of f.v)ok(v[1]>.001,'hem below floor')
     }
     writeSkin(faces,actorPack,bodyPages);
     for(const {g,p} of bodyPages){

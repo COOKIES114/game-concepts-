@@ -451,38 +451,35 @@ function poseBot(b,dt){
  for(let j=0;j<2;j++)fore[j].rotation.x=damp(fore[j].rotation.x,b.alert>0&&b.stun<=0?-.64:.39+Math.sin(b.phase+PI*j)*.29*gait,9,dt)
 }
 const fpsRig=group(armsScene),fittings=group(fpsRig),flame=group(fpsRig),clip=group(fpsRig);
-let handL=group(fpsRig),handR=group(fpsRig),deviceReadout;
-const display=paint(256,100,()=>{}),displayMat=new T.MeshBasicMaterial({map:display});
-function sleeve(g,x,y,z,rx,ry,rz){
- g.position.set(x,y,z);g.rotation.set(rx,ry,rz,'YXZ');
+const handL=group(fpsRig),handR=group(fpsRig);
+function sleeve(g,small,x,y,z){
+ const art=Ridge.forearm(g===handL?1:-1,small);
+ const [dx,dy,dz]=art.gripPoint;
+ g.position.set(x-dx,y-dy,z-dz);
+ g.userData.socket=g.position.clone();
  const pages=g.userData.pages??=[];
- writeSkin(Ridge.forearm(g===handL?1:-1,z>-.18),g,pages);
+ writeSkin(art,g,pages);
  for(const page of pages)if(page.m.parent!==g)g.add(page.m)
 }
 function dressSleeves(short){
- sleeve(handL,-.113,-.104,short?-.14:-.405,.63,-.73,.18);
- sleeve(handR,.048,-.133,-.091,.46,.37,.14)
+ if(short)sleeve(handL,true,-.024,-.136,-.092);
+ else sleeve(handL,false,0,.038,-.419);
+ sleeve(handR,short,0,-.103,-.097)
 }
 function equipment(id){
- fittings.clear();flame.clear();clip.clear();handL.clear();handR.clear();deviceReadout=-1;
+ fittings.clear();flame.clear();clip.clear();handL.clear();handR.clear();
  const short=id==='side',length=rigRelic(id);
  dressSleeves(short);
  flame.position.set(0,.005,-length-.156);
- for(let j=0;j<3;j++)block(flame,glow(j===0?0xfffadb:0x72f7ff),0,0,0,.3,.022,.194,0,0,j*PI/3);flame.visible=false;syncProp()
+ for(let j=0;j<3;j++)block(flame,glow(j===0?0xfffadb:0xf3b477),0,0,0,.25,.014,.138,0,0,j*PI/3);flame.visible=false;syncProp()
 }
 function viewModel(r){
- lacquerPhase.value=r.time;
- let v=r.p,aim=Lab.ads,k=Lab.K,m=Lab.motion,s=r.slot,ammo=r.mag[s],sprint=v.sprinting?1:0;
- if(deviceReadout!==ammo){
-  deviceReadout=ammo;let b=display.image.getContext('2d');b.fillStyle='#112024';b.fillRect(0,0,256,100);b.fillStyle=ammo<5?'#ff9266':'#a3f7df';b.font='bold 88px monospace';b.fillText(String(ammo).padStart(2,'0'),13,80);b.font='bold 21px monospace';b.fillText('FL // 19',132,41);for(let i=0;i<8;i++){b.fillStyle=i<ammo/guns[s][4]*8?'#a3f7df':'#47585c';b.fillRect(134+i*13,57,9,16)}display.needsUpdate=true
- }
+ let v=r.p,aim=Lab.ads,m=Lab.motion,sprint=v.sprinting?1:0;
  const reload=r.reload?Math.sin(PI*r.reload.left/r.reload.duration):0,sw=r.swap>0?Math.sin(PI*r.swap/.42):0,check=r.inspect>0?Math.sin(PI*r.inspect/1.15):0;
  // Cross at the bottom of the transfer. Do not mirror text or scale the
  // model through zero at the midpoint of the hand change.
  const h=Lab.K.handProgress,side=h<.5?1:-1,pass=Math.sin(PI*h);
- if(fpsRig.scale.x!==side){
-  fpsRig.scale.x=side;display.repeat.x=side;display.offset.x=side===1?0:1
- }
+ fpsRig.scale.x=side;
  let motion=Math.min(1,Math.abs(m.sway)+.25)*(1-aim),drop=r.use||Lab.job||Lab.med||Lab.ext||v.traverse&&!Lab.K.oneHand||!Lab.awake()?1:0;
  v.lower=damp(v.lower,drop,10,r.frame||.016);v.run=damp(v.run,sprint,8,r.frame||.016);
  // Give the held mesh its own framing on small screens. The world
@@ -501,7 +498,9 @@ function viewModel(r){
  fpsRig.position.y-=.36*pass+Ridge.step.drop*.26+Lab.K.oneBlend*.08;
  fpsRig.rotation.z=(fpsRig.rotation.z+pass*.29)*side;
  fpsRig.rotation.y*=side;
- handL.position.y=-.104-reload*.22-Lab.K.oneBlend*.46;handL.position.z=(s==='side'?-.14:-.405)+reload*.17;
+ handL.position.copy(handL.userData.socket);
+ handL.position.y-=reload*.22+Lab.K.oneBlend*.46;
+ handL.position.z+=reload*.17;
  clip.position.y=-.235*reload;flame.visible=r.flash>.01;flame.rotation.z=Math.random()*PI;
  fpsRig.visible=Lab.awake()&&(Lab.arm(3)||Lab.arm(4));handL.visible=Lab.arm(3);handR.visible=Lab.arm(4)
 }

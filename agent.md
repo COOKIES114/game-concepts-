@@ -1,16 +1,25 @@
 # Agent handoff — Player Framework / Survival Lab
 
-V0.32.6 · 2026-12-14 (Pacific). Continue the original project from the current source. Read the implementation before editing.
+V0.32.7 · 2026-12-14 (Pacific). Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. The training prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.32.4 Git blob is `f02acb592204e5f1dd95112b6f983bcc9e09f2fa`.
+- Work on `main` only. The training prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.32.7 Git blob is `922558d8779db5853f910edaee0f121d41358b0f`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
 - All medical, injury, armor and weapon mechanics here are fictional gameplay parameters; this project is a visual game prototype, not a real medical, ballistic or weapons training system.
+
+## V0.32.7 · Studio and field art, Fogline 3.3.0
+
+Based on `81fc783c18b60c63272768ab504352bea22e0481`. This revision keeps the V0.32.5 player health page, separate dummy and inspection controls as well as the V0.32.6 first-person motion and clearance logic.
+
+- The player asked for grounded equipment visuals and a more polished character. `fieldSculpture` is the original exterior art shared by both pages. `pressRelief` estimates occlusion on first construction and stores vertex shades. `fieldFinish` evaluates grain in local coordinates. The root WebGL 1 shader must also compile without derivatives. The field, close camera and inspection screen share the cached Fogline geometry. Inventory values remain in the existing HUD.
+- The portrait has a new face contour, layered eyes and fringe, linked headset, swept ponytail, neck, visor and collar. The coat, sleeve lining, hip ties, boot uppers and pack follow existing joints and pleat motion. Near-plane masking in the training first-person view happens after the normal pass so the shader still receives complete cloth rows and rings.
+- Keep the landing page standalone and rebuild `fogline/index.html` with `python fogline/build.py` when the shared art changes. See `fogline/README.md` for test commands. `tests/atelier.cjs` checks swatches, arm placement, mesh coverage and garment motion. `tests/bridge.cjs` exercises five pitches including the equipment rack, then the normal two-way switch. Use a fresh browser context for verification.
+
 
 ## V0.32.6 · First-person motion
 

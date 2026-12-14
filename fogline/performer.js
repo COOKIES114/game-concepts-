@@ -231,8 +231,10 @@ const Ridge=(()=>{
  // instrument and articulated glove geometry come from the same wardrobe.
  function forearm(sg,small){
   const m=[],fit=animeHeads.checked,w=fit?.6:1;
-  const sh=[sg*.04,.033,.56],el=[0,0,.285],wrist=[0,0,0];
-  const size=fit?1:.75;
+  // Build the forearm down its own wrist-to-elbow line. The glove keeps
+  // the prop frame. Turning the entire hand with the arm made it float.
+  const el=sg>0?[-.157,-.167,.176]:[.099,-.155,.213],sh=mul(el,1.86),wrist=[0,0,0];
+  const size=(fit?1:.75)/.654;
   const sections=[[0,.04],[.22,.041],[.56,.047],[.72,.052],[.91,.054],[1,.051]];
   for(let j=1;j<sections.length;j++){
    const [t,a]=sections[j-1],[u,b]=sections[j];
@@ -241,10 +243,12 @@ const Ridge=(()=>{
   fieldSleeve(m,sh,el,wrist,[0,0,-.06],sg,false,true,w);
   if(fit)jacketTrim(m,sh,el,wrist,sg,w);
   const frame=previewBasis(wrist,[0,0,-1]);
-  gloveMesh(m,{hand:wrist,sg,grasp:{frame,kind:sg===1?'fore':'grip',index:small?2:0,
-   center:sg===1?[-.047,.042,.019]:[small?.038:.043,.014,.035]}});
+  const kind=sg>0?small?'cup':'fore':'grip';
+  const center=kind==='fore'?[-.047,.042,.019]:[-sg*(kind==='cup'?.053:.043),.014,.035];
+  gloveMesh(m,{hand:wrist,sg,grasp:{frame,kind,index:small?2:0,center}});
   if(fit)styleSuit(m,false);
-  for(const f of m)f.v=f.v.map(p=>mul(p,1.78*size));
+  for(const f of m)f.v=f.v.map(p=>mul(p,size));
+  m.gripPoint=mul(inPreview(frame,center),size);
   return m
  }
  function contact(rig,shadow){
@@ -260,5 +264,5 @@ const Ridge=(()=>{
   get motion(){return motion},get prone(){return crawlPose},get sit(){return pose},
   get phase(){return phase},get course(){return G},get yaw(){return G.yaw},
   get time(){return visual},get step(){return stepPhase()},
-  silverData,frostGL,design:{shadeWeave,clothNormals,weaveIndex,softIndex,shadeRing,facet,enamel,jewel,piping,compass,plumage},vertex:`/*RIDGE_HEAD*/`,fragment:`/*RIDGE_FACE*/`}
+  silverData,frostGL,design:{fieldSculpture,artwork,shadeWeave,clothNormals,weaveIndex,softIndex,shadeRing,facet,enamel,jewel,piping,compass,plumage},vertex:`/*RIDGE_HEAD*/`,fragment:`/*RIDGE_FACE*/`}
 })();

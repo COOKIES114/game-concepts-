@@ -1,4 +1,4 @@
-# 雾线撤离 / FOGLINE 3.2.0
+# 雾线撤离 / FOGLINE 3.3.0
 
 [从训练基地进入](https://cookies114.github.io/game-concepts-/)　·　[直接进入雾线撤离](https://cookies114.github.io/game-concepts-/#fogline)
 
@@ -11,6 +11,8 @@
 网站需要支持 WebGL 的浏览器。要离线切换两个模式，请使用下方命令构建双模式单文件。单独下载本目录的 [index.html](index.html) 也能离线运行撤离模式和两版历史实验室，返回当前训练基地还需要上一级的首页。
 
 ### 角色与视角
+
+本版采用新的角色近景。正面能看到分层刘海、眼睛和领巾，旋转到背面可以查看马尾和随步伐摆动的外套。工作台与雾线撤离共用同一套角色造型和装备外观源文件。四款道具按写实方向重新设计，分别使用木纹与深色金属、橄榄绿、沙色和炭黑表面。外观变动不会调整操作或已拥有的物品。
 
 在「角色整备」选择「轻装预览」可暂时收起装备，查看衣装和动作。选择「武器鉴赏」能分别查看岚隼、回声、流萤和短波。拖动可以从各个方向看模型，双击切换全貌和细节。预览未拥有的款式不会解锁物资，也不会改变出击配置。
 
@@ -87,7 +89,7 @@ COOKIES114 的 [game-concepts-](https://github.com/COOKIES114/game-concepts-) �
 | [original/current.html](original/current.html) | [V0.20.6](https://github.com/COOKIES114/game-concepts-/commit/bdf6a5aee32b2f9f855a5c6c756f5a1b0752c559)，含双视角训练场 |
 | [original/index.html](original/index.html) | [V0.19.3](https://github.com/COOKIES114/game-concepts-/commit/321c8396115b07025c39506cfc8605dee59e6485)，开始开发时的基线 |
 
-构建时从仓库根目录的 [训练页](../index.html) 读取 V0.32.4 的人物模型、服装、表情、步态、转身、姿势、换手与攀爬代码。ridge_source.py 按声明检查边界，源代码结构变化时需要重新核对。performer.js 将碰撞后的实际位移和角色状态传给这些函数。character.js 用 Three.js 绘制结果，portrait.js 与 portrait.css 在整备页复用同一个角色和画布。页面运行时无需联网下载模型。
+构建时从仓库根目录的 [训练页](../index.html) 读取 V0.32.7 的人物模型、服装、表情、步态、转身、姿势、换手与攀爬代码。ridge_source.py 按声明检查边界，源代码结构变化时需要重新核对。performer.js 将碰撞后的实际位移和角色状态传给这些函数。character.js 用 Three.js 绘制结果，portrait.js 与 portrait.css 在整备页复用同一个角色和画布。页面运行时无需联网下载模型。
 
 9 个身体部位、12 件护甲和伤情模拟仍通过 adapter.js 在 V0.19.3 的隔离文档上运行。两个原版快照作为完整页面嵌入，与行动存档分开。每次构建都会检查快照的 Git 对象哈希。
 

@@ -23,6 +23,31 @@ module.exports=async({p,ev,wait})=>{
  const lab=()=>ev(()=>[currentPage,S.time,G.x,G.z,pack.length,$('headStyle').value]);
  const progress=()=>f.evaluate(()=>[state,raid.left,raid.p.z,raid.bag,profile.cash,profile.pending,profile.stats.raids]);
  assert.equal(await ev(()=>document.querySelectorAll('#foglineScreen iframe').length),0);
+ // Looking down at the rack used to discard individual quads before
+ // lighting a whole row. Exercise the real draw data on both sides of
+ // that cut, including the .29 pitch of the travel shortcut.
+ const views=await ev(()=>{
+  const start=G.pitch;
+  try{
+   return [.17,.29,.55,.81,1.04].map(pitch=>{
+    G.pitch=pitch;
+    const scene=gymWorldMesh(characterRig(),'first',false);
+    let drawn=0,skipped=0;
+    for(let j=0;j<scene.length;j++){
+     const f=scene[j];
+     if(f.grid)for(let k=0;k<f.grid[0]*f.grid[1];k++){
+      const next=scene[j+k];
+      if(next?.stitch!==k+1||next.v.length!==4)throw Error('split cloth '+f.id+' at '+pitch)
+     }
+     if(f.nearMask){skipped++;continue}
+     if(!f.silver)drawn+=Math.max(0,f.v.length-2)*3
+    }
+    const {count,data}=yardVertices(scene);
+    return {skipped,ok:count===drawn&&count>0&&data.subarray(0,count*yardStride).every(Number.isFinite)}
+   })
+  }finally{G.pitch=start}
+ });
+ assert.ok(views.every(q=>q.ok)&&views[1].skipped>0,JSON.stringify(views));
  await p.locator('#headStyle').selectOption('original');
  await p.locator('#run').click();
  await wait(200);

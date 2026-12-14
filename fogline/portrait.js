@@ -93,10 +93,10 @@ function makeStudio(){
     float etch=(1.-smoothstep(.004,.004+blur,abs(r-.719)))*.36;
     float ticks=smoothstep(.645,.65,r)*(1.-smoothstep(.708,.72,r));
     float mark=smoothstep(.87,.94,cos(40.*a));
-    vec3 col=mix(vec3(.13,.222,.245),vec3(.055,.116,.139),smoothstep(.05,.72,r));
+    vec3 col=mix(vec3(.203,.307,.347),vec3(.075,.143,.176),smoothstep(.05,.72,r));
     col+=vec3(.21,.37,.39)*(circle+etch+mark*ticks);
     col+=vec3(.68,.42,.12)*smoothstep(.95,.99,cos(4.*a))*circle;
-    col*=.49+.51*smoothstep(.13,.64,r);
+    col*=.74+.26*smoothstep(.13,.64,r);
     gl_FragColor=vec4(col,1.-smoothstep(.77,1.72,r));
    }`,transparent:true,depthWrite:false}));
  deck.rotation.x=-PI/2;deck.scale.setScalar(6);deck.renderOrder=-10;room.add(deck);
@@ -214,7 +214,6 @@ function leavePortrait(){
 }
 function drawPortrait(t){
  const f=fitting;if(!f.node||!f.visible||document.hidden)return;
- lacquerPhase.value=t;
  const {cam}=f.stage,{p:v}=f.avatar;
  const elapsed=f.last?clamp(t-f.last,.001,.115):.016;
  f.last=t;
@@ -239,16 +238,16 @@ function drawPortrait(t){
  // The near boot occupies more screen space during a prone roll. Leave
  // room for both ends of the body while the centre of the pose moves.
  const changing=4*crawl*(1-crawl);
- const size=face?.79:2.04-.31*Lab.K.crouch+.17*crawl+.31*changing;
- const w=face?.60:1.03+.18*Ridge.motion.stride+1.19*crawl+.21*changing;
+ const size=face?.591:2.04-.31*Lab.K.crouch+.17*crawl+.31*changing;
+ const w=face?.54:1.03+.18*Ridge.motion.stride+1.19*crawl+.21*changing;
  const dist=Math.max(size,w/cam.aspect)/(2*Math.tan(cam.fov*PI/360));
- const y=face?pose.head[1]-.13+.065*crawl:.89-.219*Lab.K.crouch-.54*crawl;
+ const y=face?pose.head[1]-.066+.014*crawl:.89-.219*Lab.K.crouch-.54*crawl;
  const z=face?pose.head[2]*Math.cos(f.angle):0;
  const x=face?pose.head[2]*Math.sin(f.angle):0;
  if(!f.distance){f.distance=dist;f.y=y;f.x=x;f.z=z}
  f.distance=damp(f.distance,dist,10,elapsed);
  f.y=damp(f.y,y,11,elapsed);f.z=damp(f.z,z,10,elapsed);f.x=damp(f.x,x,10,elapsed);
- const lift=face?.025:.095+.29*crawl;
+ const lift=face?.011:.095+.29*crawl;
  cam.position.set(f.x,f.y+lift*f.distance,f.z+f.distance);
  cam.lookAt(f.x,f.y,f.z);
  paintStudio(f)
@@ -259,7 +258,7 @@ function setStudy(id){
  const {shell,cell}=makeRelic(id);
  if(!stage.study){
   const pivot=group(stage.room),mount=group(pivot);
-  const body=new T.Mesh(shell,lacquerMaterial),gem=new T.Mesh(cell,lacquerMaterial);
+  const body=new T.Mesh(shell,fieldMaterial),gem=new T.Mesh(cell,fieldMaterial);
   mount.add(body,gem);
   stage.study={pivot,mount,body,gem}
  }
