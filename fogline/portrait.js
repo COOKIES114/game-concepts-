@@ -193,8 +193,11 @@ function drawPortrait(t){
  const face=f.view==='face',crawl=Ridge.prone;
  // Keep the eye line centred in a portrait, and pull the lens back enough
  // for feet, pack and ponytail in every orientation in the wide view.
- const size=face?.79:2.04-.42*Lab.K.crouch-.79*crawl;
- const w=face?.60:1.03+.18*Ridge.motion.stride+.96*crawl;
+ // The near boot occupies more screen space during a prone roll. Leave
+ // room for both ends of the body while the centre of the pose moves.
+ const changing=4*crawl*(1-crawl);
+ const size=face?.79:2.04-.31*Lab.K.crouch+.17*crawl+.31*changing;
+ const w=face?.60:1.03+.18*Ridge.motion.stride+1.19*crawl+.21*changing;
  const dist=Math.max(size,w/cam.aspect)/(2*Math.tan(cam.fov*PI/360));
  const y=face?pose.head[1]-.13+.065*crawl:.89-.219*Lab.K.crouch-.54*crawl;
  const z=face?pose.head[2]*Math.cos(f.angle):0;
