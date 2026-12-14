@@ -1,67 +1,195 @@
-// Feed the V0.19.3 joint solver directly to a reusable, double-sided triangle
-// buffer. The same surfaces are drawn by the original lab and the field view.
-const actorGeo=new T.BufferGeometry(),actorRoot=group(world),actor=new T.Mesh(actorGeo,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}));
-actorRoot.add(actor);actor.frustumCulled=false;actor.receiveShadow=true;
-const actorShadeMat=shadowMat.clone();actorShadeMat.vertexColors=false;
-const actorShade=mesh(actorRoot,planeGeo,actorShadeMat,0,.073,0,1.51,1.25,1,-PI/2);
-const actorPack=group(actorRoot),actorColor=new Map();
-actorRoot.visible=false;
-for(let attr of ['position','color','normal'])actorGeo.setAttribute(attr,new T.BufferAttribute(new Float32Array(18000*3),3).setUsage(T.DynamicDrawUsage));
-function harness(){
- const p=actorPack;
- block(p,0x334342,0,-.075,-.279,.35,.42,.138);
- block(p,0x62674f,0,-.068,-.32,.33,.37,.117);
- block(p,0x3b4941,0,-.15,-.39,.255,.142,.074);
- block(p,0x292f2e,0,-.102,-.427,.26,.035,.02);
- block(p,0xd5a448,0,-.104,-.441,.077,.022,.005);
- block(p,0x293432,0,.057,-.383,.326,.049,.035);
- block(p,0x8c926f,0,.12,-.305,.37,.083,.12);
- for(let u of [-1,1]){
-  block(p,0x273134,.12*u,-.058,-.38,.04,.424,.022);
-  block(p,0x171f22,.12*u,.111,-.299,.045,.117,.153);
-  block(p,0x29352f,.173*u,-.127,-.301,.081,.21,.124);
-  block(p,0x41483a,.18*u,-.167,-.363,.047,.108,.037);
-  block(p,0x262f2b,.132*u,.109,-.108,.057,.045,.315,-.26);
- }
- block(p,glow(0x8bf2d3),0,.061,-.403,.126,.012,.008);
- block(p,0x252e30,-.169,.088,-.29,.014,.35,.014,0,0,.067)
+// The live loadout inspector and the deployed character share these meshes.
+// Keep the indexed Silver H sculpture resident. Only its articulated frame,
+// gaze, hair motion and eyelid state change per pose.
+const actorRoot=group(world),actorPack=group(actorRoot);
+// Reuse the workbench's hip, heel, knee and hand contacts in one draw.
+const contactGeo=new T.BufferGeometry();
+const contactPos=new T.BufferAttribute(new Float32Array(8*6*3),3).setUsage(T.DynamicDrawUsage);
+const contactFade=new T.BufferAttribute(new Float32Array(8*6*3),3).setUsage(T.DynamicDrawUsage);
+contactGeo.setAttribute('position',contactPos);contactGeo.setAttribute('weight',contactFade);
+const actorShade=new T.Mesh(contactGeo,new T.ShaderMaterial({
+ transparent:true,depthWrite:false,side:T.DoubleSide,forceSinglePass:true,
+ vertexShader:`attribute vec3 weight;varying vec3 falloff;
+  void main(){falloff=weight;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`varying vec3 falloff;
+  void main(){
+   float a=max(0.,1.-length(falloff.xy));
+   gl_FragColor=vec4(.022,.044,.049,a*falloff.z);
+  }`
+}));
+actorShade.frustumCulled=false;actorShade.renderOrder=-2;actorRoot.add(actorShade);
+const shadowCorners=[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]];
+function contactShadow(pose,height,studio){
+ let n=0;
+ Ridge.contact(pose,([x,y,z],w,d,opacity)=>{
+  const fade=opacity*clamp(1-height*.95);
+  if(fade<=.01)return;
+  for(const [a,b] of shadowCorners){
+   contactPos.setXYZ(n,x+a*w,studio?.006:.047,z+b*d);
+   contactFade.setXYZ(n,a,b,fade);n++
+  }
+ });
+ contactGeo.setDrawRange(0,n);actorShade.visible=n>0;
+ contactPos.needsUpdate=contactFade.needsUpdate=true
 }
-harness();
-function skinAvatar(r){
- const rig=Lab.rig(),faces=Lab.mesh(rig),buf=actorGeo.attributes;
- const pos=buf.position.array,nor=buf.normal.array,tint=buf.color.array;
- let n=0,sa=V(),sb=V(),sc=V(),low=Infinity;
+const actorLight={value:new T.Vector3(1,1,1)};
+actorRoot.visible=false;
+function silverMesh(){
+ const {count,verts,indices,skins}=Ridge.silverData();
+ const points=new Int16Array(verts.buffer,verts.byteOffset,count*7);
+ const signs=new Int8Array(verts.buffer,verts.byteOffset,verts.length);
+ const pos=new Int16Array(count*3),norm=new Int8Array(count*3),tint=new Uint8Array(count*3),part=new Uint8Array(count);
+ for(let i=0;i<count;i++){
+  for(let j=0;j<3;j++){
+   pos[i*3+j]=points[i*7+j];norm[i*3+j]=signs[i*14+6+j];tint[i*3+j]=verts[i*14+9+j]
+  }
+  part[i]=verts[i*14+12]
+ }
+ const geo=new T.BufferGeometry();
+ geo.setIndex(new T.BufferAttribute(indices,1));
+ geo.setAttribute('position',new T.BufferAttribute(pos,3));
+ geo.setAttribute('normal',new T.BufferAttribute(norm,3,true));
+ geo.setAttribute('col',new T.BufferAttribute(tint,3,true));
+ geo.setAttribute('mat',new T.BufferAttribute(part,1));
+ const maps=skins.map(c=>{const t=new T.CanvasTexture(c);t.flipY=false;return t});
+ const u={skin:{value:maps[0]},gaze:{value:new T.Vector2()},pose:{value:new T.Vector4()},
+  lid:{value:0},packRest:{value:0},closed:{value:false},envTint:actorLight};
+ const shared=`varying vec3 tint,local,axis;varying float part;`;
+ const material=new T.ShaderMaterial({side:T.DoubleSide,uniforms:u,
+  vertexShader:shared+`
+   attribute vec3 col;attribute float mat;
+   uniform vec4 pose;uniform float lid,packRest;uniform bool closed;
+   void main(){
+    vec3 pos=position;
+    ${Ridge.vertex}
+    axis=normalMatrix*normal;
+    gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
+   }`,
+  fragmentShader:shared+`
+   uniform sampler2D skin;uniform vec2 gaze;uniform vec3 envTint;
+   void main(){
+    ${Ridge.fragment}
+    gl_FragColor=vec4(rgb*envTint,1.);
+   }`});
+ const face=new T.Mesh(geo,material);
+ face.frustumCulled=face.matrixAutoUpdate=false;
+ actorPack.add(face);
+ return {face,maps,u}
+}
+let silverRig=null;
+function placeHead(f){
+ if(!f){if(silverRig)silverRig.face.visible=false;return}
+ const {face,maps,u}=silverRig??=silverMesh();
+ const [o,x,y,z]=f.v,h=f.silver;
+ face.visible=true;
+ const e=face.matrix.elements;
+ for(let i=0;i<3;i++){
+  e[i]=(x[i]-o[i])*10;e[4+i]=(y[i]-o[i])*10;e[8+i]=(z[i]-o[i])*10;e[12+i]=o[i]
+ }
+ face.matrixWorldNeedsUpdate=true;
+ u.skin.value=maps[h.lid];u.gaze.value.fromArray(h.gaze);u.lid.value=h.lid;
+ u.packRest.value=h.packRest;u.closed.value=h.closed;u.pose.value.set(h.sway,h.lift,h.packHeight,+h.cap)
+}
+
+// Color values in the training mesh are artist-selected sRGB swatches.
+// Preserve their palette and give cloth, skin and hard trim separate responses.
+const clothMaterial=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{envTint:actorLight},
+ vertexShader:`attribute vec4 dye;
+ varying vec4 surface;varying vec3 axis;varying vec3 local;
+ void main(){
+  surface=dye;axis=normalMatrix*normal;local=position;
+  gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+ }`,
+ fragmentShader:`varying vec4 surface;varying vec3 axis;varying vec3 local;
+ uniform vec3 envTint;
+ void main(){
+  vec3 n=normalize(axis);if(n.z<0.)n=-n;
+  vec3 key=normalize(vec3(-.53,.84,.54));
+  float u=dot(n,key),edge=pow(1.-clamp(n.z,0.,1.),3.);
+  float skin=step(.70,surface.a);
+  float trim=step(.25,surface.a)*(1.-skin);
+  float shade=.75+.17*smoothstep(-.29,-.06,u)+.13*smoothstep(.18,.46,u)+.04*u;
+  shade=mix(shade,.88+.15*smoothstep(-.28,.53,u),skin);
+  vec3 rgb=surface.rgb*shade;
+  float spec=pow(max(0.,dot(n,normalize(key+vec3(0,0,1)))),24.);
+  rgb+=vec3(.075,.091,.119)*edge+vec3(.093,.098,.104)*(trim*spec);
+  rgb*=mix(.70,1.,smoothstep(.005,.29,local.y));
+  gl_FragColor=vec4(rgb*envTint,1.);
+ }`});
+// Packed, reusable triangle pages. A pose never truncates a surface or writes
+// past a buffer when the outfit, hairstyle or the visible armor layers change.
+const pageLimit=18000,bodyPages=[];
+function makePage(parent,pages){
+ const g=new T.BufferGeometry();
+ const p=new Float32Array(pageLimit*3),n=new Int8Array(pageLimit*3),c=new Uint8ClampedArray(pageLimit*4);
+ g.setAttribute('position',new T.BufferAttribute(p,3).setUsage(T.DynamicDrawUsage));
+ g.setAttribute('normal',new T.BufferAttribute(n,3,true).setUsage(T.DynamicDrawUsage));
+ g.setAttribute('dye',new T.BufferAttribute(new Uint8Array(c.buffer),4,true).setUsage(T.DynamicDrawUsage));
+ g.setDrawRange(0,0);
+ const m=new T.Mesh(g,clothMaterial);m.frustumCulled=m.visible=false;parent.add(m);
+ const page={m,g,p,n,c};pages.push(page);return page
+}
+const actorGeo=makePage(actorPack,bodyPages).g;
+function finishPage(page,count){
+ page.m.visible=count>0;page.g.setDrawRange(0,count);
+ if(!count)return;
+ for(const attr of Object.values(page.g.attributes)){
+  attr.clearUpdateRanges();attr.addUpdateRange(0,count*attr.itemSize);attr.needsUpdate=true
+ }
+}
+function writeSkin(faces,parent,pages){
+ let page=pages[0]||makePage(parent,pages),index=0,count=0,head;
+ const e1=V(),e2=V();
  for(const f of faces){
-  let v=f.v,K=f.c,cid=(K[0]|0)*65536+(K[1]|0)*256+(K[2]|0);
-  if(!actorColor.has(cid))actorColor.set(cid,new T.Color(cid));
-  let c=actorColor.get(cid);
-  sa.fromArray(v[0]);sb.fromArray(v[1]).sub(sa);sc.fromArray(v[2]).sub(sa);sb.cross(sc).normalize();
-  for(let j=2;j<v.length;j++){
-   for(let index of [0,j-1,j]){
-    let a=v[index];low=Math.min(low,a[1]);
-    pos[n]=a[0];pos[n+1]=a[1];pos[n+2]=a[2];
-    nor[n]=sb.x;nor[n+1]=sb.y;nor[n+2]=sb.z;
-    tint[n]=c.r;tint[n+1]=c.g;tint[n+2]=c.b;n+=3
+  if(f.proxy)continue;
+  if(f.silver){head=f;continue}
+  const a=f.v,col=f.c;
+  const mat=f.toon===12||f.id.startsWith('anime-')?255:f.k||/^(ruck|clip|comms|boot|belt|guard|strap)/.test(f.id)?128:0;
+  for(let j=2;j<a.length;j++){
+   if(count===pageLimit){
+    finishPage(page,count);page=pages[++index]||makePage(parent,pages);count=0
+   }
+   const A=a[0],B=a[j-1],D=a[j];
+   e1.set(B[0]-A[0],B[1]-A[1],B[2]-A[2]);e2.set(D[0]-A[0],D[1]-A[1],D[2]-A[2]);
+   e1.cross(e2);const length=e1.lengthSq();if(length<1e-18)continue;
+   e1.multiplyScalar(127/Math.sqrt(length));
+   const {p,n,c}=page;
+   for(let i=0;i<3;i++){
+    const q=i===0?A:i===1?B:D,at=count*3,k=count*4;
+    p[at]=q[0];p[at+1]=q[1];p[at+2]=q[2];n[at]=e1.x;n[at+1]=e1.y;n[at+2]=e1.z;
+    c[k]=col[0];c[k+1]=col[1];c[k+2]=col[2];c[k+3]=mat;count++
    }
   }
  }
- if(n>pos.length)throw Error('Player draw buffer exceeded');
- for(let attr of Object.values(buf)){
-  attr.clearUpdateRanges();attr.addUpdateRange(0,n);attr.needsUpdate=true
+ finishPage(page,count);
+ while(++index<pages.length)finishPage(pages[index],0);
+ return head
+}
+const fieldProp=group(actorPack);
+let fieldCell;
+function syncProp(){
+ fieldProp.clear();
+ fieldProp.add(fittings.clone());
+ fieldCell=clip.clone();fieldProp.add(fieldCell)
+}
+function poseProp(frame){
+ fieldProp.visible=!!frame;if(!frame)return;
+ const {hand,across,upward,axis,attached,offset}=frame;
+ fieldProp.position.fromArray(hand).addScaledVector(V(...axis),-.073).addScaledVector(V(...upward),.045);
+ fieldProp.quaternion.setFromRotationMatrix(matrix.makeBasis(V(...across).negate(),V(...upward),V(...axis).negate()));
+ fieldProp.scale.setScalar(.69);
+ if(fieldCell){
+  fieldCell.visible=!!attached;
+  const [x,y,z]=offset||[0,0,0];fieldCell.position.set(-x,y,-z).multiplyScalar(1/.69)
  }
- actorGeo.setDrawRange(0,n/3);
- // Ground contact comes from the foot positions in the animation, except when
- // the collision mover owns the character's world-space height.
- let y=.042+(r.p.air>0?r.p.air-low:0);
- actor.position.y=y;
- let f=rig.f,origin=V(...f([0,0,0])),x=V(...f([1,0,0])).sub(origin).normalize(),z=V(...f([0,0,1])).sub(origin).normalize();
- let by=z.clone().cross(x).normalize();z.crossVectors(x,by).normalize();
- actorPack.position.copy(origin);actorPack.position.y+=y;
- let shell=0;for(let k of ['back1','back2','back3'])if(Lab.A[k].on&&Lab.A[k].hp>0)shell+=.016+.0003*Lab.A[k].max;
- actorPack.position.addScaledVector(z,.07-shell);actorPack.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x,by,z));
- actorPack.visible=Lab.awake()&&!Lab.med;
- actorShade.scale.y=1.15+Lab.crawl*1.5;actorShadeMat.opacity=1-r.p.air*.48;
- r.actorAt=r.time
+}
+function skinAvatar(r,studio=false){
+ const v=r.p,{faces,pose,mount}=Ridge.frame(studio?null:v);
+ actorLight.value.set(...(studio?[1.08,1.09,1.1]:polar()?[.79,.89,1.03]:coastal()?[1.04,1,.96]:[1,1.015,1.035]));
+ placeHead(writeSkin(faces,actorPack,bodyPages));poseProp(mount);
+ actorPack.position.y=.017+(v.traverse?.onLip?0:v.air);
+ contactShadow(pose,v.air,studio);
+ r.actorAt=r.time;return pose
 }
 function shoulderCamera(r,dir,pitch){
  let v=r.p,ret=el('sight'),cross=el('confirm');
@@ -70,13 +198,18 @@ function shoulderCamera(r,dir,pitch){
  if(r.third&&Lab.ads<.07){
   let u=V(Math.sin(dir)*Math.cos(pitch),Math.sin(pitch),-Math.cos(dir)*Math.cos(pitch));
   let sideways=V(Math.cos(dir),0,Math.sin(dir));
-  let boom=u.clone().multiplyScalar(-2.86).addScaledVector(sideways,.69);boom.y+=.29;
+  // Leave a strip for the left thumb on portrait screens. Narrow FOVs
+  // move the boom back so heel contact stays above the bottom HUD.
+  const narrow=clamp((1.02-eye.aspect)*1.85),tan=Math.tan(eye.fov*PI/360);
+  const reach=(2.86+.40*narrow)*Math.max(1,.74/tan);
+  const offset=Math.min(.69,.44*eye.aspect)*Math.cos(PI*Lab.K.handProgress);
+  let boom=u.clone().multiplyScalar(-reach).addScaledVector(sideways,offset);boom.y+=.265-.224*narrow;
   let frac=ray(v.ex,v.eye,v.ez,boom.x,boom.y,boom.z,1,null,.18).limit;
   if(frac<1)frac=Math.max(0,frac-.072);
   v.camera=Math.min(frac,damp(v.camera??frac,frac,12,r.frame||.016));
   if(v.camera>.31){
    actorRoot.visible=true;
-   actorRoot.position.set(v.x,0,v.z);actorRoot.rotation.y=PI-v.yaw;
+   actorRoot.position.set(v.x,0,v.z);actorRoot.rotation.y=PI-Ridge.yaw;
    if(r.actorAt==null||r.time-r.actorAt>=.016||r.time<r.actorAt)skinAvatar(r);
    let a=eye.position.clone(),range=ray(a.x,a.y,a.z,u.x,u.y,u.z,85).limit;
    for(let b of r.bots)if(!b.dead){

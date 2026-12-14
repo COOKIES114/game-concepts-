@@ -8,6 +8,16 @@ module.exports=async({ev})=>{
   simulation(1/30);renderGame();
   let b=actorGeo.attributes.position.array,n=actorGeo.drawRange.count;check(n>800&&n<=18000,'buffer overflow '+n);min=Math.min(n,min);max=Math.max(n,max);
   for(let k=0;k<3*n;k++)if(!Number.isFinite(b[k]))throw Error('invalid position');
+  if(actorRoot.visible){
+   check(silverRig?.face.visible&&silverRig.face.geometry.index.count>10000,'missing head');
+   check(bodyPages.length>1,'missing clothing pages');
+   for(const page of bodyPages){
+    const size=page.g.drawRange.count;
+    check(size>=0&&size<=page.p.length/3&&size%3===0&&page.m.visible===(size>0),'invalid skin range');
+    for(let j=0;j<3*size;j++)if(!Number.isFinite(page.p[j]))throw Error('invalid skin surface')
+   }
+   check(silverRig.face.matrix.elements.every(Number.isFinite),'invalid face basis')
+  }
   for(let m of [eye.matrixWorld,actorPack.matrixWorld])check(m.elements.every(Number.isFinite),'invalid transform');
  }}
  for(let part of parts){Lab.A[part.id].on=true;Lab.A[part.id].hp=part.max}

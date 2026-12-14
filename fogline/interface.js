@@ -1,4 +1,5 @@
 const icons={
+ turntable:'M5 10C-1 12 1 17 12 17s13-5 7-7M8 14l4 3-4 3M12 3v8',
  base:'M3 19h18M5 19V9l7-6 7 6v10M9 19v-6h6v6',
  box:'M3 7l9-4 9 4v11l-9 4-9-4z M3 7l9 4 9-4m-9 4v11M8 5l9 4v4',
  shop:'M4 10v10h16V10M2 10l3-6h14l3 6M2 10q3 5 6 0 4 5 8 0 3 5 6 0M10 20v-5h4v5',
@@ -71,14 +72,14 @@ function landing(){
  <div class="brief"><div class="mapCard"><canvas id="map" width="670" height="670"></canvas><div class="mapTag"><span>${icon('map')} ${district().name}</span><small>${district().code}</small></div>${btn('preview',icon('full',16),'expand',false,'展开区域图')}</div>
  <div class="briefBody">${head('行动强度',fmt(m.time)+'　/　单人 PvE')}<div class="seg">${modes.map((o,i)=>btn('diff:'+i,o.n,p.diff===i?'on':'')).join('')}</div><div class="split describe"><small>${m.desc}</small><b>× ${m.pay.toFixed(2)}</b></div>
  ${instrumentCards()}
- ${btn('nav:box',icon('bag',22)+`<div>${k.primary?items[k.primary].n:'短波 · 仅备用'}<small>${packSummary(k)}</small></div><span>整备 ›</span>`,'equip')}
+ ${btn('nav:box',icon('bag',22)+`<div>${k.primary?items[k.primary].n:'短波 · 仅备用'}<small>${packSummary(k)}</small></div><span>角色整备 ›</span>`,'equip')}
  ${btn('deploy','<strong>进入行动</strong><small>DEPLOY</small>'+icon('go',24),'cta',!loadOK(k))}
  ${!loadOK(k)?'<small class="badText">超出负重、背包格数或保费不足，请先整备。</small>':''}
  <div class="altplay">${btn('loan','免费补给出击','loan',false,'不带仓库装备，仅带短波、止血包和绷带')}${btn('practice','无损练习','loan',false,'全流程试跑，不修改任何仓库物资或结算进度')}</div></div>
  </div>
- <footer><div class="rank"><b>LV ${Math.floor(p.xp/600)+1}</b>${gauge((p.xp%600)/600)}<small>${p.xp%600} / 600 XP</small></div><span>撤离 ${s.wins} / ${s.raids}　 ·　 击毁 ${s.kills}</span><small>${(!canSave||brokenSave)?'⚠ 临时进度 · 请导出':'本机存档　•　离线可玩'}　 /　 V3.0.0</small></footer></div>`
+ <footer><div class="rank"><b>LV ${Math.floor(p.xp/600)+1}</b>${gauge((p.xp%600)/600)}<small>${p.xp%600} / 600 XP</small></div><span>撤离 ${s.wins} / ${s.raids}　 ·　 击毁 ${s.kills}</span><small>${(!canSave||brokenSave)?'⚠ 临时进度 · 请导出':'本机存档　•　离线可玩'}　 /　 V3.1.0</small></footer></div>`
 }
-function heading(title,sub){return `<div class="pageTitle"><div><div class="eyebrow">${sub}</div><h2>${title}</h2></div>${btn('nav:base','返回行动 '+icon('go'))}</div>`}
+function heading(title,sub,extra=''){return `<div class="pageTitle"><div><div class="eyebrow">${sub}</div><h2>${title}</h2></div>${extra}${btn('nav:base','返回行动 '+icon('go'))}</div>`}
 function tile(id,n,act='',cls='',detail=''){
  let i=items[id];return btn(act,`${art(id)}<b>${i.n}</b><span>${detail||'×'+n}</span>`,`tile r${i.rank} ${cls}`,!act,i.desc+'　/　'+i.weight+' kg')
 }
@@ -97,8 +98,8 @@ function kitView(){
  let {id,name,tier,max,price}=part,h=p.armor[id]||0;
  return `<div class="part">${btn('wear:'+id,icon('armor',15)+' '+name,k.armor[id]?'active':'',!h)}<div><small>T${tier}　${h}/${max}</small>${gauge(h/max)}</div>${!h?btn('plate:'+id,'购 '+price,'',p.cash<price):btn('repair:'+id,h<max?'修 '+gearCost(part):'完好','',h===max||p.cash<gearCost(part))}</div>`
  }).join('')}</div>`;
- return `${heading('出击整备','EQUIPMENT　 /　 01')}<div class="columns kit"><article>${gear}${preparedKits()}</article><article>${armor}</article>
- <article class="fit">${head('携行清单','整备完成后返回行动')}<div class="rig"><canvas id="mannequin" width="400" height="465"></canvas></div>
+ return `${heading('出击整备','EQUIPMENT　 /　 01',startViewControls())}<div class="columns kit"><article>${gear}${preparedKits()}</article><article>${armor}</article>
+ <article class="fit">${dressingRoom(k)}
  ${line('当前负重',packSummary(k),icon('bag',24))}${gauge(kg(k)/maxWeight(),kg(k)>maxWeight()?'#f98':'')}
  <p>仓库存放未携带的物资。撤离后，携带的物资和剩余护甲会回到仓库。阵亡、超时、放弃或刷新会丢失未受保护的随身物品。</p>
  ${btn('deploy','立即进入「'+modes[p.diff].n+'」'+icon('go'),'cta',!loadOK(k))}${!loadOK(k)?'<p class="badText">请先减载或取消投保。</p>':''}<div class="altplay">${btn('stock','库存 · '+tally(p.stash)+' 件','loan')}${btn('shopBuy','购买物资','loan')}</div></article></div>`
@@ -128,22 +129,24 @@ function missionView(){
  <p>每局可推进一份委托。完成第七份后可再次接取。任务之外收集的物品同样能带出。</p>${btn('preview',icon('map')+' 查看行动区域')}</article>${serviceStats()}</section></div>`
 }
 function lobby(next='base'){
+ leavePortrait();
  if(!raid)switchDistrict(profile.district||'ridge');
  view=next;state='lobby';let q=el('menu');q.hidden=false;q.className=view==='base'?'home':'subpage';
  q.innerHTML=navbar()+(view==='base'?landing():`<main>${({box:kitView,shop:storeView,craft:workshop,mission:missionView})[view]()}</main>`);
  climate(profile.diff);if(el('map'))drawMap(el('map'),true);
- if(el('mannequin')){Lab.init(plan().armor);el('mannequin').getContext('2d').drawImage(Lab.preview(),0,0)}
+ if(view==='box')mountPortrait(plan())
  ambience()
 }
 
 function guide(){
- const help=[['Y','使用随身工具 · 出发前选择'],['W A S D','移动'],['L / [ ]','锁定或释放 / 调低或调高灵敏度'],['鼠标 / 方向键','拖动环视 · 锁定后直接环视'],['左键 / J','发射 · 拖动模式按住 J 连发'],['右键 / K','按住放大'],['CapsLock / 双击 W','切换冲刺 / 按住冲刺'],['Shift 或 C / Z','蹲下、滑行 / 趴下'],['空格','跳跃 · 贴近矮障碍翻越'],['Q E / Alt + A D','侧倾 / 探步'],['鼠标中键 / N','自由观察 / 切换跟随视角'],['F','搜索、开门、操作或中断'],['Tab / M','背包与医疗 / 地图导航'],['H / 4','自动选择急救物资'],['R / 双击 R','装填 / 舍弃剩余能量快速装填'],['1 / 2 / 3','主设备 / 备用 / 缴获设备'],['B / T','切换模式 / 检视'],['G / V / X','震荡 / 近身 / 快速冲击'],['Esc / P','暂停并释放鼠标']];
+ const help=[['Y','使用随身工具 · 出发前选择'],['W A S D','移动'],['L / [ ]','锁定或释放 / 调低或调高灵敏度'],['鼠标 / 方向键','拖动环视 · 锁定后直接环视'],['左键 / J','发射 · 拖动模式按住 J 连发'],['右键 / K','按住放大'],['CapsLock / 双击 W','切换冲刺 / 按住冲刺'],['Shift 或 C / Z','蹲下、滑行 / 趴下'],['空格','跳跃 · 贴近矮障碍翻越'],['Q E / Alt + A D','侧倾 / 探步'],['鼠标中键 / N','自由观察 / 切换跟随视角'],['Alt + H','左右换手 · 装填时自动顺延'],['中键 + 右键','单手指向 · 跟随视角中观察手臂'],['F','搜索、开门、操作或中断'],['Tab / M','背包与医疗 / 地图导航'],['H / 4','自动选择急救物资'],['R / 双击 R','装填 / 舍弃剩余能量快速装填'],['1 / 2 / 3','主设备 / 备用 / 缴获设备'],['B / T','切换模式 / 检视'],['G / V / X','震荡 / 近身 / 快速冲击'],['Esc / P','暂停并释放鼠标']];
  return `<div class="guide"><div class="helpList">${help.map(([a,b])=>`<div><kbd>${a}</kbd><span>${b}</span></div>`).join('')}</div>
  <article>${head('回声档案','每区 3 份')}<p>在行动基地选择追踪，或在地图中标记回声舱。靠近启动后在 14 m 内停留 12 秒，取回回声匣。带到任意出口即可交付。空运坪可呼叫接驳机，14 秒后到达，停留 38 秒。</p><p>紫色通讯机会呼叫同伴，绿色维修机恢复附近受损单位，蓝色护盾机带有额外防护。扫描标出物资与巡逻机，护盾可抵消三次命中，虚像引开普通巡逻机。</p></article>
  <article>${head('首次行动',district().name)}<p>键鼠游玩时按 L 可锁定鼠标，按 Esc 释放。默认可拖动环视，点左键或按 J 发射，右键放大时也可按住左键连发。</p><p>走近黄灯箱按 F 搜索。绿灯代表仍有物资，灯灭代表已搜空。一键收取后，点选物品放入保险箱，阵亡也能带回。</p><p>跟随绿色路线到常开撤离区，留在圈内 7 秒。中继台能解锁西侧 4 秒应急口。M 打开地图，可点击任意位置设导航。</p>
  <p>红光巡逻机会追查声响。受伤按 H 自动处理重出血、轻出血、骨折或恢复生命，Tab 可选具体部位和补给。</p>
  <p>按 M 追踪联运，依次到蓝色 A、B 点按 F 登记。接驳停靠时走进对应绿圈 4 秒即可离开。错过班次仍可走常规出口。</p><p>暂停后选「回训练基地」可保留当前局，再从「继续雾线撤离」回来。仅在本标签页保持打开时有效。</p><p>背包、地图与暂停菜单都会暂停单人行动。死亡、超时、放弃或关闭页面会失去未保险的物资。行动途中不支持读档续局。</p>
- <small>角色与生存系统基于 cookies114 的 Player Framework V0.19.3。所有数值仅供游戏。原版实验室含独立动作、医疗测试和原文档。</small></article></div>`
+ <p>在「仓库」里可以旋转、放大角色并选择出击视角。训练基地的发型、耳机和服装显示会一起带过来。局内按 N，手机点「视」，都能切换跟随视角。</p>
+ <small>角色与动作来自 COOKIES114 的 Player Framework ${Ridge.version}。伤情模拟沿用 V0.19.3，所有数值仅供游戏。原版实验室可查看历史版本。</small></article></div>`
 }
 function settings(){
  let s=profile.settings;
@@ -354,6 +357,11 @@ let importing=null;
 function processButton(code){
  const [k,id]=code.split(':'),p=profile,r=raid,part=parts.find(o=>o.id===id),i=items[id];
  if(!code)return;
+ if(k==='startView'&&state==='lobby'&&view==='box'){
+  p.settings.follow=id==='follow';save();
+  showStartView();return
+ }
+ if(k==='portrait'||k==='motion'){selectPortrait(k,id);return}
  if(expeditionMenu(k,id))return;
  if(k==='training'){goTraining();return}
  if(k==='district'&&state==='lobby'&&!raid&&Object.hasOwn(districts,id)){
@@ -473,7 +481,7 @@ function newHud(){
  el('menu').hidden=true;el('menu').innerHTML='';nextHud=0;
  el('vital').innerHTML=`<div id="sil"></div><div class="vdata"></div>`;
  el('scanMarks').innerHTML='';hudHTML(el('ammo'),'');el('confirm').innerHTML='';el('hit').className='';hudHTML(el('clock'),'');el('film').className='inGame';
- el('touch').innerHTML=isTouch?`<div id="pad"><i></i></div><div class="touchTop">${[['Pause','Ⅱ'],['KeyM','图'],['Tab','包'],['KeyY','技']].map(([k,t])=>`<button data-key="${k}">${t}</button>`).join('')}</div><div class="touchMain">${[['KeyF','搜'],['KeyH','医'],['KeyR','装'],['Aim','瞄'],['Space','跳'],['KeyC','蹲'],['Sprint','跑'],['Digit2','切'],['Fire','射击']].map(([k,t])=>`<button data-key="${k}">${t}</button>`).join('')}</div>`:'';
+ el('touch').innerHTML=isTouch?`<div id="pad"><i></i></div><div class="touchTop">${[['Pause','Ⅱ'],['KeyM','图'],['Tab','包'],['KeyY','技'],['KeyN','视']].map(([k,t])=>`<button data-key="${k}">${t}</button>`).join('')}</div><div class="touchMain">${[['KeyF','搜'],['KeyH','医'],['KeyR','装'],['Aim','瞄'],['Space','跳'],['KeyC','蹲'],['Sprint','跑'],['Digit2','切'],['Fire','射击']].map(([k,t])=>`<button data-key="${k}">${t}</button>`).join('')}</div>`:'';
  updateHud(true)
 }
 let nextHud=0;

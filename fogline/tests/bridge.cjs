@@ -29,6 +29,7 @@ module.exports=async({p,ev,wait})=>{
  let f=await enter();
  await wait(220);
  const before=await lab();
+ assert.equal(await f.evaluate(()=>Ridge.look().headStyle),'original');
  assert.equal(await f.evaluate(()=>typeof window.focus==='function'&&inLab&&state==='lobby'),true);
  await click('district:bay');await click('nav:box');await click('remember:0');await click('nav:base');
  await click('deploy');
@@ -41,7 +42,10 @@ module.exports=async({p,ev,wait})=>{
  await back();await wait(400);
  assert.equal((await lab())[5],'original');
  assert.ok((await lab())[1]>before[1]);
+ await p.locator('#headStyle').selectOption('silver');
+ for(const key of ['commsOn','skirtOn'])await p.locator('#'+key).uncheck();
  assert.equal(await enter(),f);
+ assert.deepEqual(await f.evaluate(()=>Ridge.look()),{headStyle:'silver',animeHeads:true,commsOn:false,skirtOn:false});
  assert.deepEqual(await progress(),first);
  await click('resume');
  await f.waitForFunction(t=>raid.left<t-.2,first[1]);

@@ -1,4 +1,4 @@
-# 雾线撤离 / FOGLINE 3.0.0
+# 雾线撤离 / FOGLINE 3.1.0
 
 [从训练基地进入](https://cookies114.github.io/game-concepts-/)　·　[直接进入雾线撤离](https://cookies114.github.io/game-concepts-/#fogline)
 
@@ -10,6 +10,12 @@
 
 网站需要支持 WebGL 的浏览器。要离线切换两个模式，请使用下方命令构建双模式单文件。单独下载本目录的 [index.html](index.html) 也能离线运行撤离模式和两版历史实验室，返回当前训练基地还需要上一级的首页。
 
+### 角色与视角
+
+点「角色整备」或「仓库」可以查看这次出击的 3D 角色。横向拖动或用左右键旋转，双击切换远近，右上角的放大按钮打开大窗口。支持全身、近景、背面和五种动作。隐藏头盔只影响预览，穿脱装备请用「独立护甲」。出击视角会保存在本机，旧存档默认第一人称，局内按 N 或点「视」临时切换。
+
+在训练基地选择头型、角色风格、耳机或裙装，再进入或继续撤离模式，新的外观会跟过来。穿戴状况取决于各自的物资，两个模式独立保存状态。训练基地本身的按键保持原样。
+
 首次建议选「无损练习」。走近黄灯补给箱，按 F 搜索，开盖后再按 F 收取。绿灯表示还有物资，灯灭表示已搜空。点选一件贵重物品放入保险箱，关掉背包，按 M 查看去东侧常开出口的路线。留在绿色撤离圈 7 秒，完成结算。开启中继台可以使用西侧的 4 秒应急口。
 
 | 功能 | 默认操作 |
@@ -19,6 +25,8 @@
 | 发射、放大 | 左键单击或按住 J，右键或 K 放大。锁定后可按住左键连续发射 |
 | 跳跃、翻越、蹲伏、趴下 | 空格，Shift 或 C，Z |
 | 侧倾、探步、跟随视角 | Q / E，Alt + A / D，N |
+| 自由观察、单手指向 | 按住中键观察，中键和右键一起按住时让手臂跟随视角 |
+| 左右手切换 | Alt + H，装填中会等到动作完成。H 或 4 仍用于急救 |
 | 搜索、操作、收取、中断 | F |
 | 背包、急救、区域地图 | Tab，H，M |
 | 使用随身工具 | Y 或手机「技」 |
@@ -77,9 +85,11 @@ COOKIES114 的 [game-concepts-](https://github.com/COOKIES114/game-concepts-) �
 | [original/current.html](original/current.html) | [V0.20.6](https://github.com/COOKIES114/game-concepts-/commit/bdf6a5aee32b2f9f855a5c6c756f5a1b0752c559)，含双视角训练场 |
 | [original/index.html](original/index.html) | [V0.19.3](https://github.com/COOKIES114/game-concepts-/commit/321c8396115b07025c39506cfc8605dee59e6485)，开始开发时的基线 |
 
-行动使用 V0.19.3 的关节动画、9 个身体部位、12 件护甲和伤情模拟，借助 adapter.js 在独立文档上运行。两个原版快照作为完整页面嵌入，与行动存档分开。每次构建都会检查快照的 Git 对象哈希。
+构建时从仓库根目录的 [训练页](../index.html) 读取 V0.32.3 的人物模型、服装、表情、步态、转身、姿势、换手与攀爬代码。ridge_source.py 按声明检查边界，源代码结构变化时需要重新核对。performer.js 将碰撞后的实际位移和角色状态传给这些函数。character.js 用 Three.js 绘制结果，portrait.js 与 portrait.css 在整备页复用同一个角色和画布。页面运行时无需联网下载模型。
 
-world.js、districts.js、aurora.js、freight.js 和 character.js 负责场景、物资箱与角色。expedition.js 负责回声档案与空运，instruments.js 管理随身工具和巡逻机分工。transit.js 驱动联运站点及接驳，air.js 负责天气和空投，sound.js 合成音效。play.js 处理行动和巡逻机，model.js 管理物品、经济和存档。interface.js、field.js、atlas.js、style.css、field.css 和 summit.css 绘制界面。main.js 驱动输入和主循环。bridge.js 与上一级训练页交换显示、暂停和返回通知。渲染使用 Three.js 0.160.1，随附 [MIT 许可](vendor/LICENSE)。
+9 个身体部位、12 件护甲和伤情模拟仍通过 adapter.js 在 V0.19.3 的隔离文档上运行。两个原版快照作为完整页面嵌入，与行动存档分开。每次构建都会检查快照的 Git 对象哈希。
+
+world.js、districts.js、aurora.js、freight.js 和 character.js 负责场景、物资箱与角色。expedition.js 负责回声档案与空运，instruments.js 管理随身工具和巡逻机分工。transit.js 驱动联运站点及接驳，air.js 负责天气和空投，sound.js 合成音效。play.js 处理行动和巡逻机，model.js 管理物品、经济和存档。interface.js、field.js、atlas.js、style.css、field.css 和 summit.css 绘制界面。main.js 驱动输入和主循环。bridge.js 与上一级训练页交换显示、暂停、返回通知及角色外观选项。渲染使用 Three.js 0.160.1，随附 [MIT 许可](vendor/LICENSE)。
 
 ## 构建和检查
 
@@ -98,6 +108,8 @@ node tests/logic.cjs regression
 node tests/logic.cjs mouse
 node tests/logic.cjs practice
 node tests/logic.cjs character
+node tests/logic.cjs performer
+node tests/logic.cjs transitions
 node tests/logic.cjs air
 node tests/logic.cjs contracts
 node tests/logic.cjs terrain
@@ -107,10 +119,11 @@ node tests/logic.cjs instruments
 node tests/logic.cjs freight
 ```
 
-以下浏览器测试另需 Playwright 和 Edge。它们使用临时无头浏览器环境，提前禁用指针锁定和全屏并静音。bridge 用实际页面按钮和键盘事件检查训练页、正式局、历史实验室、返回与重开。final 检查两版实验室与界面，normal 用页面内事件按实际时间走完一次搜箱、撤离和重开。后者会受到机器帧率及随机巡逻的影响。
+以下浏览器测试另需 Playwright 和 Edge。它们使用临时无头浏览器环境，提前禁用指针锁定和全屏并静音。portrait 检查旋转放大、姿势、换手、出击视角存档和穿戴隔离。bridge 用实际页面按钮和键盘事件检查训练页、正式局、历史实验室、返回与重开。final 检查两版实验室与界面，normal 用页面内事件按实际时间走完一次搜箱、撤离和重开。后者会受到机器帧率及随机巡逻的影响。
 
 ```sh
 node tests/run.cjs bridge
+node tests/run.cjs portrait
 node tests/run.cjs final
 node tests/run.cjs normal
 ```

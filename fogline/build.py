@@ -1,6 +1,8 @@
 """Offline release builder. Python 3.9+, no external dependencies."""
 from pathlib import Path
 import base64, hashlib, sys
+sys.dont_write_bytecode = True
+from ridge_source import performer
 root = Path(__file__).resolve().parent
 def src(path):
     return (root / path).read_text(encoding="utf-8")
@@ -14,8 +16,11 @@ assert runtime.endswith("switchPage('movement');")
 runtime = runtime.replace("if(typeof window!=='undefined'){window.addEventListener", "if(false){window.addEventListener")
 def js(s):
     return s.replace('</script', '<\\/script')
-app = '\n'.join(src(file+'.js') for file in ('model','world','freight','character','districts','aurora','transit','expedition','instruments','air','sound','play','field','atlas','interface','bridge','main'))
-release = src('shell.html').replace('/*STYLE*/',src('style.css')+'\n'+src('field.css')+'\n'+src('summit.css')).replace('/*LICENSE*/',src('vendor/LICENSE')).replace('/*THREE*/',js(src('vendor/three.min.js'))).replace('BASE64_ORIGINAL',base64.b64encode(original).decode('ascii')).replace('BASE64_CURRENT',base64.b64encode(current).decode('ascii')).replace('/*LAB*/',js(runtime+'\n'+src('adapter.js'))).replace('/*CODE*/',js(app))
+training = (root.parent/'index.html').read_text(encoding='utf-8')
+avatar = performer(training, src('performer.js'))
+sources = ('model','world','freight','performer','character','portrait','districts','aurora','transit','expedition','instruments','air','sound','play','field','atlas','interface','bridge','main')
+app = '\n'.join(avatar if file == 'performer' else src(file+'.js') for file in sources)
+release = src('shell.html').replace('/*STYLE*/',src('style.css')+'\n'+src('field.css')+'\n'+src('summit.css')+'\n'+src('portrait.css')).replace('/*LICENSE*/',src('vendor/LICENSE')).replace('/*THREE*/',js(src('vendor/three.min.js'))).replace('BASE64_ORIGINAL',base64.b64encode(original).decode('ascii')).replace('BASE64_CURRENT',base64.b64encode(current).decode('ascii')).replace('/*LAB*/',js(runtime+'\n'+src('adapter.js'))).replace('/*CODE*/',js(app))
 bundle = len(sys.argv) == 3 and sys.argv[1] == '--bundle'
 target = root/'index.html' if bundle or len(sys.argv)==1 else Path(sys.argv[1])
 if target.resolve() in [(root / "original" / name).resolve() for name in ('index.html', 'current.html')]:
@@ -29,7 +34,6 @@ if bundle:
     standalone = Path(sys.argv[2]).resolve()
     if standalone in (target.resolve(), (root.parent/'index.html').resolve()) or root in standalone.parents:
         raise ValueError("Build the combined edition outside the source tree")
-    training = (root.parent/'index.html').read_text(encoding='utf-8')
     marker = '<!--fogline:offline-->'
     assert training.count(marker)==1
     data = base64.b64encode(target.read_bytes()).decode('ascii')

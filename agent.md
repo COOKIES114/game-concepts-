@@ -1,16 +1,26 @@
 # Agent handoff — Player Framework / Survival Lab
 
-V0.32.2 · 2026-12-14 (Pacific). Continue the original project from the current source. Read the implementation before editing.
+V0.32.3 · 2026-12-14 (Pacific). Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. The training prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.32.2 Git blob is `35aa50ad2c83772c8c617eb029ce7aab18b81208`.
+- Work on `main` only. The training prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.32.3 Git blob is `15ab33a00e20db345e35a2e18cad39eb8cdb6b87`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
 - All medical, injury, armor and weapon mechanics here are fictional gameplay parameters; this project is a visual game prototype, not a real medical, ballistic or weapons training system.
+
+## V0.32.3 · Shared player model and Fogline 3.1.0
+
+Based on `9134cc174a613583c86e15dc690bac21e6abf98c`. The player requested the current training avatar and movement in extraction, better 3D character art in both modes, and **no changes to training controls**. Keep the separate reference branch untouched.
+
+- Root `index.html` owns the source mesh, pose solvers and Silver H shaders. Changes to the training side are visual (jacket, boots, gloves, pack, helmet, hair, version text) and a cosmetic snapshot sent to the direct game frame on entering or resuming. The snapshot has only `headStyle`, `animeHeads`, `commsOn` and `skirtOn`. Keep the dummy, training input handlers, inventory, simulation and both save domains separate.
+- Run `python build.py` in `fogline/` before publishing any changes to those routines. Include the rebuilt `fogline/index.html` with the root page. `ridge_source.py` selects the workbench geometry, shader and animation declarations by name. A failed boundary check means the new source needs review. `performer.js` adapts them to the raid clock, walls, action state and actual displacement. The historical lab snapshots stay byte-for-byte intact. The old lab adapter still handles raid vitals and armor.
+- Open `/#fogline` relative to the project directory or use the orange switch. The warehouse has a rotatable 3D fitting room and five motions. It uses the deployed actor and WebGL canvas. Hiding the helmet there affects only the preview. The new view preference defaults to first person for existing saves. N or the mobile 视 button toggles the current view. Alt+H switches hands in the raid, keeping H and 4 for aid. See `fogline/README.md` for controls, bundling and test commands.
+- Local checks used isolated browser contexts with pointer lock and fullscreen disabled. They covered both directions of the mode switch, training pages, cosmetic transfer, the five poses and eight viewport sizes. A follow-camera run collected loot, extracted east, and read the saved result and preference after reload. These tests do not measure physical input feel or performance on a phone. Additions to `tests/performer.cjs`, `tests/transitions.cjs` and `tests/portrait.cjs` cover the imported rig, action transitions and equipment UI.
+
 
 ## V0.32.2 · Ridge 06 and Fogline 3.0.0
 

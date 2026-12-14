@@ -1,6 +1,6 @@
 
 // A second document owns the training simulation. Only the two direct frames
-// exchange visibility changes. No save data or controls cross this boundary.
+// exchange visibility and cosmetic choices. No saves or input events cross.
 const inLab=window.parent && window.parent!==window;
 // A bundled about:srcdoc inherits the parent origin. Local files are opaque.
 const hostOrigin=inLab&&(window.origin==='null'||location.protocol==='file:')?'*':window.origin;
@@ -23,6 +23,11 @@ function goTraining(){
 window.addEventListener('message',e=>{
  if(!inLab||e.source!==window.parent||e.data?.channel!=='survival-lab'||(hostOrigin!=='*'&&e.origin!==hostOrigin))return;
  const on=e.data.active===true;
+ if(on&&e.data.appearance){
+  Ridge.dress(e.data.appearance);
+  refreshPortrait();
+  if(raid){raid.actorAt=null;dressSleeves(raid.slot==='side')}
+ }
  if(on===!hostParked)return;
  hostParked=!on;
  if(!on){

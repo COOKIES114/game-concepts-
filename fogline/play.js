@@ -79,8 +79,8 @@ function deploy(loan=false,practice=false){
  if(state!=='lobby'||raid)return;
  let kit=practice?{loan:false,cost:0,primary:'pulse',armor:Object.fromEntries(parts.filter(q=>q.on).map(q=>[q.id,q.max])),bag:{...initialPlan}}:plan(loan);
  if(!loadOK(kit)){toast(kit.cost>profile.cash?'保费不足，请取消投保':'整备超出负重或格数，请先减载',true);return}
- listen();cleanupScene();navSetup();Lab.init(kit.armor);let level=profile.diff,slot=kit.primary||'side';
- raid={...kit,practice,district:districtId,dispatch:{step:0,due:null},trail:[{x:0,z:70}],walked:0,field:'',safe:{},initial:{...kit.bag},diff:level,time:0,left:modes[level].time,frame:0,ended:false,signal:false,vault:false,boss:false,
+ leavePortrait();listen();cleanupScene();navSetup();Lab.init(kit.armor,profile.level.pack,kit.primary?1:3);let level=profile.diff,slot=kit.primary||'side';
+ raid={...kit,practice,third:profile.settings.follow===true,district:districtId,dispatch:{step:0,due:null},trail:[{x:0,z:70}],walked:0,field:'',safe:{},initial:{...kit.bag},diff:level,time:0,left:modes[level].time,frame:0,ended:false,signal:false,vault:false,boss:false,
   kills:0,opened:0,shots:0,hits:0,bots:[],loot:[],effects:[],bolts:[],exit:null,interact:null,use:null,selected:1,aiming:false,
   slot,mag:{[slot]:guns[slot][4],side:12},reserve:{[slot]:guns[slot][4],side:48},swap:0,inspect:0,reload:null,cool:0,burst:0,mode:slot==='pulse'||slot==='drift'?2:0,flash:0,
   p:{x:0,z:70,ex:0,ez:70,yaw:.05,pitch:-.056,eye:1.65,base:1.65,freeX:0,freeY:0,ground:0,air:0,vy:0,vx:0,vz:0,run:0,tilt:0,sway:0,kick:0,lower:1,sprinting:false,stam:100,spent:false,slide:0,dodge:0,step:0,traverse:null},
@@ -179,8 +179,11 @@ function medicine(id,auto=false){
  }
  add(r.bag,k,-1);sound('med');if(state!=='play')resumeGame();say('正在使用 '+items[k].n);return true
 }
-function canAct(){
- let r=raid;return Lab.weapon()&&!r.aid&&!r.use&&!r.reload&&!r.swap&&!r.p.traverse&&!r.p.slide&&!r.p.dodge&&!r.inspect
+function canAct(gesture=false){
+ const r=raid,v=r.p;
+ const hand=gesture&&pointer.free&&pointer.aim&&Lab.K.oneHand;
+ if(v.traverse&&!(hand&&v.traverse.onLip&&v.traverse.support===1))return false;
+ return Lab.weapon()&&!r.aid&&!r.use&&!r.reload&&!r.swap&&(!v.slide||hand)&&!v.dodge&&!r.inspect
 }
 function useFieldGear(id){
  const r=raid;
@@ -236,14 +239,16 @@ function hitBot(b,amount,core=false){
 }
 function fire(single=false){
  const r=raid,v=r.p,s=r.slot,g=guns[s];
- if(!canAct()||r.cool>0||r.mode===3||(!single&&!r.burst&&r.mode!==2))return;
+ const gesturing=pointer.free&&pointer.aim&&Lab.K.oneHand;
+ if((pointer.free&&!gesturing)||!canAct(true)||r.cool>0||r.mode===3||(!single&&!r.burst&&r.mode!==2))return;
  if(r.mag[s]<=0){if(single||!r.empty){sound('click');say('能量不足  /  R 装填');r.empty=true}r.burst=0;return}
  if(single&&r.mode===1)r.burst=Math.min(3,r.mag[s]);
  if(r.burst)r.burst--;
  r.empty=false;r.mag[s]--;r.cool=g[6];r.flash=.067;r.shots++;
  sound(s==='side'?'side':'fire');alertNoise(s==='side'?28:46);
  let spread=(1-Lab.ads)*(.005+(v.sprinting?.043:0)+Math.hypot(v.vx,v.vz)*.0015)+.0007+(100-Lab.handling())*.000075+v.kick*.004;
- let ax=v.yaw+rnd(-spread,spread),ay=v.pitch+v.kick*.031+rnd(-spread,spread);
+ let ax=v.yaw+(gesturing?v.freeX:0)+rnd(-spread,spread);
+ let ay=clamp(v.pitch+(gesturing?v.freeY:0)+v.kick*.031,-1.47,1.47)+rnd(-spread,spread);
  let a=V(v.ex,v.eye,v.ez),u=V(Math.sin(ax)*Math.cos(ay),Math.sin(ay),-Math.cos(ax)*Math.cos(ay));
  let {limit}=ray(a.x,a.y,a.z,u.x,u.y,u.z),target=null,core=false;
  for(let b of r.bots)if(!b.dead){
@@ -373,14 +378,23 @@ function jump(){
  return
  }
  let ux=Math.sin(v.yaw),uz=-Math.cos(v.yaw);
- let hit=ray(v.x,.58,v.z,ux,0,uz,1.38).hit;
- if(hit&&['crate','low','loot'].includes(hit.tag)&&hit.y+hit.h<1.56&&Lab.arm(3)&&Lab.arm(4)){
+ const contact=ray(v.x,.58,v.z,ux,0,uz,1.38),hit=contact.hit;
+ if(hit&&['crate','low','loot'].includes(hit.tag)&&hit.y+hit.h<1.56&&(hit.y+hit.h>1?Lab.arm(3)||Lab.arm(4):Lab.arm(3)&&Lab.arm(4))){
  let end=0;
  for(let d=.3;d<4.15;d+=.07){
  let x=v.x+ux*d,z=v.z+uz*d;
  if(solid(x,z,.32,0,1.68,hit))break;
  if(hit===solid(x,z,.33)){end=d;continue}
- if(end&&d>end+.05){let climb=hit.h>1;v.traverse={x:v.x,z:v.z,dx:d*ux,dz:d*uz,t:0,duration:climb?1.13:.74,h:hit.h};Lab.clips(climb?'climb':'vault',v.traverse.duration);return}
+ if(end&&d>end+.05){
+  const h=hit.y+hit.h,high=h>1,run=v.sprinting;
+  const far=Math.min(ux?(hit[ux>0?'x1':'x0']-v.x)/ux:Infinity,uz?(hit[uz>0?'z1':'z0']-v.z)/uz:Infinity);
+  const span=Math.max(.06,far-contact.limit),reach=high?(h>1.3?1.66:1.42):1.04;
+  const hold=reach*(run?.84:1),duration=hold+(high?.42+.10*span:0);
+  v.traverse={x:v.x,z:v.z,dx:d*ux,dz:d*uz,distance:d,t:0,duration,h,height:h,high,
+   span,depth:span,width:hit.w,support:high?(Lab.arm(3)?1:-1):0,heading:v.yaw,sprint:run,poseProgress:0,
+   entry:Ridge.entry(),onLip:true,carry:hold/duration,approach:Math.max(0,contact.limit-Ridge.climbFront)};
+  v.vx=v.vz=v.slide=0;Ridge.mountLedge(v.traverse);return
+ }
  }
  }
  if(v.stam<12)return;
@@ -412,27 +426,27 @@ function drive(dt){
  let a=Math.sin(v.yaw),b=Math.cos(v.yaw);
  if(v.slide>0){x=0;f=1;n=1;speed=2+v.slide*6;v.slide=Math.max(0,v.slide-dt)}
  if(v.dodge){x=Math.sign(v.dodge);f=0;n=1;speed=4;v.dodge=x*Math.max(0,Math.abs(v.dodge)-dt)}
- if(alt&&(keys.has('KeyA')||keys.has('KeyD')))f=x=0;
+ if(alt&&(keys.has('KeyA')||keys.has('KeyD'))||k.peekTime>.01||Math.abs(k.pronePeek)>.04){v.vx=v.vz=f=x=0}
  v.vx=damp(v.vx,(b*x+a*f)*speed/n,14,dt);v.vz=damp(v.vz,(a*x-b*f)*speed/n,14,dt);
  const px=v.x,pz=v.z;
  if(v.traverse){
- let t=v.traverse;t.t=clamp(t.t+dt/t.duration);let g=t.t*t.t*(3-2*t.t);
- v.x=t.x+g*t.dx;v.z=t.z+g*t.dz;v.air=Math.sin(PI*t.t)*(t.h+.13);
- if(t.t===1){v.traverse=null;v.air=0;sound('step')}
+ if(Ridge.traverse(v,dt))sound('step')
  }else{
  if(v.air>0||v.vy){v.vy-=dt*11.94;v.air=Math.max(0,v.air+v.vy*dt);if(v.air<=0){v.vy=0;sound('step')}}
  if(can)stride(v,v.vx*dt,v.vz*dt)
  }
  for(let bot of r.bots)if(!bot.dead&&dist(v,bot)<.82&&!v.traverse)stride(bot,(bot.x-v.x)*dt*6,(bot.z-v.z)*dt*6,.31);
+ Ridge.advance(dt,v,v.x-px,v.z-pz,axis);
  let delta=Math.hypot(px-v.x,pz-v.z);v.step+=delta;r.walked+=delta;
- if(v.step>(v.sprinting?2.13:1.57)&&v.air<.02){
+ if(v.step>(v.sprinting?2.13:1.57)&&v.air<.02&&!v.traverse){
  v.step=0;sound('step',k.stance==='stand'?v.sprinting?1.16:.82:.39);
  alertNoise(v.sprinting?20:k.stance==='stand'?8:3)
  }
  v.base=damp(v.base,!Lab.awake()?.42:1.66-k.crouch*.52-Lab.crawl*1.22-Lab.pose*.63,11,dt);
  v.eye=Math.max(.29,v.base+v.air+Lab.motion.bob*.011+Math.sin(r.time*2.7)*.004);
  v.tilt=damp(v.tilt,k.lean+k.peek*.42,13,dt);
- let offset=(k.lean*.38+k.peek*.53)*Math.max(.55,1-Lab.crawl);
+ const step=Ridge.step;
+ let offset=(k.lean*.38-step.shift-step.lean*.11)*Math.max(.55,1-Lab.crawl)+k.pronePeek*Lab.crawl*.26;
  if(solid(v.x+b*offset,v.z+a*offset,.17,v.eye-.17,.33))offset=0;
  v.ex=v.x+b*offset;v.ez=v.z+a*offset;
  if(!pointer.free){v.freeX=damp(v.freeX,0,13,dt);v.freeY=damp(v.freeY,0,13,dt)}
@@ -456,7 +470,7 @@ function simulation(dt){
  drive(dt);
  if(Lab.S.dead){settle(false,Lab.S.cause.includes('Head')?'头部损毁':Lab.S.cause.includes('Thorax')?'胸部损毁':'生命耗尽');return}
  if(Lab.S.extracted){settle(true,r.exit.n+' · 已撤离');return}
- if((pointer.fire||r.burst>0)&&!pointer.free)fire();
+ if(pointer.fire||r.burst>0)fire();
  for(let b of r.bots)botMove(b,dt);
  bolts(dt);updateFX(dt);airdrop(r,dt);
  if(Lab.S.dead){settle(false,'生命耗尽');return}

@@ -64,6 +64,7 @@ function checkSave(p){
  if(!p||p.v!==1||!nat(p.cash)||!nat(p.xp)||!nat(p.task,tasks.length-1)||!nat(p.diff,2)||!['pulse','drift','echo',''].includes(p.primary)||typeof p.insured!=='boolean')return false;
  if(p.district!==undefined&&!['ridge','bay','polar'].includes(p.district))return false;
  if(p.trips!==undefined&&(!p.trips||(p.trips.polar!==undefined&&!nat(p.trips.polar))||!['ridge','bay','rides'].every(k=>nat(p.trips[k]))))return false;
+ if(p.settings?.follow!==undefined&&typeof p.settings.follow!=='boolean')return false;
  if(p.settings?.radar!==undefined&&typeof p.settings.radar!=='boolean')return false;
  const record=o=>o&&typeof o==='object'&&!Array.isArray(o);
  for(const k of ['stash','plan','armor','wear','level','stats','settings'])if(!record(p[k]))return false;

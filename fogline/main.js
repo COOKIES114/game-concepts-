@@ -79,7 +79,10 @@ canvas.addEventListener('mousedown',e=>{
 });
 document.addEventListener('mouseup',e=>{
  if(e.button===0){if(activeDrag&&activeDrag.distance<5&&state==='play')fire(true);activeDrag=null;pointer.fire=false}if(e.button===2)pointer.aim=false;
- if(e.button===1){pointer.free=false;Lab.K.free=Lab.K.point=false}
+ if(e.button===1||e.button===2&&pointer.free){
+  pointer.fire=false;if(raid)raid.burst=0
+ }
+ if(e.button===1){pointer.free=pointer.point=false;Lab.K.free=Lab.K.point=Lab.K.oneHand=false}
  if(!e.buttons)mouseLook=false
 });
 document.addEventListener('mousemove',e=>{
@@ -108,7 +111,15 @@ function control(c){
  case 'KeyM':openOverlay('map');break;
  case 'KeyF':interact();break;
  case 'KeyN':r.third=!r.third;r.actorAt=null;say(r.third?'跟随视角 · 放大时回到第一人称':'第一人称');break;
- case 'KeyH':case 'Digit4':medicine('quick',true);break;
+ case 'KeyH':
+  if(keys.has('AltLeft')||keys.has('AltRight')){
+   if(Lab.active()&&!Lab.med&&!Lab.job){
+    Lab.K.leftHand=!Lab.K.leftHand;
+    say((Lab.K.leftHand?'左手持用':'右手持用')+(r.reload?' · 装填后切换':''))
+   }
+  }else medicine('quick',true);
+  break;
+ case 'Digit4':medicine('quick',true);break;
  case 'Digit3':changeSlot(r.field);break;
  case 'Digit2':changeSlot(isTouch?(r.slot==='side'?r.primary||r.field:r.slot===r.primary&&r.field?r.field:'side'):'side');break;
  case 'Digit1':changeSlot(r.primary);break;
@@ -129,7 +140,7 @@ function control(c){
  }
 }
 window.addEventListener('keydown',e=>{
- if(state==='lab'||e.code==='F11'||e.code==='F12')return;
+ if(state==='lab'||fitting.zoom||e.code==='F11'||e.code==='F12')return;
  if(state==='play'){
  e.preventDefault();if(e.repeat)return;
  keys.add(e.code);control(e.code)

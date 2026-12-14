@@ -13,6 +13,7 @@ const armLight=new T.DirectionalLight(0xffdeb0,2.65);armLight.position.set(-1,4,
 armsScene.add(armLight,new T.HemisphereLight(0xd3e8ff,0x827868,1.85));
 let resolution=1;
 function resize(){
+ if(renderer.domElement?.parentElement?.id==='mannequin'){resizePortrait();return}
  let w=innerWidth,h=innerHeight,s=profile.settings;
  let dpi=Math.min(devicePixelRatio,[.82,1.2,1.8][s.quality],Math.sqrt([1050000,2400000,4300000][s.quality]/(w*h)))*resolution;
  renderer.setPixelRatio(dpi);renderer.setSize(w,h,false);
@@ -454,13 +455,13 @@ let handL=group(fpsRig),handR=group(fpsRig),deviceReadout;
 const display=paint(256,100,()=>{}),displayMat=new T.MeshBasicMaterial({map:display});
 function sleeve(g,x,y,z,rx,ry,rz){
  g.position.set(x,y,z);g.rotation.set(rx,ry,rz,'YXZ');
- const cloth=0x586252,black=0x21282a;
- block(g,cloth,0,-.015,.245,.141,.152,.42,.06);
- for(let j=0;j<4;j++)block(g,j===0?black:0x445448,0,-.01,.102+j*.06,.155,.152,.023,.1);
- block(g,black,0,0,.008,.121,.137,.153);
- for(let j=0;j<4;j++)block(g,0x343a39,0,.042-j*.031,-.067,.114,.027,.056,-.07);
- block(g,0x3d4541,.05,.053,-.003,.054,.06,.137,-.31);
- block(g,0xb78036,0,.065,.087,.133,.021,.033)
+ const pages=g.userData.pages??=[];
+ writeSkin(Ridge.forearm(g===handL?1:-1,z>-.18),g,pages);
+ for(const page of pages)if(page.m.parent!==g)g.add(page.m)
+}
+function dressSleeves(short){
+ sleeve(handL,-.113,-.104,short?-.14:-.405,.63,-.73,.18);
+ sleeve(handR,.048,-.133,-.091,.46,.37,.14)
 }
 function equipment(id){
  fittings.clear();flame.clear();clip.clear();handL.clear();handR.clear();deviceReadout=-1;
@@ -491,9 +492,9 @@ function equipment(id){
  part(steel,0,.104,-.197,.168,.021,.064);
  if(!short){part(shell,-.11,.021,-.315,.071,.109,.228);part(black,-.154,.012,-.315,.016,.088,.187);part(light,-.165,.01,-.315,.007,.02,.14)}
  block(clip,steel,0,-.113,-.243,.107,.2,.111,-.1);block(clip,shell,0,-.194,-.253,.115,.056,.122,-.1);
- sleeve(handL,-.098,-.085,short?-.14:-.405,.63,-.73,.18);sleeve(handR,.048,-.133,-.091,.46,.37,.14);
+ dressSleeves(short);
  flame.position.set(0,.005,-length-.156);
- for(let j=0;j<3;j++)block(flame,glow(j===0?0xfffadb:0x72f7ff),0,0,0,.3,.022,.194,0,0,j*PI/3);flame.visible=false
+ for(let j=0;j<3;j++)block(flame,glow(j===0?0xfffadb:0x72f7ff),0,0,0,.3,.022,.194,0,0,j*PI/3);flame.visible=false;syncProp()
 }
 function viewModel(r){
  let v=r.p,aim=Lab.ads,k=Lab.K,m=Lab.motion,s=r.slot,ammo=r.mag[s],sprint=v.sprinting?1:0;
@@ -501,12 +502,22 @@ function viewModel(r){
   deviceReadout=ammo;let b=display.image.getContext('2d');b.fillStyle='#112024';b.fillRect(0,0,256,100);b.fillStyle=ammo<5?'#ff9266':'#a3f7df';b.font='bold 88px monospace';b.fillText(String(ammo).padStart(2,'0'),13,80);b.font='bold 21px monospace';b.fillText('FL // 19',132,41);for(let i=0;i<8;i++){b.fillStyle=i<ammo/guns[s][4]*8?'#a3f7df':'#47585c';b.fillRect(134+i*13,57,9,16)}display.needsUpdate=true
  }
  const reload=r.reload?Math.sin(PI*r.reload.left/r.reload.duration):0,sw=r.swap>0?Math.sin(PI*r.swap/.42):0,check=r.inspect>0?Math.sin(PI*r.inspect/1.15):0;
- let motion=Math.min(1,Math.abs(m.sway)+.25)*(1-aim),drop=r.use||Lab.job||Lab.med||Lab.ext||v.traverse||!Lab.awake()?1:0;
+ // Cross at the bottom of the transfer. Do not mirror text or scale the
+ // model through zero at the midpoint of the hand change.
+ const h=Lab.K.handProgress,side=h<.5?1:-1,pass=Math.sin(PI*h);
+ if(fpsRig.scale.x!==side){
+  fpsRig.scale.x=side;display.repeat.x=side;display.offset.x=side===1?0:1
+ }
+ let motion=Math.min(1,Math.abs(m.sway)+.25)*(1-aim),drop=r.use||Lab.job||Lab.med||Lab.ext||v.traverse&&!Lab.K.oneHand||!Lab.awake()?1:0;
  v.lower=damp(v.lower,drop,10,r.frame||.016);v.run=damp(v.run,sprint,8,r.frame||.016);
  const tuck=Math.min(1,eye.aspect/1.5);
  fpsRig.position.set((.251*tuck+m.sway*.006+v.sway*.03)*(1-aim)-check*.066,-.254+.086*aim+m.bob*.004*(1-aim)-reload*.095-v.lower*.42-sw*.33-v.run*.071+v.kick*.024+check*.08,-.525+.189*aim+v.kick*.069-.045*check);
  fpsRig.rotation.set(.043*(1-aim)+v.kick*.092-reload*.33-v.lower*.31-v.run*.28+check*.14,.202*(1-aim)*tuck+v.run*.49+check*.61,-.034*(1-aim)+.48*reload-.36*check+motion*.006*Math.cos(r.time*3.6)+v.sway*.042);
- handL.position.y=-.085-reload*.22;handL.position.z=(s==='side'?-.14:-.405)+reload*.17;
+ fpsRig.position.x*=Math.cos(PI*h);
+ fpsRig.position.y-=.36*pass+Ridge.step.drop*.26+Lab.K.oneBlend*.08;
+ fpsRig.rotation.z=(fpsRig.rotation.z+pass*.29)*side;
+ fpsRig.rotation.y*=side;
+ handL.position.y=-.104-reload*.22-Lab.K.oneBlend*.46;handL.position.z=(s==='side'?-.14:-.405)+reload*.17;
  clip.position.y=-.235*reload;flame.visible=r.flash>.01;flame.rotation.z=Math.random()*PI;
  fpsRig.visible=Lab.awake()&&(Lab.arm(3)||Lab.arm(4));handL.visible=Lab.arm(3);handR.visible=Lab.arm(4)
 }
@@ -538,6 +549,7 @@ function renderGame(){
  viewModel(r);paintCases(r);animateDistrict(r.time);weather(r.time,r.diff);renderer.clear();renderer.render(world,eye);sensorOverlay(r);if(!third){renderer.clearDepth();renderer.render(armsScene,armsCam)}
 }
 function renderLobby(t){
+ if(fitting.node){drawPortrait(t);return}
  const u=t*.052;eye.position.set(-1.5+Math.sin(u)*.84,5.45+Math.sin(u*.73)*.24,46+Math.cos(u)*.95);
  eye.rotation.set(-.038,-.174+Math.sin(u*.7)*.03,0,'YXZ');eye.fov=51;
  if(coastal()){
