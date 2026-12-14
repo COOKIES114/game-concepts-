@@ -1,6 +1,6 @@
 # Agent handoff — Player Framework / Survival Lab
 
-V0.32.4 · 2026-12-14 (Pacific). Continue the original project from the current source. Read the implementation before editing.
+V0.32.5 · 2026-12-14 (Pacific). Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
@@ -11,6 +11,11 @@ V0.32.4 · 2026-12-14 (Pacific). Continue the original project from the current 
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
 - All medical, injury, armor and weapon mechanics here are fictional gameplay parameters; this project is a visual game prototype, not a real medical, ballistic or weapons training system.
+
+## V0.32.5 · Player wound awareness
+
+- Training exposes simulated player hits and near misses. The player and dummy retain independent injuries, timers and treatment. Incoming hits apply damage immediately. The player health readout conceals exact HP and region status for 30 seconds after the latest incoming attack or until one uninterrupted second of inspection. Open Player health in the Backpack or use Backquote. Near misses trigger adrenaline without causing injury. Ordinary landing damage keeps its existing behavior.
+- For the future Unreal framework, include functional weapon slots in the character backpack. Connect slot assignment to the carried inventory and support equip, stow and swap through the slots. Use an original monochrome body schematic with distinct body-region shapes and readable unknown, injured and healthy states using labels or patterns. Keep actual injury state separate from the player-facing awareness display.
 
 ## V0.32.4 · Alpine collection and Fogline 3.2.0
 
