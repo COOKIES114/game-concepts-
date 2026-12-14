@@ -1,4 +1,4 @@
-# 雾线撤离 / FOGLINE 3.3.0
+# 雾线撤离 / FOGLINE 3.4.0
 
 [从训练基地进入](https://cookies114.github.io/game-concepts-/)　·　[直接进入雾线撤离](https://cookies114.github.io/game-concepts-/#fogline)
 
@@ -12,7 +12,7 @@
 
 ### 角色与视角
 
-本版采用新的角色近景。正面能看到分层刘海、眼睛和领巾，旋转到背面可以查看马尾和随步伐摆动的外套。工作台与雾线撤离共用同一套角色造型和装备外观源文件。四款道具按写实方向重新设计，分别使用木纹与深色金属、橄榄绿、沙色和炭黑表面。外观变动不会调整操作或已拥有的物品。
+Silver H 换上了灰白短外套、深色工装裤和系带靴。角色近景能看到琥珀色眼睛、会眨动的眼睑、银紫发束和耳机。默认不穿外裙，仍可在训练基地勾选 Skirt。服装随动作弯折，背包、头盔和护具按当前穿戴状态显示。医疗人偶保留白色外壳。
 
 在「角色整备」选择「轻装预览」可暂时收起装备，查看衣装和动作。选择「武器鉴赏」能分别查看岚隼、回声、流萤和短波。拖动可以从各个方向看模型，双击切换全貌和细节。预览未拥有的款式不会解锁物资，也不会改变出击配置。
 
@@ -89,11 +89,29 @@ COOKIES114 的 [game-concepts-](https://github.com/COOKIES114/game-concepts-) �
 | [original/current.html](original/current.html) | [V0.20.6](https://github.com/COOKIES114/game-concepts-/commit/bdf6a5aee32b2f9f855a5c6c756f5a1b0752c559)，含双视角训练场 |
 | [original/index.html](original/index.html) | [V0.19.3](https://github.com/COOKIES114/game-concepts-/commit/321c8396115b07025c39506cfc8605dee59e6485)，开始开发时的基线 |
 
-构建时从仓库根目录的 [训练页](../index.html) 读取 V0.32.7 的人物模型、服装、表情、步态、转身、姿势、换手与攀爬代码。ridge_source.py 按声明检查边界，源代码结构变化时需要重新核对。performer.js 将碰撞后的实际位移和角色状态传给这些函数。character.js 用 Three.js 绘制结果，portrait.js 与 portrait.css 在整备页复用同一个角色和画布。页面运行时无需联网下载模型。
+构建时从仓库根目录的 [训练页](../index.html) 读取 V0.32.8 的人物模型、服装、表情、步态、转身、姿势、换手与攀爬代码。ridge_source.py 按声明检查边界，源代码结构变化时需要重新核对。performer.js 将碰撞后的实际位移和角色状态传给这些函数。character.js 用 Three.js 绘制结果，portrait.js 与 portrait.css 在整备页复用同一个角色和画布。页面运行时无需联网下载模型。
 
 9 个身体部位、12 件护甲和伤情模拟仍通过 adapter.js 在 V0.19.3 的隔离文档上运行。两个原版快照作为完整页面嵌入，与行动存档分开。每次构建都会检查快照的 Git 对象哈希。
 
 world.js、districts.js、aurora.js、freight.js 和 character.js 负责场景、物资箱与角色。expedition.js 负责回声档案与空运，instruments.js 管理随身工具和巡逻机分工。transit.js 驱动联运站点及接驳，air.js 负责天气和空投，sound.js 合成音效。play.js 处理行动和巡逻机，model.js 管理物品、经济和存档。interface.js、field.js、atlas.js、style.css、field.css 和 summit.css 绘制界面。main.js 驱动输入和主循环。bridge.js 与上一级训练页交换显示、暂停、返回通知及角色外观选项。渲染使用 Three.js 0.160.1，随附 [MIT 许可](vendor/LICENSE)。
+
+## 修改角色素材
+
+头部截面、头发曲线、眼睑和耳机见 [silver.py](art/silver.py)。外套、袖子、工装裤、靴子与背带的裁片在父目录的 index.html 中，搜索 `relayCoat`、`relayWalk` 和 `relayStraps`。两种模式共用这份源码。请在修改后重新构建撤离页。
+
+以下是可选的美术工作流，在本目录执行。使用 Blender 5.2、Node.js、Playwright 和 Edge。输出路径可改成自己的临时目录。关闭浏览器捕获并使用独立上下文。只要常规构建就可以玩游戏。
+
+```sh
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P art/bake_light.py
+python build.py
+node art/snapshot.cjs ../../silver-pose.json
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P art/bake_fabric.py -- ../../silver-pose.json
+python build.py
+node art/snapshot.cjs ../../silver-pose.json
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P art/author.py -- ../../silver-pose.json ../../SilverH
+```
+
+第一次采样提供裁片坐标，第二次采样包含烘焙后的颜色。前两个烘焙脚本会更新父目录 index.html 内的对应数据。最后一步生成轻装站姿的 .blend 和 .glb，自带骨架、贴图和表情键。模型文件供编辑与检查，材质使用便于交换的近似值。网页继续使用实时布料和发丝着色、眼睑与眼神动画及原动作求解器。请勿将临时 JSON 提交到仓库。
 
 ## 构建和检查
 
@@ -127,6 +145,7 @@ node tests/logic.cjs freight
 以下浏览器测试另需 Playwright 和 Edge。它们使用临时无头浏览器环境，提前禁用指针锁定和全屏并静音。portrait 检查四款外观鉴赏、轻装预览、旋转放大、姿势、换手、出击视角存档和穿戴隔离。bridge 用实际页面按钮和键盘事件检查训练页、正式局、历史实验室、返回与重开。final 检查两版实验室与界面，normal 用页面内事件按实际时间走完一次搜箱、撤离和重开。后者会受到机器帧率及随机巡逻的影响。
 
 ```sh
+node tests/run.cjs relay
 node tests/run.cjs bridge
 node tests/run.cjs portrait
 node tests/run.cjs final

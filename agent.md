@@ -1,16 +1,24 @@
 # Agent handoff — Player Framework / Survival Lab
 
-V0.32.7 · 2026-12-14 (Pacific). Continue the original project from the current source. Read the implementation before editing.
+V0.32.8 · 2026-12-14 (Pacific). Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. The training prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.32.7 Git blob is `922558d8779db5853f910edaee0f121d41358b0f`.
+- Work on `main` only. The training prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.32.8 Git blob is `117662c174bea654afe386f1461a8aadf4cdb49d`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
 - All medical, injury, armor and weapon mechanics here are fictional gameplay parameters; this project is a visual game prototype, not a real medical, ballistic or weapons training system.
+
+## V0.32.8 · Silver H field uniform and Fogline 3.4.0
+
+Built on `7946a7d67add85d59bf127cac0b5887128b7612b`. The player asked for an original tactical anime treatment for the existing character. Keep the friend's controls and the independent medical dummy. The initial look now uses trousers. Skirt remains an optional overlay in the same toolbar. The historical player and original head are still selectable.
+
+- The new portrait, pupils, eyelids, headset, swept hair, collar, arms, webbing, shoes and cloth use the existing joint frames. Both regular and comparison cameras use the new jacket on Silver H. The patient retains the white shell. Neither gear eligibility, control mappings nor save format changed.
+- `fogline/art` holds the editable head and local snapshot, bake and Blender authoring tools. `index.html` remains self-contained. `fogline/build.py` imports that page's pose, patterns and shaders. Only the optional art workflow needs Blender. The light-uniform GLB/Blend files are exports for inspection, with extra shape keys and a simple skinning rig. Never load or require them at runtime. Procedural simulation, room lighting and the two game shaders own the rendered result.
+- For a wardrobe edit run the new `relay` browser test as well as `atelier`, `performer`, `portrait` and `bridge`. The legacy Fogline adapter has no leg-guard inventory entry. `relay` injects that training-only state in an isolated fixture. Keep the two archival HTML hashes in build.py unchanged.
 
 ## V0.32.7 · Studio and field art, Fogline 3.3.0
 

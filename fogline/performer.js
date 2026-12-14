@@ -3,7 +3,7 @@
 const Ridge=(()=>{
  const version='RIDGE_VERSION';
  const controls={animeHeads:{checked:true},headStyle:{value:'silver'},
-  commsOn:{checked:true},skirtOn:{checked:true},activity:{value:'rest'}};
+  commsOn:{checked:true},skirtOn:{checked:false},activity:{value:'rest'}};
  const $=key=>controls[key],C=(n,a=0,b=100)=>Math.max(a,Math.min(b,n));
  const {active,awake,arm,walk,limp,fn,weapon}=Lab;
  const alive=()=>!S.dead&&!S.extracted,busy=()=>!!(Lab.job||Lab.med||Lab.ext);
@@ -92,7 +92,8 @@ const Ridge=(()=>{
 
  function dress(style){
   controls.headStyle.value=style.headStyle==='original'?'original':'silver';
-  for(const key of ['animeHeads','commsOn','skirtOn'])controls[key].checked=style[key]!==false;
+  for(const key of ['animeHeads','commsOn'])controls[key].checked=style[key]!==false;
+  controls.skirtOn.checked=style.skirtOn===true;
   dirty=true
  }
  function look(){
@@ -235,6 +236,11 @@ const Ridge=(()=>{
   // the prop frame. Turning the entire hand with the arm made it float.
   const el=sg>0?[-.157,-.167,.176]:[.099,-.155,.213],sh=mul(el,1.86),wrist=[0,0,0];
   const size=(fit?1:.75)/.654;
+  const patrol=relayStyle();
+  if(patrol){
+   const [u,v]=relayAxis(el,wrist,[1,0,0]);
+   relayPlace(m,'lower'+sg,p=>relayLower(p,sg),([x,y,z])=>add(mix(el,wrist,y/232),add(mul(u,x*.001),mul(v,z*.001))),sg>0?3:4)
+  }else{
   const sections=[[0,.04],[.22,.041],[.56,.047],[.72,.052],[.91,.054],[1,.051]];
   for(let j=1;j<sections.length;j++){
    const [t,a]=sections[j-1],[u,b]=sections[j];
@@ -242,11 +248,13 @@ const Ridge=(()=>{
   }
   fieldSleeve(m,sh,el,wrist,[0,0,-.06],sg,false,true,w);
   if(fit)jacketTrim(m,sh,el,wrist,sg,w);
+  }
   const frame=previewBasis(wrist,[0,0,-1]);
   const kind=sg>0?small?'cup':'fore':'grip';
   const center=kind==='fore'?[-.047,.042,.019]:[-sg*(kind==='cup'?.053:.043),.014,.035];
   gloveMesh(m,{hand:wrist,sg,grasp:{frame,kind,index:small?2:0,center}});
   if(fit)styleSuit(m,false);
+  if(patrol)relayFinish(m);
   for(const f of m)f.v=f.v.map(p=>mul(p,size));
   m.gripPoint=mul(inPreview(frame,center),size);
   return m
@@ -264,5 +272,5 @@ const Ridge=(()=>{
   get motion(){return motion},get prone(){return crawlPose},get sit(){return pose},
   get phase(){return phase},get course(){return G},get yaw(){return G.yaw},
   get time(){return visual},get step(){return stepPhase()},
-  silverData,frostGL,design:{fieldSculpture,artwork,shadeWeave,clothNormals,weaveIndex,softIndex,shadeRing,facet,enamel,jewel,piping,compass,plumage},vertex:`/*RIDGE_HEAD*/`,fragment:`/*RIDGE_FACE*/`}
+  silverData,portraitPaint:silverPaint,frostGL,design:{fieldSculpture,artwork,relayCuts,shadeWeave,clothNormals,weaveIndex,softIndex,shadeRing,facet,enamel,jewel,piping,compass,plumage},vertex:`/*RIDGE_HEAD*/`,fragment:`/*RIDGE_FACE*/`}
 })();

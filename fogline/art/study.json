@@ -1,0 +1,102 @@
+{
+  "armature": "Relay.Rig",
+  "face_mesh": "Face",
+  "expressions": {
+    "blink": "Blink",
+    "smile": "Smile",
+    "surprise": "Surprise",
+    "angry": "Angry",
+    "sad": "Sad",
+    "A": "A",
+    "I": "I",
+    "U": "U",
+    "E": "E",
+    "O": "O"
+  },
+  "bones": {
+    "head": "Head",
+    "neck": "Neck",
+    "eye_left": "Eye.L",
+    "eye_right": "Eye.R",
+    "arm_left": "Arm.L",
+    "knee_left": "Shin.L",
+    "shoulder_right": "Clavicle.R",
+    "elbow_right": "Forearm.R",
+    "thigh_left": "Thigh.L",
+    "tail": "Tail.02"
+  },
+  "poses": {
+    "glance": {
+      "neck": [
+        0,
+        11,
+        0
+      ],
+      "head": [
+        0,
+        19,
+        -4
+      ],
+      "eye_left": [
+        0.75,
+        0,
+        2
+      ],
+      "eye_right": [
+        0.75,
+        0,
+        2
+      ]
+    },
+    "arms": {
+      "arm_left": [
+        -34,
+        0,
+        -8
+      ],
+      "shoulder_right": [
+        5,
+        0,
+        4
+      ],
+      "elbow_right": [
+        -42,
+        0,
+        -12
+      ]
+    },
+    "stride": {
+      "knee_left": [
+        28,
+        0,
+        0
+      ],
+      "thigh_left": [
+        -20,
+        0,
+        0
+      ],
+      "tail": [
+        -4,
+        1,
+        6
+      ]
+    }
+  },
+  "look_at": [
+    0,
+    0,
+    1.56
+  ],
+  "ortho_scale": 0.494,
+  "front": [
+    0,
+    -1,
+    0
+  ],
+  "up": [
+    0,
+    0,
+    1
+  ]
+}

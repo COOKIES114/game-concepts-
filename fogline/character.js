@@ -38,27 +38,27 @@ function silverMesh(){
  const {count,verts,indices,skins}=Ridge.silverData();
  const points=new Int16Array(verts.buffer,verts.byteOffset,count*7);
  const signs=new Int8Array(verts.buffer,verts.byteOffset,verts.length);
- const pos=new Int16Array(count*3),norm=new Int8Array(count*3),tint=new Uint8Array(count*3),part=new Uint8Array(count);
+ const pos=new Int16Array(count*3),norm=new Int8Array(count*3),tint=new Uint8Array(count*3),part=new Uint8Array(count*2);
  for(let i=0;i<count;i++){
   for(let j=0;j<3;j++){
    pos[i*3+j]=points[i*7+j];norm[i*3+j]=signs[i*14+6+j];tint[i*3+j]=verts[i*14+9+j]
   }
-  part[i]=verts[i*14+12]
+  part[2*i]=verts[i*14+12];part[2*i+1]=verts[i*14+13]
  }
  const geo=new T.BufferGeometry();
  geo.setIndex(new T.BufferAttribute(indices,1));
  geo.setAttribute('position',new T.BufferAttribute(pos,3));
  geo.setAttribute('normal',new T.BufferAttribute(norm,3,true));
  geo.setAttribute('col',new T.BufferAttribute(tint,3,true));
- geo.setAttribute('mat',new T.BufferAttribute(part,1));
+ geo.setAttribute('mat',new T.BufferAttribute(part,2));
  const maps=skins.map(c=>{const t=new T.CanvasTexture(c);t.flipY=false;return t});
  const u={skin:{value:maps[0]},gaze:{value:new T.Vector2()},pose:{value:new T.Vector4()},
-  lid:{value:0},packRest:{value:0},closed:{value:false},envTint:actorLight};
- const shared=`varying vec3 tint,local,axis;varying float part;`;
+  lid:{value:0},packRest:{value:0},closed:{value:false},comms:{value:true},envTint:actorLight};
+ const shared=`varying vec3 tint,local,axis;varying float part,occlusion;`;
  const material=new T.ShaderMaterial({side:T.DoubleSide,uniforms:u,
   vertexShader:shared+`
-   attribute vec3 col;attribute float mat;
-   uniform vec4 pose;uniform float lid,packRest;uniform bool closed;
+   attribute vec3 col;attribute vec2 mat;
+   uniform vec4 pose;uniform float lid,packRest;uniform bool closed,comms;
    void main(){
     vec3 pos=position;
     ${Ridge.vertex}
@@ -87,27 +87,27 @@ function placeHead(f){
   e[i]=(x[i]-o[i])*10;e[4+i]=(y[i]-o[i])*10;e[8+i]=(z[i]-o[i])*10;e[12+i]=o[i]
  }
  face.matrixWorldNeedsUpdate=true;
- u.skin.value=maps[h.lid];u.gaze.value.fromArray(h.gaze);u.lid.value=h.lid;
+ u.gaze.value.fromArray(h.gaze);u.lid.value=h.shut;u.comms.value=h.comms;
  u.packRest.value=h.packRest;u.closed.value=h.closed;u.pose.value.set(h.sway,h.lift,h.packHeight,+h.cap)
 }
 
 // Color values in the training mesh are artist-selected sRGB swatches.
 // Preserve their palette and give cloth, skin and hard trim separate responses.
 const clothMaterial=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{envTint:actorLight},
- vertexShader:`attribute vec4 dye;
+ vertexShader:`attribute vec4 dye;attribute vec3 weave;varying vec3 fabric;
  varying vec4 surface;varying vec3 axis;varying vec3 local;
  void main(){
-  surface=dye;axis=normalMatrix*normal;local=position;
+  surface=dye;axis=normalMatrix*normal;local=position;fabric=weave;
   gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
  }`,
- fragmentShader:`varying vec4 surface;varying vec3 axis;varying vec3 local;
+ fragmentShader:`varying vec3 fabric;varying vec4 surface;varying vec3 axis;varying vec3 local;
  uniform vec3 envTint;
  ${Ridge.frostGL}
  void main(){
   vec3 n=axis;if(n.z<0.)n=-n;
   vec3 key=normalize(vec3(-.53,.84,.54));
   float code=floor(surface.a*255.+.5);
-  vec3 rgb=frostLight(surface.rgb,n,vec3(0.,0.,1.),key,1.,code);
+  vec3 rgb=code>=9.&&code<=13.?relayLight(surface.rgb,fabric,n,vec3(0.,0.,1.),key,1.,code,1.-smoothstep(1.2,3.,gl_FragCoord.w==0.?9.:1./gl_FragCoord.w)):frostLight(surface.rgb,n,vec3(0.,0.,1.),key,1.,code);
   rgb*=mix(.70,1.,smoothstep(.005,.29,local.y));
   gl_FragColor=vec4(rgb*envTint,1.);
  }`});
@@ -115,14 +115,15 @@ const clothMaterial=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{envTint:ac
 // past a buffer when the outfit, hairstyle or the visible armor layers change.
 const pageLimit=18000,bodyPages=[];
 function makePage(parent,pages){
- const g=new T.BufferGeometry();
+ const g=new T.BufferGeometry(),grain=new Int16Array(pageLimit*3);
+ g.setAttribute('weave',new T.BufferAttribute(grain,3,true).setUsage(T.DynamicDrawUsage));
  const p=new Float32Array(pageLimit*3),n=new Int8Array(pageLimit*3),c=new Uint8ClampedArray(pageLimit*4);
  g.setAttribute('position',new T.BufferAttribute(p,3).setUsage(T.DynamicDrawUsage));
  g.setAttribute('normal',new T.BufferAttribute(n,3,true).setUsage(T.DynamicDrawUsage));
  g.setAttribute('dye',new T.BufferAttribute(new Uint8Array(c.buffer),4,true).setUsage(T.DynamicDrawUsage));
  g.setDrawRange(0,0);
  const m=new T.Mesh(g,clothMaterial);m.frustumCulled=m.visible=false;parent.add(m);
- const page={m,g,p,n,c};pages.push(page);return page
+ const page={m,g,p,n,c,grain};pages.push(page);return page
 }
 const actorGeo=makePage(actorPack,bodyPages).g;
 function finishPage(page,count){
@@ -163,7 +164,13 @@ function writeSkin(faces,parent,pages){
      const ix=softIndex(f.fillet,i===0?0:i===1?j-1:j);
      n[at]=127*soft[ix];n[at+1]=127*soft[ix+1];n[at+2]=127*soft[ix+2]
     }else{n[at]=e1.x;n[at+1]=e1.y;n[at+2]=e1.z}
-    c[k]=col[0];c[k+1]=col[1];c[k+2]=col[2];c[k+3]=mat;count++
+    const idx=i===0?0:i===1?j-1:j;
+    if(f.grain){
+     const t=f.grain[idx];
+     page.grain[at]=t[0]*32767;page.grain[at+1]=t[1]*32767;page.grain[at+2]=t[2]*32767
+    }
+    const color=f.grain&&f.dye?f.dye[idx]:col;
+    c[k]=color[0];c[k+1]=color[1];c[k+2]=color[2];c[k+3]=mat;count++
    }
   }
  }

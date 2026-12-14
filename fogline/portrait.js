@@ -152,9 +152,9 @@ function selectPortrait(kind,id){
    }
   }
   else if(Object.hasOwn(framing,id)){
-   if(f.view==='gear'){f.distance=0;f.angle=id==='back'?PI:id==='face'?-.18:-.45}
+   if(f.view==='gear'){f.distance=0;f.angle=id==='back'?PI:id==='face'?-.34:-.45}
    f.view=id;
-   f.target+=turn((id==='back'?PI:id==='face'?-.18:-.45)-f.target)
+   f.target+=turn((id==='back'?PI:id==='face'?-.34:-.45)-f.target)
   }
  }
  refreshPortrait()
@@ -238,10 +238,10 @@ function drawPortrait(t){
  // The near boot occupies more screen space during a prone roll. Leave
  // room for both ends of the body while the centre of the pose moves.
  const changing=4*crawl*(1-crawl);
- const size=face?.591:2.04-.31*Lab.K.crouch+.17*crawl+.31*changing;
- const w=face?.54:1.03+.18*Ridge.motion.stride+1.19*crawl+.21*changing;
+ const size=face?.524:2.07-.31*Lab.K.crouch+.17*crawl+.31*changing;
+ const w=face?.51:1.03+.18*Ridge.motion.stride+1.19*crawl+.21*changing;
  const dist=Math.max(size,w/cam.aspect)/(2*Math.tan(cam.fov*PI/360));
- const y=face?pose.head[1]-.066+.014*crawl:.89-.219*Lab.K.crouch-.54*crawl;
+ const y=face?pose.head[1]-.026+.014*crawl:.89-.219*Lab.K.crouch-.54*crawl;
  const z=face?pose.head[2]*Math.cos(f.angle):0;
  const x=face?pose.head[2]*Math.sin(f.angle):0;
  if(!f.distance){f.distance=dist;f.y=y;f.x=x;f.z=z}
