@@ -1,16 +1,27 @@
 # Agent handoff — Player Framework / Survival Lab
 
-V0.23.2 · 2026-12-14. Continue the original project from the current source. Read the implementation before editing.
+V0.24.0 · 2026-12-13 (Pacific). Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.23.2 Git blob is `9dc7156c6725af5d3d28421fed517dc9e051b1aa`.
+- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.24.0 Git blob is `e30026af26e4b54ef0d8f5056b014145c8885990`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
 - All medical, injury, armor and weapon mechanics here are fictional gameplay parameters; this project is a visual game prototype, not a real medical, ballistic or weapons training system.
+
+## V0.24.0 implementation notes
+
+These notes supersede older version descriptions below. This update builds on V0.23.4 (6754aaf3) and retains its independent point gesture, side-button selection and landing recovery.
+
+- Movement shows the selected view large with the alternate camera alongside. J expands it. The right-eye camera, animated look-down carry, body projection, equipment surface constraints and station boundaries share the yard. Check both views when changing a pose. Optical markers are actual depth-tested geometry with per-slot selection. The old Medical overlay is Medical-only.
+- The range starts with an AK. Use Armory then F or the contextual button to pick up the stylized M4A1 or Glock 19X. Slots 1–3 retain separate magazines and optics. The internal equipment flag ak means any armed slot. Do not use that string to infer the model.
+- Ammo lab edits the three fictional profiles. Medical shares the selected profile. The three magazine capacities are 30, 24 and 12 game units. Each family has a unique ammo stack code. The standalone Cheats dialog is the only source of extra stock outside ordinary pickups. Backpack contents are finite and reset with the session.
+- Jump onto the five raised parkour platforms along the north edge. Tap Space near each edge while moving east. F collects one gear bundle per platform. The original four lane shortcuts remain separate. A complete route unlocks three total backpack sizes, three total chest rig sizes and alternate front and rear plates. The bag refuses to shrink over occupied cells.
+- Movement HUD uses runnerActor. Landing loss starts above 1 m and is capped at 9. Nearby fictional pulses may also cost player HP and wear the facing plate. The dummy remains its own patient. Its five-second revival pauses while viewing Medical or inventory, when the workshop is open, and in a hidden tab. The checkbox allows manual revival. Audio uses a user-activated Web Audio mix with no external samples.
+- Verification used Chromium with WebGL and forced Canvas fallback. Checked keyboard and button interactions, all four original obstacles, all five jumps and collection, quick and automatic magazine exchanges, incompatible rounds, sight projection, dummy revival and pause, station profiles, cheats, player armor and all seven Medical checks. Inspected desktop and narrow screenshots. Sound activation and mute were tested programmatically. Extreme pose transitions and all device combinations remain visual and listening checks.
 
 ## 2. Project goal and development roadmap
 
@@ -74,20 +85,18 @@ Key code:
 | Alt+A/D | Standing or crouched lunge, prone side peek. The movement root stays fixed |
 | Prone+Q/E+Space | Dodge left/right |
 | MMB | Freelook on the ground. During an equipped slide it fires in the current mode. While climbing with the preview equipped, hold MMB to aim independently without zoom |
-| Hold MMB, then RMB | Prepare one item. Hold RMB until ready, flick, and release RMB to throw. Releasing too soon keeps it in hand. Releasing MMB and clicking LMB do not launch it. One-hand hip stays selectable. Climb and slide keep their special MMB actions. |
-| MMB + RMB + G | With both held, tap G for the left hand. It reuses the selected item and existing motion, with any equipped prop lowered in the right hand. Release RMB to throw. Does not change the H preference. |
+| MMB + RMB | Independent point pose, with LMB as the separate trigger |
 | Alt+MMB | Independent point preview |
-| C | Cycle first person, rear and front. First-person feed stays visible |
-| 1–4 | Equipment slot previews; fourth slot is empty hands |
+| C / J | Cycle the camera / expand or shrink the selected view |
+| 1–4 | AK, M4A1, Glock 19X and empty hands |
 | RMB | Hold aim, release to lower. In Movement this selects the primary preview if empty-handed. Sprinting forces a braking interval and a slower raise. A held direction must be pressed again to move while aimed |
 | LMB | Fire in the lab. Only the Medical mannequin takes damage |
 | R / double R | Exchange for a compatible spare in rig or pockets. Double R drops the outgoing magazine. Optional automatic exchange uses the same inventory |
 | B | Cycle Single, Burst, Auto and Safe. The on-screen buttons use the same state |
-| G | Open throw choices or cancel before release outside the three-key shortcut. 1 selects frag and 2 selects flash. Use the wheel or toolbar for high and low arcs. Side mouse buttons 3/4 also prepare a frag or flash. On touch, hold until ready, swipe and release. |
-| N | Quick throw of the selected type and arc without a swipe. The button is also available when keyboard capture is off. |
+| MB4 / MB5 | Select a training throwable, hold LMB and release to throw |
 | H | Change hands while standing, crouched, prone, stepping, aiming or climbing. Changes requested during a reload wait for the animation to end |
 | Tab | Open or close the session backpack in Movement or Medical. Escape cancels a drag, dismisses menus, or closes the pack |
-| F | Collect nearby dropped magazines, otherwise preview interaction |
+| F | Interact with stations, collect a bundle or recover a dropped magazine |
 | T / V / X | Inspect / melee / quick melee, provisional bindings |
 
 Keep Caps Lock and double W for sprint. Browsers reserve Ctrl+W for closing a tab. C keeps both views visible. Standing and crouched lunges use the original planted-foot sequence. The prone peek uses a separate elbow and shoulder shift. Both actions return through neutral on direction changes and are unavailable on a ledge, during traversal or while falling.
@@ -126,9 +135,9 @@ V0.22.1 tests the closest reachable face each frame after holding Space for 0.24
 
 V0.20.4 fixed collision trapping via nearest valid overlap recovery (including stance radius change and falling off edges). Check overlap after gravity and before movement, without moving walls. V0.20.7 blends climb entry and exit rig, interpolates starting position and yaw, and avoids initial teleport. This is not a physics engine: full mesh penetration, root/feet alignment and climb pose continuity still require visual verification. Need natural takeoff/hand reach/pull/foot placement/stand/drop. Don't remove wall-top behavior to simplify.
 
-## 7. Fictional AK visual/equipment feature scope
+## 7. Fictional equipment and version history
 
-User wants a single AK as the starter for all their planned weapon animations, not multiple distinct weapon assets yet. Preserve original input contract above. Planned visual/gameplay abstraction includes equip/unequip, ready/aim transitions, reload and quick reload, inspect, mode selection, one-handed pointing and freelook, melee/quick melee, grenade animation (pin/throw), tactical-device and attachment UI/animation, inventory and interaction previews. Earlier planning also mentioned empty reload, ammo/chamber check animations, durability/malfunction presentation, audio and locomotion overlays as future placeholders; not verified as complete. The full attachment system and weapon animation bank remain unfinished. T/V/X provisional, don't invent user-approved bindings.
+The AK remains the starter. V0.24.0 adds two more stylized models and independently selectable sights. The Medical patient stays separate.
 
 The browser build includes simplified polygon props, separate animation banks, hip and open-sight overlays, mode buttons, ammo and progress readouts, timed reloads, optional auto reload and a short-lived effect using the Medical round profile. Quick reload stages a visual drop, then commits it as a recoverable item when the exchange finishes. Switching slots or pages cannot credit a cancelled reload. Auto reload transfers a matching spare after its animation and requires a fresh press to resume. Impacts can incapacitate only the mannequin. Reset dummy in Movement keeps its armor configuration and leaves player position, action and controls intact. Medical reset restores a default patient. The Movement reset restarts the full exercise. All values are fictional game parameters.
 
@@ -138,7 +147,7 @@ V0.22.2 adds a damped response to the first-person view during ADS. It never rew
 
 V0.22.3 uses a unique ID and visible serial for each game magazine. `K.ammo` reads the mounted magazine on each equipment slot. `finishExchange` atomically trades the reserved spare for the old magazine or creates a persistent ground item. The transient `G.loose` visuals can expire independently of `G.dropped`. A valid spare in the rig or pockets is required, even for automatic exchange. Use Tab to stow the current magazine, choose an individual spare, or move training rounds between a stack and a magazine. Filling and emptying run over time and can stop partway. Range purchases debit the movement session balance.
 
-The airborne indicator uses the same projection as the camera. Grounded aim stays centered. Both fictional training orbs use the shared inventory, arm pose and scene contacts. Hold RMB to complete the prepare motion. The hand follows the camera. A manual throw commits once on RMB release using the final first-person view and closing swipe speed. The separate N quick throw still spends the item on its animation event. Floor and wall contacts change motion without activating the effect. A fixed-step clock handles the 2.25 s delay. The orange pulse wounds the Medical dummy and may trigger bleeding, death and articulated collapse. The blue pulse dazes the dummy for three seconds. The first-person view shows a directional wash and a fading afterimage, with a reduced effect option. Neither pulse changes player health.
+The airborne indicator uses the same projection as the camera. Both game orbs use shared inventory, arm animation and scene contacts.
 
 ## 8. Medical and survival system (do not regress)
 
