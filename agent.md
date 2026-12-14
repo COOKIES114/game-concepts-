@@ -1,12 +1,12 @@
 # Agent handoff — Player Framework / Survival Lab
 
-V0.22.3 · 2026-12-13. Continue the original project from the current source. Read the implementation before editing.
+V0.22.4 · 2026-12-14. Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.22.3 Git blob is `4fa076da68b284cf79e70e2ee425d3151bc2e2aa`.
+- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.22.4 Git blob is `b8b198d2fa563ab1b6d1699e87dc6435b18ecb24`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
@@ -73,16 +73,17 @@ Key code:
 | Alt+Q/E | Slow lean including prone |
 | Alt+A/D | Standing or crouched lunge, prone side peek. The movement root stays fixed |
 | Prone+Q/E+Space | Dodge left/right |
-| MMB | Freelook on the ground. While climbing with the preview equipped, hold MMB to aim independently without zoom |
-| MMB+RMB | Hold in either order for one-handed hip view. The head and arms follow the mouse while the body keeps its heading. Release MMB for normal aim or RMB for free look |
+| MMB | Freelook on the ground. During an equipped slide it fires in the current mode. While climbing with the preview equipped, hold MMB to aim independently without zoom |
+| MMB+RMB | Quick throw by default, in either order. Choose One-hand hip in the toolbar to rotate the head and arms independently with the previous chord. Climb and slide keep their special MMB actions. |
 | Alt+MMB | Independent point preview |
 | C | Cycle first person, rear and front. First-person feed stays visible |
 | 1–4 | Equipment slot previews; fourth slot is empty hands |
-| RMB | Hold aim, release to lower. In Movement this selects the primary preview if empty-handed |
+| RMB | Hold aim, release to lower. In Movement this selects the primary preview if empty-handed. Sprinting forces a braking interval and a slower raise. A held direction must be pressed again to move while aimed |
 | LMB | Fire in the lab. Only the Medical mannequin takes damage |
 | R / double R | Exchange for a compatible spare in rig or pockets. Double R drops the outgoing magazine. Optional automatic exchange uses the same inventory |
 | B | Cycle Single, Burst, Auto and Safe. The on-screen buttons use the same state |
-| G | Open throw choices or cancel. 1 selects frag and 2 selects flash. LMB uses a high arc and RMB a low arc |
+| G | Open throw choices or cancel before release. 1 selects frag and 2 selects flash. Swipe with LMB for high or RMB for low. Side mouse buttons 3/4 also prepare a frag or flash. On touch or with a side button, choose the arc in the toolbar. |
+| N | Quick throw of the selected type and arc without a swipe. The button is also available when keyboard capture is off. |
 | H | Change hands while standing, crouched, prone, stepping, aiming or climbing. Changes requested during a reload wait for the animation to end |
 | Tab | Open or close the session backpack in Movement or Medical. Escape cancels a drag, dismisses menus, or closes the pack |
 | F | Collect nearby dropped magazines, otherwise preview interaction |
@@ -94,9 +95,11 @@ Keep Caps Lock and double W for sprint. Browsers reserve Ctrl+W for closing a ta
 
 - Full-body shared rig, empty hands by default; separate unarmed/AK preview banks. Keep relaxed arms when unarmed; armed carry, aim, walk/crouch/prone variants. Equipment is a visual placeholder.
 - First-person and third-person exist simultaneously and follow the same world position, stance, motion and health state. Preserve the light camera/crosshair tilt effect, but keep the visual reticle centered and independent of the legacy overlay. The user reported missing scope multiple times; V0.20.7 added an independent HTML/CSS sight ring (`gymReticle`, `gymHipMark`, `gymScopeMark`) with explicit stacking. Verify on a real browser, not just opacity in mocks.
+- V0.22.4 replaces the Movement ring with an original open center mark at the same field of view. The Medical observation overlay stays separate.
 - Pointer Lock: click game viewport or capture button, Escape releases. Keyboard/mouse state clears on release/blur. Do not trap the user. Picking a lane arms only the keyboard. Mouse movement is ignored until the player clicks a camera or Capture mouse. That first left click should not fire.
 - Walking must not glide. V0.20.7 measures actual `G.walkDist`, `walkDX`, `walkDZ`, `walkSpeed`, `gaitLength`; phase advances according to actual distance, stops when blocked, directional contact track uses real displacement. V0.21.0 stores feet in G.contacts, updates planted positions once per tick in updatePlants and tracks support hands in G.palms while crawling. Reset contacts on teleports or pose changes. Keep gait, heel-to-toe contact, step cadence, sprint lean, limping weight shift, crawling arm pulls and sitting transitions.
 - V0.22.1 computes locomotion with `action(false)` in Movement. Timed actions, reloads and aiming cannot replace the underlying gait. The first swing starts at the existing foot position. `advancePivot` stores two world headings, moves the turn-side foot first and follows with the other. `leavePivot` hands contacts to the walking gait. `advanceProneTurn` and `proneBrace` provide separate low turns. The view follows input immediately. The free-look and middle/right gestures keep the body heading.
+- V0.22.4 integrates horizontal world velocity before checking each collision axis. Keep ground contacts tied to actual distance. W release includes brief coasting. Step, lane change, focus loss and traversal clear stale velocity. A slide carries speed through a low, asymmetric pose. Sprint aim first stops the runner, lowers the carried prop and eases into the sight. Camera yaw and pitch have no inertia.
 - `stepIntent` keeps Shift from starting a slide during a lunge. `K.stepWidth` locks the committed reach until the leading foot returns. Keep the same preview when changing height or reloading.
 - Q/E anatomical direction was corrected; retain mapping. Slow lean and lateral lunge are distinct.
 - V0.20.8 lunge baseline: Alt+A loads left leg, right leg straightens/extends, opposite foot stays fixed; Alt+D mirrors. Stage weight transfer, lift lead foot, reach, plant, lower hips, hold; reverse smoothly on release, return through neutral before changing sides. Actual body root remains stationary. Standing: 0.65 m extra lead-foot reach, 0.19 m extra hip drop; crouching: 0.77 m reach, 0.10 m drop. Timings entry 1.05 s, return .95 s. Lead knee roughly 104–105 degrees standing and 69 crouched, opposite knee 162/151 degrees. Eight simulated standing/crouching, left/right, armed/unarmed cases had zero measured opposite ankle drift. The lunge should deepen the side knee bend with the other leg extending without moving its foot.
@@ -124,17 +127,19 @@ V0.20.4 fixed collision trapping via nearest valid overlap recovery (including s
 
 User wants a single AK as the starter for all their planned weapon animations, not multiple distinct weapon assets yet. Preserve original input contract above. Planned visual/gameplay abstraction includes equip/unequip, ready/aim transitions, reload and quick reload, inspect, mode selection, one-handed pointing and freelook, melee/quick melee, grenade animation (pin/throw), tactical-device and attachment UI/animation, inventory and interaction previews. Earlier planning also mentioned empty reload, ammo/chamber check animations, durability/malfunction presentation, audio and locomotion overlays as future placeholders; not verified as complete. The full attachment system and weapon animation bank remain unfinished. T/V/X provisional, don't invent user-approved bindings.
 
-The browser build includes simplified polygon props, separate animation banks, hip and scope overlays, mode buttons, ammo and progress readouts, timed reloads, optional auto reload and a short-lived effect using the Medical round profile. Quick reload stages a visual drop, then commits it as a recoverable item when the exchange finishes. Switching slots or pages cannot credit a cancelled reload. Auto reload transfers a matching spare after its animation and requires a fresh press to resume. Impacts can incapacitate only the mannequin. Reset dummy in Movement keeps its armor configuration and leaves player position, action and controls intact. Medical reset restores a default patient. The Movement reset restarts the full exercise. All values are fictional game parameters.
+The browser build includes simplified polygon props, separate animation banks, hip and open-sight overlays, mode buttons, ammo and progress readouts, timed reloads, optional auto reload and a short-lived effect using the Medical round profile. Quick reload stages a visual drop, then commits it as a recoverable item when the exchange finishes. Switching slots or pages cannot credit a cancelled reload. Auto reload transfers a matching spare after its animation and requires a fresh press to resume. Impacts can incapacitate only the mannequin. Reset dummy in Movement keeps its armor configuration and leaves player position, action and controls intact. Medical reset restores a default patient. The Movement reset restarts the full exercise. All values are fictional game parameters.
 
-MMB + RMB is a separate hip pose. `K.oneHand` is the input intent, `K.oneBlend` animates the pose, and `K.lx` / `K.ly` turn the head. The initial visual kick is 2.85 times the two-hand value and settles more slowly. Free look, Alt+MMB, RMB alone, the four mode buttons and the animation previews remain available. The one-hand preview button can demonstrate the pose without capturing a pointer.
+MMB + RMB in One-hand hip mode is a separate hip pose. `K.oneHand` is the input intent, `K.oneBlend` animates the pose, and `K.lx` / `K.ly` turn the head. The initial visual kick is 2.85 times the two-hand value and settles more slowly. Free look, Alt+MMB, RMB alone, the four mode buttons and the animation previews remain available. The one-hand preview button can demonstrate the pose without capturing a pointer.
 
 V0.22.2 adds a damped response to the first-person view during ADS. It never rewrites the input angles. The hand preference belongs to the runner. `handedRig` blends the solved arm targets over 0.34 seconds, and transfers the support hand first when climbing. A crouched head is about 1.18 m high when at rest.
 
 V0.22.3 uses a unique ID and visible serial for each game magazine. `K.ammo` reads the mounted magazine on each equipment slot. `finishExchange` atomically trades the reserved spare for the old magazine or creates a persistent ground item. The transient `G.loose` visuals can expire independently of `G.dropped`. A valid spare in the rig or pockets is required, even for automatic exchange. Use Tab to stow the current magazine, choose an individual spare, or move training rounds between a stack and a magazine. Filling and emptying run over time and can stop partway. Range purchases debit the movement session balance.
 
-The airborne indicator uses the current camera magnification. Grounded ADS stays centered. Both throwable types use the shared inventory, arm pose and scene contacts. Only the release animation spends an item. The orange pulse changes mannequin health. A blue pulse dazes the dummy and suspends mirroring for three seconds without changing player health or flashing the whole screen.
+The airborne indicator uses the same projection as the camera. Grounded aim stays centered. Both fictional training orbs use the shared inventory, arm pose and scene contacts. Manual input is a view-relative swipe. Only the release animation spends an item. Floor and wall contacts change motion without activating the effect. A fixed-step clock handles the 2.25 s delay. The orange pulse wounds the Medical dummy and may trigger bleeding, death and articulated collapse. The blue pulse dazes the dummy for three seconds. The first-person view shows a directional wash and a fading afterimage, with a reduced effect option. Neither pulse changes player health.
 
 ## 8. Medical and survival system (do not regress)
+
+Tab opens the shared inventory. Gear and Health are two views of the same pack. Medical opens on Health. Nine selectable regions track the same patient vitals, loss and issues as the lab. Drop a compatible stack on a region or select the region and use the item. Rejected drops preserve inventory. No external images or services are required.
 
 The user clarified in V0.22.1 that every injury and treatment belongs to the Medical mannequin. This supersedes V0.22.0's shared health model. The original Medical rules below still apply to that mannequin.
 
@@ -181,6 +186,7 @@ Seven baseline regression checks:
 - V0.22.1 separates the Medical patient, preserves gait through reloads and Shift through side steps, animates turns in place, increases jump height and fixes keyboard focus and approach detection for all four lanes.
 - V0.22.2 adds H hand changes, single-support climbing and MMB pointing, a 0.60 m jump, lower crouch, visible scoped view response, articulated falls, revival and the Tab medical inventory.
 - V0.22.3 adds persistent session magazines, loose training rounds, recoverable drops, jump fire with visible dispersion and two inventory-backed throwable types with high and low animations.
+- V0.22.4 adds momentum, sprint braking, slide firing, configurable quick throws, timed bouncing orbs, a reduced flash option, a centered open sight and a nine-region Health page.
 
 V0.21.0 baseline verification. Local Chromium verification used WebGL and forced Canvas 2D fallback. Tested right-click capture and release, camera cycling, narrow-screen reticle center, both sprint methods, eight planted-foot cases, mannequin visibility and placement, wall climb and seven built-in regression checks. Desktop WebGL screenshots were inspected. Check GitHub Pages separately before claiming the public site is current.
 
@@ -191,6 +197,8 @@ V0.22.1 verification used an isolated browser with synthetic events and pointer 
 V0.22.2 local tests used isolated headless Edge with pointer lock disabled. Covered hand changes across eight poses, three climbing lanes, quick reversals and both reload animations. Compared 24 fall cases, all eleven packed treatments and their effects, cancellation/death, stack operations, rotation, placement, full containers and spending. Rechecked movement, input, Medical, 96 approach combinations and nine responsive widths. Controlled input does not verify physical mouse feel.
 
 V0.22.3 was exercised in isolated Edge. Checks included conservation across transfers and partial fills, cancellation, drops after visual cleanup and tab changes, incompatible and empty spares, 24 jump cases across modes and aiming, and 24 throw combinations across both hands, types, arcs and three simulation rates. Cover, effect expiry, dummy revival and the earlier Medical, movement and fallback regressions were checked with pointer lock disabled.
+
+V0.22.4 local verification used isolated headless Edge. Simulated 30, 60 and 120 Hz play checked stopping distance, sprint cancellation, sliding in four modes, 24 timed throw combinations, swipe speed and direction, both chord orders, cover, flash expiry and close dummy collapse. Browser checks included dragging treatments onto the map, all nine selectors and regressions for traversal, planted feet, reloads, stepping and magazine counts. The tests disabled OS pointer capture and fullscreen. Physical mouse side-button routing remains device-dependent.
 
 ## 10. How to continue safely
 
