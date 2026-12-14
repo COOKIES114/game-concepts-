@@ -1,18 +1,27 @@
 # Agent handoff — Player Framework / Survival Lab
 
-V0.25.0 · 2026-12-13 (Pacific). Continue the original project from the current source. Read the implementation before editing.
+V0.26.0 · 2026-12-13 (Pacific). Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.25.0 Git blob is `506adbfd928b77b7110846f1ecddd4b0fc3e3bd4`.
+- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.26.0 Git blob is `8abb4487510113788c66b2008bee03db47eec8a1`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
 - All medical, injury, armor and weapon mechanics here are fictional gameplay parameters; this project is a visual game prototype, not a real medical, ballistic or weapons training system.
 
-## V0.25.0 implementation notes
+## V0.26.0 implementation notes
+
+This release builds on 5c42f51b. The appearance and equipment changes below supersede the older notes.
+
+- Anime style is enabled by default. The player has a silver ponytail and the training dummy has an auburn bob. Clear Anime style for the original mannequin heads and full trousers. Both styles share the existing rig, suit, boots and pose controls. Keep head geometry out of the local first-person camera and retain the original head contact proxies in Medical.
+- With Anime style enabled each character wears field shorts and has visible legs when leg guards are absent or depleted. Equipped guards add trousers, pads and protective panels. Foot guards are separate. Check the current actor when rendering.
+- The player starts without leg guards. Use F at the Armory to collect a pair. Tab opens the backpack. Worn equipment lets you select Empty or the collected pair under Leg guards. The Medical panel controls the dummy's guards independently.
+- Checked JavaScript syntax, local Chromium WebGL and Canvas fallback, first-person head exclusion, guard pickup and removal, dummy armor and depletion, style switching, reset, movement and stance changes. Inspected front, rear and first-person views with and without gear. Extreme combinations of gear and poses may still overlap.
+
+## V0.25.0 implementation notes (historical)
 
 This version builds on 94f250b5. Current behavior supersedes previous inventory, control and animation descriptions below.
 
