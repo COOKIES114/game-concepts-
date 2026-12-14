@@ -88,9 +88,9 @@ function deploy(loan=false,practice=false){
  };
  const r=raid;
  for(let [j,o] of boxes.entries()){r.loot.push({...o,bag:contents(o,level,j),opened:false,wall:walls.find(w=>w.x===o.x&&w.z===o.z&&w.tag==='loot')})}
- for(let j=0;j<modes[level].bots;j++){let [x,z]=(coastal()?portSpawns:spawns)[j];r.bots.push(newBot(x,z,j===5,level))}
- prepareDrop(r);climate(level);equipment(slot);if(!practice)debit(r);
- newHud();resumeGame();sound('lock');say(isTouch?'靠近补给箱点「搜」，点「图」看路线':district().name+'  /  F 搜索前方补给箱，M 查看路线',5)
+ for(let j=0;j<modes[level].bots;j++){let [x,z]=(polar()?polarSpawns:coastal()?portSpawns:spawns)[j];const b=newBot(x,z,j===5,level);assignRole(b,j);r.bots.push(b)}
+ initExpedition(r);initTool(r);prepareDrop(r);climate(level);equipment(slot);if(!practice)debit(r);
+ newHud();resumeGame();sound('lock')
 }
 function say(text,life=2.8){if(raid){raid.feed.unshift({text,t:raid.time+life});raid.feed.length=Math.min(raid.feed.length,3)}}
 function canInteractWith(o,y=.92,range=2.7){
@@ -100,6 +100,9 @@ function canInteractWith(o,y=.92,range=2.7){
 }
 function nearest(){
  let r=raid,v=r.p,best=99,target=null;
+ const n=r.echo.node;
+ if(r.bag.tape&&r.echo.due===null&&dist(siteArt.recovery.pad,v)<3.1)return siteArt.recovery.pad;
+ if((!n.opened||tally(n.bag))&&canInteractWith(n,1.22)){best=dist(n,v);target=n}
  for(const x of r.loot)if((!x.opened||tally(x.bag))&&canInteractWith(x)){let d=dist(x,v);if(d<best){target=x;best=d}}
  for(let o of devices){if(o.station!=null?o.station!==r.dispatch.step:o.id==='signal'?r.signal:r.medOnce)continue;
  if(!o.wall)o.wall=walls.find(w=>w.x===o.x&&w.z===o.z);
@@ -112,6 +115,7 @@ function interact(){
  if(Lab.med||Lab.job||r.use||r.aid||r.reload){cancelAction();return}
  if(!Lab.active()||Lab.ext||r.p.traverse)return;
  let o=nearest();if(!o){say('靠近并朝向亮灯的物资箱或设施');return}
+ if(useEcho(r,o))return;
  if(o.id==='med'){
  if(Lab.woundLoss()>0){say('复苏站锁定 · 先处理出血');return}
  if(Lab.station()){r.medOnce=true;sound('med');Lab.K.stance='stand'}return
@@ -124,6 +128,7 @@ function interact(){
 }
 function finishUse(){
  let r=raid,o=r.use.o;r.use=null;
+ if(o===r.echo.node){startDecode(r);return}
  if(o.station!=null){stampDispatch(r,o);return}
  if(o.id==='signal'){r.signal=true;alertNoise(44);say('中继已启动 · 西侧应急口开放',5);sound('extract');return}
  if(o.kind==='vault'){let s=r.bag.key?r.bag:r.safe;add(s,'key',-1);if(s===r.safe)book(r);r.vault=true}
@@ -132,14 +137,17 @@ function finishUse(){
 }
 function exchange(id,source,dest,noisy=true){
  if(!source[id])return false;
+ if(id==='tape'&&(dest!==raid.bag||source!==raid.echo.node.bag||raid.echo.phase!=='ready')){if(noisy)toast('回声匣只能随身带出',true);return false}
  let r=raid;add(source,id,-1);add(dest,id);
  let fail=dest===r.safe&&tally(dest)>safeSize()?'保险箱已满':dest===r.safe&&items[id].kind==='gun'?'主设备放不进保险箱':slots(r.bag)>maxSlots()?'背包已满':kg(r)>maxWeight()?'超过负重上限':'';
  if(fail){add(dest,id,-1);add(source,id);if(noisy)toast(fail,true);return false}
+ if(id==='tape')getArchive(r);
  if(source===r.safe||dest===r.safe)book(r);
  if(source===r.bag&&r.field===id&&!r.bag[id]){r.field='';if(r.slot===id){r.reload=null;r.swap=0;r.burst=0;r.slot='side';r.mode=0;Lab.K.slot=3;equipment('side')}}
  if(noisy)sound('pickup');return true
 }
 function loose(id,source){
+ if(id==='tape')return;
  const r=raid;let dest=lootPanel;
  if(!dest){
  const x=r.p.x,z=r.p.z;
@@ -211,14 +219,19 @@ function sphereHit(a,u,b,r){
  if(d<-.04)return Infinity;let k=r*r-(tx*tx+ty*ty+tz*tz-d*d);return k>=0?Math.max(.01,d-Math.sqrt(k)):Infinity
 }
 function hitBot(b,amount,core=false){
+ if(b.barrier>0){
+  const n=Math.min(b.barrier,amount);b.barrier-=n;amount-=n;
+  if(!b.barrier){b.bands.visible=false;sparks(V(b.x,1.41,b.z),0x80cfff,8)}
+ }
  let r=raid;b.hp-=amount;b.flash=.19;b.alert=10;b.target={x:r.p.x,z:r.p.z};b.observe=0;b.wait=0;
  r.marker=.18;r.critical=core;
  if(b.hp>0){sound('spark');return}
  b.dead=true;r.kills++;r.marker=.34;r.critical=true;b.charge=0;
  let bag=b.boss?{core:1,gold:1,key:1,aid:2,echo:1}:{cell:1};
  if(!b.boss){add(bag,pick(['chip','wire','bolt','medal','cat','band','aid','emp']));if(Math.random()<.3)add(bag,pick(['lens','pulse','key','data']))}else r.boss=true;
+ if(b.role&&b.role!=='patrol'&&!b.boss)add(bag,({guard:'bolt',healer:'aid',relay:'chip'})[b.role]);
  let x=b.x,z=b.z,lamp=block(dynamic,glow(0xffce67),x,.53,z,.32,.065,.25);
- r.loot.push({x,z,n:b.boss?'巡守长残骸':'巡逻机残骸',kind:'body',bag,opened:false,lamp});
+ r.loot.push({x,z,n:(patrolNames[b.role]||'巡逻机')+'残骸',kind:'body',bag,opened:false,lamp});
  sparks(V(x,1,z),0xffb64c,17);spatial('dead',b,1.28);say((b.boss?'巡守长已停机':'巡逻机已停机')+'  +35 XP  ·  F 回收')
 }
 function fire(single=false){
@@ -277,6 +290,7 @@ function botMove(b,dt){
  }
  if(!b.alert)b.confirmed=false
  }
+ supportPatrol(b,r);
  if(b.see){
  b.dir+=clamp(turn(delta-b.dir),-dt*5,dt*5);b.dir=turn(b.dir);
  if(b.charge>0){
@@ -323,6 +337,7 @@ function launchBolt(b){
 }
 function hurt(b){
  let r=raid,v=r.p,s=Lab.S;if(!Lab.active()||s.dead)return;
+ if(absorbHit(r))return;
  let angle=turn(Math.atan2(b.x-v.ex,v.ez-b.z)-v.yaw);
  let i=pick([0,1,1,1,1,1,2,2,2,3,4,5,6,7,8]),front=Math.abs(angle)<PI/2;
  let z=i===0?'helmet':i===1||i===2?(Math.abs(Math.cos(angle))<.35?'side':(i===2?'abd':'')+(front?'front':'back')):i<=4?'shoulder':i>=7?'foot':'bare';
@@ -427,7 +442,7 @@ function drive(dt){
 }
 function simulation(dt){
  let r=raid;if(!r||r.ended||state!=='play')return;
- let old=r.left;r.time+=dt;advanceDispatch(r);
+ let old=r.left;r.time+=dt;advanceDispatch(r);advanceExpedition(r,dt);advanceTool(r);
  if(dist(r.p,r.trail.at(-1))>=2.8)r.trail.push({x:r.p.x,z:r.p.z});
  r.left=Math.max(0,r.left-dt);
  for(let k of ['flash','cool','swap','hit','danger','marker','inspect','modeText','flare','bird','heart','pathAge'])r[k]=Math.max(0,r[k]-dt);

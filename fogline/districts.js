@@ -2,6 +2,8 @@
 // Districts have separate static geometry and navigation data. Transient raid
 // objects stay under dynamic; only the selected district is attached to world.
 const districts={
+ polar:{name:'极光观测站',code:'AR 007',en:'AURORA',tag:'雪夜阵列',trip:'冰原列车',sign:'南坡月台',theme:0xa5baff,
+  stops:[[9,44,'观测日志'],[-16,-22,'雪线回执']],platform:[17,76,Math.PI]},
  ridge:{name:'北岭转运站',code:'NR 019',en:'NORTH RIDGE',tag:'山谷铁道',trip:'南线列车',sign:'南站月台',theme:0xffb45f,
   stops:[[-9,46,'南线货单'],[19,-6,'编组回执']],platform:[17,76,Math.PI]},
  bay:{name:'潮汐港',code:'TP 027',en:'TIDEBREAK',tag:'海雾码头',trip:'北岸渡轮',sign:'北岸栈桥',theme:0x81ecda,
@@ -22,9 +24,13 @@ function switchDistrict(id){
  }else{
   const first=world.children.length;
   siteArt={root:new T.Group(),lamps:[],rotors:[],beacons:[]};
-  if(coastal()){const saved=rand;rand=randomSeries(84291);buildBay();rand=saved}
+  if(coastal()||polar()){
+    const saved=rand;rand=randomSeries(polar()?72019:84291);
+    if(polar())buildPolar();else buildBay();
+    rand=saved
+   }
   else mapBuild();
-  buildTransit();
+  buildTransit();buildRecovery();buildLids();
   for(const e of exits){
    e.smoke=smoke(e.x+Math.cos(e.dir)*2.54,e.z-Math.sin(e.dir)*2.54,0x43eb95,11);
    e.smoke.visible=false
@@ -219,7 +225,7 @@ function portLighting(n){
   sun.color.set(0xffe0b8);skyfill.color.set(0xb4d8ef);skyfill.groundColor.set(0x83959d);
   sun.intensity*=1.04;siteArt.sea.uniforms.storm.value=n/2
  }else{sun.color.set(0xffdfac);skyfill.color.set(0xc8e0fa);skyfill.groundColor.set(0xaa947d)}
- skyMat.uniforms.marine.value=coastal()?1:0
+ skyMat.uniforms.marine.value=coastal()?1:0;polarLight(n)
 }
 
 const portSpawns=[

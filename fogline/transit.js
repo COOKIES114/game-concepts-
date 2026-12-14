@@ -129,11 +129,12 @@ function serviceAt(r){
  return elapsed<timetable.dwell?'boarding':'gone'
 }
 function exitActive(o,r){
+ if(o.id==='sky')return !!r?.bag.tape&&flightStage(r)==='boarding';
  if(o.id==='west')return !!r?.signal;
  if(o.id==='service')return serviceAt(r)==='boarding';
  return true
 }
-const exitTime=e=>e.id==='west'?4:e.id==='service'?timetable.boarding:7;
+const exitTime=e=>e.id==='sky'?3:e.id==='west'?4:e.id==='service'?timetable.boarding:7;
 function serviceLabel(r){
  switch(serviceAt(r)){
   case 'coming':return fmt(r.dispatch.due-r.time)+' 后到站';
@@ -143,6 +144,7 @@ function serviceLabel(r){
  }
 }
 function animateDistrict(t){
+ animatePolar(t);animateRecovery(t);
  const a=siteArt,r=raid;
  if(a.sea){
   a.sea.uniforms.time.value=t;

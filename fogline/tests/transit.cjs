@@ -17,7 +17,7 @@ module.exports=async({p,ev})=>{
   ok(profile.plan.band===2&&profile.cash===initialCash,'reapply');ok(checkSave(profile),'plans valid');
   let invalid=structuredClone(profile);invalid.kits[0].plan.gold=8;ok(!checkSave(invalid),'invalid plan');
   invalid=structuredClone(profile);invalid.district='bogus';ok(!checkSave(invalid),'invalid district');
-  for(const id of ['ridge','bay']){
+  for(const id of ['ridge','bay','polar']){
    processButton('district:'+id);
    for(const route of ['practice','ride','late','abandon']){
     const cash=profile.cash,prior=localStorage.getItem(SAVE);deploy(true,route==='practice');
@@ -60,9 +60,9 @@ module.exports=async({p,ev})=>{
   toBase();ok(localStorage.getItem(SAVE)===before,'no practice inventory write');
   return {completed,trips:profile.trips,ok:canSave&&checkSave(profile),cash:profile.cash}
  });
- assert.equal(data.ok,true);assert.deepEqual(data.trips,{ridge:2,bay:2,rides:2});
+ assert.equal(data.ok,true);assert.deepEqual(data.trips,{ridge:2,bay:2,polar:2,rides:3});
  console.log('PASS',data);
  await p.reload();
- assert.deepEqual(await ev(()=>[profile.district,districtId,profile.trips,profile.cash,profile.pending,profile.kits[0].plan.band]),['bay','bay',data.trips,data.cash,null,2]);
+ assert.deepEqual(await ev(()=>[profile.district,districtId,profile.trips,profile.cash,profile.pending,profile.kits[0].plan.band]),['polar','polar',data.trips,data.cash,null,2]);
  console.log('PASS persisted district, trips, preset and payout')
 }

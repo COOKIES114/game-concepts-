@@ -1,17 +1,12 @@
 
 // UI for map selection, optional dispatch progress and the route recorder.
 function assignment(task){
+ if(polar()&&task===tasks[1])return '带出 2 个铜线圈，补给舱和低温实验楼有存货';
+ if(polar()&&task===tasks[4])return '从配电室取证，打开极地北库加密箱并撤离';
  if(!coastal())return task[1];
  if(task===tasks[1])return '带出 2 个铜线圈，修造棚和海事站有存货';
  if(task===tasks[4])return '从船坞配电室取证，打开海关北库加密箱并撤离';
  return task[1]
-}
-function districtPicker(){
- const silhouette={
-  ridge:'<path d="M0 37 13 16 19 25 31 4 47 34 55 20 70 37Z" opacity=".26" fill="currentColor"/><path d="M1 37 18 15l5 8 9-16 16 26 7-12 13 16M24 23l8-4 6 2M13 37l5-11 5 11M36 37l6-10 5 10"/>',
-  bay:'<path d="M0 32q8-4 16 0t16 0 16 0 16 0M4 37q8-4 16 0t16 0 16 0 16 0M23 31l4-19h9l4 19M27 21h10M24 12h15m-12-2V6l4.5-4L36 6v4M6 7l15 2M42 9l22-5M1 23l13 1 4 5M5 23v-6h7v6"/>'
- };
- return `<div class="destPicker" role="group" aria-label="行动区域">${Object.entries(districts).map(([code,d])=>btn('district:'+code,`<svg viewBox="0 0 70 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" aria-hidden="true">${silhouette[code]}</svg><span>${d.name}<small>${d.code}　/　${d.tag}</small></span>`,code===districtId?'current':'')).join('')}</div>`
 }
 function dispatchCard(r,where='map'){
  const d=district(),step=r?.dispatch?.step||0,o=r?dispatchGoal(r):null;
@@ -24,7 +19,7 @@ function dispatchCard(r,where='map'){
 }
 function serviceStats(){
  const t=profile.trips||{};
- return `<article class="dispatchBook">${head('联运记录','两地共用仓库和进度')}<div class="metric">${[['北岭完成',t.ridge],['港区完成',t.bay],['搭乘接驳',t.rides]].map(([k,v])=>`<div><b>${v||0}</b><small>${k}</small></div>`).join('')}</div>${dispatchCard(null,'book')}</article>`
+ return `<article class="dispatchBook">${head('联运记录','三区共用仓库和进度')}<div class="metric">${[['北岭完成',t.ridge],['港区完成',t.bay],['极地完成',t.polar],['搭乘接驳',t.rides]].map(([k,v])=>`<div><b>${v||0}</b><small>${k}</small></div>`).join('')}</div>${dispatchCard(null,'book')}</article>`
 }
 function preparedKits(){
  const favorites=profile.kits||[];
@@ -52,7 +47,7 @@ function protectNext(r){
  return Object.keys(r.bag).filter(id=>items[id].kind==='loot').sort((a,b)=>items[b].value-items[a].value)[0]
 }
 function takeValuables(o,r){
- const ids=Object.keys(o.bag).sort((a,b)=>items[b].value-items[a].value);
+ const ids=Object.keys(o.bag).sort((a,b)=>a==='tape'?-1:b==='tape'?1:items[b].value-items[a].value);
  let count=0;
  for(const id of ids)while(o.bag[id]&&exchange(id,o.bag,r.bag,false))count++;
  if(count)sound('pickup');
@@ -95,8 +90,8 @@ function radarFrame(r){
   ctx.translate(360,360);ctx.scale(4,4);
   ctx.fillStyle='#263535';ctx.fillRect(-81,-81,162,162);
   ctx.fillStyle='#42514f';
-  for(const x of coastal()?[0,38,-53]:[0,31])ctx.fillRect(x-4,-81,8,162);
-  for(const z of coastal()?[34,-25]:[3])ctx.fillRect(-81,z-4,162,8);
+  for(const x of polar()?[0,-48,47]:coastal()?[0,38,-53]:[0,31])ctx.fillRect(x-4,-81,8,162);
+  for(const z of (polar()||coastal())?[34,-25]:[3])ctx.fillRect(-81,z-4,162,8);
   for(const w of walls){
    if(w.y>1.86||['loot','tree','door'].includes(w.tag))continue;
    ctx.fillStyle='#667475';ctx.fillRect(w.x0,w.z0,w.w,w.d)
@@ -113,6 +108,12 @@ function radarFrame(r){
   g.stroke();g.setLineDash([]);dot(r.goal,'#fff',1.55)
  }
  for(const o of r.loot)if(!o.opened&&dist(o,p)<9+profile.level.radio*6)dot(o,'#ffd077',.93);
+ if(!r.bag.tape)dot(r.echo.node,'#80dfff',1.72);
+ if(r.tool.id==='sweep'&&r.tool.until>r.time){
+  for(const b of r.tool.machines)if(!b.dead)dot(b,'#ff8d71',1.5);
+  for(const o of r.tool.scanned)if(!o.opened)dot(o,'#a6f4ff',1.21)
+ }
+ if(r.tool.id==='beacon'&&r.tool.until>r.time)dot(r.tool.point,'#e1bcff',1.72);
  for(const o of exits)dot(o,exitActive(o,r)?'#76ffb8':'#fa964c',1.93);
  for(const a of devices)if(a.station==null||a.station>=s)dot(a,'#63cff2',1.31);
  g.translate(p.x,p.z);g.rotate(p.yaw);

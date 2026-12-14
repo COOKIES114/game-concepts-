@@ -1,7 +1,7 @@
 module.exports=async({ev})=>{
  console.log(await ev(()=>{
  const result=[];
- for(const id of ['ridge','bay']){
+ for(const id of ['ridge','bay','polar']){
   processButton('district:'+id);
   const w=walls.length,sites=new Set(),spots=supplySites();
   if(spots.length<3)throw Error('insufficient open sites in '+id);
@@ -18,7 +18,7 @@ module.exports=async({ev})=>{
   at(-3);if(cargo.position.y>15)throw Error('descent');
   at(.1);if(!d.landed||!dropSmoke.visible||!d.box.wall||!r.bots.some(b=>b.target?.x===d.x))throw Error('drop');
   at(14);if(carrier.visible||chute.visible||!cargo.visible)throw Error('flyout');
-  if(walls.length!==w+1||r.loot.length!==(id==='ridge'?36:40))throw Error('duplication');
+  if(walls.length!==w+1||r.loot.length!==({ridge:36,bay:40,polar:43})[id])throw Error('duplication');
   if(!route(r.p,d).length)throw Error('no path');
   Object.assign(r.p,{x:d.x,ex:d.x,z:d.z+1.7,ez:d.z+1.7,yaw:0});
   r.bots.forEach(b=>b.stun=2);interact();

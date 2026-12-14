@@ -22,6 +22,7 @@ const icons={
 function icon(id,size=18){return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[id]||icons.box}"/></svg>`}
 const logo=`<svg class="logo" viewBox="0 0 54 44" fill="currentColor"><path d="M0 39 22 3h8L8 39zm14 0L34 7l19 32h-9L34 21 23 39zM30 39l4-7 4 7zM0 22l7-11h7L7 22z"/></svg>`;
 const drawings={
+ tape:'M11 7h42v28H11z M15 11h34v13H15z M18 35l4-7h20l4 7 M24 17a3 3 0 1 1-6 0a3 3 0 1 1 6 0 M46 17a3 3 0 1 1-6 0a3 3 0 1 1 6 0 M26 17h12',
  pulse:'M4 20h8l3-4h21v-3h9v3h12v4h5v5H38l-2 8h-6l-3-8h-7l-2 9h-6l2-10H4z M25 20h26',
  drift:'M8 19h7l4-4h31v3h5v7H41v10h-6l-2-10h-7l-4 9h-7l3-11H8z M33 19h15',
  echo:'M4 20h12l4-4h26v3h16v4H35l-3 9h-5l1-8h-7l-4 8h-6l2-9H4z M26 16v-5h12v5',
@@ -63,17 +64,19 @@ function landing(){
  let p=profile,t=tasks[p.task],k=plan(),m=modes[p.diff],s=p.stats;
  return `<div class="landing ${districtId}">
  <div class="hero"><div class="eyebrow"><span class="flare"></span> FOGLINE　 /　 ${district().en}　 ${district().code}</div>
- <h1>雾线<span>撤离</span></h1><div class="english">F O G L I N E <i></i> EXTRACTION</div>
+ <h1>雾线<span>撤离</span></h1><div class="english">F O G L I N E <i></i> ECHO ARCHIVES</div>
  <div class="missionBrief"><small>${icon('mission',16)} 当前委托　/　0${p.task+1}</small><h2>${t[0]}</h2><div>${assignment(t)}</div><b>+ ${money(t[4])} CR</b></div>${dispatchCard(null,'hero')}
+ ${echoBrief()}${districtPicker()}
  </div>
- <div class="brief">${districtPicker()}<div class="mapCard"><canvas id="map" width="670" height="670"></canvas><div class="mapTag"><span>${icon('map')} ${district().name}</span><small>${district().code}</small></div>${btn('preview',icon('full',16),'expand',false,'展开区域图')}</div>
+ <div class="brief"><div class="mapCard"><canvas id="map" width="670" height="670"></canvas><div class="mapTag"><span>${icon('map')} ${district().name}</span><small>${district().code}</small></div>${btn('preview',icon('full',16),'expand',false,'展开区域图')}</div>
  <div class="briefBody">${head('行动强度',fmt(m.time)+'　/　单人 PvE')}<div class="seg">${modes.map((o,i)=>btn('diff:'+i,o.n,p.diff===i?'on':'')).join('')}</div><div class="split describe"><small>${m.desc}</small><b>× ${m.pay.toFixed(2)}</b></div>
+ ${instrumentCards()}
  ${btn('nav:box',icon('bag',22)+`<div>${k.primary?items[k.primary].n:'短波 · 仅备用'}<small>${packSummary(k)}</small></div><span>整备 ›</span>`,'equip')}
  ${btn('deploy','<strong>进入行动</strong><small>DEPLOY</small>'+icon('go',24),'cta',!loadOK(k))}
  ${!loadOK(k)?'<small class="badText">超出负重、背包格数或保费不足，请先整备。</small>':''}
  <div class="altplay">${btn('loan','免费补给出击','loan',false,'不带仓库装备，仅带短波、止血包和绷带')}${btn('practice','无损练习','loan',false,'全流程试跑，不修改任何仓库物资或结算进度')}</div></div>
  </div>
- <footer><div class="rank"><b>LV ${Math.floor(p.xp/600)+1}</b>${gauge((p.xp%600)/600)}<small>${p.xp%600} / 600 XP</small></div><span>撤离 ${s.wins} / ${s.raids}　 ·　 击毁 ${s.kills}</span><small>${(!canSave||brokenSave)?'⚠ 临时进度 · 请导出':'本机存档　•　离线可玩'}　 /　 V2.0.0</small></footer></div>`
+ <footer><div class="rank"><b>LV ${Math.floor(p.xp/600)+1}</b>${gauge((p.xp%600)/600)}<small>${p.xp%600} / 600 XP</small></div><span>撤离 ${s.wins} / ${s.raids}　 ·　 击毁 ${s.kills}</span><small>${(!canSave||brokenSave)?'⚠ 临时进度 · 请导出':'本机存档　•　离线可玩'}　 /　 V3.0.0</small></footer></div>`
 }
 function heading(title,sub){return `<div class="pageTitle"><div><div class="eyebrow">${sub}</div><h2>${title}</h2></div>${btn('nav:base','返回行动 '+icon('go'))}</div>`}
 function tile(id,n,act='',cls='',detail=''){
@@ -101,7 +104,7 @@ function kitView(){
  ${btn('deploy','立即进入「'+modes[p.diff].n+'」'+icon('go'),'cta',!loadOK(k))}${!loadOK(k)?'<p class="badText">请先减载或取消投保。</p>':''}<div class="altplay">${btn('stock','库存 · '+tally(p.stash)+' 件','loan')}${btn('shopBuy','购买物资','loan')}</div></article></div>`
 }
 function storeView(){
- let p=profile,buy=shopTab==='buy',list=Object.keys(items).filter(id=>id!=='side'&&(buy?items[id].kind!=='loot':p.stash[id]));
+ let p=profile,buy=shopTab==='buy',list=Object.keys(items).filter(id=>id!=='side'&&id!=='tape'&&(buy?items[id].kind!=='loot':p.stash[id]));
  let all=Object.keys(p.stash).filter(id=>items[id].kind==='loot'&&!['wire','bolt','chip'].includes(id));
  let price=all.reduce((s,id)=>s+items[id].value*p.stash[id],0);
  return `${heading('仓储与交易','QUARTERMASTER　 /　 02')}
@@ -134,9 +137,10 @@ function lobby(next='base'){
 }
 
 function guide(){
- const help=[['W A S D','移动'],['L / [ ]','锁定或释放 / 调低或调高灵敏度'],['鼠标 / 方向键','拖动环视 · 锁定后直接环视'],['左键 / J','发射 · 拖动模式按住 J 连发'],['右键 / K','按住放大'],['CapsLock / 双击 W','切换冲刺 / 按住冲刺'],['Shift 或 C / Z','蹲下、滑行 / 趴下'],['空格','跳跃 · 贴近矮障碍翻越'],['Q E / Alt + A D','侧倾 / 探步'],['鼠标中键 / N','自由观察 / 切换跟随视角'],['F','搜索、开门、操作或中断'],['Tab / M','背包与医疗 / 地图导航'],['H / 4','自动选择急救物资'],['R / 双击 R','装填 / 舍弃剩余能量快速装填'],['1 / 2 / 3','主设备 / 备用 / 缴获设备'],['B / T','切换模式 / 检视'],['G / V / X','震荡 / 近身 / 快速冲击'],['Esc / P','暂停并释放鼠标']];
+ const help=[['Y','使用随身工具 · 出发前选择'],['W A S D','移动'],['L / [ ]','锁定或释放 / 调低或调高灵敏度'],['鼠标 / 方向键','拖动环视 · 锁定后直接环视'],['左键 / J','发射 · 拖动模式按住 J 连发'],['右键 / K','按住放大'],['CapsLock / 双击 W','切换冲刺 / 按住冲刺'],['Shift 或 C / Z','蹲下、滑行 / 趴下'],['空格','跳跃 · 贴近矮障碍翻越'],['Q E / Alt + A D','侧倾 / 探步'],['鼠标中键 / N','自由观察 / 切换跟随视角'],['F','搜索、开门、操作或中断'],['Tab / M','背包与医疗 / 地图导航'],['H / 4','自动选择急救物资'],['R / 双击 R','装填 / 舍弃剩余能量快速装填'],['1 / 2 / 3','主设备 / 备用 / 缴获设备'],['B / T','切换模式 / 检视'],['G / V / X','震荡 / 近身 / 快速冲击'],['Esc / P','暂停并释放鼠标']];
  return `<div class="guide"><div class="helpList">${help.map(([a,b])=>`<div><kbd>${a}</kbd><span>${b}</span></div>`).join('')}</div>
- <article>${head('首次行动',district().name)}<p>键鼠游玩时按 L 可锁定鼠标，按 Esc 释放。默认可拖动环视，点左键或按 J 发射，右键放大时也可按住左键连发。</p><p>向前走到黄色亮盖箱，按 F 搜索。一键收取后，点选物品放入保险箱，阵亡也能带回。</p><p>跟随绿色路线到常开撤离区，留在圈内 7 秒。中继台能解锁西侧 4 秒应急口。M 打开地图，可点击任意位置设导航。</p>
+ <article>${head('回声档案','每区 3 份')}<p>在行动基地选择追踪，或在地图中标记回声舱。靠近启动后在 14 m 内停留 12 秒，取回回声匣。带到任意出口即可交付。空运坪可呼叫接驳机，14 秒后到达，停留 38 秒。</p><p>紫色通讯机会呼叫同伴，绿色维修机恢复附近受损单位，蓝色护盾机带有额外防护。扫描标出物资与巡逻机，护盾可抵消三次命中，虚像引开普通巡逻机。</p></article>
+ <article>${head('首次行动',district().name)}<p>键鼠游玩时按 L 可锁定鼠标，按 Esc 释放。默认可拖动环视，点左键或按 J 发射，右键放大时也可按住左键连发。</p><p>走近黄灯箱按 F 搜索。绿灯代表仍有物资，灯灭代表已搜空。一键收取后，点选物品放入保险箱，阵亡也能带回。</p><p>跟随绿色路线到常开撤离区，留在圈内 7 秒。中继台能解锁西侧 4 秒应急口。M 打开地图，可点击任意位置设导航。</p>
  <p>红光巡逻机会追查声响。受伤按 H 自动处理重出血、轻出血、骨折或恢复生命，Tab 可选具体部位和补给。</p>
  <p>按 M 追踪联运，依次到蓝色 A、B 点按 F 登记。接驳停靠时走进对应绿圈 4 秒即可离开。错过班次仍可走常规出口。</p><p>暂停后选「回训练基地」可保留当前局，再从「继续雾线撤离」回来。仅在本标签页保持打开时有效。</p><p>背包、地图与暂停菜单都会暂停单人行动。死亡、超时、放弃或关闭页面会失去未保险的物资。行动途中不支持读档续局。</p>
  <small>角色与生存系统基于 cookies114 的 Player Framework V0.19.3。所有数值仅供游戏。原版实验室含独立动作、医疗测试和原文档。</small></article></div>`
@@ -153,6 +157,7 @@ function settings(){
 }
 function directionalTarget(r){
  if(r.tag&&((!r.tag.id&&dist(r.tag,r.p)<2.7)||(r.tag.id==='signal'&&r.signal)||(r.tag.id==='med'&&r.medOnce)||(r.tag.id==='drop'&&r.drop.box?.opened)))r.tag=null;
+ if(r.tag?.id==='sky'&&flightStage(r)==='gone')r.tag=null;
  if(r.tag?.id==='service'&&serviceAt(r)==='gone')r.tag=null;
  if(r.tag)return r.tag;
  const nearest=list=>list.reduce((best,o)=>!best||dist(o,r.p)<dist(best,r.p)?o:best,null);
@@ -201,7 +206,11 @@ function drawMap(canvas,mini=false,report=false){
  for(let k=0;k<20;k++){
  let x=rng(-90,90),z=rng(-90,90);for(let j=0;j<9;j++){let p=[];for(let i=0;i<=50;i++){let a=i*TAU/50,b=(j+1.3)*(2+.24*Math.sin(a*4)+.31*Math.cos(a*3));p.push([x+Math.cos(a)*b,z+Math.sin(a)*b])}path(p,'#8fa87922',.22*s)}}
  for(let j=-80;j<=80;j+=20){path([[-90,j],[90,j]],'#a1b9aa28',s*.18);path([[j,-90],[j,90]],'#a1b9aa28',s*.18)}
- if(coastal()){
+ if(polar()){
+  rect(0,0,180,180,'#344665');rect(0,0,162,162,'#425665');
+  for(let x of [0,-48,47])rect(x,0,8,162,'#293948');
+  for(let z of [34,-25])rect(0,z,162,8,'#293948')
+ }else if(coastal()){
   rect(0,0,180,180,'#153844');rect(0,0,162,162,'#213136');
   for(let x of [0,-53,38])rect(x,0,8,162,'#405458');
   for(let z of [-25,34])rect(0,z,162,8,'#405458')
@@ -222,6 +231,8 @@ function drawMap(canvas,mini=false,report=false){
  }
  for(let l of landmarks){g.shadowBlur=4;g.shadowColor='#000';label(l.name,l.x,l.z,mini?5.2:4.3,'#fff7df');g.shadowBlur=0}
  for(let e of exits){let on=exitActive(e,raid);cMark(e,on)}
+ const live=raid?.echo?.node||siteArt.recovery.cabinets[(profile.library?.[districtId]||0)%3];
+ if(!raid?.bag.tape&&!report){dot(live.x,live.z,3,'#8cdff4','◆');label('回声舱',live.x,live.z-5.3,3.66,'#b6eafe')}
  function cMark(e,on){const color=on?'#8be7bd':'#e6ab61',u=e.x>0?-1:1;dot(e.x,e.z,3.06,color,on?'↗':'×');label(e.n,e.x+u*4.9,e.z,mini?4.64:3.71,color,u<0?'right':'left')}
  for(let o of devices){
   if(o.id==='signal'){dot(o.x,o.z,2.47,'#e8b961','!');label('中继',o.x+4,o.z,3.62,'#e9c881','left')}
@@ -235,8 +246,9 @@ function drawMap(canvas,mini=false,report=false){
 }
 function mapView(){
  return `<div class="mapLayout"><canvas width="920" height="920" id="mapLarge"></canvas><div>${head(district().name,raid?'地图暂停中':'出击预览')}
+ ${echoCard(raid)}
  ${dispatchCard(raid)}
- ${exits.map(o=>line(o.n,o.id==='service'?serviceLabel(raid):!exitActive(o,raid)?'未开放 · 先启动中继台':'开放 · 留在绿圈 '+exitTime(o)+' 秒',raid?btn('target:'+o.id,Math.round(dist(o,raid.p))+' m ›','',!exitActive(o,raid)&&!(o.id==='service'&&serviceAt(raid)==='coming')):'')).join('')}
+ ${exits.map(o=>line(o.n,o.id==='sky'?flightText(raid):o.id==='service'?serviceLabel(raid):!exitActive(o,raid)?'未开放 · 先启动中继台':'开放 · 留在绿圈 '+exitTime(o)+' 秒',raid?btn('target:'+o.id,Math.round(dist(o,raid.p))+' m ›','',!exitActive(o,raid)&&!(o.id==='sky'&&raid.bag.tape&&flightStage(raid)!=='gone')&&!(o.id==='service'&&serviceAt(raid)==='coming')):'')).join('')}
  ${raid?line('中继台',raid.signal?'已启动':'解锁西侧应急口',btn('target:signal','导航','',raid.signal)):''}
  ${raid&&!raid.medOnce?line('复苏站','每局一次 · 先处理出血',btn('target:med','导航')):''}
  ${raid?.drop?.announced&&!raid.drop.box?.opened?line('应急空投',raid.drop.landed?'已落地 · 有巡逻机靠近':Math.ceil(raid.drop.eta-raid.time)+' 秒后落地',btn('target:drop','导航')):''}
@@ -259,10 +271,10 @@ function inventory(){
  <div class="grid pack">${pocket(b,'pick')}${'<div class="vacant"></div>'.repeat(Math.max(0,maxSlots()-slots(b)))}</div>
  ${head(icon('lock',15)+' 保险箱',tally(r.safe)+' / '+safeSize()+' 件 · 失败保留')}<div class="grid pack safe">${pocket(r.safe,'unseal')}${'<div class="vacant"></div>'.repeat(Math.max(0,safeSize()-tally(r.safe)))}</div>
  ${protectNext(r)&&tally(r.safe)<safeSize()?btn('protectNext','保护最贵藏品 · '+items[protectNext(r)].n+'　+'+money(items[protectNext(r)].value),'secureBtn'):''}
- ${i&&b[selectedId]?`<div class="choice r${i.rank}">${head(i.n,'回收 '+i.value+' CR · '+i.weight+' kg')}<p>${i.desc}</p><div class="row">
- ${i.kind==='med'?btn('use:'+i.id,'使用','active'):i.kind==='gun'&&i.id!==r.primary?btn('field:'+i.id,r.slot===i.id?'已装备':'装备到 3 号位','active',r.slot===i.id):''}${btn('seal:'+i.id,'放入保险箱','',i.kind==='gun')}${btn('drop:'+i.id,o?'放回容器':'丢到脚下')}</div></div>`:'<small>点选背包物资以使用、保护或移出。点击保险箱物品即可取回。</small>'}
+ ${i&&b[selectedId]?`<div class="choice r${i.rank}">${head(i.n,(i.kind==='archive'?'档案':'回收 '+i.value+' CR')+' · '+i.weight+' kg')}<p>${i.desc}</p><div class="row">
+ ${i.kind==='med'?btn('use:'+i.id,'使用','active'):i.kind==='gun'&&i.id!==r.primary?btn('field:'+i.id,r.slot===i.id?'已装备':'装备到 3 号位','active',r.slot===i.id):''}${i.id==='tape'?badge('已锁定 · 撤离后自动交付','gold'):btn('seal:'+i.id,'放入保险箱','',i.kind==='gun')+btn('drop:'+i.id,o?'放回容器':'丢到脚下')}</div></div>`:'<small>点选背包物资以使用、保护或移出。点击保险箱物品即可取回。</small>'}
  </article>
- <div>${o?`<article>${head(o.n,money(calc(o.bag,'value'))+' CR')}<div class="grid pack">${pocket(o.bag,'take')||'<p>已搜空</p>'}</div>${btn('takeBest','优先收取高价值物资','secureBtn',!tally(o.bag))}${btn('takeAll',(isTouch?'一键收取 ':'一键收取  [ F ] ')+icon('go'),'cta',!tally(o.bag))}<p>点击单件收取。带出后可在交易页出售。</p></article>`:''}
+ <div>${o?`<article>${head(o.n,money(calc(o.bag,'value'))+' CR')}<div class="grid pack">${pocket(o.bag,'take')||'<p>已搜空</p>'}</div>${btn('takeBest',o.bag.tape?'优先收取回声匣':'优先收取高价值物资','secureBtn',!tally(o.bag))}${btn('takeAll',(isTouch?'一键收取 ':'一键收取  [ F ] ')+icon('go'),'cta',!tally(o.bag))}<p>${o.kind==='archive'?'回声匣占一格，不能丢弃或放入保险箱，撤离后自动交付。':'点击单件收取。带出后可在交易页出售。'}</p></article>`:''}
  <article>${head('行动状态',fmt(r.left))}${line(items[r.slot].n,'备用 · 短波 K12'+(r.field?'　缴获 · '+items[r.field].n:''),r.mag[r.slot]+' / '+available(r))}${line('新物资估值','本局已搜 '+r.opened+' 箱，击毁 '+r.kills,money(haul(r))+' CR')}
  ${head('护甲耐久',Lab.weight().toFixed(1)+' kg')}<div class="list2">${parts.filter(p=>r.armor[p.id]).map(p=>`<div class="bodyrow">${p.name}<small>${Math.ceil(Lab.A[p.id].hp)}/${p.max}</small>${gauge(Lab.A[p.id].hp/p.max)}</div>`).join('')||'<small>未携带护甲</small>'}</div></article></div>
  <article>${head('身体状况','HP '+Math.ceil(Lab.S.hp))}<div class="health"><div class="bodymap">${Lab.healthMap}</div><div>${Lab.S.p.map((q,j)=>btn('part:'+j,`<span>${names[j]}</span><b>${q.lost?'缺失':Math.ceil(q.h)+' / '+q.max}</b>${gauge(q.h/q.max,q.h/q.max<.45?'#f18866':'')}`,'bodyrow '+(r.selected===j?'active':''))).join('')}</div></div>
@@ -301,12 +313,13 @@ function closePanel(){
 function endScreen(){
  const r=raid;
  state='result';clearInput();releaseCursor();el('hud').hidden=true;ambience();sound(r.win?'extract':'fail');
- let a=r.win?{...r.bag}:{};
+ let a=r.win?{...r.bag}:{};delete a.tape;
  for(let [id,n] of Object.entries(r.safe))add(a,id,n);
  if(r.primary&&(r.win||r.cost))add(a,r.primary);
  showPanel('result',`<div class="result"><h1 class="${r.win?'win':'loss'}">${r.win?'撤离成功':'行动失败'}</h1><p>${r.reason}　 /　 ${fmt(r.time)}　 /　 ${modes[r.diff].n}</p>
  <div class="metric">${[['击毁',r.kills],['物资箱',r.opened],['新带出估值',money(r.haul)],['行动经验','+'+r.xp]].map(([k,n])=>`<div><b>${n}</b><small>${k}</small></div>`).join('')}</div>
- ${r.practice?'<p>练习结束，物资、经验与委托进度保持不变。</p>':line(r.task[0],r.done?'委托完成 · 酬金 +'+money(r.reward)+' CR':'委托未完成 · '+assignment(r.task),badge('+'+money(r.payout+r.reward+r.bonus)+' CR','gold'))}
+ ${r.practice?'<p>练习结束，物资、经验与委托进度保持不变。</p>':line(r.task[0],r.done?'委托完成 · 酬金 +'+money(r.reward)+' CR':'委托未完成 · '+assignment(r.task),badge('+'+money(r.payout+r.reward+r.bonus+r.archiveReward)+' CR','gold'))}
+ ${archiveResult(r)}
  ${fieldSummary(r)}
  ${r.practice?head('模拟带出物资','仅供练习'):head('已送回仓库',r.win?'剩余护甲一并回收':'仅保留保险箱与投保主设备')}<div class="grid pack">${Object.entries(a).map(([k,n])=>tile(k,n)).join('')||'<small>无</small>'}</div>
  ${btn('base','返回行动基地 '+icon('go'),'cta')}${returnButton()}</div>`,'行动报告','medium');drawRouteReport(r)
@@ -341,6 +354,7 @@ let importing=null;
 function processButton(code){
  const [k,id]=code.split(':'),p=profile,r=raid,part=parts.find(o=>o.id===id),i=items[id];
  if(!code)return;
+ if(expeditionMenu(k,id))return;
  if(k==='training'){goTraining();return}
  if(k==='district'&&state==='lobby'&&!raid&&Object.hasOwn(districts,id)){
   if(id!==districtId){p.district=id;switchDistrict(id);save();lobby()}
@@ -387,7 +401,7 @@ function processButton(code){
  if(k==='sellRare'){confirmDialog('出售全部藏品？','出售所有徽记、金条、晶片、黑匣子和极光核心。保留铜线圈、机械零件、控制板、整备物资和通行证。','sellRare','确认出售');return}
  if(r){
  if(k==='target'||k==='autoNav'){
- r.tag=k==='target'?exits.concat(devices,r.drop).find(o=>o.id===id):null;r.pathAge=0;resumeGame();return
+ r.tag=k==='target'?exits.concat(devices,r.drop,r.echo.node).find(o=>o.id===id):null;r.pathAge=0;resumeGame();return
  }
  if(k==='firstaid'){medicine('quick',true);return}
  if(k==='use'){medicine(id);return}
@@ -430,7 +444,7 @@ function processButton(code){
  case 'plate':if(p.cash>=part.price&&!p.armor[id]){p.cash-=part.price;p.armor[id]=part.max;p.wear[id]=true}break;
  case 'repair':{let cost=gearCost(part);if(cost<=p.cash&&p.armor[id]){p.cash-=cost;p.armor[id]=part.max}break}
  case 'shop':shopTab=id;break;
- case 'buy':if(p.cash>=i.cost&&i.kind!=='loot'){p.cash-=i.cost;add(p.stash,id);sound('pickup');toast('已购入 '+i.n+'  ×1')}break;
+ case 'buy':if(p.cash>=i.cost&&i.kind!=='loot'&&i.kind!=='archive'){p.cash-=i.cost;add(p.stash,id);sound('pickup');toast('已购入 '+i.n+'  ×1')}break;
  case 'sell':if(p.stash[id]){add(p.stash,id,-1);p.cash+=i.value;toast('已回收 +'+i.value+' CR')}break;
  case 'project':{let [, ,m,num,cost]=projects[id],lv=p.level[id],n=num+lv,c=cost*(lv+1);
  if(lv<3&&p.cash>=c&&p.stash[m]>=n){p.level[id]++;p.cash-=c;add(p.stash,m,-n);sound('extract');toast('升级完成')};break}
@@ -455,13 +469,28 @@ document.addEventListener('change',async e=>{
  }catch(err){toast('导入失败 · '+err.message,true)}
 });
 function newHud(){
+ clearTimeout(toastTimer);el('notice').className='';
  el('menu').hidden=true;el('menu').innerHTML='';nextHud=0;
  el('vital').innerHTML=`<div id="sil"></div><div class="vdata"></div>`;
- el('ammo').innerHTML='';el('confirm').innerHTML='';el('hit').className='';el('clock').innerHTML='';el('film').className='inGame';
- el('touch').innerHTML=isTouch?`<div id="pad"><i></i></div><div class="touchTop">${[['Pause','Ⅱ'],['KeyM','图'],['Tab','包']].map(([k,t])=>`<button data-key="${k}">${t}</button>`).join('')}</div><div class="touchMain">${[['KeyF','搜'],['KeyH','医'],['KeyR','装'],['Aim','瞄'],['Space','跳'],['KeyC','蹲'],['Sprint','跑'],['Digit2','切'],['Fire','射击']].map(([k,t])=>`<button data-key="${k}">${t}</button>`).join('')}</div>`:'';
+ el('scanMarks').innerHTML='';hudHTML(el('ammo'),'');el('confirm').innerHTML='';el('hit').className='';hudHTML(el('clock'),'');el('film').className='inGame';
+ el('touch').innerHTML=isTouch?`<div id="pad"><i></i></div><div class="touchTop">${[['Pause','Ⅱ'],['KeyM','图'],['Tab','包'],['KeyY','技']].map(([k,t])=>`<button data-key="${k}">${t}</button>`).join('')}</div><div class="touchMain">${[['KeyF','搜'],['KeyH','医'],['KeyR','装'],['Aim','瞄'],['Space','跳'],['KeyC','蹲'],['Sprint','跑'],['Digit2','切'],['Fire','射击']].map(([k,t])=>`<button data-key="${k}">${t}</button>`).join('')}</div>`:'';
  updateHud(true)
 }
 let nextHud=0;
+// The HUD is redrawn only when its rendered value changes.
+function hudHTML(node,html){
+ if(node.lastHudHTML!==html){node.innerHTML=html;node.lastHudHTML=html}
+}
+function localHint(r){
+ if(r.danger)return '⚠ 巡逻机已发现你';
+ if(r.drop.announced&&!r.drop.box?.opened)return r.drop.landed?(isTouch?'空投已抵达 · 点「图」查看':'空投已抵达 · M 查看'):'空投倒计时 '+Math.ceil(r.drop.eta-r.time)+' s';
+ const obj=r.interact;
+ if(obj?.opened&&obj.bag)return '还剩 '+tally(obj.bag)+' 件物资';
+ if(!r.opened&&!r.tag&&!r.use&&r.time<7&&profile.settings.hints)return isTouch?'靠近黄灯箱点「搜」 · 点「图」看路线':'靠近黄灯箱按 F 搜索 · M 查看路线';
+ let near=0;
+ for(const o of r.loot)if((!o.opened||tally(o.bag))&&dist(o,r.p)<4+profile.level.radio*6)near++;
+ return near?'附近有 '+near+' 处物资':isTouch?'点「图」查看地图 · 点「包」整理物资':'M 查看地图　 Tab 背包'
+}
 function updateHud(force=false){
  let r=raid,v=r.p,k=Lab.K,s=Lab.S,aim=Lab.ads,u=r.time;
  el('film').style.boxShadow=`inset 0 0 15vw rgba(${r.flare?'76,200,255':r.hit||s.hp<65?'148,27,10':'6,13,18'},${clamp(.19+r.hit+(100-s.hp)*.006+r.flare,.12,.94)})`;
@@ -470,38 +499,39 @@ function updateHud(force=false){
  el('confirm').className=r.marker>0?r.critical?'crit':'show':'';
  let ret=el('sight');ret.style.setProperty('--gap',(6+v.kick*18+Math.hypot(v.vx,v.vz)*1.25)*(1-aim)+'px');ret.className=aim>.83?'ads':'';ret.style.opacity=canAct()?'1':'0';
  let deg=(Math.round(v.yaw*180/PI)+360)%360;
- let comp='';for(let i=-4;i<=4;i++){let start=Math.round(deg/15)*15+i*15,num=(start+360)%360;comp+=`<span class="${num%45?'':'cardinal'}" style="left:calc(50% + ${(start-deg)*4.9}px)">${num%45?num:['北','NE','东','SE','南','SW','西','NW'][num/45]}</span>`}
- if(r.heading!==deg){el('compass').innerHTML=comp+'<b>⌃</b>';r.heading=deg}
+ if(r.heading!==deg){
+  let comp='';for(let i=-4;i<=4;i++){let start=Math.round(deg/15)*15+i*15,num=(start+360)%360;comp+=`<span class="${num%45?'':'cardinal'}" style="left:calc(50% + ${(start-deg)*4.9}px)">${num%45?num:['北','NE','东','SE','南','SW','西','NW'][num/45]}</span>`}
+  el('compass').innerHTML=comp+'<b>⌃</b>';r.heading=deg}
  updatePath();
  let target=r.guide,goal=r.goal,ang=turn(Math.atan2(target.x-v.x,v.z-target.z)-v.yaw),md=el('marker'),x=clamp(.5+ang/(eye.fov*PI/180*eye.aspect),.31,innerWidth<=760?.75:.805);
  let show=profile.settings.hints||!!r.tag,range=dist(v,goal);
  md.hidden=!show||Lab.ext>0||r.use||aim>.45||range<2.1;
  if(!md.hidden){md.style.left=x*100+'%';md.className=exits.includes(goal)&&exitActive(goal,r)?'green':'amber';
- md.innerHTML=`<div style="transform:rotate(${ang}rad)">${icon('up',22)}</div><b>${profile.task===5&&!r.boss&&goal.kind==='vault'?'北库警戒区':goal.n}　${Math.round(range)} m</b>`}
+ hudHTML(md,`<div style="transform:rotate(${ang.toFixed(3)}rad)">${icon('up',22)}</div><b>${profile.task===5&&!r.boss&&goal.kind==='vault'?'北库警戒区':goal.n}　${Math.round(range)} m</b>`)}
  if(!force&&u<nextHud)return;
- nextHud=u+.075;radarFrame(r);
+ nextHud=u+.075;radarFrame(r);instrumentHud(r);
  const injury=Lab.injuries.filter(w=>w.bleeding),heavy=injury.filter(w=>w.kind==='heavy').length,fract=s.p.some(q=>q.f>0);
  let stateText=Lab.ext?'撤离中':v.sprinting?'冲刺':!Lab.awake()?'昏迷':!Lab.walk()?Lab.limp()?'跛行':'爬行':k.stance==='stand'?'站立':k.stance==='crouch'?'蹲伏':'卧倒';
- el('sil').innerHTML=Lab.healthMap;
+ hudHTML(el('sil'),Lab.healthMap);
  let status=[heavy?'重出血 ×'+heavy:'',injury.length-heavy?'轻出血 ×'+(injury.length-heavy):'',fract?'骨折':'',s.dizzy>10?'眩晕':'',s.enhancer?'强化中':'',s.painkiller?'镇痛中':''].filter(Boolean);
- el('vital').querySelector('.vdata').innerHTML=`<div class="fxText">${status.join(' · ')}</div><div class="hp"><b>${Math.ceil(s.hp)}</b> HP <span>${stateText}</span></div>${gauge(s.hp/100,s.hp<48?'#ff8664':'#edf1dc')}${gauge(v.stam/100,'#75dab5')}<div class="met">${icon('drop',14)}${Math.ceil(s.water)}　食 ${Math.ceil(s.food)}　甲 ${Math.ceil(Object.values(Lab.A).filter(q=>q.on).reduce((n,q)=>n+q.hp,0))}</div>`;
- el('ammo').innerHTML=`<small>${items[r.slot].n}　 <strong>${['单发','三连','自动','锁定'][r.mode]}</strong></small><div><b class="${r.mag[r.slot]<5?'badText':''}">${String(r.mag[r.slot]).padStart(2,'0')}</b> / ${available(r)}</div><span>${icon('bag',14)} ${slots(r.bag)}/${maxSlots()}　${kg(r).toFixed(1)} kg　${money(haul(r))} CR</span>`;
- el('clock').innerHTML=`<b class="${r.left<60?'badText':''}">${icon('clock',16)} ${fmt(r.left)}</b><small>${r.practice?'无损练习':modes[r.diff].n} · 击毁 ${r.kills}</small>`;
+ hudHTML(el('vital').querySelector('.vdata'),`<div class="fxText">${status.join(' · ')}</div><div class="hp"><b>${Math.ceil(s.hp)}</b> HP <span>${stateText}</span></div>${gauge(s.hp/100,s.hp<48?'#ff8664':'#edf1dc')}${gauge(v.stam/100,'#75dab5')}<div class="met">${icon('drop',14)}${Math.ceil(s.water)}　食 ${Math.ceil(s.food)}　甲 ${Math.ceil(Object.values(Lab.A).filter(q=>q.on).reduce((n,q)=>n+q.hp,0))}</div>`);
+ hudHTML(el('ammo'),`<small>${items[r.slot].n}　 <strong>${['单发','三连','自动','锁定'][r.mode]}</strong></small><div><b class="${r.mag[r.slot]<5?'badText':''}">${String(r.mag[r.slot]).padStart(2,'0')}</b> / ${available(r)}</div><span>${icon('bag',14)} ${slots(r.bag)}/${maxSlots()}　${kg(r).toFixed(1)} kg　${money(haul(r))} CR</span>`);
+ hudHTML(el('clock'),`<b class="${r.left<60?'badText':''}">${icon('clock',16)} ${fmt(r.left)}</b><small>${r.practice?'无损练习':modes[r.diff].n} · 击毁 ${r.kills}</small>`);
  let current=Math.min(r.task[3],r.task[2](r));r.feed=r.feed.filter(f=>f.t>u);
- let near=r.loot.filter(o=>!o.opened&&dist(o,v)<4+profile.level.radio*6).length;
- const objective=`<b>${icon('mission',15)} ${r.task[0]}　${current}/${r.task[3]}</b><span>${current>=r.task[3]?'目标达成 · 前往撤离区':assignment(r.task)}</span><small>${r.danger?'⚠ 巡逻机已发现你':r.drop.announced&&!r.drop.box?.opened?(r.drop.landed?'空投已抵达　M 查看':'空投倒计时 '+Math.ceil(r.drop.eta-r.time)+' s'):near?'附近有 '+near+' 处物资':'M 查看地图　 Tab 背包'}</small>`+r.feed.map(f=>`<div>${escapeText(f.text)}</div>`).join('');
- if(r.objective!==objective){el('objective').innerHTML=objective;r.objective=objective}
+ const objective=`<b>${icon('mission',15)} ${r.task[0]}　${current}/${r.task[3]}</b><span>${current>=r.task[3]?'目标达成 · 前往撤离区':assignment(r.task)}</span><small>${localHint(r)}</small>`+r.feed.map(f=>`<div>${escapeText(f.text)}</div>`).join('');
+ hudHTML(el('objective'),objective);
  let a=r.use||r.reload,job=Lab.job,med=Lab.med,display='';
  if(!Lab.awake())display='意识丧失 '+Math.ceil(s.blackout);
  else if(a||job||med||Lab.ext||r.aid){
  let left=a?.left||job?.left||med?.left||Lab.ext||r.aid,total=a?.duration||a?.t||job?.m[3]||(med?30:r.aid?4:r.exit?exitTime(r.exit):1);
- let title=r.use?r.use.o.station!=null?'登记 '+r.use.o.n:r.use.o.id?'正在启动中继台':'搜索 '+r.use.o.n:r.reload?'重新装填':job?'使用 '+items[job.m[0]].n:med?'复苏站运行中':r.aid?'使用复苏盒':'撤离 · '+r.exit.n;
+ let title=r.use?r.use.o.id==='recorder'?'正在连接回声舱':r.use.o.station!=null?'登记 '+r.use.o.n:r.use.o.id?'正在启动中继台':'搜索 '+r.use.o.n:r.reload?'重新装填':job?'使用 '+items[job.m[0]].n:med?'复苏站运行中':r.aid?'使用复苏盒':'撤离 · '+r.exit.n;
  display=`${title}　 ${left.toFixed(1)} s${gauge(1-left/total)}<small>${Lab.ext?'离开绿圈取消':isTouch?'再点「搜」中止':'F 中止'}</small>`
- }else if(r.locked)display=r.locked==='service'?serviceLabel(r):'应急口未供电 · 前往中继台';
- else if(r.interact)display=`<kbd>${isTouch?'搜':'F'}</kbd> ${r.interact.o?'开启':r.interact.id?'使用':'搜索'}　${r.interact.n}`;
- else if(injury.length||fract)display='<kbd>H</kbd> 急救　 <kbd>Tab</kbd> 查看伤情';
+ }else if(echoPrompt(r))display=echoPrompt(r);
+ else if(r.locked)display=r.locked==='service'?serviceLabel(r):'应急口未供电 · 前往中继台';
+ else if(r.interact)display=`<kbd>${isTouch?'搜':'F'}</kbd> ${r.interact.o?'开启':r.interact.id?'使用':r.interact.opened?'继续收取':'搜索'}　${r.interact.n}`;
+ else if(injury.length||fract)display=isTouch?'点「医」急救 · 点「包」查看伤情':'<kbd>H</kbd> 急救　 <kbd>Tab</kbd> 查看伤情';
  else if(r.mode===3)display='<kbd>B</kbd> 解除锁定';
- else if(!r.mag[r.slot])display='<kbd>R</kbd> 装填 / <kbd>2</kbd> 备用';
- el('interact').innerHTML=display;el('interact').hidden=!display;
- el('quick').innerHTML=`<div class="lockHelp">${locked?'L 释放':'<kbd>L</kbd> 锁定鼠标 · 拖动环视'}</div><div><kbd>H</kbd> 急救 ${(r.bag.aid||0)+(r.bag.band||0)+(r.bag.cat||0)+(r.bag.splint||0)}</div><div><kbd>G</kbd> 震荡 ${r.bag.emp||0}</div><div><kbd>Tab</kbd> 背包</div><div><kbd>M</kbd> 地图</div><div><kbd>N</kbd> 视角</div><div><kbd>P</kbd> 暂停</div>`
+ else if(!r.mag[r.slot])display=isTouch?'点「装」装填 · 点「切」换备用':'<kbd>R</kbd> 装填 / <kbd>2</kbd> 备用';
+ hudHTML(el('interact'),display);el('interact').hidden=!display;
+ hudHTML(el('quick'),`<div class="lockHelp">${locked?'L 释放':'<kbd>L</kbd> 锁定鼠标 · 拖动环视'}</div><div><kbd>H</kbd> 急救 ${(r.bag.aid||0)+(r.bag.band||0)+(r.bag.cat||0)+(r.bag.splint||0)}</div><div><kbd>G</kbd> 震荡 ${r.bag.emp||0}</div><div><kbd>Tab</kbd> 背包</div><div><kbd>M</kbd> 地图</div><div><kbd>N</kbd> 视角</div><div><kbd>P</kbd> 暂停</div>`)
 }

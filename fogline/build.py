@@ -14,8 +14,8 @@ assert runtime.endswith("switchPage('movement');")
 runtime = runtime.replace("if(typeof window!=='undefined'){window.addEventListener", "if(false){window.addEventListener")
 def js(s):
     return s.replace('</script', '<\\/script')
-app = '\n'.join(src(file+'.js') for file in ('model','world','character','districts','transit','air','sound','play','field','interface','bridge','main'))
-release = src('shell.html').replace('/*STYLE*/',src('style.css')+'\n'+src('field.css')).replace('/*LICENSE*/',src('vendor/LICENSE')).replace('/*THREE*/',js(src('vendor/three.min.js'))).replace('BASE64_ORIGINAL',base64.b64encode(original).decode('ascii')).replace('BASE64_CURRENT',base64.b64encode(current).decode('ascii')).replace('/*LAB*/',js(runtime+'\n'+src('adapter.js'))).replace('/*CODE*/',js(app))
+app = '\n'.join(src(file+'.js') for file in ('model','world','freight','character','districts','aurora','transit','expedition','instruments','air','sound','play','field','atlas','interface','bridge','main'))
+release = src('shell.html').replace('/*STYLE*/',src('style.css')+'\n'+src('field.css')+'\n'+src('summit.css')).replace('/*LICENSE*/',src('vendor/LICENSE')).replace('/*THREE*/',js(src('vendor/three.min.js'))).replace('BASE64_ORIGINAL',base64.b64encode(original).decode('ascii')).replace('BASE64_CURRENT',base64.b64encode(current).decode('ascii')).replace('/*LAB*/',js(runtime+'\n'+src('adapter.js'))).replace('/*CODE*/',js(app))
 bundle = len(sys.argv) == 3 and sys.argv[1] == '--bundle'
 target = root/'index.html' if bundle or len(sys.argv)==1 else Path(sys.argv[1])
 if target.resolve() in [(root / "original" / name).resolve() for name in ('index.html', 'current.html')]:

@@ -1,18 +1,27 @@
 # Agent handoff — Player Framework / Survival Lab
 
-V0.32.1 · 2026-12-14 (Pacific). Continue the original project from the current source. Read the implementation before editing.
+V0.32.2 · 2026-12-14 (Pacific). Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. The training prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.32.1 Git blob is `0e5698cf74062106d8517bdf0699854c72b1d071`.
+- Work on `main` only. The training prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.32.2 Git blob is `35aa50ad2c83772c8c617eb029ce7aab18b81208`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
 - All medical, injury, armor and weapon mechanics here are fictional gameplay parameters; this project is a visual game prototype, not a real medical, ballistic or weapons training system.
 
-## V0.32.1 UI and Fogline 2.0.0
+## V0.32.2 · Ridge 06 and Fogline 3.0.0
+
+The baseline for this pass is `4946df813613cf8ed708cc3cd098f1fea223fbdd`. The user requested improvements on both sides. Keep the owner's training controls, actor separation, simulation rules, inventory, timing and audio. The extraction game under `main:fogline/` can evolve independently. Leave the reference branch alone.
+
+- The root page now includes the Ridge 06 skyline, cableway, revised training materials, live plan of the obstacle course, region shortcuts for the medical dummy, Armory filters, inventory capacity and profile comparisons. See Field guide for the quick tour. These displays read the existing state. The map uses the same transforms as the obstacles.
+- Unlike the historical release below, this version edits the original inline rendering code. It skips repeated DOM writes, draws only the selected camera in expanded mode and feeds the studio directly. Keep normal dual view, both medical views and the fallback renderer functional. Keep the mode switch and the `<!--fogline:offline-->` marker.
+- Fogline adds Aurora Observatory, animated supply cases, three selectable tools, patrol support roles, nine recoverable archives and a timed air pickup. All three districts share progress. `library`, `trackEcho` and `instrument` are optional in older profiles. Practice must never persist an award. An archive takes one normal slot and is delivered only on a successful exit. The in-tab pause has the same lifetime as in 2.0.
+- Build the release from the individual Fogline sources. [Build and test commands](fogline/README.md) include the expedition, instruments and freight suites. They use isolated state, assisted positions and accelerated time. Browser checks cover dual views, navigation, Medical, the workshop, old labs, switching, pause and save recovery. Headless tests disable pointer lock and fullscreen, mute output and use simulated touch. Physical input feel, speaker balance and native phone performance require device checks.
+
+## V0.32.1 UI and Fogline 2.0.0 (historical)
 
 The training baseline is `27617efb7af344b163b33e32afe63b8ec6133d48` (V0.32.0). Its original inline game script is byte-for-byte intact at the start of the root script. Keep its input bindings, independent actors, motion, inventory, sounds and physics. The new display helpers draw lane thumbnails, meters and a live crop of the existing observer in the animation workspace. The responsive layout covers the training views, mannequin, medical readouts, backpack, workbench, field guide and status controls.
 

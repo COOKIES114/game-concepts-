@@ -31,6 +31,7 @@ item('key','橙色通行证',1200,.04,3,'key','进入本局北库的加密货箱
 item('gold','旧世金条',4650,1.6,4,'gold','稀有藏品 · 高额回收');
 item('data','黑匣子',3400,1.1,4,'data','哨站的原始观测记录');
 item('core','极光核心',6400,.9,4,'core','巡守长搭载的稀有能源');
+item('tape','回声匣',0,.7,4,'tape','行动档案 · 占用一格，锁定携带。成功撤离时自动交付，无法放入保险箱。',1,'archive');
 const extras=['band','cat','splint','aid','cell','emp','pain','food','water','enhancer','key','splash','antibiotic','smoke','drink'];
 const initialPlan={band:2,cat:1,splint:1,aid:1,cell:2,emp:1};
 const add=(bag,id,n=1)=>{bag[id]=(bag[id]||0)+n;if(!bag[id])delete bag[id]};
@@ -61,12 +62,15 @@ function toast(text,bad=false){clearTimeout(toastTimer);el('notice').textContent
 function checkSave(p){
  const nat=(v,t=1000000000)=>Number.isSafeInteger(v)&&v>=0&&v<=t;
  if(!p||p.v!==1||!nat(p.cash)||!nat(p.xp)||!nat(p.task,tasks.length-1)||!nat(p.diff,2)||!['pulse','drift','echo',''].includes(p.primary)||typeof p.insured!=='boolean')return false;
- if(p.district!==undefined&&!['ridge','bay'].includes(p.district))return false;
- if(p.trips!==undefined&&(!p.trips||!['ridge','bay','rides'].every(k=>nat(p.trips[k]))))return false;
+ if(p.district!==undefined&&!['ridge','bay','polar'].includes(p.district))return false;
+ if(p.trips!==undefined&&(!p.trips||(p.trips.polar!==undefined&&!nat(p.trips.polar))||!['ridge','bay','rides'].every(k=>nat(p.trips[k]))))return false;
  if(p.settings?.radar!==undefined&&typeof p.settings.radar!=='boolean')return false;
  const record=o=>o&&typeof o==='object'&&!Array.isArray(o);
  for(const k of ['stash','plan','armor','wear','level','stats','settings'])if(!record(p[k]))return false;
- const bagOK=o=>record(o)&&Object.entries(o).every(([id,n])=>Object.hasOwn(items,id)&&nat(n,100000));
+ if(p.library!==undefined&&(!record(p.library)||!['ridge','bay','polar','flights'].every(k=>nat(p.library[k]))||p.library.flights>p.library.ridge+p.library.bay+p.library.polar))return false;
+ if(p.instrument!==undefined&&!['sweep','shield','beacon'].includes(p.instrument))return false;
+ if(p.trackEcho!==undefined&&typeof p.trackEcho!=='boolean')return false;
+ const bagOK=o=>record(o)&&!Object.hasOwn(o,'tape')&&Object.entries(o).every(([id,n])=>Object.hasOwn(items,id)&&nat(n,100000));
  if(p.kits!==undefined&&(!Array.isArray(p.kits)||p.kits.length!==2||!p.kits.every(a=>a===null||(
    record(a)&&['pulse','drift','echo',''].includes(a.primary)&&typeof a.insured==='boolean'&&
    bagOK(a.plan)&&Object.keys(a.plan).every(id=>extras.includes(id)&&a.plan[id]<=8)&&
@@ -119,7 +123,7 @@ function debit(r){
 }
 function settle(win,reason){
  let r=raid;if(!r||r.ended)return;
- r.ended=true;r.win=win;r.reason=reason;r.bonus=serviceBonus(r,win);
+ r.ended=true;r.win=win;r.reason=reason;r.archiveReward=0;r.bonus=serviceBonus(r,win);
  if(r.practice){r.done=false;r.reward=r.payout=r.xp=0;r.haul=win?haul(r):0;endScreen();return}
  const p=profile,m=modes[r.diff],st=p.stats;st.raids++;st.kills+=r.kills;
  const task=tasks[p.task];r.done=win&&task[2](r)>=task[3];r.reward=r.done?task[4]:0;
@@ -128,17 +132,18 @@ function settle(win,reason){
  if(win){
   st.wins++;st.best=Math.max(st.best,r.haul);
   if(!r.loan&&r.primary)add(p.stash,r.primary);
-  for(const [id,n] of Object.entries(r.bag))add(p.stash,id,n);
+  for(const [id,n] of Object.entries(r.bag))if(id!=='tape')add(p.stash,id,n);
+  r.archiveReward=deliverArchive(r);
   for(const id in r.armor){const hp=Math.ceil(Lab.A[id].hp);if(hp>0)p.armor[id]=hp}
   if(r.done){st.quests++;p.task=(p.task+1)%tasks.length}
  }else if(r.cost)add(p.stash,r.primary);
  for(const [id,n] of Object.entries(r.safe))add(p.stash,id,n);
  if(r.bonus){
-  p.trips??={ridge:0,bay:0,rides:0};p.trips[r.district]++;
+  p.trips??={ridge:0,bay:0,rides:0};p.trips[r.district]=(p.trips[r.district]||0)+1;
   if(r.exit?.id==='service')p.trips.rides++
  }
- p.cash+=r.payout+r.reward+r.bonus;p.xp+=r.xp;p.pending=null;
- addLog('#'+String(st.raids).padStart(3,'0')+' · '+district().name+' · '+m.n+' · '+reason+(r.bonus?' · 联运 +'+r.bonus:'')+' · '+r.kills+' 击毁 · 带回 '+money(r.haul)+' CR');
+ p.cash+=r.payout+r.reward+r.bonus+r.archiveReward;p.xp+=r.xp;p.pending=null;
+ addLog('#'+String(st.raids).padStart(3,'0')+' · '+district().name+' · '+m.n+' · '+reason+(r.archiveReward?' · 回声 +'+r.archiveReward:'')+(r.bonus?' · 联运 +'+r.bonus:'')+' · '+r.kills+' 击毁 · 带回 '+money(r.haul)+' CR');
  save();endScreen()
 }
 const projects={

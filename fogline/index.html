@@ -364,10 +364,204 @@ button.secureBtn:hover:enabled{color:#ddfff1;background:#27584e}
 @media(pointer:coarse) and (min-width:761px) and (max-width:829px){
  #fieldLocation #radar{display:none}
 }
+
+/* Fogline 3 · Alpine transport atlas */
+#menu.home{background:linear-gradient(90deg,#081218de,#08151c7a 35%,#06121c0a 61%,#06141c70),linear-gradient(0deg,#06121bca,transparent 38%,transparent 83%,#0b141bc9)}
+#menu .top{border-bottom-color:#bed8dd24}
+#menu .landing{--accent:#ffbf70;--silk:#a7f0e0;--rail:#b2d6de39}
+#menu .landing.polar{--accent:#9ee9f4;--silk:#d5b9ff}
+#menu .landing.bay{--accent:#91ead4;--silk:#acd9ff}
+#menu .landing>.hero{width:clamp(365px,33.4vw,518px);min-width:0;display:flex;flex-direction:column;align-items:stretch}
+#menu .landing .hero h1{margin:14px 0 4px;letter-spacing:-.013em;line-height:1.06;font-weight:950;max-width:100%;font-size:clamp(54px,min(7.25vw,10.7vh),119px)}
+#menu .landing .hero h1 span,#menu .landing .hero>.eyebrow{color:var(--accent)}
+#menu .landing .english{font:600 clamp(10px,.96vw,15px)/1.4 var(--mono,monospace);letter-spacing:.18em;gap:12px;margin:8px 0 2px;color:#e2e8e2;white-space:nowrap}
+#menu .landing .english i{flex:1;max-width:108px}
+#menu .landing .missionBrief{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 12px;width:100%;max-width:100%;margin:clamp(20px,4.2vh,62px) 0 9px;padding:13px 16px;border-color:var(--accent);background:linear-gradient(105deg,#0a181ef5,#0e1d23a9);border-radius:0 7px 7px 0}
+#menu .landing .missionBrief small{grid-column:1/2;color:var(--accent)}
+#menu .landing .missionBrief h2{grid-column:1;grid-row:2;font-size:21px;line-height:1.32;margin:1px 0}
+#menu .landing .missionBrief b{grid-column:2;grid-row:1/3;align-self:center;color:var(--accent);margin:0;font-size:14px}
+#menu .landing .missionBrief>div{grid-row:3;grid-column:1/-1;margin:0;font-size:13px}
+#menu .landing .dispatchCard.hero{width:100%;max-width:100%;border-color:#8bd2e8;border-radius:0 7px 7px 0;min-width:0;background:linear-gradient(100deg,#0f232dfa,#0c1d25ac)}
+.echoBrief{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:linear-gradient(104deg,#0c242cf2,#14232bdc);border-left:3px solid #99e4df;border-radius:0 7px 7px 0;padding:11px 14px;margin:0 0 17px}
+.echoBrief .album{display:flex;align-items:center;gap:12px;line-height:1.4;font-size:15px;padding:0;text-align:left;font-weight:800;border:0;background:none;color:#f1f6f4}
+.echoBrief .album svg{width:36px;height:32px;color:#92e6dc;flex:none}
+.echoBrief .album small{display:block;color:#b7ced1;margin-top:3px;font-size:12px;font-weight:500}
+.echoBrief .album:hover small{color:#fff}
+.trackEcho{background:#203740;color:#a3e8eb;border:1px solid #51828d;border-radius:5px;font-size:12px;min-height:34px;white-space:nowrap}
+.trackEcho[aria-pressed=true]{background:#ace8d9;color:#142b30}
+.sectorSelect{display:grid;gap:9px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sectorSelect .sectorCell{position:relative;overflow:hidden;background:#15272d;padding:0;margin:0;min-width:0;aspect-ratio:1.53;height:auto;border:1px solid #c2e3ec40;border-radius:7px;color:#f6f9f7;display:block;text-align:left;text-shadow:0 2px 5px #0b2336;isolation:isolate}
+.vista{display:block;width:100%;height:100%;position:absolute;inset:0;z-index:-1;transition:transform .4s ease;pointer-events:none}
+.sectorSelect .sectorCell:not(.current) .vista{filter:saturate(.77) brightness(.82)}
+.sectorSelect .sectorCell:hover .vista{transform:scale(1.09);filter:none}
+.sectorCell em,.sectorCell i{position:absolute;top:7px;left:7px;font:700 10px/1.45 Consolas,monospace;background:#0d212cce;padding:1px 4px;border-radius:3px;letter-spacing:.05em}
+.sectorCell i{color:#141435;background:#b8ecee;text-shadow:none;left:auto;right:7px}
+.sectorSelect .sectorCell span{position:absolute;bottom:9px;left:10px;font-size:14px;font-weight:700;color:#edf5f3}
+.sectorSelect .sectorCell.current{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 4px 20px #061b204d}
+.sectorCell.current em{background:var(--accent);color:#15262b;text-shadow:none}
+.sectorSelect .sectorCell.current span:before{content:"";display:inline-block;width:6px;height:6px;transform:rotate(45deg);background:var(--accent);margin:0 7px 2px 1px}
+#menu .landing .brief{width:clamp(358px,29vw,458px);border:1px solid #ccf1fa42;border-radius:12px;background:linear-gradient(134deg,#152b32f5 0,#0d191ff5 90%);box-shadow:0 13px 90px #0811169e}
+#menu .landing .brief .mapCard{height:clamp(120px,18vh,235px);display:block}
+#menu .landing .mapTag{font-size:18px;padding-bottom:13px}
+#menu .landing .briefBody{padding:15px 19px 7px}
+#menu .landing .describe{margin:9px 0 13px}
+#menu .landing .brief .equip{margin-bottom:12px;padding:9px 12px}
+.rigIcon{width:22px;height:22px;display:inline-block;flex:none}
+.rigChooser{padding-top:12px;border-top:1px solid #b7d3d52c}
+.rigChooser>.split{font-size:14px;padding-bottom:9px}
+.rigChooser>[role=group]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.rigChooser button{min-width:0;font:600 12px/1.25 system-ui,sans-serif;display:flex;justify-content:center;align-items:center;gap:5px;padding:9px 3px;border-radius:5px;color:#ccdbdc;border-color:#55687270;background:#1a2c34}
+.rigChooser button[aria-pressed=true]{border-color:#91dfd7;color:white;background:#264046}
+.rigChooser button:hover{background:#293f4d}
+.rigChooser p{font-size:12px;color:#b8cece;line-height:1.5;margin:8px 0 12px;min-height:18px}
+#menu .landing .brief .cta{height:56px;background:linear-gradient(108deg,#ffd187,#ffa34e);color:#201e1b;font-weight:900;border-radius:4px;box-shadow:0 6px 23px #ffb45324}
+#menu .landing .brief .cta:hover{filter:brightness(1.1)}
+#menu .landing footer{height:57px}
+#menu .landing{padding-block:24px 76px;align-items:center}
+@media(min-width:761px) and (max-width:1080px){
+ #menu .landing{padding-inline:3.2vw;gap:12px}
+ #menu .landing>.hero{width:clamp(315px,42vw,415px)}
+ #menu .landing .brief{width:clamp(339px,39vw,385px)}
+ #menu .landing .sectorCell span{font-size:13px;left:8px;bottom:6px}
+}
+@media(max-height:817px){
+ #menu .landing{padding-block:17px 63px}
+ #menu .landing .hero h1{font-size:clamp(44px,min(7.25vw,9.6vh),96px)}
+ #menu .landing .missionBrief{padding:10px 14px;margin-top:19px}
+ #menu .landing .dispatchCard.hero{padding-block:9px}
+ #menu .landing .sectorCell{max-height:94px}
+ #menu .landing .briefBody{padding:12px 16px 5px}
+ #menu .landing .brief .mapCard{height:clamp(88px,16.7vh,136px)}
+ #menu .landing .brief .equip{height:55px;margin-bottom:11px}
+ #menu .landing .brief .cta{height:50px}
+ #menu .landing footer{height:45px}
+ .rigChooser{padding-top:9px}.rigChooser button{padding-block:7px}
+ .rigChooser p{margin-bottom:9px}
+}
+@media(min-width:761px) and (max-height:690px){
+ #menu .landing{padding-block:11px 48px}
+ #menu .landing footer{height:37px}
+ #menu .landing .hero h1{font-size:54px;margin:10px 0}
+ #menu .landing .dispatchCard.hero>small,#menu .landing .english{display:none}
+ #menu .landing .brief .mapCard{height:68px}
+ #menu .landing .briefBody{padding-block:7px 3px}
+ #menu .landing .briefBody .equip{height:45px}
+ #menu .landing .describe{margin:5px 0 8px}
+ #menu .landing .rigChooser p{margin:4px 0 7px}
+ #menu .landing .brief .cta{height:43px;min-height:43px}
+ .echoBrief{margin-bottom:11px}
+}
+@media(max-width:760px){
+ #menu .landing{padding:17px 13px 63px;gap:12px;flex-direction:column;align-items:center;justify-content:flex-start}
+ #menu .landing>.hero,#menu .landing .brief{width:min(100%,482px)}
+ #menu .landing .hero h1{font-size:clamp(39px,10vw,56px);margin:5px 0 0}
+ #menu .landing .missionBrief{margin:11px 0 8px;padding:8px 11px}
+ #menu .landing .missionBrief>div{font-size:12px}
+ #menu .landing .missionBrief h2{font-size:16px;grid-row:1/2}
+ #menu .landing .missionBrief b{font-size:12px;grid-row:1}
+ #menu .landing .brief .mapCard{height:68px}
+ #menu .landing .brief .mapTag{padding:11px 12px 8px;font-size:15px}
+ #menu .landing .briefBody{padding:10px 12px 4px}
+ #menu .landing .briefBody .equip{height:44px;padding:6px 9px;margin-bottom:9px}
+ #menu .landing .brief .cta{height:47px;min-height:47px}
+ #menu .landing .describe{margin:6px 0 7px}
+ #menu .landing .dispatchCard.hero{display:none}
+ #menu .landing .sectorCell{max-height:86px}
+ .sectorSelect{gap:6px}
+ .sectorSelect .sectorCell span{font-size:12px;bottom:5px;left:6px}
+ .sectorCell em,.sectorCell i{font-size:9px;top:4px;left:4px}
+ .sectorCell i{left:auto;right:4px}
+ .echoBrief{padding:7px 10px;margin:0 0 11px}
+ .echoBrief .album{font-size:13px;gap:9px}
+ .echoBrief .album small{font-size:11px}
+ .echoBrief .album svg{width:29px}
+ .trackEcho{font-size:11px;padding-inline:9px}
+ .rigChooser{padding-top:7px}
+ .rigChooser p{font-size:11.5px;margin:5px 0 8px;min-height:0}
+ .rigChooser>.split{font-size:13px;padding-bottom:6px}
+ .rigChooser button{padding-block:6px;gap:3px}
+ .rigIcon{width:18px;height:18px}
+}
+@media(max-width:360px){
+ #menu .landing{padding-inline:8px}
+ .rigChooser button{font-size:11px}
+ .sectorSelect .sectorCell span{font-size:11px}
+ .sectorSelect .sectorCell.current span:before{display:none}
+}
+/* Field notes and progress share the same save as the campaign. */
+.archiveLead,.archiveTip{color:#b9d2d9;font-size:13px;line-height:1.7}
+.archiveLead{display:flex;justify-content:space-between;gap:14px;align-items:baseline;margin-bottom:16px}
+.archiveLead span{white-space:nowrap;color:#8ee4cb}
+.recordShelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.recordShelf .collection{padding:0 14px 13px;background:linear-gradient(155deg,#20343c,#112129 35%);border:1px solid #38525f;border-radius:7px;overflow:hidden;display:flex;flex-direction:column;margin:0}
+.collection header{position:relative;height:122px;overflow:hidden;isolation:isolate;margin:0 -14px 14px}
+.collection header .vista{object-position:center}
+.collection header b{position:absolute;left:14px;bottom:0;right:0;padding:22px 0 8px;font-size:16px;text-shadow:1px 2px 4px #08232e}
+.collection header:before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 42%,#0d1e25df)}
+.benefit{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:600;color:#b2ecdf;margin-bottom:12px}
+.recordEntry{border-top:1px solid #344b53;padding:10px 0 14px}
+.recordEntry h3{font-size:14px;margin:3px 0 6px;color:#bbccce}
+.recordEntry h3 small{font:12px Consolas,monospace;margin-right:9px}
+.recordEntry.open h3{color:#ffcd89}
+.recordEntry p{font-size:13px;line-height:1.67;margin:8px 0}
+.recordEntry button{width:100%;justify-content:space-between;background:#1e343c;border-color:#45606a;font-size:12px;color:#9fe1e4}
+.wave{display:flex;align-items:center;gap:2px}
+.wave i{background:currentColor;width:2px}
+.collection>.trace{margin-top:auto}
+.echoCard{background:#182f38;border-left:3px solid #75dae8}
+@media(max-width:760px){
+ .archiveLead{display:block}.recordShelf{grid-template-columns:1fr}
+ .collection header{height:103px}.recordEntry{padding:8px 0 10px}
+}
+/* Reserve the middle of the screen for interaction and navigation. */
+#scanMarks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#scanMarks span{position:absolute;transform:translate(-50%,-110%);font:700 11px/1.5 system-ui,sans-serif;white-space:nowrap;color:#a7f2ff;border:1px solid #6adcec77;background:#0e232be8;padding:3px 7px;border-radius:4px}
+#scanMarks .hostile{color:#ffbd9e;background:#24130cdb;border-color:#ffaa776a}
+#deviceHud,#echoHud{position:absolute;display:flex;gap:8px;align-items:center;pointer-events:none;background:#0a1a22cd;border:1px solid #a8cbd431;color:#eff6f4;border-radius:6px;font-size:12px;line-height:1.3}
+#deviceHud{bottom:calc(5.2vh + 143px);left:3.2vw;padding:8px 11px}
+#deviceHud span{color:#9cebd0}
+#deviceHud.charging span{color:#efbe8d}
+#deviceHud.running{background:#154a53d1;border-color:#a4ebf4}
+#deviceHud i{position:absolute;bottom:0;left:0;height:2px;background:#88d9ce;border-radius:5px}
+#echoHud{bottom:calc(4vh + 43px);left:50%;transform:translateX(-50%);max-width:40vw;color:#baf2fa;text-align:center;padding:7px 11px;font-weight:600}
+#echoHud[hidden]{display:none}
+#hud #objective{border-radius:0 6px 6px 0}
+#hud #objective,#hud #clock,#hud #vital,#hud #ammo{background-image:linear-gradient(118deg,#182b3496,#0a171d66);box-shadow:0 4px 25px #04090f20}
+@media(max-width:1000px),(max-height:650px){
+ #deviceHud{font-size:11px;padding:5px 7px;gap:5px;bottom:calc(4vh + 126px)}
+ #deviceHud .rigIcon{width:17px;height:17px}
+ #echoHud{font-size:11px;padding:5px;max-width:35vw;bottom:calc(3vh + 40px)}
+}
+@media(max-width:760px),(pointer:coarse){
+ #deviceHud{top:auto;bottom:calc(2vh + 108px);left:2vw;max-width:39vw;font-size:10px;padding:4px 5px;gap:4px}
+ #deviceHud .rigIcon{width:16px;height:16px}
+ #deviceHud kbd{display:none}
+ #echoHud{left:50%;bottom:calc(2vh + 141px);font-size:11px;max-width:60vw;width:max-content}
+ #scanMarks span{font-size:10px}
+}
+@media(max-height:510px){
+ #deviceHud{bottom:calc(2vh + 91px)}
+ #deviceHud b{display:none}
+ #echoHud{bottom:4%;max-width:34vw}
+}
+@media(prefers-reduced-motion:reduce){.vista{transition:none}}
+#deviceHud[hidden]{display:none!important}
+#touch [data-key=KeyY]{background:#14495fe0;border-color:#8ad5ef}
+#touch [data-key=KeyY].charging{font-size:12px;letter-spacing:0;color:#d8e5e9;background:#101d29d1;border-color:#5c6c78}
+#touch [data-key=KeyY].running{font-size:12px;background:#116452bd;color:#abffdc;border-color:#9dddcf}
+@media(min-height:651px) and (min-width:1001px){#deviceHud{bottom:calc(5.2vh + 151px)}}
+@media(pointer:coarse) and (min-height:511px){
+ #echoHud{top:calc(2vh + 130px);bottom:auto;max-width:63vw}
+ #hud:has(#echoHud:not([hidden])) #marker{top:max(24%,190px)}
+}
+@media(pointer:coarse) and (max-height:510px){
+ #echoHud{max-width:35vw;font-size:10px;left:52%;bottom:5%}
+}
 </style></head><body>
 <canvas id="scene"></canvas>
 <div id="film"></div><div id="menu"></div>
 <section id="hud" hidden>
+<div id="scanMarks"></div><div id="deviceHud"></div><div id="echoHud" hidden></div>
 <aside id="fieldLocation"><canvas id="radar" width="250" height="250" aria-label="局部路线图"></canvas><span id="districtStatus"></span></aside>
 <div id="compass"></div><div id="objective"></div><div id="clock"></div><div id="marker"></div>
 <div id="sight"><i></i><i></i><i></i><i></i></div><div id="confirm"></div>
@@ -952,6 +1146,7 @@ item('key','橙色通行证',1200,.04,3,'key','进入本局北库的加密货箱
 item('gold','旧世金条',4650,1.6,4,'gold','稀有藏品 · 高额回收');
 item('data','黑匣子',3400,1.1,4,'data','哨站的原始观测记录');
 item('core','极光核心',6400,.9,4,'core','巡守长搭载的稀有能源');
+item('tape','回声匣',0,.7,4,'tape','行动档案 · 占用一格，锁定携带。成功撤离时自动交付，无法放入保险箱。',1,'archive');
 const extras=['band','cat','splint','aid','cell','emp','pain','food','water','enhancer','key','splash','antibiotic','smoke','drink'];
 const initialPlan={band:2,cat:1,splint:1,aid:1,cell:2,emp:1};
 const add=(bag,id,n=1)=>{bag[id]=(bag[id]||0)+n;if(!bag[id])delete bag[id]};
@@ -982,12 +1177,15 @@ function toast(text,bad=false){clearTimeout(toastTimer);el('notice').textContent
 function checkSave(p){
  const nat=(v,t=1000000000)=>Number.isSafeInteger(v)&&v>=0&&v<=t;
  if(!p||p.v!==1||!nat(p.cash)||!nat(p.xp)||!nat(p.task,tasks.length-1)||!nat(p.diff,2)||!['pulse','drift','echo',''].includes(p.primary)||typeof p.insured!=='boolean')return false;
- if(p.district!==undefined&&!['ridge','bay'].includes(p.district))return false;
- if(p.trips!==undefined&&(!p.trips||!['ridge','bay','rides'].every(k=>nat(p.trips[k]))))return false;
+ if(p.district!==undefined&&!['ridge','bay','polar'].includes(p.district))return false;
+ if(p.trips!==undefined&&(!p.trips||(p.trips.polar!==undefined&&!nat(p.trips.polar))||!['ridge','bay','rides'].every(k=>nat(p.trips[k]))))return false;
  if(p.settings?.radar!==undefined&&typeof p.settings.radar!=='boolean')return false;
  const record=o=>o&&typeof o==='object'&&!Array.isArray(o);
  for(const k of ['stash','plan','armor','wear','level','stats','settings'])if(!record(p[k]))return false;
- const bagOK=o=>record(o)&&Object.entries(o).every(([id,n])=>Object.hasOwn(items,id)&&nat(n,100000));
+ if(p.library!==undefined&&(!record(p.library)||!['ridge','bay','polar','flights'].every(k=>nat(p.library[k]))||p.library.flights>p.library.ridge+p.library.bay+p.library.polar))return false;
+ if(p.instrument!==undefined&&!['sweep','shield','beacon'].includes(p.instrument))return false;
+ if(p.trackEcho!==undefined&&typeof p.trackEcho!=='boolean')return false;
+ const bagOK=o=>record(o)&&!Object.hasOwn(o,'tape')&&Object.entries(o).every(([id,n])=>Object.hasOwn(items,id)&&nat(n,100000));
  if(p.kits!==undefined&&(!Array.isArray(p.kits)||p.kits.length!==2||!p.kits.every(a=>a===null||(
    record(a)&&['pulse','drift','echo',''].includes(a.primary)&&typeof a.insured==='boolean'&&
    bagOK(a.plan)&&Object.keys(a.plan).every(id=>extras.includes(id)&&a.plan[id]<=8)&&
@@ -1040,7 +1238,7 @@ function debit(r){
 }
 function settle(win,reason){
  let r=raid;if(!r||r.ended)return;
- r.ended=true;r.win=win;r.reason=reason;r.bonus=serviceBonus(r,win);
+ r.ended=true;r.win=win;r.reason=reason;r.archiveReward=0;r.bonus=serviceBonus(r,win);
  if(r.practice){r.done=false;r.reward=r.payout=r.xp=0;r.haul=win?haul(r):0;endScreen();return}
  const p=profile,m=modes[r.diff],st=p.stats;st.raids++;st.kills+=r.kills;
  const task=tasks[p.task];r.done=win&&task[2](r)>=task[3];r.reward=r.done?task[4]:0;
@@ -1049,17 +1247,18 @@ function settle(win,reason){
  if(win){
   st.wins++;st.best=Math.max(st.best,r.haul);
   if(!r.loan&&r.primary)add(p.stash,r.primary);
-  for(const [id,n] of Object.entries(r.bag))add(p.stash,id,n);
+  for(const [id,n] of Object.entries(r.bag))if(id!=='tape')add(p.stash,id,n);
+  r.archiveReward=deliverArchive(r);
   for(const id in r.armor){const hp=Math.ceil(Lab.A[id].hp);if(hp>0)p.armor[id]=hp}
   if(r.done){st.quests++;p.task=(p.task+1)%tasks.length}
  }else if(r.cost)add(p.stash,r.primary);
  for(const [id,n] of Object.entries(r.safe))add(p.stash,id,n);
  if(r.bonus){
-  p.trips??={ridge:0,bay:0,rides:0};p.trips[r.district]++;
+  p.trips??={ridge:0,bay:0,rides:0};p.trips[r.district]=(p.trips[r.district]||0)+1;
   if(r.exit?.id==='service')p.trips.rides++
  }
- p.cash+=r.payout+r.reward+r.bonus;p.xp+=r.xp;p.pending=null;
- addLog('#'+String(st.raids).padStart(3,'0')+' · '+district().name+' · '+m.n+' · '+reason+(r.bonus?' · 联运 +'+r.bonus:'')+' · '+r.kills+' 击毁 · 带回 '+money(r.haul)+' CR');
+ p.cash+=r.payout+r.reward+r.bonus+r.archiveReward;p.xp+=r.xp;p.pending=null;
+ addLog('#'+String(st.raids).padStart(3,'0')+' · '+district().name+' · '+m.n+' · '+reason+(r.archiveReward?' · 回声 +'+r.archiveReward:'')+(r.bonus?' · 联运 +'+r.bonus:'')+' · '+r.kills+' 击毁 · 带回 '+money(r.haul)+' CR');
  save();endScreen()
 }
 const projects={
@@ -1185,9 +1384,9 @@ function sign(text,x,y,z,w,h,dir=0,bg='#1e3334',fc='#f0eadd',sub=''){
 }
 const shadowMat=new T.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,map:paint(128,128,b=>{let g=b.createRadialGradient(64,64,1,64,64,64);g.addColorStop(0,'#110e09a8');g.addColorStop(.55,'#110e0959');g.addColorStop(1,'#110e0900');b.fillStyle=g;b.fillRect(0,0,128,128)})});
 function shade(x,z,w,d){stamp(planeGeo,shadowMat,0xffffff,x,.048,z,w,d,1,-PI/2)}
-const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{storm:{value:0},marine:{value:0},lightDir:{value:sun.position.clone().normalize()}},
+const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{storm:{value:0},marine:{value:0},polarNight:{value:0},skyTime:{value:0},lightDir:{value:sun.position.clone().normalize()}},
  vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:`varying vec3 v; uniform float storm,marine; uniform vec3 lightDir;
+ fragmentShader:`varying vec3 v; uniform float storm,marine,polarNight,skyTime; uniform vec3 lightDir;
  float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
  float noise(vec2 p){vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
  void main(){vec3 n=normalize(v);float y=max(.001,n.y); float l=max(dot(n,lightDir),0.);
@@ -1197,7 +1396,36 @@ const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{st
  vec2 p=n.xz/(y+.06)*2.2;float cloud=.52*noise(p)+.25*noise(p*2.6)+.14*noise(p*5.7)+.09*noise(p*11.);
  col=mix(col,mix(vec3(.96,.88,.74),vec3(.23,.28,.32),storm),smoothstep(.46,.78,cloud)*smoothstep(.015,.28,y)*.82);
  col+=vec3(1.,.73,.38)*(pow(l,7.)*.34+pow(l,110.)*.76+smoothstep(.99950,.99965,l)*4.)*(1.-.86*storm);
- gl_FragColor=vec4(col,1.);
+  if(polarNight>.5){
+   // Shifting curtains across a blue-hour sky. Noise stays in world directions.
+   float u=atan(n.x,-n.z);float alt=n.y;float t=skyTime*.075;
+   float band=sin(u*3.4+t*.26)*.058+sin(u*8.8+t)*.024;
+   vec3 aura=vec3(0.);
+   for(int i=0;i<3;i++){
+    float j=float(i);float x=u*4.+j*.85;
+    float h=alt-(.135+.086*j+band+.051*sin(x*1.5+t+j)+.018*sin(x*3.2+t*1.3+j));
+    float ray=x-alt*.67+sin(alt*5.+t)*.07;
+    float fade=smoothstep(-.025,.013,h)*exp(-max(0.,h)*10.);
+    float strands=noise(vec2(ray*11.,t*.33))* .7+noise(vec2(ray*58.-t,t*.2))*.3;
+    float curtain=(.2+strands*.86)*fade*(.23+.74*noise(vec2(x*1.45-t*.28,.81+j)));
+    aura+=mix(vec3(.025,.91,.62),vec3(.29,.135,.82),smoothstep(.002,.21,h+.017*j))*curtain*(1.-.12*j);
+   }
+   vec3 night=mix(vec3(.055,.148,.21),vec3(.005,.012,.054),smoothstep(0.,.58,alt));
+   float stars=0.;
+   for(int k=0;k<2;k++){
+    vec2 uv=vec2(u,alt)*vec2(132.,137.)*(1.+float(k)*.6);vec2 cell=floor(uv);
+    vec2 f=fract(uv)-.5;
+    float seed=hash(cell+float(k));stars+=smoothstep(.977,1.,seed)*(1.-smoothstep(.015,.16,length(f)))*.68;
+   }
+   night+=stars*smoothstep(.03,.28,alt)+aura*.92;
+   float moon=max(0.,dot(n,normalize(vec3(.43,.28,-1.))));
+   night+=vec3(.71,.91,1.)*(smoothstep(.99918,.9993,moon)*1.5+pow(moon,110.)*.24+pow(moon,17.)*.051);
+   vec2 fp=n.xz/max(.06,n.y+.15);
+   float clouds=noise(fp*2.1+t*.14)*.74+noise(fp*7.+t*.18)*.26;
+   col=mix(night,vec3(.15,.26,.36),min(.8,storm*.39+smoothstep(.45,.83,clouds)*(.1+storm*.31)));
+   col=mix(mix(vec3(.045,.108,.158),vec3(.13,.25,.33),storm),col,smoothstep(-.004,.13,alt));
+  }
+  gl_FragColor=vec4(col,1.);
  #include <colorspace_fragment>
  }`});
 const sky=new T.Mesh(new T.SphereGeometry(390,32,24),skyMat);sky.renderOrder=-10;sky.frustumCulled=false;world.add(sky);
@@ -1281,7 +1509,7 @@ function warehouse(x,z,w,d,h,name,code,color,door=false){
   box(x,3.2+(h-3.2)/2,a,wide,h-3.2,.32,cream,rough,true);box(x,3.24,a,wide+.5,.16,.52,dark);
   box(x,3.43,a,1.43,.075,.69,0x273336);box(x,3.376,a,1.2,.05,.63,0xffebbb,unlit);
   if(front){
-   sign(code+'   '+name,x,4.36,a+.177,Math.min(w*.7,8.7),1.46,0,'#253639','#f9d889',coastal()?'TIDEBREAK    /    PORT AUTHORITY':'NORTH RIDGE   /   TRANSFER STATION');
+   sign(code+'   '+name,x,4.36,a+.177,Math.min(w*.7,8.7),1.46,0,'#253639','#f9d889',polar()?'AURORA   /   RESEARCH STATION':coastal()?'TIDEBREAK    /    PORT AUTHORITY':'NORTH RIDGE   /   TRANSFER STATION');
    sign('◀  EXIT',x-(w+wide)*.25,1.63,a+.204,Math.min(q-.4,3.3),.8,0,'#205448');
    if(door)gate(x,a,wide,0,color)
   }else sign(name+'   '+code,x,4.19,a-.19,6.1,1.16,PI,'#38403a')
@@ -1320,6 +1548,7 @@ function barrier(x,z,k=0,w=4.8){
  if(!k)stripe(x,.72,z+b*.5+.025,w-.24,.33)
 }
 function truck(x,z,c){
+ truckDetails(x,z,c);
  collider(x,z,3.2,7.9,2.7,0,'truck');shade(x,z,5,11);
  box(x,.81,z,2.88,.65,8,0x232b29);box(x,1.76,z+2.92,3,2.09,2.36,c,iron);
  box(x,2.19,z+3.06,3.07,.83,2.34,0x213337);
@@ -1393,15 +1622,6 @@ function depotExit(id,x,z,n,dir){
  sign(n,x-fx*2.3,4.26,z-fz*2.3,6.4,1.44,dir,'#174839','#d6ffd3','E X T R A C T I O N    /    '+id.toUpperCase());
  obj.ring=mesh(world,new T.RingGeometry(3.02,3.21,72),new T.MeshBasicMaterial({color:0x8fffbd,side:T.DoubleSide}),x,.072,z,1,1,1,-PI/2);
  obj.lamp=block(world,material(0x85ffd5,false),x-fx*2.7,5.11,z-fz*2.7,1.25,.28,1.25)
-}
-function chest(x,z,kind='box',n='物资箱'){
- let o={x,z,kind,n};boxes.push(o);
- let c=({med:0xc4bc9c,box:0x54634c,tech:0x4d666d,vault:0xa7522c})[kind];
- box(x,.38,z,1.4,.68,.89,c,plain,'loot');box(x,.73,z,1.46,.13,.93,0x232d2b);
- for(let u of [-.49,.49]){box(x+u,.41,z,.115,.81,.98,0x303c38);box(x+u,.59,z,.132,.24,1,yellow)}
- for(let u of [-1,1]){box(x,.6,z+u*.463,.44,.09,.06,dark);if(kind==='med'){box(x,.35,z+u*.46,.34,.106,.056,rust);box(x,.35,z+u*.46,.108,.34,.056,rust)}}
- shade(x,z,2.6,2);
- o.lamp=block(world,material(0xffd363,false),x,.814,z,.69,.05,.49)
 }
 function device(x,z,id,n){
  let color=id==='signal'?0xeeb245:0x76f2ce;
@@ -1578,14 +1798,14 @@ function cleanupScene(){
  if(raid?.drop?.box?.wall){let i=walls.indexOf(raid.drop.box.wall);if(i>=0)walls.splice(i,1)}
  if(raid)for(const b of raid.bots)b.model.sh.material.dispose();
  dynamic.clear();for(const q of gates){q.g.position.y=0;q.lift=q.o.y=0;q.open=false}
- for(const q of boxes)q.lamp.material=glow(0xffd363)
+ paintCases(null)
 }
 function renderGame(){
  const r=raid,v=r.p;
  const dir=v.yaw+(v.freeX||0),pitch=clamp(v.pitch+v.kick*.031+(v.freeY||0),-1.47,1.47);
  eye.position.set(v.ex,v.eye,v.ez);eye.rotation.set(pitch,-dir,-v.tilt*.063+Math.sin(r.time*2)*Lab.S.dizzy*.00082,'YXZ');
  eye.fov=profile.settings.fov-(r.slot==='echo'?42:23)*Lab.ads+v.run*4;eye.updateProjectionMatrix();let third=shoulderCamera(r,dir,pitch);sky.position.copy(eye.position);
- viewModel(r);animateDistrict(r.time);weather(r.time,r.diff);renderer.clear();renderer.render(world,eye);if(!third){renderer.clearDepth();renderer.render(armsScene,armsCam)}
+ viewModel(r);paintCases(r);animateDistrict(r.time);weather(r.time,r.diff);renderer.clear();renderer.render(world,eye);sensorOverlay(r);if(!third){renderer.clearDepth();renderer.render(armsScene,armsCam)}
 }
 function renderLobby(t){
  const u=t*.052;eye.position.set(-1.5+Math.sin(u)*.84,5.45+Math.sin(u*.73)*.24,46+Math.cos(u)*.95);
@@ -1594,7 +1814,135 @@ function renderLobby(t){
   eye.position.set(15+Math.sin(u)*1.92,8.67+.3*Math.cos(u),65);
   eye.rotation.set(-.045,.48+Math.sin(u*.7)*.055,0,'YXZ');eye.fov=57
  }
+ if(polar()){
+  eye.position.set(6.9+Math.sin(u)*1.82,9.5+Math.sin(u*.6)*.5,49+Math.cos(u)*.78);
+  eye.rotation.set(.061,.202+.035*Math.cos(u*.77),0,'YXZ');eye.fov=58
+ }
  animateDistrict(t);eye.updateProjectionMatrix();sky.position.copy(eye.position);weather(t,profile.diff);renderer.clear();renderer.render(world,eye)
+}
+
+// All moving lids and inventory indicators in a district share two draw calls.
+// The collision footprint stays fixed, so an open lid never blocks traversal.
+function chest(x,z,kind='box',n='物资箱'){
+ const shell=({med:0xcabfa5,box:0x627153,tech:0x4b757e,vault:0xbc5931})[kind]||0x69756c;
+ const frame=0x202f31,steel=0x85938b,inside=0x111e22;
+ const o={x,z,kind,n,shell};boxes.push(o);
+ collider(x,z,1.4,.89,.68,.04,'loot');
+ box(x,.108,z,1.4,.145,.91,frame);
+ box(x,.197,z,1.24,.046,.76,inside);
+ for(const s of [-1,1]){
+  box(x+s*.662,.435,z,.083,.52,.91,shell,iron);
+  box(x,.435,z+s*.417,1.33,.52,.075,shell,iron);
+  // Rim, handles, corner guards and an interior organizer.
+  box(x,.675,z+s*.422,1.42,.046,.084,steel);
+  box(x+s*.66,.675,z,.085,.046,.81,steel);
+  box(x+s*.704,.49,z,.05,.18,.38,frame);
+  box(x+s*.732,.52,z,.028,.042,.29,steel);
+  box(x+s*.27,.328,z,.036,.26,.761,frame);
+  box(x,.552,z+s*.465,.38,.076,.04,frame);
+  for(const u of [-1,1]){
+   box(x+u*.64,.398,z+s*.411,.14,.547,.134,frame);
+   box(x+u*.484,.57,z+s*.463,.103,.216,.05,frame);
+   box(x+u*.484,.586,z+s*.499,.092,.079,.03,yellow)
+  }
+  if(kind==='med'){
+   box(x,.337,z+s*.457,.298,.086,.024,rust);
+   box(x,.337,z+s*.457,.086,.271,.024,rust)
+  }else{
+   for(const u of [-1,0,1])box(x,.29+u*.052,z+s*.462,.37,.018,.029,frame)
+  }
+  rod([x+s*.38-.116,.693,z-.461],[x+s*.38+.116,.693,z-.461],.053,steel,plain,6)
+ }
+ shade(x,z,2.54,2.07)
+}
+function buildLids(){
+ const geometry=new T.BoxGeometry();
+ const lids=new T.InstancedMesh(geometry,new T.MeshLambertMaterial(),boxes.length*11);
+ const lamps=new T.InstancedMesh(geometry,new T.MeshBasicMaterial(),boxes.length*2);
+ for(const batch of [lids,lamps]){
+  batch.frustumCulled=false;
+  batch.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  world.add(batch)
+ }
+ siteArt.cases={lids,lamps,state:[]};paintCases(null)
+}
+function paintCases(r){
+ const {lids,lamps,state}=siteArt.cases;
+ let dirty=false;
+ for(let i=0;i<boxes.length;i++){
+  const {x,z,shell}=boxes[i],o=r?.loot[i],search=o&&r.use?.o===o;
+  const amount=o?.opened?1:search?clamp((.72-r.use.left)/.64):0;
+  const level=o?.opened?tally(o.bag)?1:2:0,key=amount+level*2;
+  if(key===state[i])continue;
+  state[i]=key;dirty=true;
+  let j=i*11;
+  const angle=-1.46*amount*amount*(3-2*amount);
+  const sin=Math.sin(angle),cos=Math.cos(angle);
+  function set(batch,index,c,u,v,t,w,h,d,a){
+   const hinge=a!==undefined;
+   trans.set(x+u,.697+(hinge?v*cos-t*sin:v),z+(hinge?-.455+t*cos+v*sin:t));
+   matrix.compose(trans,quat.setFromEuler(euler.set(a||0,0,0)),scale3.set(w,h,d));
+   batch.setMatrixAt(index,matrix);batch.setColorAt(index,col.set(c))
+  }
+  const lid=(...args)=>set(lids,j++,...args,angle);
+  lid(0x233134,0,.06,.455,1.458,.119,.931);
+  lid(shell,0,.136,.455,1.378,.045,.804);
+  lid(0x131c24,0,-.009,.455,1.237,.033,.738);
+  for(const s of [-1,1]){
+   lid(0x33454b,s*.482,.151,.455,.091,.063,.936);
+   lid(0xbab9ac,s*.482,.076,.925,.114,.16,.042);
+   lid(0x4d6164,s*.246,-.026,.455,.035,.026,.73)
+  }
+  // A remaining bundle is visible down in each side well.
+  for(const s of [-1,1])set(lids,j++,s>0?0x8baca8:0xc9a16a,s*.446,-.363,0,.249,level===2?.001:.222,level===2?.001:.42);
+  const lamp=level===0?0xffca65:level===1?0x85ffe4:0x445353;
+  set(lamps,2*i,lamp,0,.173,.454,.56,.037,.197,angle);
+  set(lamps,2*i+1,lamp,0,-.145,.492,.237,.036,.015)
+ }
+ if(dirty)for(const batch of [lids,lamps]){batch.instanceMatrix.needsUpdate=true;batch.instanceColor.needsUpdate=true}
+}
+function truckDetails(x,z,c){
+ const rubber=0x1b2529,trim=0x6b797a,metal=0x394644;
+ for(let s of [-1,1]){
+  // Cargo door hinges and locking bars, with side rails linking each corner.
+  const side=x+1.567*s;
+  box(x+s*.745,2.2,z-4.016,1.423,2.1,.077,0x546365,iron);
+  box(x+s*.35,2.17,z-4.084,.064,1.945,.062,trim);
+  box(x+s*.486,1.97,z-4.138,.341,.077,.051,rubber);
+  box(side,1.19,z-1.19,.075,.083,5.667,metal);
+  box(side,3.31,z-1.19,.075,.11,5.667,trim);
+  for(let j=0;j<10;j++)box(side,2.426,z-3.91+j*.602,.064,1.691,.05,j%3===0?trim:0x697a7d);
+  for(let j=0;j<3;j++){
+   box(x+s*1.434,1.37+j*.8,z-4.08,.172,.138,.077,rubber);
+   box(side+s*.032,1.244,z-3.35+j*2.11,.047,.064,.263,0xe8a649,unlit)
+  }
+  box(x+s*1.2,.887,z-4.049,.483,.123,.093,0xad3222);
+  // Driver's door, folding mirrors and two steps.
+  box(x+s*1.521,1.59,z+3.1,.052,.289,1.793,metal);
+  box(x+s*1.56,1.622,z+2.43,.067,.061,.247,0xbccabd);
+  box(x+s*1.561,1.09,z+3.67,.267,.075,.686,rubber);
+  box(x+s*1.566,.804,z+3.67,.306,.073,.736,trim);
+  rod([x+s*1.447,2.49,z+3.953],[x+s*1.942,2.39,z+3.87],.032,metal);
+  rod([x+s*1.48,1.87,z+3.905],[x+s*1.93,2.04,z+3.88],.03,metal);
+  box(x+s*1.885,2.2,z+3.863,.233,.522,.13,rubber);
+  box(x+s*1.885,2.2,z+3.782,.19,.438,.037,0x647d85);
+  box(x+s*1.12,1.54,z+4.159,.602,.373,.123,rubber);
+  box(x+s*1.32,1.29,z+4.181,.189,.096,.112,0xff943d,unlit);
+  box(x+s*1.14,.868,z+4.239,.385,.142,.097,rubber);
+  box(x+s*1.16,2.707,z+4.173,.377,.201,.098,rubber);
+  rod([x+s*.39,1.825,z+4.281],[x+s*.84,2.094,z+4.281],.021,rubber);
+  rod([x+s*.36,2.011,z+4.282],[x+s*1.283,2.149,z+4.282],.024,rubber);
+  box(x+s*1.287,2.87,z+3.015,.047,.158,2.114,metal);
+  for(const v of [-2.86,-1.51,2.6]){
+   rod([x+s*1.685,.6,z+v],[x+s*1.732,.6,z+v],.179,metal,plain,9);
+   box(x+s*1.444,.929,z+v-.699,.491,.698,.059,rubber)
+  }
+ }
+ box(x,2.939,z+2.976,2.928,.092,1.971,metal);
+ box(x,2.98,z+3.796,1.9,.11,.127,rubber);
+ for(let i=-2;i<=2;i++)box(x+i*.39,2.98,z+3.873,.245,.069,.048,0xffe7b0,unlit);
+ box(x,.89,z+4.248,.65,.186,.036,0xc6bea1);
+ box(x,1.611,z+4.291,.247,.16,.06,c)
 }
 
 // Feed the V0.19.3 joint solver directly to a reusable, double-sided triangle
@@ -1696,6 +2044,8 @@ function shoulderCamera(r,dir,pitch){
 // Districts have separate static geometry and navigation data. Transient raid
 // objects stay under dynamic; only the selected district is attached to world.
 const districts={
+ polar:{name:'极光观测站',code:'AR 007',en:'AURORA',tag:'雪夜阵列',trip:'冰原列车',sign:'南坡月台',theme:0xa5baff,
+  stops:[[9,44,'观测日志'],[-16,-22,'雪线回执']],platform:[17,76,Math.PI]},
  ridge:{name:'北岭转运站',code:'NR 019',en:'NORTH RIDGE',tag:'山谷铁道',trip:'南线列车',sign:'南站月台',theme:0xffb45f,
   stops:[[-9,46,'南线货单'],[19,-6,'编组回执']],platform:[17,76,Math.PI]},
  bay:{name:'潮汐港',code:'TP 027',en:'TIDEBREAK',tag:'海雾码头',trip:'北岸渡轮',sign:'北岸栈桥',theme:0x81ecda,
@@ -1716,9 +2066,13 @@ function switchDistrict(id){
  }else{
   const first=world.children.length;
   siteArt={root:new T.Group(),lamps:[],rotors:[],beacons:[]};
-  if(coastal()){const saved=rand;rand=randomSeries(84291);buildBay();rand=saved}
+  if(coastal()||polar()){
+    const saved=rand;rand=randomSeries(polar()?72019:84291);
+    if(polar())buildPolar();else buildBay();
+    rand=saved
+   }
   else mapBuild();
-  buildTransit();
+  buildTransit();buildRecovery();buildLids();
   for(const e of exits){
    e.smoke=smoke(e.x+Math.cos(e.dir)*2.54,e.z-Math.sin(e.dir)*2.54,0x43eb95,11);
    e.smoke.visible=false
@@ -1913,12 +2267,244 @@ function portLighting(n){
   sun.color.set(0xffe0b8);skyfill.color.set(0xb4d8ef);skyfill.groundColor.set(0x83959d);
   sun.intensity*=1.04;siteArt.sea.uniforms.storm.value=n/2
  }else{sun.color.set(0xffdfac);skyfill.color.set(0xc8e0fa);skyfill.groundColor.set(0xaa947d)}
- skyMat.uniforms.marine.value=coastal()?1:0
+ skyMat.uniforms.marine.value=coastal()?1:0;polarLight(n)
 }
 
 const portSpawns=[
  [-12,35],[40,29],[-25,10],[12,-16],[48,-23],[6,-50],[-52,20],[39,54],[7,2],[53,-46],[-48,-41],[24,25],[-61,-9],[-20,-29],[28,-51],[7,-36]
 ];
+
+// Aurora Observatory · elevation bearings, reflector panels and feed move together.
+const polar=()=>districtId==='polar';
+const polarSpawns=[[-14,35],[46,9],[-28,5],[-33,-41],[28,-24],[10,-49],[-49,19],[39,50],[8,-5],[57,-41],[-61,-45],[24,29],[-61,-11],[-23,-28],[35,-54],[2,-35]];
+function antenna(x,z,r,azimuth,tilt,near=true){
+ const y=r*1.09+.7,stone=0x667987,rail=0x294250,white=0xcbdadc,red=0xf08542;
+ if(near){collider(x,z,r*.65,r*.65,y,0,'dish');shade(x,z,r*1.19,r*1.19)}
+ pole(x,.39,z,r*.382,.8,stone,12,.91,rough);
+ pole(x,y*.31,z,r*.305,y*.59,stone,12,.62,iron);
+ pole(x,y*.592,z,r*.23,r*.1,rail,16);pole(x,y*.66,z,r*.22,r*.046,red,16);
+ const yaw=group(world,x,y*.68,z),tube=group(yaw,0,y*.32,0);
+ for(const s of [-1,1]){
+  block(yaw,white,s*r*.246,.147*y,0,.086*r,.36*y,.149*r);
+  block(yaw,rail,s*r*.243,.22*y,0,.09*r,.068*y,.169*r)
+ }
+ mesh(yaw,cylinder(12),rail,0,y*.32,0,.103*r,.64*r,.103*r,0,0,PI/2);
+ mesh(tube,cylinder(12,.45),stone,0,0,.078*r,.178*r,.17*r,.178*r,-PI/2);
+ const steps=near?48:28,rings=near?10:5,sag=r*.33;
+ const radius=(a,u,off=0)=>V(Math.cos(a)*u*r,Math.sin(a)*u*r,.165*r+sag*u*u+off);
+ const verts=[],colors=[],indices=[],joints=[];
+ const link=(a,b)=>joints.push(...a.toArray(),...b.toArray());
+ for(let i=0;i<steps;i++){
+  const a=TAU*i/steps,b=TAU*(i+1)/steps;
+  for(let j=0;j<rings;j++){
+   const p=j/rings,q=(j+1)/rings;
+   const tint=new T.Color([0xc6d7dd,0xabc6d3,0x95b1c1,0xdbe4e8][(i*13+j*7+Math.floor(i/5))%4]);
+   if(j===rings-1&&i%12<2)tint.set(red);
+   const start=verts.length/3;
+   for(const v of [radius(a,p),radius(a,q),radius(b,q),radius(b,p)]){
+    verts.push(v.x,v.y,v.z);colors.push(tint.r,tint.g,tint.b)
+   }
+   indices.push(start,start+1,start+2,start,start+2,start+3);
+   link(radius(a,q,.018),radius(b,q,.018));
+   if(i%2===0)link(radius(a,p,.018),radius(a,q,.018))
+  }
+  if(near){
+   link(radius(a,1),radius(a,1,-r*.071));link(radius(a,1,-r*.071),radius(b,1));
+   link(radius(a,1,-r*.071),radius(b,1,-r*.071))
+  }
+ }
+ const skin=new T.BufferGeometry();
+ skin.setAttribute('position',new T.Float32BufferAttribute(verts,3));skin.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+ skin.setIndex(indices);skin.computeVertexNormals();
+ mesh(tube,skin,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}),0,0,0,1,1,1);
+ const frame=new T.BufferGeometry();frame.setAttribute('position',new T.Float32BufferAttribute(joints,3));
+ tube.add(new T.LineSegments(frame,new T.LineBasicMaterial({color:0x41596a,transparent:true,opacity:.57})));
+ const beam=(a,b,d,color)=>{const m=a.clone().lerp(b,.5);let bar=mesh(tube,cylinder(6),color,m.x,m.y,m.z,d,a.distanceTo(b),d);
+  bar.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize())};
+ for(let i=0;i<4;i++){
+  const a=i*PI/2+PI/4;
+  for(const s of [-1,1])beam(radius(a+s*.081,.947),radius(a,.067,r*.76),r*.009,rail);
+  if(near)for(let j=0;j<3;j++){
+   const u=a+j*PI/6;
+   beam(radius(u,.13,-.18*r),radius(u,.97,-.08*r),.009*r,rail);
+   beam(radius(u,.53,-.199*r),radius(u,.53),.011*r,rail)
+  }
+ }
+ for(const [h,w,c] of [[.172,.117,rail],[.209,.093,red],[.899,.085,red],[.956,.082,white],[1.018,.038,rail]])mesh(tube,cylinder(12),c,0,0,r*h,r*w,r*.062,r*w,PI/2);
+ mesh(tube,cylinder(12),material(0xffd484,false),0,0,1.058*r,.022*r,.023*r,.022*r,PI/2);
+ const tip=radius(PI/2,1);
+ block(tube,material(0xff6551,false),tip.x,tip.y,tip.z,.26,.25,.26);
+ yaw.rotation.y=azimuth;tube.rotation.x=tilt;
+ siteArt.antennae.push({yaw,tube,azimuth,tilt,seed:x*.112})
+}
+// Round insulated roofs, service ribs and lit vestibules adapt the shared
+// walkable hangar footprint to the snowfield.
+function arcticHall(x,z,w,d,h,name,code,color,door=false){
+ warehouse(x,z,w,d,h,name,code,color,door);
+ const top=h+.24,rad=w*.5,front=z+d*.5;
+ const at=a=>[Math.sin(a)*rad,top+Math.cos(a)*rad*.38];
+ for(let i=0;i<16;i++){
+  const [a,b]=at((i/16-.5)*PI),[c,e]=at(((i+1)/16-.5)*PI);
+  const len=Math.hypot(a-c,b-e),angle=Math.atan2(e-b,c-a);
+  box(x+(a+c)/2,(b+e)/2,z,len+.065,.21,d+1.12,0xc9dbdf,rough,false,angle);
+  for(let k=0;k<5;k++)box(x+(a+c)/2,(b+e)/2,z+(k/4-.5)*(d+.85),len+.042,.28,.185,0x5e778c,plain,false,angle);
+  for(const s of [-1,1]){
+   let height=Math.max(.2,(b+e)/2-top);
+   box(x+(a+c)/2,top+height*.5,z+s*(d/2+.11),c-a+.034,height,.12,0x4f6576,iron)
+  }
+ }
+ for(const s of [-1,1])for(const u of [-1,1]){
+  const zz=z+u*(d/2+.29),xx=x+s*w*.28;
+  box(xx,h-.81,zz,w*.34,.78,.15,dark);
+  for(let i=-1;i<=1;i++)box(xx+i*w*.101,h-.81,zz+u*.081,w*.094,.5,.03,i===-1?0xf6b46a:0xffda9c,unlit);
+  box(x+s*w*.46,h*.5,zz,.52,h+1,.47,color,iron)
+ }
+ for(const s of [-1,1])box(x+s*2.62,1.66,front+.33,.08,3.12,.16,0xffac55,unlit);
+ lampPool(x,front+2,9,6);
+ lampPool(x,z,Math.min(14,w),Math.min(13,d))
+}
+function lampPool(x,z,w,d,c=0xffbd7d){
+ if(!siteArt.lightPool)siteArt.lightPool=new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.48,depthWrite:false,blending:T.AdditiveBlending,map:paint(128,128,b=>{
+  const g=b.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'#ffffff');g.addColorStop(.45,'#ffffff79');g.addColorStop(1,'#ffffff00');b.fillStyle=g;b.fillRect(0,0,128,128)
+ })});
+ stamp(planeGeo,siteArt.lightPool,c,x,.058,z,w,d,1,-PI/2)
+}
+function observatoryLamp(x,z,side){
+ pole(x,3.17,z,.106,6.3,0x2a465c);pole(x,.584,z,.23,1.13,0xcb5a28);
+ collider(x,z,.38,.38,6.3);
+ box(x+side*.65,6.25,z,1.62,.19,.2,dark);
+ box(x+side*1.26,6.22,z,.7,.27,1.59,0x395069);
+ box(x+side*1.26,6.077,z,.58,.045,1.4,0xffd19b,unlit);
+ rod([x,5.2,z],[x+side*.92,6.2,z],.048,dark);
+ lampPool(x+side*1.58,z,8.8,12)
+}
+function polarSky(){
+ const verts=[],colors=[];
+ for(let j=0;j<3;j++){
+  let last=null;
+  for(let i=0;i<=208;i++){
+   const a=TAU*i/208,r=115+j*43+6*Math.sin(8*a+j),h=9+j*11+Math.sin(a*(6+j)+1)*9+Math.sin(a*16)*6+rand(0,12);
+   const pt=(rad,y)=>[rad*Math.cos(a),y,rad*Math.sin(a)];
+   const pts=[pt(r*.78,-3),pt(r*.95,h*.67),pt(r,h),pt(r*1.14,h*.5)];
+   if(last)for(let k=0;k<3;k++)for(const tri of [[last[k],last[k+1],pts[k+1]],[pts[k],last[k],pts[k+1]]]){
+    const c=new T.Color(k===0?0x1c354b:(k===1&&h>23?0x86afc9:0x395469)).multiplyScalar(rand(.72,1.12));
+    for(const v of tri){verts.push(...v);colors.push(c.r,c.g,c.b)}
+   }
+   last=pts
+  }
+ }
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(verts,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+ const mat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});
+ mat.onBeforeCompile=s=>s.fragmentShader=s.fragmentShader.replace('#include <fog_fragment>','gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,(1.-exp(-.000021*vFogDepth*vFogDepth))*.8);');
+ world.add(new T.Mesh(g,mat));
+ const snow=siteArt.snow=new T.Group();world.add(snow);
+ for(let k=0;k<2;k++){
+  const pts=[],count=k?365:690;
+  for(let j=0;j<count;j++)pts.push(rand(-20,20),rand(-14,14),rand(-20,20));
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pts,3));
+  const m=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{time:{value:0},speed:{value:k?1.6:.86},storm:{value:0}},
+   vertexShader:`uniform float time,speed,storm; varying float fade;
+    void main(){float t=time*speed;vec3 p=position;
+     p.x+=sin(p.z*.86+t*.84)*.75+t*(.53+storm*2.8);p.y-=t*(1.64+storm*.52);p.z+=t*.47;
+     p=mod(p-cameraPosition+vec3(20.,14.,20.),vec3(40.,28.,40.))-vec3(20.,14.,20.);
+     vec4 v=viewMatrix*vec4(cameraPosition+p,1.);
+     gl_Position=projectionMatrix*v;gl_PointSize=clamp(16.*speed/max(-v.z,1.),.7,4.);
+     fade=(1.-smoothstep(10.,20.,length(p)))*smoothstep(.6,2.,-v.z);
+    }`,
+   fragmentShader:`varying float fade;void main(){float a=1.-smoothstep(.06,.5,length(gl_PointCoord-.5));gl_FragColor=vec4(.85,.96,1.,a*fade*.7);}`});
+  const layer=new T.Points(geo,m);layer.frustumCulled=false;snow.add(layer)
+ }
+}
+function polarLight(n){
+ const on=polar();skyMat.uniforms.polarNight.value=on?1:0;
+ armLight.color.set(on?0xb9e6ff:0xffdeb0);
+ armLight.intensity=on?1.59:2.65;
+ if(!on)return;
+ world.fog.color.set([0x365871,0x3a5971,0x65828f][n]);world.fog.density=[.008,.011,.018][n];
+ sun.intensity=[1.43,1.18,.91][n];sun.color.set(0xadd1ff);
+ skyfill.intensity=1.28;skyfill.color.set(0x93cfee);skyfill.groundColor.set(0x7484ac);
+ for(let p of siteArt.snow.children)p.material.uniforms.storm.value=n/2
+}
+function animatePolar(t){
+ skyMat.uniforms.skyTime.value=t;
+ if(!polar())return;
+ for(const a of siteArt.antennae){
+  a.yaw.rotation.y=a.azimuth+.21*Math.sin(t*.17+a.seed);
+  a.tube.rotation.x=a.tilt+.066*Math.sin(t*.27-a.seed)
+ }
+ for(let g of siteArt.snow.children)g.material.uniforms.time.value=t;
+ const under=landmarks.some(l=>Math.abs(eye.position.x-l.x)<l.w/2&&Math.abs(eye.position.z-l.z)<l.d/2);
+ siteArt.snow.visible=!under
+}
+function buildPolar(){
+ siteArt.antennae=[];polarSky();
+ box(0,-.27,0,222,.54,222,0xd2e4ec,rough);
+ for(const s of [-1,1]){
+  box(81*s,1.43,0,.72,2.86,162,0x456072,rough,true);
+  if(s===1){
+   box(-35,1.43,81,92,2.86,.7,0x476174,rough,true);
+   box(52,1.43,81,58,2.86,.7,0x476174,rough,true)
+  }else box(0,1.43,-81,162,2.86,.7,0x476174,rough,true);
+  for(let j=-80;j<=80;j+=8){
+   box(s*81,1.58,j,.84,3.16,.42,dark);box(s*81,2.99,j,.88,.12,.5,0xc6ddf5,unlit);
+   if(s===1&&j>10&&j<24)continue;
+   box(j,1.58,81*s,.42,3.16,.84,dark);
+   if(j%16===0)box(j,2.99,81*s,.5,.12,.88,0xc6ddf5,unlit)
+  }
+ }
+ for(const a of [0,-48,47]){
+  box(a,.004,0,8,.011,161,0x677c8b,road);
+  for(let j=-78;j<81;j+=6)box(a,.019,j,.16,.012,2.3,0xd7b066);
+  for(const s of [-1,1])box(a+s*3.84,.013,0,.19,.012,161,0xc6d4da)
+ }
+ for(const z of [34,-25]){
+  box(0,.016,z,161,.019,8,0x5d7181,road);
+  for(let j=-78;j<81;j+=6)box(j,.035,z,2.3,.012,.16,0xdfb85a)
+ }
+ for(const p of [[-25,54,22,20,6.75,'补给舱','01',0xb75d30],[-28,9,23,24,6.4,'低温实验楼','02',0x3d7588,true],[-28,-44,23,21,6.96,'配电室','03',0xbc5839],
+  [10,-50,26,23,8,'极地北库','04',0xa65234,true],[25,9,21,19,5.94,'医务舱','05',0xb84945],
+  [61,52,17,19,7.8,'雪地车库','06',0x446b94],[61,-10,18,17,6.7,'气象站','07',0x3a7c8b]])arcticHall(...p);
+ antenna(-10,-5,15,.39,-.62);antenna(33,-45,11.3,-.61,-.54);
+ antenna(-62,58,9.9,.95,-.57);antenna(-72,-105,22,.88,-.68,false);antenna(62,-109,26,-.51,-.6,false);
+ antenna(112,12,19,-1.35,-.4,false);antenna(-98,-28,20,1.23,-.73,false);
+ for(let i=0;i<102;i++){
+  const x=rand(-108,108),z=rand(-103,79);
+  if(Math.abs(x)>84||z< -85)pine(x,z,rand(4,14),true)
+ }
+ for(const [x,z] of [[-4.6,55],[4.6,55],[-4.6,27],[4.6,27],[-4.6,-17],[4.6,-17],[-43.3,10],[-43.3,55],[42,11],[42,56],[-52,-39],[51,-43],[14,-33],[-20,37],[29,38]])observatoryLamp(x,z,x<0?1:-1);
+ for(const s of [-1,1]){
+  box(s*5.21,3.25,42,.31,6.5,.51,dark,iron,true);
+  box(s*5.21,1.34,42,.41,2.12,.67,0xc66232);
+  box(s*5.21,5.91,42,.33,.42,.52,0xffb251,unlit);
+  for(let n=0;n<3;n++)rod([s*5.15,3.96+.54*n,42],[s*(3.63+.5*n),5.9,42],.074,dark)
+ }
+ box(0,6.16,42,10.9,1.78,.62,0x234557,iron);
+ sign('极 光 观 测 站',0,6.14,42.324,10.48,1.63,0,'#142e46','#f7f9ff','A U R O R A     /     A R R A Y    0 7');
+ box(0,7.1,42,11,.14,.94,0xc6dde1);
+ for(let s of [-1,1])box(s*2.5,5.24,42,3.78,.085,.32,0xffca8d,unlit);
+ for(let j=0;j<8;j++){
+  box(-52,3.02,-60+j*15,.31,6,.44,0x405465,iron,true);
+  if(j<7)cable([-52,5.95,-60+j*15],[-52,5.95,-45+j*15],.67)
+ }
+ for(const [x,z,c,k,l] of [[15,55,rust,1,2],[30,62,teal,0,1],[32,48,0xd67737,1,1],[-40,52,rust,1,2],[-63,12,teal,1,2],[-63,23,rust,0,1],[-40,-18,teal,0,2],
+ [-26,-13,0xb54e39,1,1],[-11,18,0xc77830,0,1],[15,-16,0x34687d,1,1],[36,-14,rust,0,2],[57,14,teal,1,2],[69,21,rust,0,2],
+ [56,-35,rust,0,1],[68,-41,teal,1,1],[52,-51,rust,1,2],[17,-70,rust,0,1],[-22,-69,teal,1,2],[-61,-51,teal,0,2],[-60,-37,rust,1,1]]){
+  for(let i=0;i<l;i++)container(x,z,i?0xe5ddc7:c,!!k,i);
+  box(x,l*3+.036,z,k?3.06:8.07,.11,k?8.07:3.06,0xe3eef1,rough)
+ }
+ for(let [x,z] of [[-6,59],[41,45],[-63,43],[31,-6],[-27,-23],[-46,-53],[54,-67]])truck(x,z,0xbc5832);
+ for(let v of [[-2,55],[5.6,37],[2,20],[14,26],[-20,30],[-41,16,1],[-15,-13,1],[19,-27],[-12,-31],[39,30],[58,31],[48,-4],[42,-56],[52,-28],[-51,26],[-67,-17],[-59,-62],[-5,-49,1]])barrier(...v);
+ for(const [x,z] of [[16,66],[-31,50],[-18,60],[-35,6],[-20,13],[-35,-50],[-24,-45],[-44,-38],[5,-52],[19,-57],[19,5],[17,13],[55,49],[65,58],[64,-15],[69,45],[57,-50],[-55,56],[-41,40],[37,19],[-53,-10],[26,-61],[-9,25]])crate(x,z,1.51,1.4);
+ tower(69,-62,19);tower(-71,-32,21);
+ for(let z of [-54,-45,-36])silo(-71,z,12,0x4a6c7f);
+ device(-9,-14,'signal','中继台');device(26,6,'med','复苏站');
+ depotExit('north',-48,-73,'冰谷隧道',0);depotExit('east',74,34,'东坡营地',-PI/2);depotExit('west',-74,34,'西侧应急口',PI/2);
+ chest(1.1,64,'box','雪原补给箱');chest(-22,57,'tech','补给舱工具箱');chest(-31,56);chest(23,57);chest(38,67,'tech');chest(-26,11,'tech','低温实验箱');
+ for(let [x,z,k,n] of [[-35,16],[-21,4],[-29,0,'med','急救箱'],[20,14,'med','保温药箱'],[28,14,'med','医疗柜'],[30,5,'med','急救箱'],[-32,-43,'tech','通行证柜'],
+ [-23,-48],[-31,-38,'tech'],[-60,-42],[55,-10],[65,-5,'tech'],[62,-16],[59,55],[64,44,'tech'],[10,-56,'vault','极地加密箱'],[1,-55],[15,-45,'tech'],[3,-44],[19,-54,'tech'],
+ [-40,47],[-67,48,'tech'],[-61,7],[70,14],[64,26],[60,-30,'tech'],[57,-64],[40,-63,'med','医疗柜'],[26,-35],[26,45],[9,22],[11,-10,'tech'],[-15,12],[-22,-16],[-50,-3],[-39,-59]])chest(x,z,k,n);
+ flush()
+}
 
 
 // Two optional local dispatches make one scheduled service. The train and ferry
@@ -2051,11 +2637,12 @@ function serviceAt(r){
  return elapsed<timetable.dwell?'boarding':'gone'
 }
 function exitActive(o,r){
+ if(o.id==='sky')return !!r?.bag.tape&&flightStage(r)==='boarding';
  if(o.id==='west')return !!r?.signal;
  if(o.id==='service')return serviceAt(r)==='boarding';
  return true
 }
-const exitTime=e=>e.id==='west'?4:e.id==='service'?timetable.boarding:7;
+const exitTime=e=>e.id==='sky'?3:e.id==='west'?4:e.id==='service'?timetable.boarding:7;
 function serviceLabel(r){
  switch(serviceAt(r)){
   case 'coming':return fmt(r.dispatch.due-r.time)+' 后到站';
@@ -2065,6 +2652,7 @@ function serviceLabel(r){
  }
 }
 function animateDistrict(t){
+ animatePolar(t);animateRecovery(t);
  const a=siteArt,r=raid;
  if(a.sea){
   a.sea.uniforms.time.value=t;
@@ -2124,6 +2712,415 @@ function serviceBonus(r,won){
  return r.exit?.id==='service'?2100:1200
 }
 
+// The relay cabinets and landing aprons belong to the cached district.
+// A raid owns all the timers, cargo and the choice of a live cabinet.
+const echoSites={
+ ridge:{pad:[-50,17],nodes:[
+  [23,35,'最后一班','检票员把小站的钟拨慢了九分钟。等他终于关灯时，最后一名乘客也上了车。',[294,370,440,554,494,370]],
+  [-45,-10,'林下回波','风吹过电线，雪面在振动。记录员对着空车厢说，桥那头的灯还亮着。',[370,330,247,294,370,440]],
+  [42,-28,'零号月台','调度器每天给一条已拆除的支线留出空窗。空白的时刻表上，只写着返乡。',[494,440,370,330,294,220]]
+ ]},
+ bay:{pad:[40,-3],nodes:[
+  [-43,27,'低潮来信','海水退下去，防波墙上露出一行被贝壳包住的小字。她已经把备用船的钥匙寄回来了。',[262,392,330,294,392,523]],
+  [17,-27,'汽笛以后','那一夜没有雾。守塔人拉响汽笛，给最后一条没有灯的渡船指路。',[196,262,392,349,330,262]],
+  [-45,-9,'浮标十二','港图上的蓝点每晚都向岸边偏移。维修日志翻到最后，夹着一朵用航图折的纸花。',[330,294,392,440,392,262]]
+ ]},
+ polar:{pad:[-36,-27],nodes:[
+  [-16,26,'第一道绿光','天线还没转向北边，天幕就亮了。值夜的人忘了按下录音键，匣子里只剩半句惊呼。',[330,494,659,740,659,494]],
+  [38,15,'静默频带','把每夜的底噪叠在一起，能听见山下广播站报时。那里已经断电整整三年。',[247,330,392,494,392,330]],
+  [18,-30,'向晨线','最后一条记录上没有数据。观测员在图表背面画了三个人，沿着亮起来的雪坡往家走。',[494,587,740,659,494,392]]
+ ]}
+};
+const uplinkTime=12,arrivalDelay=14,landingWindow=38;
+const foundEcho=(id=districtId)=>Math.min(3,profile.library?.[id]||0);
+const totalEcho=()=>Object.keys(echoSites).reduce((n,id)=>n+foundEcho(id),0);
+function echoMusic(id,index,short=false){
+ const notes=echoSites[id].nodes[index][4];
+ if(!short)listen();
+ notes.slice(0,short?3:6).forEach((f,i)=>{
+  const d=i*.173+Math.floor(i/3)*.21;
+  note(f,f,.58,.113,'sine',d);
+  note(f*2,f*1.998,.39,.032,'triangle',d+.045);
+  note(f,f,.42,.037,'sine',d+.263,i%2?.35:-.35)
+ })
+}
+function recoveryAircraft(){
+ const g=group(world),outer=0xd4e0dc,frame=0x26343c,strut=0x536a73,orange=0xeb622b,window=0x163544;
+ const b=(c,x,y,z,w,h,d,rx=0,ry=0,rz=0)=>block(g,c,x,y,z,w,h,d,rx,ry,rz);
+ const rotors=[],doors=[];
+ const body=new T.IcosahedronGeometry(1,1);
+ mesh(g,body,outer,0,.35,.17,1.53,1.22,2.68);
+ mesh(g,body,window,0,.68,1.45,1.29,.86,1.72);
+ b(frame,0,-.49,.24,1.87,.49,3.74);
+ b(orange,0,.26,-3.04,.73,.8,3.41,.26);
+ b(frame,0,1.41,-4.43,.34,2.09,.93,-.46);
+ b(orange,0,2.3,-4.74,2.86,.15,.72);
+ b(outer,0,1.12,-.52,6.57,.32,1.68);
+ b(frame,0,1.17,-.62,4.83,.48,1.27);
+ b(frame,0,1.09,2.39,.087,.15,1.58,.57);
+ for(const s of [-1,1]){
+  b(orange,s*1.19,.31,-.28,.53,1.34,2.34);
+  b(frame,s*1.46,.19,-.38,.12,1.46,1.51);
+  const door=group(g,s*1.54,.17,-.38);
+  block(door,outer,0,0,0,.108,1.53,1.47);
+  block(door,window,s*.072,.31,0,.06,.62,1.03);
+  block(door,orange,s*.078,-.37,0,.076,.26,1.47);
+  block(door,frame,s*.1,-.12,.52,.1,.21,.1);
+  doors.push(door);
+  for(const z of [-1.41,1.41])b(strut,s*.89,-.84,z,.12,.92,.18,0,0,s*.53);
+  b(frame,s*1.09,-1.23,0,.19,.18,4.1);
+  b(frame,s*1.09,-1.11,2.29,.19,.18,.6,-.44);
+  b(glow(s>0?0x69ffc0:0xff685b),s*1.13,.43,2.09,.25,.2,.3);
+  const engine=group(g,s*3.33,1.28,-.51);
+  mesh(engine,cylinder(12,.88),orange,0,0,0,.61,1.35,.61);
+  mesh(engine,cylinder(12),frame,0,.56,0,.63,.22,.63);
+  mesh(engine,cylinder(12),strut,0,.79,0,.199,.48,.199);
+  const hub=group(engine,0,1,0);rotors.push(hub);
+  mesh(hub,cylinder(12,.36),outer,0,.056,0,.34,.24,.34);
+  const disc=new T.MeshBasicMaterial({color:0xa8c6c6,transparent:true,depthWrite:false,opacity:.125,side:T.DoubleSide});
+  mesh(hub,new T.RingGeometry(.29,2.32,32),disc,0,.026,0,1,1,1,-PI/2);
+  for(let i=0;i<3;i++){
+   const blade=group(hub);blade.rotation.y=TAU*i/3;
+   block(blade,frame,1.21,0,0,2.22,.062,.23,-.185);
+   block(blade,outer,2.21,0,0,.18,.071,.234,-.185)
+  }
+ }
+ const lamp=b(glow(0xffeabf),0,-.69,1.73,.64,.24,.41);
+ const beam=new T.MeshBasicMaterial({color:0xa9ffe1,opacity:.078,transparent:true,depthWrite:false,blending:T.AdditiveBlending});
+ const cone=mesh(g,cylinder(24,.07),beam,0,-2.1,1.73,1.69,3.1,1.69);
+ const shadow=mesh(world,new T.CircleGeometry(1,28),new T.MeshBasicMaterial({color:0x111a23,transparent:true,opacity:.33,depthWrite:false}),0,.096,0,3.32,3.96,1,-PI/2);
+ g.visible=shadow.visible=false;
+ return {g,rotors,doors,shadow,lamp,cone}
+}
+function buildRecovery(){
+ const {pad:[x,z],nodes}=echoSites[districtId],edge=0x95aeb4,stripe=0xe6e2c6,dark=0x2a3e48;
+ const paint=new T.MeshBasicMaterial({color:0xe9964f,side:T.DoubleSide});
+ const ring=mesh(world,new T.RingGeometry(3.03,3.16,72),paint,x,.079,z,1,1,1,-PI/2);
+ const lamp=block(world,paint,x,.14,z+4.4,.98,.19,.16);
+ pole(x,.027,z,5.12,.047,dark,24,1,iron);
+ for(let i=0;i<20;i++){
+  const a=i/20*TAU,s=Math.sin(a),c=Math.cos(a);
+  box(x+s*4.69,.057,z+c*4.69,1.18,.009,.13,i%5===0?0xff984d:edge,plain,false,0,a);
+  if(i%2===1)block(world,paint,x+s*4.9,.115,z+c*4.9,.23,.143,.23)
+ }
+ for(let s of [-1,1])box(x+s*.91,.06,z,.42,.011,3.33,stripe);
+ box(x,.061,z,1.6,.011,.38,stripe);
+ const pad={id:'sky',n:'空运坪',x,z,dir:0,ring,lamp};exits.push(pad);
+ const cabinets=nodes.map(([x,z],i)=>{
+  const wall=collider(x,z,1.34,.86,1.71,0,'terminal');
+  box(x,.087,z,1.86,.162,1.35,dark,iron);
+  box(x,.91,z,1.32,1.61,.79,0xb76c3c,iron);
+  box(x,1.72,z,1.42,.15,.94,edge,iron);
+  for(const s of [-1,1]){
+   box(x+s*.604,.89,z,.11,1.59,.88,dark);
+   box(x,1.18,z+s*.407,1.08,.67,.055,dark);
+   box(x,.445,z+s*.405,.95,.38,.061,dark);
+   for(let j=-2;j<=2;j++)box(x,.44+j*.056,z+s*.442,.77,.024,.024,edge);
+   for(let j=-5;j<=5;j++)box(x+j*.081,1.17,z+s*.447,.034,.09+.33*(.5+.5*Math.sin(i+1.78*j)),.028,0x92dfdf)
+  }
+  pole(x-.47,2.14,z+.19,.034,1.02,dark);
+  const light=block(world,glow(0x32494d),x,1.87,z,1.36,.14,.9);
+  const signal=group(world,x,2.43,z);
+  mesh(signal,new T.OctahedronGeometry(.335),glow(0x92f5ff),0,0,0,1,1.46,1);
+  mesh(signal,new T.TorusGeometry(.59,.034,6,28),glow(0x66dbe7),0,.01,0,1,1,1,PI/2);
+  signal.visible=false;
+  return {x,z,wall,signal,light}
+ });
+ siteArt.recovery={pad,cabinets,craft:recoveryAircraft()};
+ flush()
+}
+function initExpedition(r){
+ const index=(profile.library?.[districtId]||0)%3,site=siteArt.recovery.cabinets[index];
+ const title=echoSites[districtId].nodes[index][2];
+ const node={...site,id:'recorder',kind:'archive',n:'回声舱 · '+title,opened:false,bag:{tape:1,chip:1}};
+ r.echo={index,title,node,phase:'idle',progress:0,due:null};
+ if(profile.trackEcho)r.tag=node
+}
+function flightStage(r){
+ const e=r?.echo;
+ if(e?.due==null)return 'idle';
+ const at=r.time-e.due;
+ return at<0?'coming':at<landingWindow?'boarding':'gone'
+}
+function flightText(r){
+ const e=r?.echo;
+ switch(flightStage(r)){
+  case 'coming':return fmt(e.due-r.time)+' 后抵达 · 留在圈内可登机';
+  case 'boarding':return '空运窗口 '+fmt(e.due+landingWindow-r.time)+' · 圈内停留 3 秒';
+  case 'gone':return '航班已离开 · 任意常规出口可交付';
+  default:return r?.bag.tape?'到坪内呼叫接驳机 · 14 秒后抵达':'携带回声匣可呼叫接驳机'
+ }
+}
+function echoText(r){
+ const e=r.echo;
+ switch(e.phase){
+  case 'idle':return '到回声舱启动解码 · 在 14 m 内守候 12 秒';
+  case 'busy':return (dist(r.p,e.node)>14?'离舱太远 · 进度暂停 ':'正在解码 ')+Math.floor(e.progress/uplinkTime*100)+'%';
+  case 'ready':return '解码完成 · 返回舱旁收取回声匣';
+  default:return flightStage(r)==='idle'?'已携带 · 从任意出口交付，也可呼叫空运':flightText(r)
+ }
+}
+function echoPrompt(r){
+ const e=r.echo,action=isTouch?'搜':'F';
+ if(r.locked==='sky')return r.bag.tape&&e.due===null?' <kbd>'+action+'</kbd> 呼叫接驳机 · 空运额外 +900 CR':flightText(r);
+ if(r.interact===e.node){
+  if(e.phase==='busy')return echoText(r)+gauge(e.progress/uplinkTime);
+  if(e.phase!=='carried')return '<kbd>'+action+'</kbd> '+(e.phase==='idle'?'启动解码':'取回档案')+' · '+e.title
+ }
+ return ''
+}
+function useEcho(r,o){
+ const e=r.echo;
+ if(o.id==='sky'){
+  if(e.due===null&&r.bag.tape){
+   e.due=r.time+arrivalDelay;r.tag=o;r.pathAge=0;
+   alertNoise(53);say('接驳机已响应 · 14 秒后到达，停留 38 秒',5);sound('scan')
+  }
+  return true
+ }
+ if(o!==e.node)return false;
+ if(e.phase==='busy'){say(echoText(r));return true}
+ if(e.phase==='ready'||e.phase==='carried'){
+  o.opened=true;sound('pickup');openOverlay('bag',o);return true
+ }
+ return false
+}
+function startDecode(r){
+ const e=r.echo;
+ if(e.phase!=='idle')return;
+ e.phase='busy';r.tag=e.node;r.pathAge=0;
+ alertNoise(49);sound('scan');say('信标已发出 · 在 14 m 内守候 12 秒',4)
+}
+function getArchive(r){
+ r.echo.phase='carried';r.tag=siteArt.recovery.pad;r.pathAge=0;
+ say('回声匣已入包 · 任意出口可交付，已标记空运坪',6)
+}
+function advanceExpedition(r,dt){
+ const e=r.echo;
+ if(e.phase==='busy'&&dist(r.p,e.node)<=14){
+  const before=e.progress;
+  e.progress=Math.min(uplinkTime,e.progress+dt);
+  if(before<6&&e.progress>=6){alertNoise(41);sound('scan')}
+  if(e.progress>=uplinkTime){
+   e.phase='ready';echoMusic(districtId,e.index,true);say('已解码 · 返回回声舱收取档案',5)
+  }
+ }
+ if(e.due===null)return;
+ const stage=flightStage(r),pad=siteArt.recovery.pad;
+ if(stage==='boarding'&&!e.arrived){e.arrived=true;sound('lock');say('空运到达 · 进入绿圈 3 秒',5)}
+ if(stage==='gone'&&!e.departed){
+  e.departed=true;if(r.tag===pad){r.tag=null;r.pathAge=0}
+  if(r.exit===pad){Lab.leave(0);r.exit=null}
+  say('接驳机已离开 · 可从其余出口带回档案',5)
+ }
+ if(stage!=='gone'&&(!e.nextSound||e.nextSound<r.time)){
+  const d=dist(r.p,pad),vol=.116*clamp(1-d/64)*clamp(1-(e.due-r.time)/17);
+  if(vol>.002){note(95,79,.49,vol,'triangle');note(390,230,.28,vol*.32,'noise')}
+  e.nextSound=r.time+.21
+ }
+}
+function deliverArchive(r){
+ if(!r.bag.tape||r.echo.phase!=='carried')return 0;
+ const p=profile,log=p.library??={ridge:0,bay:0,polar:0,flights:0};
+ const viaAir=r.exit?.id==='sky';
+ r.discovery=log[r.district]<3;
+ log[r.district]++;
+ if(viaAir)log.flights++;
+ return (r.discovery?1200:450)+(viaAir?900:0)
+}
+function animateRecovery(t){
+ const a=siteArt.recovery,r=raid,e=r?.echo;
+ for(let [i,q] of a.cabinets.entries()){
+  const active=e&&e.index===i&&e.phase!=='carried';
+  q.signal.visible=!!active;
+  q.light.material=glow(active?e.phase==='ready'?0x76ffae:e.phase==='busy'?0xffb06a:0x74e8f4:0x485258);
+  if(active){
+   q.signal.position.y=2.62+.12*Math.sin(2.6*t);
+   q.signal.rotation.y=t*(e.phase==='busy'?3:1.2)
+  }
+ }
+ const {g,shadow,rotors,doors,cone}=a.craft;
+ const dt=e?.due!=null?r.time-e.due:-Infinity;
+ g.visible=shadow.visible=dt>=-arrivalDelay&&dt<landingWindow+10;
+ if(!g.visible)return;
+ const out=dt>landingWindow,travel=clamp(out?(dt-landingWindow)/10:-dt/arrivalDelay);
+ const soft=travel*travel*(3-2*travel),height=4.16+30*soft+.09*Math.sin(t*3.1);
+ const s=out?1:-1;
+ g.position.set(a.pad.x+s*soft*36,height,a.pad.z-soft*62);g.rotation.set(.14*s*travel,.57,.07*s*travel);
+ for(let j=0;j<2;j++){
+  rotors[j].rotation.y=(1-j*2)*t*31;
+  doors[j].position.z=-.38-1.37*clamp(Math.min(dt+1,landingWindow-dt))
+ }
+ shadow.position.set(g.position.x,.096,g.position.z);
+ shadow.material.opacity=.38*(1-soft);cone.visible=travel<.095
+}
+function echoCard(r){
+ const e=r?.echo,idx=e?.index??(profile.library?.[districtId]||0)%3;
+ const title=echoSites[districtId].nodes[idx][2];
+ const target=e?.phase==='carried'?siteArt.recovery.pad:e?.node;
+ return '<article class="echoCard">'+head('◆ 回声档案 · '+title,foundEcho()+' / 3')+
+  '<p>'+(r?echoText(r):'追踪蓝色回声舱，完成解码并带回档案。空运交付可获额外报酬。')+'</p>'+
+  (r&&flightStage(r)!=='gone'?btn('target:'+target.id,'追踪 '+(target.id==='sky'?'空运坪':'回声舱')+'　'+Math.round(dist(r.p,target))+' m　›','trace'):'')+'</article>'
+}
+function archiveResult(r){
+ if(!r.bag.tape)return '';
+ return line('回声档案 · '+r.echo.title,r.practice?'练习不写入档案库':!r.win?'撤离失败 · 未交付':(r.discovery?'新收录':'再次回收')+(r.exit?.id==='sky'?' · 空运加成 +900':''),r.archiveReward?badge('+'+money(r.archiveReward)+' CR','gold'):'')
+}
+
+// Each district recovers the tuning records for one portable instrument.
+const instruments={
+ sweep:{n:'脉冲扫描',district:'ridge',color:'#80dfec',cd:32,duration:8,desc:'标出 36 m 内的高价物资和巡逻机，持续 8 秒。',glyph:'M5 11a8 8 0 1 0 8-8M8 11a5 5 0 1 0 5-5M13 11l7-7M13 11v.01'},
+ shield:{n:'折光护盾',district:'bay',color:'#9de7bd',cd:45,duration:8,desc:'8 秒内抵消最多 3 次巡逻机的命中。',glyph:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5L12 2Zm0 5v9m-4-5h8'},
+ beacon:{n:'虚像信标',district:'polar',color:'#d7b3ff',cd:38,duration:9,desc:'在原地留下虚像，吸引 26 m 内的普通巡逻机 9 秒。',glyph:'M12 2 5 7v9l7 5 7-5V7l-7-5Zm0 10 7-5m-7 5L5 7m7 5v9'}
+};
+const patrolNames={patrol:'巡逻机',relay:'通讯机',healer:'维修机',guard:'护盾机',chief:'巡守长'};
+const patrolColors={patrol:0xffab66,relay:0xf1a2ff,healer:0x71f9ba,guard:0x8bd7fc,chief:0xff7243};
+const equipped=()=>profile.instrument||'sweep';
+const cooldown=id=>instruments[id].cd-2*foundEcho(instruments[id].district);
+const glyph=id=>`<svg class="rigIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="${instruments[id].color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${instruments[id].glyph}"/></svg>`;
+function assignRole(b,index){
+ const role=b.role=b.boss?'chief':['patrol','relay','guard','healer','patrol'][index%5];
+ const {body,head}=b.model,c=glow(patrolColors[role]);
+ b.barrier=role==='guard'?35:0;b.assist=0;
+ if(role==='relay'){
+  for(let s of [-1,1]){
+   block(head,0x282a30,s*.18,.28,-.05,.041,.38,.038);
+   block(head,c,s*.18,.46,-.05,.057,.073,.058)
+  }
+  block(body,c,0,.25,.276,.31,.058,.047)
+ }else if(role==='guard'){
+  const bands=b.bands=group(body);
+  for(let s of [-1,1]){
+   block(bands,0x21425a,s*.32,.13,.216,.17,.58,.19,0,s*.24);
+   block(bands,c,s*.32,.13,.322,.07,.43,.025,0,s*.24)
+  }
+  block(bands,c,0,.25,.3,.46,.062,.054)
+ }else if(role==='healer'){
+  for(let s of [-1,1]){
+   block(body,0x2a7365,s*.28,.06,-.27,.21,.7,.18);
+   block(body,c,s*.28,.33,-.276,.23,.095,.2)
+  }
+  block(body,c,0,.11,.31,.26,.087,.03);
+  block(body,c,0,.11,.31,.08,.27,.036)
+ }
+}
+function supportPatrol(b,r){
+ const tool=r.tool;
+ if(tool.id==='beacon'&&tool.until>r.time&&!b.boss&&dist(tool.point,b)<=26){
+  if(!b.lured){b.nav=0;b.wait=0;b.lured=true}
+  b.alert=2.4;b.charge=0;b.confirmed=false;b.see=false;b.target=tool.point;
+  return
+ }
+ if(b.lured){b.lured=false;b.observe=b.nav=0;b.wait=0;b.target=null}
+ if(r.time<b.assist)return;
+ if(b.role==='relay'&&b.see){
+  b.assist=r.time+8;
+  const friends=r.bots.filter(o=>o!==b&&!o.dead&&!o.stun&&dist(o,b)<22&&o.alert<3);
+  for(const o of friends){
+   o.alert=4.6;o.wait=0;o.nav=0;o.target={x:r.p.x,z:r.p.z};
+   fxLine(V(b.x,1.91,b.z),V(o.x,1.65,o.z),0xd984e3,.26,.023)
+  }
+  if(friends.length&&dist(b,r.p)<28)say('通讯机已呼叫支援',2.2)
+ }else if(b.role==='healer'){
+  b.assist=r.time+.45;
+  const ally=r.bots.find(o=>o!==b&&!o.dead&&o.hp<o.max&&dist(o,b)<13&&clear(b,o,1.42,1.42));
+  if(ally){
+   ally.hp=Math.min(ally.max,ally.hp+18);b.assist=r.time+5;
+   fxLine(V(b.x,1.42,b.z),V(ally.x,1.41,ally.z),0x65f7ac,.6,.037);
+   sparks(V(ally.x,1.62,ally.z),0x76f9a6,5)
+  }
+ }
+}
+function initTool(r){
+ const id=equipped();
+ r.tool={id,ready:0,until:0,hits:0,point:null,scanned:[]};
+ if(id==='beacon'){
+  const g=r.tool.prop=group(dynamic);
+  const c=glow(0xb999ff);
+  block(g,0x473b58,0,.127,0,.51,.22,.51);
+  block(g,c,0,.239,0,.37,.014,.37);
+  for(let i=0;i<7;i++)block(g,c,0,.58+i*.12,0,[.24,.32,.42,.52,.39,.31,.2][i],.02,.21);
+  block(g,c,0,1.49,0,.19,.18,.195);
+  g.visible=false
+ }
+}
+function activateTool(){
+ const r=raid;
+ if(!r||state!=='play'||r.ended||!Lab.active()||Lab.ext)return;
+ const q=r.tool,id=q.id,tool=instruments[id];
+ if(q.ready>r.time){say(tool.n+'充能中 · '+Math.ceil(q.ready-r.time)+' 秒',1.4);return}
+ q.ready=r.time+cooldown(id);q.until=r.time+tool.duration;
+ q.point={x:r.p.x,z:r.p.z};
+ if(id==='sweep'){
+  q.scanned=r.loot.filter(o=>!o.opened&&dist(o,r.p)<=36&&Object.keys(o.bag).some(k=>items[k].rank>=2));
+  q.scanned.sort((a,b)=>calc(b.bag,'value')-calc(a.bag,'value'));
+  q.machines=r.bots.filter(b=>!b.dead&&dist(r.p,b)<=36);
+  say('扫描 · '+q.scanned.length+' 处物资 / '+q.machines.length+' 台巡逻机',3)
+ }else if(id==='shield'){q.hits=3;say('折光护盾 · 8 秒内抵消 3 次命中')}
+ else{
+  q.prop.visible=true;q.prop.position.set(r.p.x,r.p.ground||0,r.p.z);
+  for(const b of r.bots)if(!b.boss&&!b.dead&&dist(b,q.point)<=26)b.charge=0;
+  say('虚像已部署 · 持续 9 秒，巡守长免疫')
+ }
+ sound('scan');note(280,590,.35,.09,'triangle',.14)
+}
+function advanceTool(r){
+ const q=r.tool;
+ if(q.prop){
+  q.prop.visible=q.until>r.time;
+  if(q.prop.visible){q.prop.rotation.y=r.time*2.4;q.prop.scale.y=.97+.05*Math.sin(r.time*16)}
+ }
+}
+function absorbHit(r){
+ const q=r.tool;
+ if(q.id!=='shield'||q.until<=r.time||!q.hits)return false;
+ if(--q.hits===0)q.until=r.time;
+ r.flare=.27;sound('spark');say(q.hits?'护盾吸收 · 剩余 '+q.hits+' 次':'护盾耗尽',1.3);
+ return true
+}
+function sensorOverlay(r){
+ const tool=r.tool,layer=el('scanMarks');
+ const live=tool.id==='sweep'&&tool.until>r.time;
+ if(!live){if(r.markup){r.markup='';layer.innerHTML=''}return}
+ // Sort priority markers in view space. Keep them apart and off the crosshair.
+ const points=[],v=V();
+ let html='';
+ for(const o of [...tool.machines,...tool.scanned]){
+  if(o.dead||o.opened||points.length===10)continue;
+  v.set(o.x,o.role?2.28:1.24,o.z).project(eye);
+  if(Math.abs(v.x)>.87||Math.abs(v.y)>.72||v.z>1||v.z<0)continue;
+  const x=Math.round(innerWidth*.5*(v.x+1)),y=Math.round(innerHeight*.5*(1-v.y));
+  if(points.some(q=>Math.abs(q.x-x)<105&&Math.abs(q.y-y)<29))continue;
+  points.push({x,y});
+  const label=o.role?patrolNames[o.role]+' '+Math.ceil(o.hp+o.barrier):'◆ '+o.n;
+  html+=`<span class="${o.role?'hostile':'supply'}" style="left:${x}px;top:${y}px">${escapeText(label)} · ${Math.round(dist(r.p,o))}m</span>`
+ }
+ if(html!==r.markup){layer.innerHTML=html;r.markup=html}
+}
+function instrumentHud(r){
+ const q=r.tool,id=q.id,m=instruments[id],active=q.until>r.time;
+ const sec=Math.ceil(Math.max(0,(active?q.until:q.ready)-r.time));
+ const label=active?(id==='shield'?q.hits+' 层 · ':'')+sec+' s':sec?sec+' s':'就绪';
+ const hud=el('deviceHud'),hint=el('echoHud');
+ const state=active?'running':sec?'charging':'ready';
+ const progress=clamp(1-(q.ready-r.time)/cooldown(id));
+ const step=Math.floor(progress*40);
+ const key=id+label+state+step;
+ if(r.toolDisplay!==key){
+  r.toolDisplay=key;hud.className=state;hud.hidden=isTouch;
+  if(isTouch){
+   const pad=el('touch').querySelector('[data-key="KeyY"]');
+   if(pad){pad.className=state;pad.textContent=!sec?'技':active?'技'+sec:sec+'s';pad.setAttribute('aria-label',m.n+' '+label)}
+  }
+  hud.innerHTML=`${glyph(id)}<b>${m.n}</b><span>${label}</span>${isTouch?'':'<kbd>Y</kbd>'}<i style="width:${step*2.5}%"></i>`
+ }
+ const e=r.echo;
+ const status=r.locked==='sky'||r.interact===e.node||Lab.ext?'':e.phase==='busy'||e.phase==='ready'||e.phase==='carried'?echoText(r):r.tag===e.node?'◆ 回声舱 · 靠近后解码':'';
+ if(r.echoDisplay!==status){
+  hint.hidden=!status;r.echoDisplay=status;hint.textContent=status
+ }
+}
+
 // Local atmospheric effects and one contested delivery per raid.
 const vaporMap=paint(96,96,b=>{const g=b.createRadialGradient(48,48,0,48,48,48);g.addColorStop(0,'#ffffffff');g.addColorStop(.45,'#ffffffa0');g.addColorStop(1,'#ffffff00');b.fillStyle=g;b.fillRect(0,0,96,96)});
 function smoke(x,z,c,h=11){
@@ -2157,7 +3154,7 @@ let motes=new T.Points(fireflyGeo,new T.PointsMaterial({size:.047,transparent:tr
 let weatherLast=0;
 function weather(t,diff){
  const dt=clamp(t-weatherLast,0,.1);weatherLast=t;
- motes.visible=diff!==2;rain.visible=diff===2;
+ motes.visible=!polar()&&diff!==2;rain.visible=!polar()&&diff===2;
  if(motes.visible){motes.position.set(eye.position.x+Math.sin(t*.054)*6,Math.sin(t*.29)*.21,eye.position.z);motes.rotation.y=t*.026}
  if(rain.visible){
  rain.position.set(eye.position.x,0,eye.position.z);
@@ -2209,7 +3206,9 @@ function airframe(){
 }
 airframe();
 function supplySites(){
- const candidates=coastal()
+ const candidates=polar()
+  ?[[0,-17],[0,6],[-48,23],[47,16],[-48,-25],[42,-25],[26,34],[58,34],[-35,34]]
+  :coastal()
   ?[[0,-18],[38,18],[35,-29],[-53,-21],[-53,34],[-13,18],[33,34],[0,3],[60,34]]
   :[[15,3],[-24,4],[0,4],[-15,-13],[26,8],[25,-7],[-44,11],[-45,-4],[0,-13]];
  return candidates.filter(([x,z])=>!solid(x,z,2.1,0,35)
@@ -2408,9 +3407,9 @@ function deploy(loan=false,practice=false){
  };
  const r=raid;
  for(let [j,o] of boxes.entries()){r.loot.push({...o,bag:contents(o,level,j),opened:false,wall:walls.find(w=>w.x===o.x&&w.z===o.z&&w.tag==='loot')})}
- for(let j=0;j<modes[level].bots;j++){let [x,z]=(coastal()?portSpawns:spawns)[j];r.bots.push(newBot(x,z,j===5,level))}
- prepareDrop(r);climate(level);equipment(slot);if(!practice)debit(r);
- newHud();resumeGame();sound('lock');say(isTouch?'靠近补给箱点「搜」，点「图」看路线':district().name+'  /  F 搜索前方补给箱，M 查看路线',5)
+ for(let j=0;j<modes[level].bots;j++){let [x,z]=(polar()?polarSpawns:coastal()?portSpawns:spawns)[j];const b=newBot(x,z,j===5,level);assignRole(b,j);r.bots.push(b)}
+ initExpedition(r);initTool(r);prepareDrop(r);climate(level);equipment(slot);if(!practice)debit(r);
+ newHud();resumeGame();sound('lock')
 }
 function say(text,life=2.8){if(raid){raid.feed.unshift({text,t:raid.time+life});raid.feed.length=Math.min(raid.feed.length,3)}}
 function canInteractWith(o,y=.92,range=2.7){
@@ -2420,6 +3419,9 @@ function canInteractWith(o,y=.92,range=2.7){
 }
 function nearest(){
  let r=raid,v=r.p,best=99,target=null;
+ const n=r.echo.node;
+ if(r.bag.tape&&r.echo.due===null&&dist(siteArt.recovery.pad,v)<3.1)return siteArt.recovery.pad;
+ if((!n.opened||tally(n.bag))&&canInteractWith(n,1.22)){best=dist(n,v);target=n}
  for(const x of r.loot)if((!x.opened||tally(x.bag))&&canInteractWith(x)){let d=dist(x,v);if(d<best){target=x;best=d}}
  for(let o of devices){if(o.station!=null?o.station!==r.dispatch.step:o.id==='signal'?r.signal:r.medOnce)continue;
  if(!o.wall)o.wall=walls.find(w=>w.x===o.x&&w.z===o.z);
@@ -2432,6 +3434,7 @@ function interact(){
  if(Lab.med||Lab.job||r.use||r.aid||r.reload){cancelAction();return}
  if(!Lab.active()||Lab.ext||r.p.traverse)return;
  let o=nearest();if(!o){say('靠近并朝向亮灯的物资箱或设施');return}
+ if(useEcho(r,o))return;
  if(o.id==='med'){
  if(Lab.woundLoss()>0){say('复苏站锁定 · 先处理出血');return}
  if(Lab.station()){r.medOnce=true;sound('med');Lab.K.stance='stand'}return
@@ -2444,6 +3447,7 @@ function interact(){
 }
 function finishUse(){
  let r=raid,o=r.use.o;r.use=null;
+ if(o===r.echo.node){startDecode(r);return}
  if(o.station!=null){stampDispatch(r,o);return}
  if(o.id==='signal'){r.signal=true;alertNoise(44);say('中继已启动 · 西侧应急口开放',5);sound('extract');return}
  if(o.kind==='vault'){let s=r.bag.key?r.bag:r.safe;add(s,'key',-1);if(s===r.safe)book(r);r.vault=true}
@@ -2452,14 +3456,17 @@ function finishUse(){
 }
 function exchange(id,source,dest,noisy=true){
  if(!source[id])return false;
+ if(id==='tape'&&(dest!==raid.bag||source!==raid.echo.node.bag||raid.echo.phase!=='ready')){if(noisy)toast('回声匣只能随身带出',true);return false}
  let r=raid;add(source,id,-1);add(dest,id);
  let fail=dest===r.safe&&tally(dest)>safeSize()?'保险箱已满':dest===r.safe&&items[id].kind==='gun'?'主设备放不进保险箱':slots(r.bag)>maxSlots()?'背包已满':kg(r)>maxWeight()?'超过负重上限':'';
  if(fail){add(dest,id,-1);add(source,id);if(noisy)toast(fail,true);return false}
+ if(id==='tape')getArchive(r);
  if(source===r.safe||dest===r.safe)book(r);
  if(source===r.bag&&r.field===id&&!r.bag[id]){r.field='';if(r.slot===id){r.reload=null;r.swap=0;r.burst=0;r.slot='side';r.mode=0;Lab.K.slot=3;equipment('side')}}
  if(noisy)sound('pickup');return true
 }
 function loose(id,source){
+ if(id==='tape')return;
  const r=raid;let dest=lootPanel;
  if(!dest){
  const x=r.p.x,z=r.p.z;
@@ -2531,14 +3538,19 @@ function sphereHit(a,u,b,r){
  if(d<-.04)return Infinity;let k=r*r-(tx*tx+ty*ty+tz*tz-d*d);return k>=0?Math.max(.01,d-Math.sqrt(k)):Infinity
 }
 function hitBot(b,amount,core=false){
+ if(b.barrier>0){
+  const n=Math.min(b.barrier,amount);b.barrier-=n;amount-=n;
+  if(!b.barrier){b.bands.visible=false;sparks(V(b.x,1.41,b.z),0x80cfff,8)}
+ }
  let r=raid;b.hp-=amount;b.flash=.19;b.alert=10;b.target={x:r.p.x,z:r.p.z};b.observe=0;b.wait=0;
  r.marker=.18;r.critical=core;
  if(b.hp>0){sound('spark');return}
  b.dead=true;r.kills++;r.marker=.34;r.critical=true;b.charge=0;
  let bag=b.boss?{core:1,gold:1,key:1,aid:2,echo:1}:{cell:1};
  if(!b.boss){add(bag,pick(['chip','wire','bolt','medal','cat','band','aid','emp']));if(Math.random()<.3)add(bag,pick(['lens','pulse','key','data']))}else r.boss=true;
+ if(b.role&&b.role!=='patrol'&&!b.boss)add(bag,({guard:'bolt',healer:'aid',relay:'chip'})[b.role]);
  let x=b.x,z=b.z,lamp=block(dynamic,glow(0xffce67),x,.53,z,.32,.065,.25);
- r.loot.push({x,z,n:b.boss?'巡守长残骸':'巡逻机残骸',kind:'body',bag,opened:false,lamp});
+ r.loot.push({x,z,n:(patrolNames[b.role]||'巡逻机')+'残骸',kind:'body',bag,opened:false,lamp});
  sparks(V(x,1,z),0xffb64c,17);spatial('dead',b,1.28);say((b.boss?'巡守长已停机':'巡逻机已停机')+'  +35 XP  ·  F 回收')
 }
 function fire(single=false){
@@ -2597,6 +3609,7 @@ function botMove(b,dt){
  }
  if(!b.alert)b.confirmed=false
  }
+ supportPatrol(b,r);
  if(b.see){
  b.dir+=clamp(turn(delta-b.dir),-dt*5,dt*5);b.dir=turn(b.dir);
  if(b.charge>0){
@@ -2643,6 +3656,7 @@ function launchBolt(b){
 }
 function hurt(b){
  let r=raid,v=r.p,s=Lab.S;if(!Lab.active()||s.dead)return;
+ if(absorbHit(r))return;
  let angle=turn(Math.atan2(b.x-v.ex,v.ez-b.z)-v.yaw);
  let i=pick([0,1,1,1,1,1,2,2,2,3,4,5,6,7,8]),front=Math.abs(angle)<PI/2;
  let z=i===0?'helmet':i===1||i===2?(Math.abs(Math.cos(angle))<.35?'side':(i===2?'abd':'')+(front?'front':'back')):i<=4?'shoulder':i>=7?'foot':'bare';
@@ -2747,7 +3761,7 @@ function drive(dt){
 }
 function simulation(dt){
  let r=raid;if(!r||r.ended||state!=='play')return;
- let old=r.left;r.time+=dt;advanceDispatch(r);
+ let old=r.left;r.time+=dt;advanceDispatch(r);advanceExpedition(r,dt);advanceTool(r);
  if(dist(r.p,r.trail.at(-1))>=2.8)r.trail.push({x:r.p.x,z:r.p.z});
  r.left=Math.max(0,r.left-dt);
  for(let k of ['flash','cool','swap','hit','danger','marker','inspect','modeText','flare','bird','heart','pathAge'])r[k]=Math.max(0,r[k]-dt);
@@ -2775,17 +3789,12 @@ function simulation(dt){
 
 // UI for map selection, optional dispatch progress and the route recorder.
 function assignment(task){
+ if(polar()&&task===tasks[1])return '带出 2 个铜线圈，补给舱和低温实验楼有存货';
+ if(polar()&&task===tasks[4])return '从配电室取证，打开极地北库加密箱并撤离';
  if(!coastal())return task[1];
  if(task===tasks[1])return '带出 2 个铜线圈，修造棚和海事站有存货';
  if(task===tasks[4])return '从船坞配电室取证，打开海关北库加密箱并撤离';
  return task[1]
-}
-function districtPicker(){
- const silhouette={
-  ridge:'<path d="M0 37 13 16 19 25 31 4 47 34 55 20 70 37Z" opacity=".26" fill="currentColor"/><path d="M1 37 18 15l5 8 9-16 16 26 7-12 13 16M24 23l8-4 6 2M13 37l5-11 5 11M36 37l6-10 5 10"/>',
-  bay:'<path d="M0 32q8-4 16 0t16 0 16 0 16 0M4 37q8-4 16 0t16 0 16 0 16 0M23 31l4-19h9l4 19M27 21h10M24 12h15m-12-2V6l4.5-4L36 6v4M6 7l15 2M42 9l22-5M1 23l13 1 4 5M5 23v-6h7v6"/>'
- };
- return `<div class="destPicker" role="group" aria-label="行动区域">${Object.entries(districts).map(([code,d])=>btn('district:'+code,`<svg viewBox="0 0 70 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" aria-hidden="true">${silhouette[code]}</svg><span>${d.name}<small>${d.code}　/　${d.tag}</small></span>`,code===districtId?'current':'')).join('')}</div>`
 }
 function dispatchCard(r,where='map'){
  const d=district(),step=r?.dispatch?.step||0,o=r?dispatchGoal(r):null;
@@ -2798,7 +3807,7 @@ function dispatchCard(r,where='map'){
 }
 function serviceStats(){
  const t=profile.trips||{};
- return `<article class="dispatchBook">${head('联运记录','两地共用仓库和进度')}<div class="metric">${[['北岭完成',t.ridge],['港区完成',t.bay],['搭乘接驳',t.rides]].map(([k,v])=>`<div><b>${v||0}</b><small>${k}</small></div>`).join('')}</div>${dispatchCard(null,'book')}</article>`
+ return `<article class="dispatchBook">${head('联运记录','三区共用仓库和进度')}<div class="metric">${[['北岭完成',t.ridge],['港区完成',t.bay],['极地完成',t.polar],['搭乘接驳',t.rides]].map(([k,v])=>`<div><b>${v||0}</b><small>${k}</small></div>`).join('')}</div>${dispatchCard(null,'book')}</article>`
 }
 function preparedKits(){
  const favorites=profile.kits||[];
@@ -2826,7 +3835,7 @@ function protectNext(r){
  return Object.keys(r.bag).filter(id=>items[id].kind==='loot').sort((a,b)=>items[b].value-items[a].value)[0]
 }
 function takeValuables(o,r){
- const ids=Object.keys(o.bag).sort((a,b)=>items[b].value-items[a].value);
+ const ids=Object.keys(o.bag).sort((a,b)=>a==='tape'?-1:b==='tape'?1:items[b].value-items[a].value);
  let count=0;
  for(const id of ids)while(o.bag[id]&&exchange(id,o.bag,r.bag,false))count++;
  if(count)sound('pickup');
@@ -2869,8 +3878,8 @@ function radarFrame(r){
   ctx.translate(360,360);ctx.scale(4,4);
   ctx.fillStyle='#263535';ctx.fillRect(-81,-81,162,162);
   ctx.fillStyle='#42514f';
-  for(const x of coastal()?[0,38,-53]:[0,31])ctx.fillRect(x-4,-81,8,162);
-  for(const z of coastal()?[34,-25]:[3])ctx.fillRect(-81,z-4,162,8);
+  for(const x of polar()?[0,-48,47]:coastal()?[0,38,-53]:[0,31])ctx.fillRect(x-4,-81,8,162);
+  for(const z of (polar()||coastal())?[34,-25]:[3])ctx.fillRect(-81,z-4,162,8);
   for(const w of walls){
    if(w.y>1.86||['loot','tree','door'].includes(w.tag))continue;
    ctx.fillStyle='#667475';ctx.fillRect(w.x0,w.z0,w.w,w.d)
@@ -2887,6 +3896,12 @@ function radarFrame(r){
   g.stroke();g.setLineDash([]);dot(r.goal,'#fff',1.55)
  }
  for(const o of r.loot)if(!o.opened&&dist(o,p)<9+profile.level.radio*6)dot(o,'#ffd077',.93);
+ if(!r.bag.tape)dot(r.echo.node,'#80dfff',1.72);
+ if(r.tool.id==='sweep'&&r.tool.until>r.time){
+  for(const b of r.tool.machines)if(!b.dead)dot(b,'#ff8d71',1.5);
+  for(const o of r.tool.scanned)if(!o.opened)dot(o,'#a6f4ff',1.21)
+ }
+ if(r.tool.id==='beacon'&&r.tool.until>r.time)dot(r.tool.point,'#e1bcff',1.72);
  for(const o of exits)dot(o,exitActive(o,r)?'#76ffb8':'#fa964c',1.93);
  for(const a of devices)if(a.station==null||a.station>=s)dot(a,'#63cff2',1.31);
  g.translate(p.x,p.z);g.rotate(p.yaw);
@@ -2894,6 +3909,101 @@ function radarFrame(r){
  g.beginPath();g.moveTo(0,-3.5);g.lineTo(2.6,2.55);g.lineTo(0,1.56);g.lineTo(-2.6,2.55);g.closePath();g.fillStyle='white';g.fill();
  g.restore();
  g.fillStyle='#f2f5ee';g.font='bold 18px sans-serif';g.textAlign='center';g.fillText('N',h,20)
+}
+
+// Small original landscape vignettes mirror the selected district in the 3D viewport.
+function vista(id){
+ const [top,base,far,near,front,sun]=({
+  ridge:['#506f83','#f6bf82','#967e66','#4c5147','#182c2e','#ffdf9a'],
+  bay:['#416f87','#9ed7ca','#517c89','#305561','#102c38','#ffb46d'],
+  polar:['#091733','#34758b','#5789ac','#254460','#102639','#99f2f3']
+ })[id];
+ let seed=randomSeries(2294),detail='';
+ const stars=Array.from({length:24},()=>`<circle cx="${seed(0,160)}" cy="${seed(1,45)}" r="${seed(.18,.65)}" fill="#caeeee"/>`).join('');
+ if(id==='polar'){
+  detail=`<g fill="#dceffe"><path d="M0 43 18 25l16 14-14-6-6 2 3-5zM73 44l20-17 7 9 12-20 26 25-15-6-12-12-4 11-9 6-6-9z"/></g>
+  <g transform="translate(69 35) rotate(19)"><path d="M-32-12Q0 35 32-12Z" fill="#b1dce6"/><path d="M-32-12Q0-8 32-12Q1-17-32-12" fill="#427497"/><path d="M-27-12 0-29 27-12M0-29V7M-15-11 0 10 15-11" stroke="#b9e1fa" stroke-width="1.35" fill="none"/><circle cy="-29" r="3" fill="#ffb870"/></g>
+  <path d="M65 40h8l9 22h-7l-6-17-8 17h-7z" fill="#18344c"/>
+  <path d="M112 40q9 16 26 4L124 51v10h-4V49z" fill="#b6cddd"/><path d="M94 55h44v7H94z" fill="#294159"/><path d="M97 57h6v2h-6zm10 0h8v2h-8zm12 0h6v2h-6zm10 0h6v2h-6z" fill="#ffd58a"/>`
+ }else if(id==='bay'){
+  detail=`<path d="M0 47H160V93H0z" fill="#397383"/>
+  <path d="M88 61l7-33h10l7 33z" fill="#e7e2c4"/><path d="M91 46l2-8h14l2 8zM91 27v-3h18v3zm0-12 9-6 9 6z" fill="#ba5637"/>
+  <path d="M96 15h8v9h-8z" fill="#ffd18d"/><path d="M99 19 0 34V22zm1 0 60-9v9z" fill="#fff2bc" opacity=".44"/>
+  <path fill="#193d4e" d="M16 50V20h4v30zm3-27 39-5v3l-39 4zM31 50V24h3v26M14 44l22-23-2 5-20 22zm-7 8h44v4H7z"/>
+  <path d="M0 60h35m-15 3h40m36-6h58M57 52h16m-32 6h18m72-6h24" stroke="#82bbb6"/>`
+ }else{
+  detail=`<path d="m66 46 27-26 16 18-16-9-7 5 4-8z" fill="#f9dbb5"/>
+  <g fill="#273538" stroke="#26393a"><path d="M63 55l9-43 8 43h-2l-6-35-7 35z"/><path fill="none" d="M72 9v9m-10 9h19m-22 8h26M66 46l10-18m1 17L67 28M0 12q33 20 65 15m14 0q37 5 81-17M0 20q33 18 65 15m14 0q37 5 81-17"/></g>
+  <path d="M32 58V45h38v13h5V42l31-4v4H81v16z" fill="#374341"/><path d="M35 48h32v3H35z" fill="#eeb770"/><path d="M91 63h40V49H91z" fill="#ab5031"/>`
+ }
+ const pine=Array.from({length:18},(_,i)=>{
+  const x=i<9?seed(0,31):seed(131,160),h=seed(7,30);
+  return `<path d="M${x} ${63-h}l${-h*.2} ${h*.66}h${h*.08}l${-h*.16} ${h*.39}h${h*.56}l${-h*.16} ${-h*.39}h${h*.08}z"/>`
+ }).join('');
+ return `<svg aria-hidden="true" class="vista" viewBox="0 0 160 92" preserveAspectRatio="xMidYMid slice">
+ <defs><linearGradient id="sky${id}" x2="0" y2="1"><stop stop-color="${top}"/><stop offset=".68" stop-color="${base}"/></linearGradient>
+ <linearGradient id="haze${id}" x2="0" y2="1"><stop stop-color="${front}" stop-opacity="0"/><stop offset="1" stop-color="${front}"/></linearGradient></defs>
+ <rect width="160" height="92" fill="url(#sky${id})"/>
+ ${id==='polar'?stars+'<path d="M-5 32C50-4 92 44 165-3" stroke="#90ffdd" opacity=".41" stroke-width="8" fill="none"/><path d="M-5 33C50 7 100 47 165-2" stroke="#94ffe2" opacity=".77" stroke-width="2" fill="none"/>':'<circle cx="119" cy="24" r="13" fill="'+sun+'"/>'}
+ <path fill="${far}" d="M0 42 18 25l17 13 12-8 15 14 14-9 17-15 7 15 12-19 30 25 18-8v37H0Z"/>
+ <path fill="${near}" d="M0 30 23 47l11-7 31 8 38-7 10 3 47-15v49H0z"/>
+ ${detail}<g fill="${front}">${id!=='bay'?pine:''}<path d="M0 55 42 62l42-3 7 3 69-6v36H0z"/></g>
+ <path fill="url(#haze${id})" d="M0 39h160v34H0z"/></svg>`
+}
+function districtPicker(){
+ return `<div class="sectorSelect" role="group" aria-label="选择行动区域">${['ridge','bay','polar'].map(id=>{
+  const d=districts[id];
+  return `<button class="sectorCell ${id===districtId?'current':''}" data-a="district:${id}" aria-pressed="${id===districtId}">${vista(id)}<em>${d.code}</em><span>${d.name}</span>${id==='polar'?'<i>新</i>':''}</button>`
+ }).join('')}</div>`
+}
+function instrumentCards(){
+ const id=equipped(),tool=instruments[id];
+ return `<section class="rigChooser">
+  <div class="split"><b>随身工具</b><small>${isTouch?'点「技」':'按 Y'} · 充能 ${cooldown(id)} s</small></div>
+  <div role="group" aria-label="选择随身工具">${Object.entries(instruments).map(([k,t])=>`<button data-a="instrument:${k}" aria-pressed="${k===id}">${glyph(k)}<span>${t.n}</span></button>`).join('')}</div>
+  <p>${tool.desc}</p></section>`
+}
+function echoBrief(){
+ const active=profile.trackEcho,id=districtId,index=(profile.library?.[id]||0)%3;
+ return `<section class="echoBrief"><button data-a="library" class="album">
+  <svg viewBox="0 0 44 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect width="38" height="30" x="3" y="5" rx="4"/><rect x="7" y="10" width="30" height="15" rx="3"/><circle cx="14" cy="17" r="3"/><circle cx="30" cy="17" r="3"/><path d="m10 35 3-6h18l3 6m-16-18h8"/></svg>
+  <span>回声档案　${totalEcho()} / 9<small>${echoSites[id].nodes[index][2]}　·　档案库 ›</small></span></button>
+  <button class="trackEcho" data-a="trackEcho" aria-pressed="${!!active}">${active?'✓ 追踪中':'追踪回声'}</button></section>`
+}
+function tapeLibrary(){
+ return `<div class="archiveLead"><div>从回声舱取回档案，带到任意出口。首次收录 +1,200 CR，再次回收 +450 CR，空运另加 900 CR。</div><span>空运交付　${profile.library?.flights||0} 次</span></div>
+ <div class="recordShelf">${['ridge','bay','polar'].map(id=>{
+  const count=foundEcho(id),k=Object.keys(instruments).find(k=>instruments[k].district===id);
+  return `<article class="collection"><header>${vista(id)}<b>${districts[id].name}　${count} / 3</b></header>
+  <div class="benefit">${glyph(k)}${instruments[k].n}　充能 −${count*2} 秒</div>
+  ${echoSites[id].nodes.map(([x,z,title,body,notes],i)=>{
+   const unlocked=i<count;
+   return `<div class="recordEntry ${unlocked?'open':''}"><h3><small>0${i+1}</small>${unlocked||count===i?title:'等待解锁'}</h3>
+   ${unlocked?`<p>${body}</p><button data-a="listen:${id}-${i}" aria-label="播放${title}"><span>▶　播放</span><span class="wave">${Array.from({length:29},(_,j)=>'<i style="height:'+(3+notes[j%6]*(1+Math.sin(j*3.45))*.014)+'px"></i>').join('')}</span></button>`:
+    `<small>${i===count?'下次出发可收录':'先带回上一份回声匣'}</small>`}</div>`
+  }).join('')}
+  ${btn('trackRegion:'+id,id===districtId&&profile.trackEcho?'正在追踪 · 返回行动':'追踪此区域　›','trace')}</article>`
+ }).join('')}</div><p class="archiveTip">一份新档案使对应工具的充能时间缩短 2 秒，每种最多缩短 6 秒。练习模式保留完整流程，不计入收藏。</p>`
+}
+function expeditionMenu(k,id){
+ if(state!=='lobby'||raid)return false;
+ if(k==='library'){showPanel('library',tapeLibrary(),'回声档案　'+totalEcho()+' / 9','large');return true}
+ if(k==='listen'&&overlay==='library'){
+  const [region,num]=id.split('-');
+  if(Object.hasOwn(echoSites,region)&&/^[012]$/.test(num)&&Number(num)<foundEcho(region)){
+   echoMusic(region,Number(num));toast('播放 · '+echoSites[region].nodes[num][2])
+  }
+  return true
+ }
+ const scroll=el('menu').scrollTop;
+ if(k==='instrument'&&Object.hasOwn(instruments,id))profile.instrument=id;
+ else if(k==='trackEcho')profile.trackEcho=!profile.trackEcho;
+ else if(k==='trackRegion'&&Object.hasOwn(echoSites,id)){
+  profile.trackEcho=true;profile.district=id;hidePanel()
+ }else return false;
+ save();lobby();el('menu').scrollTop=scroll;
+ if(k==='trackEcho'||k==='trackRegion')toast(profile.trackEcho?'下次出发将导航至回声舱':'已恢复委托导航');
+ return true
 }
 
 const icons={
@@ -2920,6 +4030,7 @@ const icons={
 function icon(id,size=18){return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[id]||icons.box}"/></svg>`}
 const logo=`<svg class="logo" viewBox="0 0 54 44" fill="currentColor"><path d="M0 39 22 3h8L8 39zm14 0L34 7l19 32h-9L34 21 23 39zM30 39l4-7 4 7zM0 22l7-11h7L7 22z"/></svg>`;
 const drawings={
+ tape:'M11 7h42v28H11z M15 11h34v13H15z M18 35l4-7h20l4 7 M24 17a3 3 0 1 1-6 0a3 3 0 1 1 6 0 M46 17a3 3 0 1 1-6 0a3 3 0 1 1 6 0 M26 17h12',
  pulse:'M4 20h8l3-4h21v-3h9v3h12v4h5v5H38l-2 8h-6l-3-8h-7l-2 9h-6l2-10H4z M25 20h26',
  drift:'M8 19h7l4-4h31v3h5v7H41v10h-6l-2-10h-7l-4 9h-7l3-11H8z M33 19h15',
  echo:'M4 20h12l4-4h26v3h16v4H35l-3 9h-5l1-8h-7l-4 8h-6l2-9H4z M26 16v-5h12v5',
@@ -2961,17 +4072,19 @@ function landing(){
  let p=profile,t=tasks[p.task],k=plan(),m=modes[p.diff],s=p.stats;
  return `<div class="landing ${districtId}">
  <div class="hero"><div class="eyebrow"><span class="flare"></span> FOGLINE　 /　 ${district().en}　 ${district().code}</div>
- <h1>雾线<span>撤离</span></h1><div class="english">F O G L I N E <i></i> EXTRACTION</div>
+ <h1>雾线<span>撤离</span></h1><div class="english">F O G L I N E <i></i> ECHO ARCHIVES</div>
  <div class="missionBrief"><small>${icon('mission',16)} 当前委托　/　0${p.task+1}</small><h2>${t[0]}</h2><div>${assignment(t)}</div><b>+ ${money(t[4])} CR</b></div>${dispatchCard(null,'hero')}
+ ${echoBrief()}${districtPicker()}
  </div>
- <div class="brief">${districtPicker()}<div class="mapCard"><canvas id="map" width="670" height="670"></canvas><div class="mapTag"><span>${icon('map')} ${district().name}</span><small>${district().code}</small></div>${btn('preview',icon('full',16),'expand',false,'展开区域图')}</div>
+ <div class="brief"><div class="mapCard"><canvas id="map" width="670" height="670"></canvas><div class="mapTag"><span>${icon('map')} ${district().name}</span><small>${district().code}</small></div>${btn('preview',icon('full',16),'expand',false,'展开区域图')}</div>
  <div class="briefBody">${head('行动强度',fmt(m.time)+'　/　单人 PvE')}<div class="seg">${modes.map((o,i)=>btn('diff:'+i,o.n,p.diff===i?'on':'')).join('')}</div><div class="split describe"><small>${m.desc}</small><b>× ${m.pay.toFixed(2)}</b></div>
+ ${instrumentCards()}
  ${btn('nav:box',icon('bag',22)+`<div>${k.primary?items[k.primary].n:'短波 · 仅备用'}<small>${packSummary(k)}</small></div><span>整备 ›</span>`,'equip')}
  ${btn('deploy','<strong>进入行动</strong><small>DEPLOY</small>'+icon('go',24),'cta',!loadOK(k))}
  ${!loadOK(k)?'<small class="badText">超出负重、背包格数或保费不足，请先整备。</small>':''}
  <div class="altplay">${btn('loan','免费补给出击','loan',false,'不带仓库装备，仅带短波、止血包和绷带')}${btn('practice','无损练习','loan',false,'全流程试跑，不修改任何仓库物资或结算进度')}</div></div>
  </div>
- <footer><div class="rank"><b>LV ${Math.floor(p.xp/600)+1}</b>${gauge((p.xp%600)/600)}<small>${p.xp%600} / 600 XP</small></div><span>撤离 ${s.wins} / ${s.raids}　 ·　 击毁 ${s.kills}</span><small>${(!canSave||brokenSave)?'⚠ 临时进度 · 请导出':'本机存档　•　离线可玩'}　 /　 V2.0.0</small></footer></div>`
+ <footer><div class="rank"><b>LV ${Math.floor(p.xp/600)+1}</b>${gauge((p.xp%600)/600)}<small>${p.xp%600} / 600 XP</small></div><span>撤离 ${s.wins} / ${s.raids}　 ·　 击毁 ${s.kills}</span><small>${(!canSave||brokenSave)?'⚠ 临时进度 · 请导出':'本机存档　•　离线可玩'}　 /　 V3.0.0</small></footer></div>`
 }
 function heading(title,sub){return `<div class="pageTitle"><div><div class="eyebrow">${sub}</div><h2>${title}</h2></div>${btn('nav:base','返回行动 '+icon('go'))}</div>`}
 function tile(id,n,act='',cls='',detail=''){
@@ -2999,7 +4112,7 @@ function kitView(){
  ${btn('deploy','立即进入「'+modes[p.diff].n+'」'+icon('go'),'cta',!loadOK(k))}${!loadOK(k)?'<p class="badText">请先减载或取消投保。</p>':''}<div class="altplay">${btn('stock','库存 · '+tally(p.stash)+' 件','loan')}${btn('shopBuy','购买物资','loan')}</div></article></div>`
 }
 function storeView(){
- let p=profile,buy=shopTab==='buy',list=Object.keys(items).filter(id=>id!=='side'&&(buy?items[id].kind!=='loot':p.stash[id]));
+ let p=profile,buy=shopTab==='buy',list=Object.keys(items).filter(id=>id!=='side'&&id!=='tape'&&(buy?items[id].kind!=='loot':p.stash[id]));
  let all=Object.keys(p.stash).filter(id=>items[id].kind==='loot'&&!['wire','bolt','chip'].includes(id));
  let price=all.reduce((s,id)=>s+items[id].value*p.stash[id],0);
  return `${heading('仓储与交易','QUARTERMASTER　 /　 02')}
@@ -3032,9 +4145,10 @@ function lobby(next='base'){
 }
 
 function guide(){
- const help=[['W A S D','移动'],['L / [ ]','锁定或释放 / 调低或调高灵敏度'],['鼠标 / 方向键','拖动环视 · 锁定后直接环视'],['左键 / J','发射 · 拖动模式按住 J 连发'],['右键 / K','按住放大'],['CapsLock / 双击 W','切换冲刺 / 按住冲刺'],['Shift 或 C / Z','蹲下、滑行 / 趴下'],['空格','跳跃 · 贴近矮障碍翻越'],['Q E / Alt + A D','侧倾 / 探步'],['鼠标中键 / N','自由观察 / 切换跟随视角'],['F','搜索、开门、操作或中断'],['Tab / M','背包与医疗 / 地图导航'],['H / 4','自动选择急救物资'],['R / 双击 R','装填 / 舍弃剩余能量快速装填'],['1 / 2 / 3','主设备 / 备用 / 缴获设备'],['B / T','切换模式 / 检视'],['G / V / X','震荡 / 近身 / 快速冲击'],['Esc / P','暂停并释放鼠标']];
+ const help=[['Y','使用随身工具 · 出发前选择'],['W A S D','移动'],['L / [ ]','锁定或释放 / 调低或调高灵敏度'],['鼠标 / 方向键','拖动环视 · 锁定后直接环视'],['左键 / J','发射 · 拖动模式按住 J 连发'],['右键 / K','按住放大'],['CapsLock / 双击 W','切换冲刺 / 按住冲刺'],['Shift 或 C / Z','蹲下、滑行 / 趴下'],['空格','跳跃 · 贴近矮障碍翻越'],['Q E / Alt + A D','侧倾 / 探步'],['鼠标中键 / N','自由观察 / 切换跟随视角'],['F','搜索、开门、操作或中断'],['Tab / M','背包与医疗 / 地图导航'],['H / 4','自动选择急救物资'],['R / 双击 R','装填 / 舍弃剩余能量快速装填'],['1 / 2 / 3','主设备 / 备用 / 缴获设备'],['B / T','切换模式 / 检视'],['G / V / X','震荡 / 近身 / 快速冲击'],['Esc / P','暂停并释放鼠标']];
  return `<div class="guide"><div class="helpList">${help.map(([a,b])=>`<div><kbd>${a}</kbd><span>${b}</span></div>`).join('')}</div>
- <article>${head('首次行动',district().name)}<p>键鼠游玩时按 L 可锁定鼠标，按 Esc 释放。默认可拖动环视，点左键或按 J 发射，右键放大时也可按住左键连发。</p><p>向前走到黄色亮盖箱，按 F 搜索。一键收取后，点选物品放入保险箱，阵亡也能带回。</p><p>跟随绿色路线到常开撤离区，留在圈内 7 秒。中继台能解锁西侧 4 秒应急口。M 打开地图，可点击任意位置设导航。</p>
+ <article>${head('回声档案','每区 3 份')}<p>在行动基地选择追踪，或在地图中标记回声舱。靠近启动后在 14 m 内停留 12 秒，取回回声匣。带到任意出口即可交付。空运坪可呼叫接驳机，14 秒后到达，停留 38 秒。</p><p>紫色通讯机会呼叫同伴，绿色维修机恢复附近受损单位，蓝色护盾机带有额外防护。扫描标出物资与巡逻机，护盾可抵消三次命中，虚像引开普通巡逻机。</p></article>
+ <article>${head('首次行动',district().name)}<p>键鼠游玩时按 L 可锁定鼠标，按 Esc 释放。默认可拖动环视，点左键或按 J 发射，右键放大时也可按住左键连发。</p><p>走近黄灯箱按 F 搜索。绿灯代表仍有物资，灯灭代表已搜空。一键收取后，点选物品放入保险箱，阵亡也能带回。</p><p>跟随绿色路线到常开撤离区，留在圈内 7 秒。中继台能解锁西侧 4 秒应急口。M 打开地图，可点击任意位置设导航。</p>
  <p>红光巡逻机会追查声响。受伤按 H 自动处理重出血、轻出血、骨折或恢复生命，Tab 可选具体部位和补给。</p>
  <p>按 M 追踪联运，依次到蓝色 A、B 点按 F 登记。接驳停靠时走进对应绿圈 4 秒即可离开。错过班次仍可走常规出口。</p><p>暂停后选「回训练基地」可保留当前局，再从「继续雾线撤离」回来。仅在本标签页保持打开时有效。</p><p>背包、地图与暂停菜单都会暂停单人行动。死亡、超时、放弃或关闭页面会失去未保险的物资。行动途中不支持读档续局。</p>
  <small>角色与生存系统基于 cookies114 的 Player Framework V0.19.3。所有数值仅供游戏。原版实验室含独立动作、医疗测试和原文档。</small></article></div>`
@@ -3051,6 +4165,7 @@ function settings(){
 }
 function directionalTarget(r){
  if(r.tag&&((!r.tag.id&&dist(r.tag,r.p)<2.7)||(r.tag.id==='signal'&&r.signal)||(r.tag.id==='med'&&r.medOnce)||(r.tag.id==='drop'&&r.drop.box?.opened)))r.tag=null;
+ if(r.tag?.id==='sky'&&flightStage(r)==='gone')r.tag=null;
  if(r.tag?.id==='service'&&serviceAt(r)==='gone')r.tag=null;
  if(r.tag)return r.tag;
  const nearest=list=>list.reduce((best,o)=>!best||dist(o,r.p)<dist(best,r.p)?o:best,null);
@@ -3099,7 +4214,11 @@ function drawMap(canvas,mini=false,report=false){
  for(let k=0;k<20;k++){
  let x=rng(-90,90),z=rng(-90,90);for(let j=0;j<9;j++){let p=[];for(let i=0;i<=50;i++){let a=i*TAU/50,b=(j+1.3)*(2+.24*Math.sin(a*4)+.31*Math.cos(a*3));p.push([x+Math.cos(a)*b,z+Math.sin(a)*b])}path(p,'#8fa87922',.22*s)}}
  for(let j=-80;j<=80;j+=20){path([[-90,j],[90,j]],'#a1b9aa28',s*.18);path([[j,-90],[j,90]],'#a1b9aa28',s*.18)}
- if(coastal()){
+ if(polar()){
+  rect(0,0,180,180,'#344665');rect(0,0,162,162,'#425665');
+  for(let x of [0,-48,47])rect(x,0,8,162,'#293948');
+  for(let z of [34,-25])rect(0,z,162,8,'#293948')
+ }else if(coastal()){
   rect(0,0,180,180,'#153844');rect(0,0,162,162,'#213136');
   for(let x of [0,-53,38])rect(x,0,8,162,'#405458');
   for(let z of [-25,34])rect(0,z,162,8,'#405458')
@@ -3120,6 +4239,8 @@ function drawMap(canvas,mini=false,report=false){
  }
  for(let l of landmarks){g.shadowBlur=4;g.shadowColor='#000';label(l.name,l.x,l.z,mini?5.2:4.3,'#fff7df');g.shadowBlur=0}
  for(let e of exits){let on=exitActive(e,raid);cMark(e,on)}
+ const live=raid?.echo?.node||siteArt.recovery.cabinets[(profile.library?.[districtId]||0)%3];
+ if(!raid?.bag.tape&&!report){dot(live.x,live.z,3,'#8cdff4','◆');label('回声舱',live.x,live.z-5.3,3.66,'#b6eafe')}
  function cMark(e,on){const color=on?'#8be7bd':'#e6ab61',u=e.x>0?-1:1;dot(e.x,e.z,3.06,color,on?'↗':'×');label(e.n,e.x+u*4.9,e.z,mini?4.64:3.71,color,u<0?'right':'left')}
  for(let o of devices){
   if(o.id==='signal'){dot(o.x,o.z,2.47,'#e8b961','!');label('中继',o.x+4,o.z,3.62,'#e9c881','left')}
@@ -3133,8 +4254,9 @@ function drawMap(canvas,mini=false,report=false){
 }
 function mapView(){
  return `<div class="mapLayout"><canvas width="920" height="920" id="mapLarge"></canvas><div>${head(district().name,raid?'地图暂停中':'出击预览')}
+ ${echoCard(raid)}
  ${dispatchCard(raid)}
- ${exits.map(o=>line(o.n,o.id==='service'?serviceLabel(raid):!exitActive(o,raid)?'未开放 · 先启动中继台':'开放 · 留在绿圈 '+exitTime(o)+' 秒',raid?btn('target:'+o.id,Math.round(dist(o,raid.p))+' m ›','',!exitActive(o,raid)&&!(o.id==='service'&&serviceAt(raid)==='coming')):'')).join('')}
+ ${exits.map(o=>line(o.n,o.id==='sky'?flightText(raid):o.id==='service'?serviceLabel(raid):!exitActive(o,raid)?'未开放 · 先启动中继台':'开放 · 留在绿圈 '+exitTime(o)+' 秒',raid?btn('target:'+o.id,Math.round(dist(o,raid.p))+' m ›','',!exitActive(o,raid)&&!(o.id==='sky'&&raid.bag.tape&&flightStage(raid)!=='gone')&&!(o.id==='service'&&serviceAt(raid)==='coming')):'')).join('')}
  ${raid?line('中继台',raid.signal?'已启动':'解锁西侧应急口',btn('target:signal','导航','',raid.signal)):''}
  ${raid&&!raid.medOnce?line('复苏站','每局一次 · 先处理出血',btn('target:med','导航')):''}
  ${raid?.drop?.announced&&!raid.drop.box?.opened?line('应急空投',raid.drop.landed?'已落地 · 有巡逻机靠近':Math.ceil(raid.drop.eta-raid.time)+' 秒后落地',btn('target:drop','导航')):''}
@@ -3157,10 +4279,10 @@ function inventory(){
  <div class="grid pack">${pocket(b,'pick')}${'<div class="vacant"></div>'.repeat(Math.max(0,maxSlots()-slots(b)))}</div>
  ${head(icon('lock',15)+' 保险箱',tally(r.safe)+' / '+safeSize()+' 件 · 失败保留')}<div class="grid pack safe">${pocket(r.safe,'unseal')}${'<div class="vacant"></div>'.repeat(Math.max(0,safeSize()-tally(r.safe)))}</div>
  ${protectNext(r)&&tally(r.safe)<safeSize()?btn('protectNext','保护最贵藏品 · '+items[protectNext(r)].n+'　+'+money(items[protectNext(r)].value),'secureBtn'):''}
- ${i&&b[selectedId]?`<div class="choice r${i.rank}">${head(i.n,'回收 '+i.value+' CR · '+i.weight+' kg')}<p>${i.desc}</p><div class="row">
- ${i.kind==='med'?btn('use:'+i.id,'使用','active'):i.kind==='gun'&&i.id!==r.primary?btn('field:'+i.id,r.slot===i.id?'已装备':'装备到 3 号位','active',r.slot===i.id):''}${btn('seal:'+i.id,'放入保险箱','',i.kind==='gun')}${btn('drop:'+i.id,o?'放回容器':'丢到脚下')}</div></div>`:'<small>点选背包物资以使用、保护或移出。点击保险箱物品即可取回。</small>'}
+ ${i&&b[selectedId]?`<div class="choice r${i.rank}">${head(i.n,(i.kind==='archive'?'档案':'回收 '+i.value+' CR')+' · '+i.weight+' kg')}<p>${i.desc}</p><div class="row">
+ ${i.kind==='med'?btn('use:'+i.id,'使用','active'):i.kind==='gun'&&i.id!==r.primary?btn('field:'+i.id,r.slot===i.id?'已装备':'装备到 3 号位','active',r.slot===i.id):''}${i.id==='tape'?badge('已锁定 · 撤离后自动交付','gold'):btn('seal:'+i.id,'放入保险箱','',i.kind==='gun')+btn('drop:'+i.id,o?'放回容器':'丢到脚下')}</div></div>`:'<small>点选背包物资以使用、保护或移出。点击保险箱物品即可取回。</small>'}
  </article>
- <div>${o?`<article>${head(o.n,money(calc(o.bag,'value'))+' CR')}<div class="grid pack">${pocket(o.bag,'take')||'<p>已搜空</p>'}</div>${btn('takeBest','优先收取高价值物资','secureBtn',!tally(o.bag))}${btn('takeAll',(isTouch?'一键收取 ':'一键收取  [ F ] ')+icon('go'),'cta',!tally(o.bag))}<p>点击单件收取。带出后可在交易页出售。</p></article>`:''}
+ <div>${o?`<article>${head(o.n,money(calc(o.bag,'value'))+' CR')}<div class="grid pack">${pocket(o.bag,'take')||'<p>已搜空</p>'}</div>${btn('takeBest',o.bag.tape?'优先收取回声匣':'优先收取高价值物资','secureBtn',!tally(o.bag))}${btn('takeAll',(isTouch?'一键收取 ':'一键收取  [ F ] ')+icon('go'),'cta',!tally(o.bag))}<p>${o.kind==='archive'?'回声匣占一格，不能丢弃或放入保险箱，撤离后自动交付。':'点击单件收取。带出后可在交易页出售。'}</p></article>`:''}
  <article>${head('行动状态',fmt(r.left))}${line(items[r.slot].n,'备用 · 短波 K12'+(r.field?'　缴获 · '+items[r.field].n:''),r.mag[r.slot]+' / '+available(r))}${line('新物资估值','本局已搜 '+r.opened+' 箱，击毁 '+r.kills,money(haul(r))+' CR')}
  ${head('护甲耐久',Lab.weight().toFixed(1)+' kg')}<div class="list2">${parts.filter(p=>r.armor[p.id]).map(p=>`<div class="bodyrow">${p.name}<small>${Math.ceil(Lab.A[p.id].hp)}/${p.max}</small>${gauge(Lab.A[p.id].hp/p.max)}</div>`).join('')||'<small>未携带护甲</small>'}</div></article></div>
  <article>${head('身体状况','HP '+Math.ceil(Lab.S.hp))}<div class="health"><div class="bodymap">${Lab.healthMap}</div><div>${Lab.S.p.map((q,j)=>btn('part:'+j,`<span>${names[j]}</span><b>${q.lost?'缺失':Math.ceil(q.h)+' / '+q.max}</b>${gauge(q.h/q.max,q.h/q.max<.45?'#f18866':'')}`,'bodyrow '+(r.selected===j?'active':''))).join('')}</div></div>
@@ -3199,12 +4321,13 @@ function closePanel(){
 function endScreen(){
  const r=raid;
  state='result';clearInput();releaseCursor();el('hud').hidden=true;ambience();sound(r.win?'extract':'fail');
- let a=r.win?{...r.bag}:{};
+ let a=r.win?{...r.bag}:{};delete a.tape;
  for(let [id,n] of Object.entries(r.safe))add(a,id,n);
  if(r.primary&&(r.win||r.cost))add(a,r.primary);
  showPanel('result',`<div class="result"><h1 class="${r.win?'win':'loss'}">${r.win?'撤离成功':'行动失败'}</h1><p>${r.reason}　 /　 ${fmt(r.time)}　 /　 ${modes[r.diff].n}</p>
  <div class="metric">${[['击毁',r.kills],['物资箱',r.opened],['新带出估值',money(r.haul)],['行动经验','+'+r.xp]].map(([k,n])=>`<div><b>${n}</b><small>${k}</small></div>`).join('')}</div>
- ${r.practice?'<p>练习结束，物资、经验与委托进度保持不变。</p>':line(r.task[0],r.done?'委托完成 · 酬金 +'+money(r.reward)+' CR':'委托未完成 · '+assignment(r.task),badge('+'+money(r.payout+r.reward+r.bonus)+' CR','gold'))}
+ ${r.practice?'<p>练习结束，物资、经验与委托进度保持不变。</p>':line(r.task[0],r.done?'委托完成 · 酬金 +'+money(r.reward)+' CR':'委托未完成 · '+assignment(r.task),badge('+'+money(r.payout+r.reward+r.bonus+r.archiveReward)+' CR','gold'))}
+ ${archiveResult(r)}
  ${fieldSummary(r)}
  ${r.practice?head('模拟带出物资','仅供练习'):head('已送回仓库',r.win?'剩余护甲一并回收':'仅保留保险箱与投保主设备')}<div class="grid pack">${Object.entries(a).map(([k,n])=>tile(k,n)).join('')||'<small>无</small>'}</div>
  ${btn('base','返回行动基地 '+icon('go'),'cta')}${returnButton()}</div>`,'行动报告','medium');drawRouteReport(r)
@@ -3239,6 +4362,7 @@ let importing=null;
 function processButton(code){
  const [k,id]=code.split(':'),p=profile,r=raid,part=parts.find(o=>o.id===id),i=items[id];
  if(!code)return;
+ if(expeditionMenu(k,id))return;
  if(k==='training'){goTraining();return}
  if(k==='district'&&state==='lobby'&&!raid&&Object.hasOwn(districts,id)){
   if(id!==districtId){p.district=id;switchDistrict(id);save();lobby()}
@@ -3285,7 +4409,7 @@ function processButton(code){
  if(k==='sellRare'){confirmDialog('出售全部藏品？','出售所有徽记、金条、晶片、黑匣子和极光核心。保留铜线圈、机械零件、控制板、整备物资和通行证。','sellRare','确认出售');return}
  if(r){
  if(k==='target'||k==='autoNav'){
- r.tag=k==='target'?exits.concat(devices,r.drop).find(o=>o.id===id):null;r.pathAge=0;resumeGame();return
+ r.tag=k==='target'?exits.concat(devices,r.drop,r.echo.node).find(o=>o.id===id):null;r.pathAge=0;resumeGame();return
  }
  if(k==='firstaid'){medicine('quick',true);return}
  if(k==='use'){medicine(id);return}
@@ -3328,7 +4452,7 @@ function processButton(code){
  case 'plate':if(p.cash>=part.price&&!p.armor[id]){p.cash-=part.price;p.armor[id]=part.max;p.wear[id]=true}break;
  case 'repair':{let cost=gearCost(part);if(cost<=p.cash&&p.armor[id]){p.cash-=cost;p.armor[id]=part.max}break}
  case 'shop':shopTab=id;break;
- case 'buy':if(p.cash>=i.cost&&i.kind!=='loot'){p.cash-=i.cost;add(p.stash,id);sound('pickup');toast('已购入 '+i.n+'  ×1')}break;
+ case 'buy':if(p.cash>=i.cost&&i.kind!=='loot'&&i.kind!=='archive'){p.cash-=i.cost;add(p.stash,id);sound('pickup');toast('已购入 '+i.n+'  ×1')}break;
  case 'sell':if(p.stash[id]){add(p.stash,id,-1);p.cash+=i.value;toast('已回收 +'+i.value+' CR')}break;
  case 'project':{let [, ,m,num,cost]=projects[id],lv=p.level[id],n=num+lv,c=cost*(lv+1);
  if(lv<3&&p.cash>=c&&p.stash[m]>=n){p.level[id]++;p.cash-=c;add(p.stash,m,-n);sound('extract');toast('升级完成')};break}
@@ -3353,13 +4477,28 @@ document.addEventListener('change',async e=>{
  }catch(err){toast('导入失败 · '+err.message,true)}
 });
 function newHud(){
+ clearTimeout(toastTimer);el('notice').className='';
  el('menu').hidden=true;el('menu').innerHTML='';nextHud=0;
  el('vital').innerHTML=`<div id="sil"></div><div class="vdata"></div>`;
- el('ammo').innerHTML='';el('confirm').innerHTML='';el('hit').className='';el('clock').innerHTML='';el('film').className='inGame';
- el('touch').innerHTML=isTouch?`<div id="pad"><i></i></div><div class="touchTop">${[['Pause','Ⅱ'],['KeyM','图'],['Tab','包']].map(([k,t])=>`<button data-key="${k}">${t}</button>`).join('')}</div><div class="touchMain">${[['KeyF','搜'],['KeyH','医'],['KeyR','装'],['Aim','瞄'],['Space','跳'],['KeyC','蹲'],['Sprint','跑'],['Digit2','切'],['Fire','射击']].map(([k,t])=>`<button data-key="${k}">${t}</button>`).join('')}</div>`:'';
+ el('scanMarks').innerHTML='';hudHTML(el('ammo'),'');el('confirm').innerHTML='';el('hit').className='';hudHTML(el('clock'),'');el('film').className='inGame';
+ el('touch').innerHTML=isTouch?`<div id="pad"><i></i></div><div class="touchTop">${[['Pause','Ⅱ'],['KeyM','图'],['Tab','包'],['KeyY','技']].map(([k,t])=>`<button data-key="${k}">${t}</button>`).join('')}</div><div class="touchMain">${[['KeyF','搜'],['KeyH','医'],['KeyR','装'],['Aim','瞄'],['Space','跳'],['KeyC','蹲'],['Sprint','跑'],['Digit2','切'],['Fire','射击']].map(([k,t])=>`<button data-key="${k}">${t}</button>`).join('')}</div>`:'';
  updateHud(true)
 }
 let nextHud=0;
+// The HUD is redrawn only when its rendered value changes.
+function hudHTML(node,html){
+ if(node.lastHudHTML!==html){node.innerHTML=html;node.lastHudHTML=html}
+}
+function localHint(r){
+ if(r.danger)return '⚠ 巡逻机已发现你';
+ if(r.drop.announced&&!r.drop.box?.opened)return r.drop.landed?(isTouch?'空投已抵达 · 点「图」查看':'空投已抵达 · M 查看'):'空投倒计时 '+Math.ceil(r.drop.eta-r.time)+' s';
+ const obj=r.interact;
+ if(obj?.opened&&obj.bag)return '还剩 '+tally(obj.bag)+' 件物资';
+ if(!r.opened&&!r.tag&&!r.use&&r.time<7&&profile.settings.hints)return isTouch?'靠近黄灯箱点「搜」 · 点「图」看路线':'靠近黄灯箱按 F 搜索 · M 查看路线';
+ let near=0;
+ for(const o of r.loot)if((!o.opened||tally(o.bag))&&dist(o,r.p)<4+profile.level.radio*6)near++;
+ return near?'附近有 '+near+' 处物资':isTouch?'点「图」查看地图 · 点「包」整理物资':'M 查看地图　 Tab 背包'
+}
 function updateHud(force=false){
  let r=raid,v=r.p,k=Lab.K,s=Lab.S,aim=Lab.ads,u=r.time;
  el('film').style.boxShadow=`inset 0 0 15vw rgba(${r.flare?'76,200,255':r.hit||s.hp<65?'148,27,10':'6,13,18'},${clamp(.19+r.hit+(100-s.hp)*.006+r.flare,.12,.94)})`;
@@ -3368,40 +4507,41 @@ function updateHud(force=false){
  el('confirm').className=r.marker>0?r.critical?'crit':'show':'';
  let ret=el('sight');ret.style.setProperty('--gap',(6+v.kick*18+Math.hypot(v.vx,v.vz)*1.25)*(1-aim)+'px');ret.className=aim>.83?'ads':'';ret.style.opacity=canAct()?'1':'0';
  let deg=(Math.round(v.yaw*180/PI)+360)%360;
- let comp='';for(let i=-4;i<=4;i++){let start=Math.round(deg/15)*15+i*15,num=(start+360)%360;comp+=`<span class="${num%45?'':'cardinal'}" style="left:calc(50% + ${(start-deg)*4.9}px)">${num%45?num:['北','NE','东','SE','南','SW','西','NW'][num/45]}</span>`}
- if(r.heading!==deg){el('compass').innerHTML=comp+'<b>⌃</b>';r.heading=deg}
+ if(r.heading!==deg){
+  let comp='';for(let i=-4;i<=4;i++){let start=Math.round(deg/15)*15+i*15,num=(start+360)%360;comp+=`<span class="${num%45?'':'cardinal'}" style="left:calc(50% + ${(start-deg)*4.9}px)">${num%45?num:['北','NE','东','SE','南','SW','西','NW'][num/45]}</span>`}
+  el('compass').innerHTML=comp+'<b>⌃</b>';r.heading=deg}
  updatePath();
  let target=r.guide,goal=r.goal,ang=turn(Math.atan2(target.x-v.x,v.z-target.z)-v.yaw),md=el('marker'),x=clamp(.5+ang/(eye.fov*PI/180*eye.aspect),.31,innerWidth<=760?.75:.805);
  let show=profile.settings.hints||!!r.tag,range=dist(v,goal);
  md.hidden=!show||Lab.ext>0||r.use||aim>.45||range<2.1;
  if(!md.hidden){md.style.left=x*100+'%';md.className=exits.includes(goal)&&exitActive(goal,r)?'green':'amber';
- md.innerHTML=`<div style="transform:rotate(${ang}rad)">${icon('up',22)}</div><b>${profile.task===5&&!r.boss&&goal.kind==='vault'?'北库警戒区':goal.n}　${Math.round(range)} m</b>`}
+ hudHTML(md,`<div style="transform:rotate(${ang.toFixed(3)}rad)">${icon('up',22)}</div><b>${profile.task===5&&!r.boss&&goal.kind==='vault'?'北库警戒区':goal.n}　${Math.round(range)} m</b>`)}
  if(!force&&u<nextHud)return;
- nextHud=u+.075;radarFrame(r);
+ nextHud=u+.075;radarFrame(r);instrumentHud(r);
  const injury=Lab.injuries.filter(w=>w.bleeding),heavy=injury.filter(w=>w.kind==='heavy').length,fract=s.p.some(q=>q.f>0);
  let stateText=Lab.ext?'撤离中':v.sprinting?'冲刺':!Lab.awake()?'昏迷':!Lab.walk()?Lab.limp()?'跛行':'爬行':k.stance==='stand'?'站立':k.stance==='crouch'?'蹲伏':'卧倒';
- el('sil').innerHTML=Lab.healthMap;
+ hudHTML(el('sil'),Lab.healthMap);
  let status=[heavy?'重出血 ×'+heavy:'',injury.length-heavy?'轻出血 ×'+(injury.length-heavy):'',fract?'骨折':'',s.dizzy>10?'眩晕':'',s.enhancer?'强化中':'',s.painkiller?'镇痛中':''].filter(Boolean);
- el('vital').querySelector('.vdata').innerHTML=`<div class="fxText">${status.join(' · ')}</div><div class="hp"><b>${Math.ceil(s.hp)}</b> HP <span>${stateText}</span></div>${gauge(s.hp/100,s.hp<48?'#ff8664':'#edf1dc')}${gauge(v.stam/100,'#75dab5')}<div class="met">${icon('drop',14)}${Math.ceil(s.water)}　食 ${Math.ceil(s.food)}　甲 ${Math.ceil(Object.values(Lab.A).filter(q=>q.on).reduce((n,q)=>n+q.hp,0))}</div>`;
- el('ammo').innerHTML=`<small>${items[r.slot].n}　 <strong>${['单发','三连','自动','锁定'][r.mode]}</strong></small><div><b class="${r.mag[r.slot]<5?'badText':''}">${String(r.mag[r.slot]).padStart(2,'0')}</b> / ${available(r)}</div><span>${icon('bag',14)} ${slots(r.bag)}/${maxSlots()}　${kg(r).toFixed(1)} kg　${money(haul(r))} CR</span>`;
- el('clock').innerHTML=`<b class="${r.left<60?'badText':''}">${icon('clock',16)} ${fmt(r.left)}</b><small>${r.practice?'无损练习':modes[r.diff].n} · 击毁 ${r.kills}</small>`;
+ hudHTML(el('vital').querySelector('.vdata'),`<div class="fxText">${status.join(' · ')}</div><div class="hp"><b>${Math.ceil(s.hp)}</b> HP <span>${stateText}</span></div>${gauge(s.hp/100,s.hp<48?'#ff8664':'#edf1dc')}${gauge(v.stam/100,'#75dab5')}<div class="met">${icon('drop',14)}${Math.ceil(s.water)}　食 ${Math.ceil(s.food)}　甲 ${Math.ceil(Object.values(Lab.A).filter(q=>q.on).reduce((n,q)=>n+q.hp,0))}</div>`);
+ hudHTML(el('ammo'),`<small>${items[r.slot].n}　 <strong>${['单发','三连','自动','锁定'][r.mode]}</strong></small><div><b class="${r.mag[r.slot]<5?'badText':''}">${String(r.mag[r.slot]).padStart(2,'0')}</b> / ${available(r)}</div><span>${icon('bag',14)} ${slots(r.bag)}/${maxSlots()}　${kg(r).toFixed(1)} kg　${money(haul(r))} CR</span>`);
+ hudHTML(el('clock'),`<b class="${r.left<60?'badText':''}">${icon('clock',16)} ${fmt(r.left)}</b><small>${r.practice?'无损练习':modes[r.diff].n} · 击毁 ${r.kills}</small>`);
  let current=Math.min(r.task[3],r.task[2](r));r.feed=r.feed.filter(f=>f.t>u);
- let near=r.loot.filter(o=>!o.opened&&dist(o,v)<4+profile.level.radio*6).length;
- const objective=`<b>${icon('mission',15)} ${r.task[0]}　${current}/${r.task[3]}</b><span>${current>=r.task[3]?'目标达成 · 前往撤离区':assignment(r.task)}</span><small>${r.danger?'⚠ 巡逻机已发现你':r.drop.announced&&!r.drop.box?.opened?(r.drop.landed?'空投已抵达　M 查看':'空投倒计时 '+Math.ceil(r.drop.eta-r.time)+' s'):near?'附近有 '+near+' 处物资':'M 查看地图　 Tab 背包'}</small>`+r.feed.map(f=>`<div>${escapeText(f.text)}</div>`).join('');
- if(r.objective!==objective){el('objective').innerHTML=objective;r.objective=objective}
+ const objective=`<b>${icon('mission',15)} ${r.task[0]}　${current}/${r.task[3]}</b><span>${current>=r.task[3]?'目标达成 · 前往撤离区':assignment(r.task)}</span><small>${localHint(r)}</small>`+r.feed.map(f=>`<div>${escapeText(f.text)}</div>`).join('');
+ hudHTML(el('objective'),objective);
  let a=r.use||r.reload,job=Lab.job,med=Lab.med,display='';
  if(!Lab.awake())display='意识丧失 '+Math.ceil(s.blackout);
  else if(a||job||med||Lab.ext||r.aid){
  let left=a?.left||job?.left||med?.left||Lab.ext||r.aid,total=a?.duration||a?.t||job?.m[3]||(med?30:r.aid?4:r.exit?exitTime(r.exit):1);
- let title=r.use?r.use.o.station!=null?'登记 '+r.use.o.n:r.use.o.id?'正在启动中继台':'搜索 '+r.use.o.n:r.reload?'重新装填':job?'使用 '+items[job.m[0]].n:med?'复苏站运行中':r.aid?'使用复苏盒':'撤离 · '+r.exit.n;
+ let title=r.use?r.use.o.id==='recorder'?'正在连接回声舱':r.use.o.station!=null?'登记 '+r.use.o.n:r.use.o.id?'正在启动中继台':'搜索 '+r.use.o.n:r.reload?'重新装填':job?'使用 '+items[job.m[0]].n:med?'复苏站运行中':r.aid?'使用复苏盒':'撤离 · '+r.exit.n;
  display=`${title}　 ${left.toFixed(1)} s${gauge(1-left/total)}<small>${Lab.ext?'离开绿圈取消':isTouch?'再点「搜」中止':'F 中止'}</small>`
- }else if(r.locked)display=r.locked==='service'?serviceLabel(r):'应急口未供电 · 前往中继台';
- else if(r.interact)display=`<kbd>${isTouch?'搜':'F'}</kbd> ${r.interact.o?'开启':r.interact.id?'使用':'搜索'}　${r.interact.n}`;
- else if(injury.length||fract)display='<kbd>H</kbd> 急救　 <kbd>Tab</kbd> 查看伤情';
+ }else if(echoPrompt(r))display=echoPrompt(r);
+ else if(r.locked)display=r.locked==='service'?serviceLabel(r):'应急口未供电 · 前往中继台';
+ else if(r.interact)display=`<kbd>${isTouch?'搜':'F'}</kbd> ${r.interact.o?'开启':r.interact.id?'使用':r.interact.opened?'继续收取':'搜索'}　${r.interact.n}`;
+ else if(injury.length||fract)display=isTouch?'点「医」急救 · 点「包」查看伤情':'<kbd>H</kbd> 急救　 <kbd>Tab</kbd> 查看伤情';
  else if(r.mode===3)display='<kbd>B</kbd> 解除锁定';
- else if(!r.mag[r.slot])display='<kbd>R</kbd> 装填 / <kbd>2</kbd> 备用';
- el('interact').innerHTML=display;el('interact').hidden=!display;
- el('quick').innerHTML=`<div class="lockHelp">${locked?'L 释放':'<kbd>L</kbd> 锁定鼠标 · 拖动环视'}</div><div><kbd>H</kbd> 急救 ${(r.bag.aid||0)+(r.bag.band||0)+(r.bag.cat||0)+(r.bag.splint||0)}</div><div><kbd>G</kbd> 震荡 ${r.bag.emp||0}</div><div><kbd>Tab</kbd> 背包</div><div><kbd>M</kbd> 地图</div><div><kbd>N</kbd> 视角</div><div><kbd>P</kbd> 暂停</div>`
+ else if(!r.mag[r.slot])display=isTouch?'点「装」装填 · 点「切」换备用':'<kbd>R</kbd> 装填 / <kbd>2</kbd> 备用';
+ hudHTML(el('interact'),display);el('interact').hidden=!display;
+ hudHTML(el('quick'),`<div class="lockHelp">${locked?'L 释放':'<kbd>L</kbd> 锁定鼠标 · 拖动环视'}</div><div><kbd>H</kbd> 急救 ${(r.bag.aid||0)+(r.bag.band||0)+(r.bag.cat||0)+(r.bag.splint||0)}</div><div><kbd>G</kbd> 震荡 ${r.bag.emp||0}</div><div><kbd>Tab</kbd> 背包</div><div><kbd>M</kbd> 地图</div><div><kbd>N</kbd> 视角</div><div><kbd>P</kbd> 暂停</div>`)
 }
 
 
@@ -3565,6 +4705,7 @@ function control(c){
  case 'KeyR':{let t=performance.now();reload(t-lastR<330);lastR=t;break}
  case 'KeyV':case 'KeyX':shove(c==='KeyX');break;
  case 'KeyG':pulse();break;
+ case 'KeyY':activateTool();break;
  case 'KeyB':r.mode=(r.mode+1)%4;r.burst=0;sound('click');say(['单发','三连','自动','锁定'][r.mode]+' 模式');break;
  case 'KeyT':if(canAct()){r.inspect=1.15;Lab.clips('inspect',1.15)}break;
  case 'KeyW':{let t=performance.now();if(t-lastW<280&&!keys.has('Sprint')){holdSprint=true;keys.add('Sprint')}lastW=t;break}

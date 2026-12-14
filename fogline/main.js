@@ -118,6 +118,7 @@ function control(c){
  case 'KeyR':{let t=performance.now();reload(t-lastR<330);lastR=t;break}
  case 'KeyV':case 'KeyX':shove(c==='KeyX');break;
  case 'KeyG':pulse();break;
+ case 'KeyY':activateTool();break;
  case 'KeyB':r.mode=(r.mode+1)%4;r.burst=0;sound('click');say(['单发','三连','自动','锁定'][r.mode]+' 模式');break;
  case 'KeyT':if(canAct()){r.inspect=1.15;Lab.clips('inspect',1.15)}break;
  case 'KeyW':{let t=performance.now();if(t-lastW<280&&!keys.has('Sprint')){holdSprint=true;keys.add('Sprint')}lastW=t;break}

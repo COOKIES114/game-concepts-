@@ -2,7 +2,7 @@
 // between tested points. All objective checks and settlements use game code.
 const assert=require('node:assert/strict');
 module.exports=async({p,ev,wait})=>{
- for(const id of ['ridge','bay']){
+ for(const id of ['ridge','bay','polar']){
  const log=await ev(id=>{
   processButton('district:'+id);
   if(districtId!==id)throw Error('cannot enter '+id);
@@ -15,8 +15,8 @@ module.exports=async({p,ev,wait})=>{
   for(let i=0;i<7;i++){
    ok(profile.task===i,'sequence');if(i===6)profile.diff=1;deploy(true);let r=raid;
    for(let b of r.bots)b.stun=100;
-   if(i===0){ok(getGoal().n===(id==='bay'?'码头补给箱':'前哨补给箱'),'first box');visit(getGoal());closePanel()}
-   if(i===1){ok(getGoal().n===(id==='bay'?'船厂工具箱':'南棚工具箱'),'wire nav');visit(getGoal());take('wire');take('wire');closePanel()}
+   if(i===0){ok(getGoal().n===(id==='polar'?'雪原补给箱':id==='bay'?'码头补给箱':'前哨补给箱'),'first box');visit(getGoal());closePanel()}
+   if(i===1){ok(getGoal().n===(id==='polar'?'补给舱工具箱':id==='bay'?'船厂工具箱':'南棚工具箱'),'wire nav');visit(getGoal());take('wire');take('wire');closePanel()}
    if(i===2){for(let b of r.bots.slice(0,3))hitBot(b,999);ok(r.kills===3,'patrol count')}
    if(i===3){
     let o=getGoal();ok(o.id==='signal','signal nav');r.tag=o;here({x:o.x,z:o.z+1.8});interact();tick(3.3);
@@ -33,7 +33,7 @@ module.exports=async({p,ev,wait})=>{
   }
   return [profile.task,profile.stats.quests,profile.stats.wins,result]
  },id);
- const victories=id==='ridge'?7:14;
+ const victories=id==='ridge'?7:id==='bay'?14:21;
  console.log(id,log);assert.deepEqual(log.slice(0,3),[0,victories,victories]);await p.reload();await wait(300);
  assert.deepEqual(await ev(()=>[profile.task,profile.stats.quests,profile.stats.wins,profile.pending,districtId]),[0,victories,victories,null,id]);
  }

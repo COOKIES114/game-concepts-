@@ -31,7 +31,7 @@ let motes=new T.Points(fireflyGeo,new T.PointsMaterial({size:.047,transparent:tr
 let weatherLast=0;
 function weather(t,diff){
  const dt=clamp(t-weatherLast,0,.1);weatherLast=t;
- motes.visible=diff!==2;rain.visible=diff===2;
+ motes.visible=!polar()&&diff!==2;rain.visible=!polar()&&diff===2;
  if(motes.visible){motes.position.set(eye.position.x+Math.sin(t*.054)*6,Math.sin(t*.29)*.21,eye.position.z);motes.rotation.y=t*.026}
  if(rain.visible){
  rain.position.set(eye.position.x,0,eye.position.z);
@@ -83,7 +83,9 @@ function airframe(){
 }
 airframe();
 function supplySites(){
- const candidates=coastal()
+ const candidates=polar()
+  ?[[0,-17],[0,6],[-48,23],[47,16],[-48,-25],[42,-25],[26,34],[58,34],[-35,34]]
+  :coastal()
   ?[[0,-18],[38,18],[35,-29],[-53,-21],[-53,34],[-13,18],[33,34],[0,3],[60,34]]
   :[[15,3],[-24,4],[0,4],[-15,-13],[26,8],[25,-7],[-44,11],[-45,-4],[0,-13]];
  return candidates.filter(([x,z])=>!solid(x,z,2.1,0,35)

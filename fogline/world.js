@@ -114,9 +114,9 @@ function sign(text,x,y,z,w,h,dir=0,bg='#1e3334',fc='#f0eadd',sub=''){
 }
 const shadowMat=new T.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,map:paint(128,128,b=>{let g=b.createRadialGradient(64,64,1,64,64,64);g.addColorStop(0,'#110e09a8');g.addColorStop(.55,'#110e0959');g.addColorStop(1,'#110e0900');b.fillStyle=g;b.fillRect(0,0,128,128)})});
 function shade(x,z,w,d){stamp(planeGeo,shadowMat,0xffffff,x,.048,z,w,d,1,-PI/2)}
-const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{storm:{value:0},marine:{value:0},lightDir:{value:sun.position.clone().normalize()}},
+const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{storm:{value:0},marine:{value:0},polarNight:{value:0},skyTime:{value:0},lightDir:{value:sun.position.clone().normalize()}},
  vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:`varying vec3 v; uniform float storm,marine; uniform vec3 lightDir;
+ fragmentShader:`varying vec3 v; uniform float storm,marine,polarNight,skyTime; uniform vec3 lightDir;
  float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
  float noise(vec2 p){vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
  void main(){vec3 n=normalize(v);float y=max(.001,n.y); float l=max(dot(n,lightDir),0.);
@@ -126,7 +126,36 @@ const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{st
  vec2 p=n.xz/(y+.06)*2.2;float cloud=.52*noise(p)+.25*noise(p*2.6)+.14*noise(p*5.7)+.09*noise(p*11.);
  col=mix(col,mix(vec3(.96,.88,.74),vec3(.23,.28,.32),storm),smoothstep(.46,.78,cloud)*smoothstep(.015,.28,y)*.82);
  col+=vec3(1.,.73,.38)*(pow(l,7.)*.34+pow(l,110.)*.76+smoothstep(.99950,.99965,l)*4.)*(1.-.86*storm);
- gl_FragColor=vec4(col,1.);
+  if(polarNight>.5){
+   // Shifting curtains across a blue-hour sky. Noise stays in world directions.
+   float u=atan(n.x,-n.z);float alt=n.y;float t=skyTime*.075;
+   float band=sin(u*3.4+t*.26)*.058+sin(u*8.8+t)*.024;
+   vec3 aura=vec3(0.);
+   for(int i=0;i<3;i++){
+    float j=float(i);float x=u*4.+j*.85;
+    float h=alt-(.135+.086*j+band+.051*sin(x*1.5+t+j)+.018*sin(x*3.2+t*1.3+j));
+    float ray=x-alt*.67+sin(alt*5.+t)*.07;
+    float fade=smoothstep(-.025,.013,h)*exp(-max(0.,h)*10.);
+    float strands=noise(vec2(ray*11.,t*.33))* .7+noise(vec2(ray*58.-t,t*.2))*.3;
+    float curtain=(.2+strands*.86)*fade*(.23+.74*noise(vec2(x*1.45-t*.28,.81+j)));
+    aura+=mix(vec3(.025,.91,.62),vec3(.29,.135,.82),smoothstep(.002,.21,h+.017*j))*curtain*(1.-.12*j);
+   }
+   vec3 night=mix(vec3(.055,.148,.21),vec3(.005,.012,.054),smoothstep(0.,.58,alt));
+   float stars=0.;
+   for(int k=0;k<2;k++){
+    vec2 uv=vec2(u,alt)*vec2(132.,137.)*(1.+float(k)*.6);vec2 cell=floor(uv);
+    vec2 f=fract(uv)-.5;
+    float seed=hash(cell+float(k));stars+=smoothstep(.977,1.,seed)*(1.-smoothstep(.015,.16,length(f)))*.68;
+   }
+   night+=stars*smoothstep(.03,.28,alt)+aura*.92;
+   float moon=max(0.,dot(n,normalize(vec3(.43,.28,-1.))));
+   night+=vec3(.71,.91,1.)*(smoothstep(.99918,.9993,moon)*1.5+pow(moon,110.)*.24+pow(moon,17.)*.051);
+   vec2 fp=n.xz/max(.06,n.y+.15);
+   float clouds=noise(fp*2.1+t*.14)*.74+noise(fp*7.+t*.18)*.26;
+   col=mix(night,vec3(.15,.26,.36),min(.8,storm*.39+smoothstep(.45,.83,clouds)*(.1+storm*.31)));
+   col=mix(mix(vec3(.045,.108,.158),vec3(.13,.25,.33),storm),col,smoothstep(-.004,.13,alt));
+  }
+  gl_FragColor=vec4(col,1.);
  #include <colorspace_fragment>
  }`});
 const sky=new T.Mesh(new T.SphereGeometry(390,32,24),skyMat);sky.renderOrder=-10;sky.frustumCulled=false;world.add(sky);
@@ -210,7 +239,7 @@ function warehouse(x,z,w,d,h,name,code,color,door=false){
   box(x,3.2+(h-3.2)/2,a,wide,h-3.2,.32,cream,rough,true);box(x,3.24,a,wide+.5,.16,.52,dark);
   box(x,3.43,a,1.43,.075,.69,0x273336);box(x,3.376,a,1.2,.05,.63,0xffebbb,unlit);
   if(front){
-   sign(code+'   '+name,x,4.36,a+.177,Math.min(w*.7,8.7),1.46,0,'#253639','#f9d889',coastal()?'TIDEBREAK    /    PORT AUTHORITY':'NORTH RIDGE   /   TRANSFER STATION');
+   sign(code+'   '+name,x,4.36,a+.177,Math.min(w*.7,8.7),1.46,0,'#253639','#f9d889',polar()?'AURORA   /   RESEARCH STATION':coastal()?'TIDEBREAK    /    PORT AUTHORITY':'NORTH RIDGE   /   TRANSFER STATION');
    sign('◀  EXIT',x-(w+wide)*.25,1.63,a+.204,Math.min(q-.4,3.3),.8,0,'#205448');
    if(door)gate(x,a,wide,0,color)
   }else sign(name+'   '+code,x,4.19,a-.19,6.1,1.16,PI,'#38403a')
@@ -249,6 +278,7 @@ function barrier(x,z,k=0,w=4.8){
  if(!k)stripe(x,.72,z+b*.5+.025,w-.24,.33)
 }
 function truck(x,z,c){
+ truckDetails(x,z,c);
  collider(x,z,3.2,7.9,2.7,0,'truck');shade(x,z,5,11);
  box(x,.81,z,2.88,.65,8,0x232b29);box(x,1.76,z+2.92,3,2.09,2.36,c,iron);
  box(x,2.19,z+3.06,3.07,.83,2.34,0x213337);
@@ -322,15 +352,6 @@ function depotExit(id,x,z,n,dir){
  sign(n,x-fx*2.3,4.26,z-fz*2.3,6.4,1.44,dir,'#174839','#d6ffd3','E X T R A C T I O N    /    '+id.toUpperCase());
  obj.ring=mesh(world,new T.RingGeometry(3.02,3.21,72),new T.MeshBasicMaterial({color:0x8fffbd,side:T.DoubleSide}),x,.072,z,1,1,1,-PI/2);
  obj.lamp=block(world,material(0x85ffd5,false),x-fx*2.7,5.11,z-fz*2.7,1.25,.28,1.25)
-}
-function chest(x,z,kind='box',n='物资箱'){
- let o={x,z,kind,n};boxes.push(o);
- let c=({med:0xc4bc9c,box:0x54634c,tech:0x4d666d,vault:0xa7522c})[kind];
- box(x,.38,z,1.4,.68,.89,c,plain,'loot');box(x,.73,z,1.46,.13,.93,0x232d2b);
- for(let u of [-.49,.49]){box(x+u,.41,z,.115,.81,.98,0x303c38);box(x+u,.59,z,.132,.24,1,yellow)}
- for(let u of [-1,1]){box(x,.6,z+u*.463,.44,.09,.06,dark);if(kind==='med'){box(x,.35,z+u*.46,.34,.106,.056,rust);box(x,.35,z+u*.46,.108,.34,.056,rust)}}
- shade(x,z,2.6,2);
- o.lamp=block(world,material(0xffd363,false),x,.814,z,.69,.05,.49)
 }
 function device(x,z,id,n){
  let color=id==='signal'?0xeeb245:0x76f2ce;
@@ -507,14 +528,14 @@ function cleanupScene(){
  if(raid?.drop?.box?.wall){let i=walls.indexOf(raid.drop.box.wall);if(i>=0)walls.splice(i,1)}
  if(raid)for(const b of raid.bots)b.model.sh.material.dispose();
  dynamic.clear();for(const q of gates){q.g.position.y=0;q.lift=q.o.y=0;q.open=false}
- for(const q of boxes)q.lamp.material=glow(0xffd363)
+ paintCases(null)
 }
 function renderGame(){
  const r=raid,v=r.p;
  const dir=v.yaw+(v.freeX||0),pitch=clamp(v.pitch+v.kick*.031+(v.freeY||0),-1.47,1.47);
  eye.position.set(v.ex,v.eye,v.ez);eye.rotation.set(pitch,-dir,-v.tilt*.063+Math.sin(r.time*2)*Lab.S.dizzy*.00082,'YXZ');
  eye.fov=profile.settings.fov-(r.slot==='echo'?42:23)*Lab.ads+v.run*4;eye.updateProjectionMatrix();let third=shoulderCamera(r,dir,pitch);sky.position.copy(eye.position);
- viewModel(r);animateDistrict(r.time);weather(r.time,r.diff);renderer.clear();renderer.render(world,eye);if(!third){renderer.clearDepth();renderer.render(armsScene,armsCam)}
+ viewModel(r);paintCases(r);animateDistrict(r.time);weather(r.time,r.diff);renderer.clear();renderer.render(world,eye);sensorOverlay(r);if(!third){renderer.clearDepth();renderer.render(armsScene,armsCam)}
 }
 function renderLobby(t){
  const u=t*.052;eye.position.set(-1.5+Math.sin(u)*.84,5.45+Math.sin(u*.73)*.24,46+Math.cos(u)*.95);
@@ -522,6 +543,10 @@ function renderLobby(t){
  if(coastal()){
   eye.position.set(15+Math.sin(u)*1.92,8.67+.3*Math.cos(u),65);
   eye.rotation.set(-.045,.48+Math.sin(u*.7)*.055,0,'YXZ');eye.fov=57
+ }
+ if(polar()){
+  eye.position.set(6.9+Math.sin(u)*1.82,9.5+Math.sin(u*.6)*.5,49+Math.cos(u)*.78);
+  eye.rotation.set(.061,.202+.035*Math.cos(u*.77),0,'YXZ');eye.fov=58
  }
  animateDistrict(t);eye.updateProjectionMatrix();sky.position.copy(eye.position);weather(t,profile.diff);renderer.clear();renderer.render(world,eye)
 }
