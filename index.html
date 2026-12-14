@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Player Framework V0.22.1 — Survival Lab</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Player Framework V0.22.2 — Survival Lab</title><style>
 *{box-sizing:border-box}body{margin:0;background:#141b20;color:#dce6eb;font:13px system-ui,sans-serif}main{max-width:1250px;margin:auto;padding:14px}header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.grow{flex:1}h1{font-size:20px;margin:0}h2{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#a8bec9;margin:0 0 10px}small,.muted{font-size:11px;color:#a0b4bf}button,input,select{font:inherit;color:inherit;background:#293840;border:1px solid #465b66;border-radius:5px;padding:6px;min-width:0;color-scheme:dark}button{cursor:pointer}button:hover:not(:disabled){background:#41565f}button:disabled{opacity:.35;cursor:default}input[type=range]{width:100%;accent-color:#9fc4b4;padding:0}input[type=number]{width:65px}input[type=checkbox]{accent-color:#9fc4b4}button.danger{background:#733e36;border-color:#bb7464}.panel{background:#202b32;border:1px solid #384c56;border-radius:7px;padding:10px;min-width:0}.layout{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:9px;margin-top:9px}.stack{display:grid;gap:9px;align-content:start}.sub{border-top:1px solid #3c4d56;padding-top:9px;margin-top:9px}.view{height:220px;background:#57646a;position:relative;overflow:hidden;border-radius:7px;border:1px solid #506771;margin-top:10px}.view svg{width:100%;height:100%;position:absolute}.overlay{position:absolute;inset:0;pointer-events:none}.hud{position:absolute;inset:10px;font:12px monospace;text-shadow:0 1px 3px #000;pointer-events:none}.hp{position:absolute;bottom:0;left:0}.stab{position:absolute;bottom:0;right:0;text-align:right}.big{font-size:30px;font-weight:bold}.icons{position:absolute;top:36px;right:10px;display:flex;gap:5px;flex-wrap:wrap;max-width:80%;justify-content:flex-end}.fx{position:relative;display:grid;place-items:center;width:30px;height:30px;border:1px solid currentColor;background:#17242be8;border-radius:4px;font-size:17px}.fx b{position:absolute;right:-3px;bottom:-3px;background:#151c21;color:white;font:10px monospace;padding:2px}.death{position:absolute;inset:0;background:#170f12f4;display:none;place-items:center;text-align:center}.death strong{font-size:32px;letter-spacing:5px;color:#f19a8b}.bar{height:6px;background:#11191f;overflow:hidden;border-radius:3px;flex:1}.bar i{display:block;height:100%;background:#8fbdab}.stat{display:flex;gap:6px;align-items:center;margin:6px 0;font-size:11px}.stat span{width:84px}.stat b{width:45px;text-align:right;font:11px monospace}.limb{padding:2px 5px;cursor:pointer}.selected{background:#3b515d;border-radius:4px}canvas{width:100%;aspect-ratio:400/465;display:block;background:radial-gradient(ellipse at center,#455b66,#19252d 75%);border:1px solid #425a65;border-radius:6px;touch-action:none;cursor:crosshair}.shop{display:grid;grid-template-columns:1fr 1fr;gap:5px}.shop button{text-align:left}
 #m-splint{grid-column:1/-1;padding:9px 10px}
 #m-splint:enabled{border-color:#d6ac6c;background:#403a2e}
@@ -131,9 +131,121 @@
 #rangeReport[data-down="true"] #roundInfo{color:#ffcf95}
 @media(max-width:1020px){.dummyActions{flex-direction:column}}
 
-</style></head><body><main><header><div><small>PLAYER FRAMEWORK / V0.22.1</small><h1>Player Framework</h1></div><span class="grow"></span><b id="clock" class="value" style="font-size:20px">00:00</b><button id="run">▶ Start</button><select id="speed"><option value="1">1×</option><option value="5">5×</option><option value="20">20×</option><option value="60">60×</option></select><button id="reset">↻ Reset</button></header>
+button.openKit{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;background:#253437;color:#eef3ec;border-color:#566769}
+#openMedKit{width:100%;margin-bottom:9px}
+#kit,#kit *{box-sizing:border-box}
+#kit{--cell:clamp(42px,min(5.15vw,7.2vh),65px);--gold:#ffb568;--mono:Consolas,'Courier New',monospace;--edge:#344244;width:min(calc(var(--cell)*10 + 452px),97vw);max-width:97vw;max-height:96dvh;margin:auto;border:1px solid #55615d;padding:0;color:#e4e9e1;background:linear-gradient(120deg,#1d292c,#111819 55%,#192225);box-shadow:0 16px 120px #010709b3;font:14px/1.35 'Segoe UI',sans-serif;text-align:left;overscroll-behavior:contain;scrollbar-color:#4b5c5d #11181a;scrollbar-width:thin}
+#kit::backdrop{background:#050a0cce;backdrop-filter:blur(6px)}
+body:has(#kit[open]){overflow:hidden}
+#kit [hidden]{display:none!important}
+#kit h2{margin:0;text-transform:uppercase;font:700 25px/1.12 'Bahnschrift','Segoe UI',sans-serif;letter-spacing:.05em}
+#kit small,.kitFoot,#kitNote,#kitQty{font:11px/1.35 var(--mono);letter-spacing:.02em;color:#b0c1bf}
+#kit kbd,.openKit kbd{display:inline-block;vertical-align:1px;color:#d5dfd9;background:#182327;border:1px solid #455456;border-radius:3px;font:11px var(--mono);padding:1px 4px}
+#kit button,#kit select,#kit input{margin:0;outline-offset:1px;padding:7px;border:1px solid #39494e;background:#233236;color:#e8eee6;min-width:0;border-radius:3px;font:600 12px 'Segoe UI',sans-serif;box-shadow:none;text-transform:none;letter-spacing:0}
+#kit button:hover:not(:disabled){background-color:#38494c;border-color:#7d9393}
+#kit button:disabled{opacity:.48;cursor:default}
+#kit button:focus-visible{outline:2px solid var(--gold)}
+#kit select{width:100%;background:#10191c;font-weight:400;color:#d8e4de}
+#kit button[aria-pressed=true]{border-color:#d3a369;background:#443a2e;color:#ffd5a3}
+.kitTop,.kitFoot,.kitTitle,.kitName,.kitOps,.kitSelect,.kitButtons,#kitQuantity{display:flex;align-items:center;gap:8px}
+.kitTop{background:#10191ce6;padding:14px 20px;border-bottom:1px solid #3e4b49;position:sticky;top:0;z-index:5}
+#kit .kitTop>div>small{color:var(--gold);text-transform:uppercase;font-weight:600;letter-spacing:.14em}
+.kitTop .grow,.kitSelect>*,.kitOps>*,.kitButtons>*,#kitQuantity button{flex:1}
+.kitBalance{text-align:right;font:12px var(--mono);color:#a7b9b7;margin-right:14px}
+.kitBalance b{display:block;font:600 15px var(--mono);color:#dae6d6;margin-top:3px}
+#kit #closeKit{background:transparent;min-height:36px;padding-inline:13px;white-space:nowrap}
+.kitBody{display:grid;grid-template-columns:calc(4 * var(--cell) + 36px) calc(6 * var(--cell) + 36px) minmax(0,1fr)}
+.kitC{min-width:0;padding:13px 18px}
+.kitC+.kitC{border-left:1px solid #344245}
+.kitTitle,.kitName{justify-content:space-between}
+.kitTitle{font:600 12px/1.1 'Bahnschrift','Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.11em;color:#d5dfdc;min-height:28px;margin:10px 0 5px}
+.kitC>.kitTitle:first-child{margin-top:0}
+#kit .kitTitle button{padding:3px 9px;font-size:11px}
+#kit .kitTitle small{margin-left:5px}
+#kitSlots,#kitCatalog{display:grid;gap:4px;grid-template-columns:repeat(2,1fr)}
+#kit #kitSlots button{position:relative;padding:7px 5px 7px 17px}
+#kit #kitSlots button small{position:absolute;left:6px;top:6px;color:#bbcbca}
+#kitSlots b{display:block;color:#a7b9b6;font:10px var(--mono);margin-top:3px}
+.kitGrid{--line:#384346;display:grid;grid-template-columns:repeat(var(--cols),var(--cell));grid-template-rows:repeat(var(--rows),var(--cell));width:max-content;position:relative;overflow:hidden;outline:1px solid #425053;background:linear-gradient(90deg,var(--line) 1px,transparent 1px),linear-gradient(var(--line) 1px,transparent 1px),radial-gradient(ellipse at top,#1b2629,#0d1416);background-size:var(--cell) var(--cell),var(--cell) var(--cell),100% 100%;user-select:none}
+.kitGrid[data-preview]::after{content:"";position:absolute;pointer-events:none;z-index:3;left:calc(var(--x)*var(--cell));top:calc(var(--y)*var(--cell));width:calc(var(--w)*var(--cell));height:calc(var(--h)*var(--cell));box-sizing:border-box;border:2px solid #a3d5a6;background:#85cf974a}
+.kitGrid[data-preview=invalid]::after{background:#fe653756;border-color:#fa875b}
+#kit .kitGrid .kitItem,#kitGhost{position:relative;margin:1px;padding:1px;min-height:0;isolation:isolate;display:grid;place-items:center;user-select:none;touch-action:none;cursor:grab;overflow:hidden;background:radial-gradient(ellipse at 45% 30%,color-mix(in srgb,var(--accent,#a0b4ac) 19%,#243030),#192022 99%);border:1px solid #65716d;border-radius:2px}
+#kit .kitGrid .kitItem[aria-pressed=true]{border-color:#f7b26e;box-shadow:inset 0 0 0 1px #f3b16e;background-color:#5c4a39}
+#kit .kitGrid .kitItem:hover{border-color:#e0eade;filter:brightness(1.18)}
+#kit .kitItem.reserved{cursor:progress;background:repeating-linear-gradient(-45deg,#34392e,#454634 5px,#303831 5px,#303831 9px)}
+#kit .kitItem.reserved::after{content:"IN USE";position:absolute;bottom:2px;left:2px;background:#18211bf0;color:#e9c783;font:10px var(--mono)}
+#kit .kitItem.moving{opacity:.23}
+#kit .kitItem svg,#kitGhost svg,#kitArt svg{position:absolute;width:100%;height:100%;pointer-events:none;filter:drop-shadow(1px 3px 2px #06090987)}
+#kit .kitItem svg,#kitGhost svg{width:calc(100% * var(--extend,1));height:calc(100% * var(--extend,1))}
+#kit .kitItem:is([style*="--w:2"],[style*="--h:2"]){--extend:1.6}
+.kitItem i,.kitItem b,#kitGhost i,#kitGhost b{position:absolute;z-index:1;font:600 10px/1 var(--mono);text-shadow:#101819 1px 1px 2px;padding:2px 3px;pointer-events:none;background:#11191bc7}
+.kitItem i,#kitGhost i{top:1px;left:1px;color:var(--tint)}
+.kitItem b,#kitGhost b{bottom:1px;right:1px;color:#fff;font-size:12px}
+.kitItem b:empty,#kitGhost b:empty{display:none}
+#kit #kitGhost{position:fixed;pointer-events:none;z-index:50;opacity:.82;box-shadow:0 8px 18px #03080990;border-color:#a3e5b4}
+#kit #kitGhost.invalid{border-color:#fd8451}
+#kitMenu{position:fixed;z-index:55;display:grid;gap:2px;padding:5px;min-width:165px;border:1px solid #596763;background:#141c1f;box-shadow:0 8px 18px #03080990}
+#kitMenu button{text-align:left}
+#kit #kitCatalog{grid-template-columns:repeat(6,1fr)}
+#kit #kitCatalog button{display:grid;place-items:center;padding:3px 0 4px;background-color:#192529;font:10px var(--mono)}
+#kitCatalog svg{height:clamp(21px,3vh,32px);width:auto;max-width:90%}
+#kitNote{min-height:30px;margin:10px 0 0;color:#9dcec2}
+#kitNote.bad{color:#fab588}
+#kitArt{position:relative;isolation:isolate;display:grid;place-items:center;height:clamp(94px,17vh,190px);overflow:hidden;background:radial-gradient(ellipse,#485553,#1a2629 78%);border:1px solid #435155}
+#kitArt:before{content:"";width:100%;height:100%;opacity:.24;background-image:radial-gradient(#a1b6b3 1px,transparent 1px);background-size:10px 10px}
+#kitArt svg{height:96%;transform:rotate(-12deg);filter:drop-shadow(8px 10px 6px #101719ab)}
+.kitName{margin:10px 0 4px;font-size:19px;letter-spacing:-.01em}
+#kitQty{color:var(--gold);white-space:nowrap}
+#kitDesc{min-height:42px;font-size:12px;color:#bbcac6}
+.kitOps{margin-top:9px;gap:4px}
+#kit .kitOps button{padding:7px 1px;white-space:nowrap}
+#kitQuantity{margin-top:8px}
+#kitQuantity input{width:55px}
+.kitSelect{gap:3px}
+#kitReason{color:#bdd2c6;font-size:12px;margin:9px 0}
+.kitTrack{height:3px;background:#344040;margin-bottom:12px}
+#kitProgress{display:block;height:100%;background:#ffb36b}
+#kit #kitUse,#kit #kitRevive{background:#f6ad66;border-color:#ffc386;color:#2a221a;padding:10px}
+#kit #kitUse:hover:not(:disabled),#kit #kitRevive:hover{background:#ffca8d}
+#kit #kitRevive{width:100%;margin-top:8px}
+.kitFoot{justify-content:space-between;border-top:1px solid var(--edge);padding:10px 18px;flex-wrap:wrap}
+@media(max-width:960px){
+ #kit{--cell:clamp(40px,5.2vw,48px)}
+ .kitC{padding-inline:10px}
+ .kitBody{grid-template-columns:calc(var(--cell)*4 + 20px) calc(var(--cell)*6 + 20px) minmax(0,1fr)}
+ #kit .kitOps kbd,.kitBelt .kitTitle:first-child small{display:none}
+ #kit #kitSlots button{font-size:11px;padding-left:11px}
+ #kit #kitSlots button small{left:3px}
+}
+@media(max-width:745px){
+ #kit{--cell:min(13vw,54px);width:min(97vw,640px)}
+ .kitBody{grid-template-columns:1fr 1fr}
+ .kitCenter{grid-column:1/-1;grid-row:1;justify-self:center}
+ .kitC+.kitC{border:0}
+ .kitBelt{--cell:min(10vw,54px)}
+ .kitFoot small,.kitBalance span,#kit .kitTop small{display:none}
+ .kitTop{padding:10px}
+ #kit h2{font-size:17px}
+ .kitBalance{margin:0}
+ #kit .kitBalance b{font-size:12px}
+ #kit .kitTop button{padding:5px}
+ #kitDesc{min-height:0}
+}
+@media(max-width:565px){
+ #kit{--cell:min(14.5vw,56px)}
+ .kitBody{display:flex;flex-direction:column;align-items:center}
+ .kitBelt{--cell:min(21vw,80px);order:3}
+ .kitInspect{width:min(100%,360px)}
+ .kitTitle{margin:6px 0}
+ .kitFoot{justify-content:start}
+ #kitMenu button{min-height:39px}
+}
+.handPair{display:flex;gap:4px}@media(max-width:690px){.handPair{display:grid;grid-column:1;gap:3px}.handPair>button{padding:4px!important;font-size:11px}}
+#swapSide{font-weight:600;white-space:nowrap}#swapSide[aria-pressed="true"]{background:#466457}
+.reviveAction{background:#23634e;border-color:#69c29e;color:white}.reviveAction[hidden]{display:none!important}
+</style></head><body><main><header><div><small>PLAYER FRAMEWORK / V0.22.2</small><h1>Player Framework</h1></div><span class="grow"></span><button class="openKit" id="openKit"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 6V3h6v3M5 20V10q0-4 5-4h4q5 0 5 4v10H5ZM8 19v-6h8v6M9 10h6M2 13v5m20-5v5"/></svg> Backpack <kbd>Tab</kbd></button><b id="clock" class="value" style="font-size:20px">00:00</b><button id="run">▶ Start</button><select id="speed"><option value="1">1×</option><option value="5">5×</option><option value="20">20×</option><option value="60">60×</option></select><button id="reset">↻ Reset</button></header>
 <nav class="pageNav" aria-label="Framework pages"><button id="tabMovement" type="button" aria-controls="movementPage" aria-pressed="true">Movement &amp; Animations</button><button id="tabMedical" type="button" aria-controls="medicalPage" aria-pressed="false">Medical System</button><button id="tabDocs" type="button" aria-controls="documentationPage" aria-pressed="false">Documentation</button><span class="grow"></span><small id="pageLabel">Movement workspace</small></nav><section id="movementPage" class="appPage"><div class="row gym-toolbar"><button id="gymFirst" aria-pressed="true">First person</button><button id="gymThird" aria-pressed="false">Rear view</button><button id="gymFront" aria-pressed="false">Front view</button><label><input type="checkbox" id="mirrorRig" checked> Medical dummy</label><label title="Copy the movement pose only"><input type="checkbox" id="copyPose"> Mirror pose</label><button id="placeMirror" title="Place the mannequin 3.5 m ahead, facing you">Place ahead</button><button id="captureMouse">Capture mouse</button><small id="mouseStatus">Click to capture · Esc releases</small><button id="gymReset">Reset position</button><small id="mirrorStatus" role="status"></small><span class="grow"></span><small id="gymCoordinates">World position</small></div><div class="gymHints"><span><kbd>RMB</kbd> Aim · auto-equip</span><span><kbd>MMB + RMB</kbd> One-hand hip</span><span><kbd>Caps Lock</kbd> or <kbd>W W</kbd> Sprint</span><span><kbd>Sprint + Z</kbd> Quick prone</span><span><kbd>Space</kbd> Tap to jump · hold to climb</span><span><kbd>C</kbd> Cycle cameras</span><span><kbd>Alt + A / D</kbd> Step or prone peek</span></div><div class="rangeBar" aria-label="Movement equipment">
-  <button id="rangeGear" aria-pressed="false">Equip AK</button>
+  <div class="handPair"><button id="rangeGear" aria-pressed="false">Equip AK</button><button id="swapSide" title="Switch hands (H)" aria-pressed="false">H · Right</button></div>
   <div class="modeGroup" role="group" aria-label="Fire mode">
     <kbd>B</kbd><button data-mode="0" aria-pressed="true">Single</button><button data-mode="1" aria-pressed="false">Burst</button><button data-mode="2" aria-pressed="false">Auto</button><button data-mode="3" aria-pressed="false">Safe</button>
   </div>
@@ -145,16 +257,50 @@
   </div>
   <label title="Animate a refill on empty"><input type="checkbox" id="autoReload" checked>Auto reload</label>
 </div>
-<div class="gymViews"><div id="movementFpsMount"><div id="sharedFps"><div class="view" id="viewport" tabindex="0"><canvas id="forest" width="1000" height="240"></canvas><canvas id="gymFirstCanvas" aria-label="First-person camera" width="1000" height="420"></canvas><div class="gymLabel" id="gymFirstLabel">FIRST PERSON · LIVE</div><svg id="optics" viewBox="0 0 640 240"><g id="sight" opacity="0"><circle cx="320" cy="120" r="99" fill="none" stroke="#152025" stroke-width="18"/><circle cx="320" cy="120" r="88" fill="none" stroke="#a2b0b0"/><path d="M232 120H307 M333 120H408 M320 32V107 M320 133V208" stroke="#253638" stroke-width="2"/><circle cx="320" cy="120" r="2.5" fill="#bd493a"/></g><g id="gymSight" opacity="0"><circle cx="320" cy="120" r="74" fill="none" stroke="#26322e" stroke-width="15"/><circle cx="320" cy="120" r="65" fill="none" stroke="#87968c" stroke-width="2"/><path d="M266 120H308 M332 120H374 M320 66V108 M320 132V174" stroke="#303b36" stroke-width="1.5"/><circle cx="320" cy="120" r="2.4" fill="#eb6c59"/></g><g id="hip" stroke="#f1f4f3" stroke-width="1.4"><path d="M320 99V111 M320 129V141 M299 120H311 M329 120H341"/><circle cx="320" cy="120" r="1" fill="white"/></g></svg><div id="gymReticle" aria-hidden="true"><i id="rangeMark"></i><span id="gymMessage"></span><div id="gymHipMark"><i></i><i></i><i></i><i></i><b></b></div><div id="gymScopeMark"><span class="scopeGlass"></span><i></i><i></i><i></i><i></i><b></b></div></div><div class="overlay" id="red"></div><div class="overlay" id="dark"></div><div class="hud"><div class="row"><span id="scopeStatus"></span><span class="grow"></span><span id="stance"></span></div><div class="hp"><small>GLOBAL HP</small><div class="big" id="hpview"></div><span id="lossview" style="color:#ffab95"></span></div><div class="stab"><small>STABILITY</small><div class="big" id="controlview"></div></div></div><div class="icons" id="icons"></div><div id="keyHUD"></div><div class="death" id="death"><div><strong>YOU DIED</strong><p id="cause"></p><p id="survived"></p><button id="respawn">Restart simulation</button></div></div></div>
+<div class="gymViews"><div id="movementFpsMount"><div id="sharedFps"><div class="view" id="viewport" tabindex="0"><canvas id="forest" width="1000" height="240"></canvas><canvas id="gymFirstCanvas" aria-label="First-person camera" width="1000" height="420"></canvas><div class="gymLabel" id="gymFirstLabel">FIRST PERSON · LIVE</div><svg id="optics" viewBox="0 0 640 240"><g id="sight" opacity="0"><circle cx="320" cy="120" r="99" fill="none" stroke="#152025" stroke-width="18"/><circle cx="320" cy="120" r="88" fill="none" stroke="#a2b0b0"/><path d="M232 120H307 M333 120H408 M320 32V107 M320 133V208" stroke="#253638" stroke-width="2"/><circle cx="320" cy="120" r="2.5" fill="#bd493a"/></g><g id="gymSight" opacity="0"><circle cx="320" cy="120" r="74" fill="none" stroke="#26322e" stroke-width="15"/><circle cx="320" cy="120" r="65" fill="none" stroke="#87968c" stroke-width="2"/><path d="M266 120H308 M332 120H374 M320 66V108 M320 132V174" stroke="#303b36" stroke-width="1.5"/><circle cx="320" cy="120" r="2.4" fill="#eb6c59"/></g><g id="hip" stroke="#f1f4f3" stroke-width="1.4"><path d="M320 99V111 M320 129V141 M299 120H311 M329 120H341"/><circle cx="320" cy="120" r="1" fill="white"/></g></svg><div id="gymReticle" aria-hidden="true"><i id="rangeMark"></i><span id="gymMessage"></span><div id="gymHipMark"><i></i><i></i><i></i><i></i><b></b></div><div id="gymScopeMark"><span class="scopeGlass"></span><i></i><i></i><i></i><i></i><b></b></div></div><div class="overlay" id="red"></div><div class="overlay" id="dark"></div><div class="hud"><div class="row"><span id="scopeStatus"></span><span class="grow"></span><span id="stance"></span></div><div class="hp"><small>GLOBAL HP</small><div class="big" id="hpview"></div><span id="lossview" style="color:#ffab95"></span></div><div class="stab"><small>STABILITY</small><div class="big" id="controlview"></div></div></div><div class="icons" id="icons"></div><div id="keyHUD"></div><div class="death" id="death"><div><strong>YOU DIED</strong><p id="cause"></p><p id="survived"></p><button id="revivePatient" class="reviveAction" hidden>Revive dummy</button> <button id="respawn">Restart simulation</button></div></div></div>
 <div class="effectread" id="effectread">Hover over a status icon to inspect its gameplay effect.</div><div class="row" style="margin-top:8px"><button id="in">◎ Scope in</button><button id="out">⊙ Scope out</button><button id="sit">Sit down</button><select id="activity"><option value="rest">Stand</option><option value="walk">Walk</option><option value="sprint">Sprint</option><option value="crawl">Crawl</option></select><span class="grow"></span><span class="value" id="money"></span><span id="points"></span></div><div class="panel" style="margin-top:8px"><div class="row"><small>ADS transition</small><div class="bar"><i id="adsbar"></i></div><b id="adsread" class="value"></b><small id="adstimes"></small><small id="adslast"></small></div></div>
 </div></div><section class="gymObserver"><div class="gymLabel">REAR VIEW · LIVE</div><canvas id="gymThirdCanvas" aria-label="Player observer camera" width="640" height="420" tabindex="0"></canvas><section id="rangeReport" aria-label="Mannequin feedback">
  <div><small id="roundInfo">MEDICAL LINK</small><strong id="rangeResult" role="status">Hits affect only the Medical dummy</strong></div>
- <div class="dummyActions"><button id="openMedical">Medical ↗</button><button id="resetDummy" title="Restore the dummy without moving the player">Reset dummy</button></div>
+ <div class="dummyActions"><button id="openMedical">Medical ↗</button><button id="reviveDummy" class="reviveAction" hidden>Revive dummy</button><button id="resetDummy" title="Restore the dummy without moving the player">Reset dummy</button></div>
 </section>
-<section id="lanes" aria-label="Obstacle shortcuts"><div class="courseTitle"><b>OBSTACLE COURSE</b><small>Pick a lane · hold W + Space</small></div><div id="laneButtons"></div></section></section></div><section id="studio" class="panel"><div class="row"><div><h2>Player animation workspace</h2><small>Shared 3D movement gym · player-relative controls</small></div><span class="grow"></span><button id="keyFocus">Enable keyboard &amp; mouse</button><button id="keyStop">Stop / stand</button></div><div class="studio-grid"><div id="movementModelMount"><div id="sharedModel"><div class="character-pair"><canvas id="body" width="400" height="465"></canvas><div class="health-doll"><div class="health-doll-head">Dummy health</div><svg id="healthDoll" viewBox="0 0 180 402" role="group" aria-label="Interactive body health map, front view"><text class="orientation" x="31" y="16">R</text><text class="orientation" x="149" y="16">L</text><g data-part="0" id="dollPart0" role="button" tabindex="0" aria-label="Head"><title id="dollTitle0">Head</title><path id="dollShape0" class="health-shape" d="M75 21 Q90 14 105 21 Q116 31 113 49 L107 63 Q90 72 73 63 L67 49 Q64 31 75 21Z" fill="#c9d2d5"/><text id="dollHP0" class="doll-hp" x="90" y="44" fill="#172229"></text><text id="dollFX0" class="doll-fx" x="90" y="58"></text></g><g data-part="1" id="dollPart1" role="button" tabindex="0" aria-label="Thorax"><title id="dollTitle1">Thorax</title><path id="dollShape1" class="health-shape" d="M56 77 L76 70 L104 70 L124 77 Q132 88 125 109 L117 135 L63 135 L55 109 Q48 88 56 77Z" fill="#c9d2d5"/><text id="dollHP1" class="doll-hp" x="90" y="101" fill="#172229"></text><text id="dollFX1" class="doll-fx" x="90" y="118"></text></g><g data-part="2" id="dollPart2" role="button" tabindex="0" aria-label="Abdomen"><title id="dollTitle2">Abdomen</title><path id="dollShape2" class="health-shape" d="M63 141 L117 141 L123 174 Q119 189 109 195 L71 195 Q61 189 57 174Z" fill="#c9d2d5"/><text id="dollHP2" class="doll-hp" x="90" y="164" fill="#172229"></text><text id="dollFX2" class="doll-fx" x="90" y="181"></text></g><g data-part="3" id="dollPart3" role="button" tabindex="0" aria-label="Left arm"><title id="dollTitle3">Left arm</title><path id="dollShape3" class="health-shape" d="M132 80 Q145 76 151 89 L159 117 L165 146 L167 177 L159 188 L147 184 L146 163 L135 135 L127 107 Q123 89 132 80Z" fill="#c9d2d5"/><text id="dollHP3" class="doll-hp" x="147" y="122" fill="#172229"></text><text id="dollFX3" class="doll-fx" x="147" y="137"></text></g><g data-part="4" id="dollPart4" role="button" tabindex="0" aria-label="Right arm"><title id="dollTitle4">Right arm</title><path id="dollShape4" class="health-shape" d="M48 80 Q35 76 29 89 L21 117 L15 146 L13 177 L21 188 L33 184 L34 163 L45 135 L53 107 Q57 89 48 80Z" fill="#c9d2d5"/><text id="dollHP4" class="doll-hp" x="33" y="122" fill="#172229"></text><text id="dollFX4" class="doll-fx" x="33" y="137"></text></g><g data-part="5" id="dollPart5" role="button" tabindex="0" aria-label="Left thigh"><title id="dollTitle5">Left thigh</title><path id="dollShape5" class="health-shape" d="M94 201 L111 197 Q121 197 125 212 L123 248 L117 281 Q107 290 96 280 L91 245Z" fill="#c9d2d5"/><text id="dollHP5" class="doll-hp" x="108" y="237" fill="#172229"></text><text id="dollFX5" class="doll-fx" x="108" y="253"></text></g><g data-part="6" id="dollPart6" role="button" tabindex="0" aria-label="Right thigh"><title id="dollTitle6">Right thigh</title><path id="dollShape6" class="health-shape" d="M86 201 L69 197 Q59 197 55 212 L57 248 L63 281 Q73 290 84 280 L89 245Z" fill="#c9d2d5"/><text id="dollHP6" class="doll-hp" x="72" y="237" fill="#172229"></text><text id="dollFX6" class="doll-fx" x="72" y="253"></text></g><g data-part="7" id="dollPart7" role="button" tabindex="0" aria-label="Left calf"><title id="dollTitle7">Left calf</title><path id="dollShape7" class="health-shape" d="M96 287 Q106 293 117 287 L121 310 L116 339 L115 366 L127 379 Q129 388 120 390 L97 390 Q90 386 94 376 L97 346 L93 316Z" fill="#c9d2d5"/><text id="dollHP7" class="doll-hp" x="107" y="325" fill="#172229"></text><text id="dollFX7" class="doll-fx" x="107" y="341"></text></g><g data-part="8" id="dollPart8" role="button" tabindex="0" aria-label="Right calf"><title id="dollTitle8">Right calf</title><path id="dollShape8" class="health-shape" d="M84 287 Q74 293 63 287 L59 310 L64 339 L65 366 L53 379 Q51 388 60 390 L83 390 Q90 386 86 376 L83 346 L87 316Z" fill="#c9d2d5"/><text id="dollHP8" class="doll-hp" x="73" y="325" fill="#172229"></text><text id="dollFX8" class="doll-fx" x="73" y="341"></text></g></svg><div id="dollSelected">Select a region</div><div class="doll-legend"><span><b>H</b> Heavy</span><span><b>B</b> Bleed</span><span><b>F</b> Fracture</span><span><b>S</b> Swelling</span><span><b>×</b> Lost</span></div></div></div><div class="row" style="margin-top:6px"><button id="front">Front</button><button id="back">Back</button><button id="side">Side</button><span class="grow"></span><button id="minus">−</button><button id="plus">+</button></div><label><input type="checkbox" id="direct" checked> Direct impact</label> <label><input type="checkbox" id="colors" checked> Health-based text colors</label><br><small>Drag to orbit; click a visible surface.</small><div class="row"><label><input type="checkbox" id="marksOn" checked> Hit markers</label><label><input type="checkbox" id="fxOn" checked> Red particles</label><button id="clearMarks">Clear marks</button></div><div class="contactread" id="contactread">LAST CONTACT / Awaiting impact</div><p class="muted">Drag to orbit. Click a body region or health map to inspect it.</p></div></div><div class="studio-side"><div class="panel"><h2>Animation state</h2><label>Hold RMB to aim · Sprint + Z to drop fast</label><label>Held equipment <select id="heldEquipment"><option value="none" selected>Empty hands</option><option value="ak">AK (lab preview)</option></select></label><div class="keylog" id="keyReadout" style="margin:8px 0"></div><label>Replace selected obstacle with <select id="keyObstacle"><option value="low">Low barrier · 0.48 m</option><option value="high" selected>Standard wall · 0.95 m</option><option value="tall">Tall wall · 1.45 m</option><option value="platform">Wide platform · 1.15 m</option></select></label><div class="row" style="margin-top:8px"><button id="generateWall">Generate wall</button><button id="removeWall" disabled>Remove wall</button><button id="wallView" disabled>Face wall</button></div><small id="wallStatus"></small><button id="restoreCourse">Restore four obstacles</button></div><div class="panel"><h2>Animation preview buttons</h2><div class="row" style="margin-bottom:8px"><button id="bankNone" aria-pressed="true">Empty hands</button><button id="bankAK" aria-pressed="false">AK animations</button></div><small id="bankLabel">Unarmed movement / relaxed arms</small><div id="noneClips" class="clips" ><button data-bank="none" data-clip="idle">Idle</button><button data-bank="none" data-clip="walk">Walk forward</button><button data-bank="none" data-clip="backward">Walk backward</button><button data-bank="none" data-clip="strafeL">Strafe left</button><button data-bank="none" data-clip="strafeR">Strafe right</button><button data-bank="none" data-clip="sprint">Sprint</button><button data-bank="none" data-clip="crouch">Crouch idle</button><button data-bank="none" data-clip="crouchWalk">Crouch walk</button><button data-bank="none" data-clip="crouchBack">Crouch backward</button><button data-bank="none" data-clip="crouchL">Crouch left</button><button data-bank="none" data-clip="crouchR">Crouch right</button><button data-bank="none" data-clip="prone">Prone idle</button><button data-bank="none" data-clip="crawl">Prone crawl</button><button data-bank="none" data-clip="crawlBack">Crawl backward</button><button data-bank="none" data-clip="jump">Jump</button><button data-bank="none" data-clip="vault">Vault</button><button data-bank="none" data-clip="climb">Climb wall</button><button data-bank="none" data-clip="slide">Slide</button><button data-bank="none" data-clip="leanL">Lean left (Q)</button><button data-bank="none" data-clip="leanR">Lean right (E)</button><button data-bank="none" data-clip="peekL">Step L</button><button data-bank="none" data-clip="peekR">Step R</button><button data-bank="none" data-clip="dodgeL">Dodge L</button><button data-bank="none" data-clip="dodgeR">Dodge R</button><button data-bank="none" data-clip="melee">Melee</button><button data-bank="none" data-clip="grenade">Grenade</button><button data-bank="none" data-clip="interact">Interact</button></div><div id="akClips" class="clips" hidden><button data-bank="ak" data-clip="idle">Low-ready idle</button><button data-bank="ak" data-clip="walk">Walk forward</button><button data-bank="ak" data-clip="backward">Walk backward</button><button data-bank="ak" data-clip="strafeL">Strafe left</button><button data-bank="ak" data-clip="strafeR">Strafe right</button><button data-bank="ak" data-clip="sprint">Sprint</button><button data-bank="ak" data-clip="crouch">Crouch idle</button><button data-bank="ak" data-clip="crouchWalk">Crouch walk</button><button data-bank="ak" data-clip="crouchBack">Crouch backward</button><button data-bank="ak" data-clip="crouchL">Crouch left</button><button data-bank="ak" data-clip="crouchR">Crouch right</button><button data-bank="ak" data-clip="prone">Prone idle</button><button data-bank="ak" data-clip="crawl">Prone crawl</button><button data-bank="ak" data-clip="crawlBack">Crawl backward</button><button data-bank="ak" data-clip="jump">Jump</button><button data-bank="ak" data-clip="vault">Vault</button><button data-bank="ak" data-clip="climb">Climb wall</button><button data-bank="ak" data-clip="slide">Slide</button><button data-bank="ak" data-clip="leanL">Lean left (Q)</button><button data-bank="ak" data-clip="leanR">Lean right (E)</button><button data-bank="ak" data-clip="peekL">Step L</button><button data-bank="ak" data-clip="peekR">Step R</button><button data-bank="ak" data-clip="dodgeL">Dodge L</button><button data-bank="ak" data-clip="dodgeR">Dodge R</button><button data-bank="ak" data-clip="aim">Aim / lower AK</button><button id="previewShot">Preview shot</button><label style="grid-column:1/-1"><input id="showShotTrails" type="checkbox" checked> Show shot trails (visual only)</label><button data-bank="ak" data-clip="reload">Reload</button><button data-bank="ak" data-clip="quick">Quick reload</button><button data-bank="ak" data-clip="inspect">Inspect</button><button data-bank="ak" data-clip="melee">Melee</button><button data-bank="ak" data-clip="grenade">Grenade</button><button data-bank="ak" data-clip="oneHand" title="MMB + RMB">One-hand hip</button><button data-bank="ak" data-clip="point">Alt point</button><button data-bank="ak" data-clip="interact">Interact</button></div></div><details id="keySettings"><summary>Input settings</summary><label>Look sensitivity <input id="keySens" type="range" min=".2" max="2.5" step=".1" value="1"></label><label><input id="keyInvert" type="checkbox"> Invert Y</label><p class="muted">Esc releases input. Text fields retain ordinary keyboard controls.</p></details><details id="keyBag"><summary>Backpack / equipment</summary><div id="keyBagContent" class="keylog"></div><small>Local animation slots, not a persistent inventory.</small></details><details><summary>Keybind reference</summary><table><tr><td><kbd>WASD</kbd></td><td>Walk around the shared 3D gym</td></tr><tr><td><kbd>C</kbd></td><td>Cycle first person, rear and front views</td></tr><tr><td><kbd>Caps Lock</kbd> / <kbd>W W</kbd></td><td>Toggle sprint / double-tap and hold W to sprint</td></tr><tr><td><kbd>Shift</kbd></td><td>Crouch / sprint slide</td></tr><tr><td><kbd>Z</kbd></td><td>Toggle prone · press during a sprint for a quick drop</td></tr><tr><td><kbd>Space</kbd></td><td>Tap to jump · hold while approaching an edge to vault or climb</td></tr><tr><td><kbd>Q / E</kbd></td><td>Lean left / right (player perspective)</td></tr><tr><td><kbd>Alt+Q/E</kbd></td><td>Slow lean, including prone</td></tr><tr><td><kbd>Alt+A/D</kbd></td><td>Standing or crouched lunge / prone side peek · Shift changes height while stepping</td></tr><tr><td><kbd>Prone+Q/E+Space</kbd></td><td>Dodge</td></tr><tr><td><kbd>MMB</kbd></td><td>Freelook</td></tr><tr><td><kbd>MMB+RMB</kbd></td><td>One-hand hip view · look with head and arm</td></tr><tr><td><kbd>Alt+MMB</kbd></td><td>Independent point</td></tr><tr><td><kbd>1–4</kbd></td><td>Equipment slots</td></tr><tr><td><kbd>RMB / LMB</kbd></td><td>Hold to aim (auto-equip) / fire at the Medical dummy</td></tr><tr><td><kbd>R / double R</kbd></td><td>Reload / quick reload with visible drop</td></tr><tr><td><kbd>B</kbd></td><td>Cycle Single / Burst / Auto / Safe</td></tr><tr><td><kbd>G</kbd></td><td>Grenade preview</td></tr><tr><td><kbd>Tab</kbd></td><td>Backpack preview</td></tr><tr><td><kbd>Esc</kbd></td><td>Settings and release input</td></tr><tr><td><kbd>F</kbd></td><td>Interaction preview</td></tr><tr><td><kbd>T / V / X</kbd></td><td>Inspect / melee / quick melee (provisional)</td></tr></table></details></div></div></section></section><section id="medicalPage" class="appPage" hidden><div class="row pageHeading"><div><h2>Medical system · Range mannequin</h2><small>Inspect injuries, armor and treatment on the practice dummy. Your movement character is separate.</small></div><span class="grow"></span><button id="hideMedical">Hide medical system</button><button id="expandMedical">Expand all</button><button id="collapseMedical">Collapse all</button></div><div id="medicalFpsMount"></div><div class="layout medical-layout"><div class="stack"><section class="panel"><h2>Mannequin &amp; equipment</h2><div id="medicalModelMount"></div></section><details class="panel labPanel" open><summary>Selected region & limb integrity</summary><div class="inside"><div class="sub" id="limbs"></div><div class="sub"><h2 id="selected"></h2><div id="local"></div></div></div></details><details class="panel labPanel" open><summary>Mannequin capabilities</summary><div class="inside"><div id="flags" class="log"></div></div></details></div>
-<div class="stack"><details class="panel labPanel" open><summary>Fictional impact test</summary><div class="inside"><div class="row">Penetration <span class="grow"></span><b id="penval" class="value"></b></div><input id="pen" type="range" min="0" max="50" value="28"><div class="row">Base damage <span class="grow"></span><b id="dmgval" class="value"></b></div><input id="dmg" type="range" min="1" max="80" value="34"><div class="preview"><h2>Cartridge · 3D</h2><canvas id="cartridge" width="400" height="210"></canvas><div class="row"><button id="cside">Side</button><button id="ctip">Tip</button><button id="cbase">Base</button><button id="cspin">Auto orbit</button></div><small>Drag to rotate. Base damage uniformly enlarges or shrinks the entire cartridge without changing its proportions. Fictional visual parameters.</small></div><div class="row"><select id="target" class="grow"></select><select id="surface" class="grow"></select></div><label><input id="through" type="checkbox"> Explicit through-body test</label><button id="hit" class="danger" style="width:100%;margin-top:6px">Apply impact</button><p id="result" class="muted"></p><div class="sub"><h2>Physical condition</h2><div id="vitals"></div></div><div class="sub"><h2>Head / mental condition</h2><div id="mental"></div><small id="special"></small></div></div></details><details class="panel labPanel" open><summary>Medical supplies</summary><div class="inside"><select id="woundselect" style="width:100%"></select><p id="woundinfo" class="muted"></p><div class="shop" id="shop"></div><p id="treatment" class="muted"></p><div class="bar"><i id="progress"></i></div><div class="row" style="margin-top:6px"><button id="cancel">Cancel treatment</button><button id="advance">+5s</button></div></div></details><details class="panel station labPanel" open><summary>Bloodpack station · 2,500 CR</summary><div class="inside"><small>Seated, no active bleeding. 30 seconds, up to 60 HP. Food, water, painkiller and cigarette can be used during treatment.</small><div class="bar" style="margin:8px 0"><i id="stationbar"></i></div><div class="row"><button id="station" class="grow">Begin bloodpack</button><button id="interrupt">Interrupt</button></div><small id="stationstatus"></small></div></details></div>
+<section id="lanes" aria-label="Obstacle shortcuts"><div class="courseTitle"><b>OBSTACLE COURSE</b><small>Pick a lane · hold W + Space</small></div><div id="laneButtons"></div></section></section></div><section id="studio" class="panel"><div class="row"><div><h2>Player animation workspace</h2><small>Shared 3D movement gym · player-relative controls</small></div><span class="grow"></span><button id="keyFocus">Enable keyboard &amp; mouse</button><button id="keyStop">Stop / stand</button></div><div class="studio-grid"><div id="movementModelMount"><div id="sharedModel"><div class="character-pair"><canvas id="body" width="400" height="465"></canvas><div class="health-doll"><div class="health-doll-head">Dummy health</div><svg id="healthDoll" viewBox="0 0 180 402" role="group" aria-label="Interactive body health map, front view"><text class="orientation" x="31" y="16">R</text><text class="orientation" x="149" y="16">L</text><g data-part="0" id="dollPart0" role="button" tabindex="0" aria-label="Head"><title id="dollTitle0">Head</title><path id="dollShape0" class="health-shape" d="M75 21 Q90 14 105 21 Q116 31 113 49 L107 63 Q90 72 73 63 L67 49 Q64 31 75 21Z" fill="#c9d2d5"/><text id="dollHP0" class="doll-hp" x="90" y="44" fill="#172229"></text><text id="dollFX0" class="doll-fx" x="90" y="58"></text></g><g data-part="1" id="dollPart1" role="button" tabindex="0" aria-label="Thorax"><title id="dollTitle1">Thorax</title><path id="dollShape1" class="health-shape" d="M56 77 L76 70 L104 70 L124 77 Q132 88 125 109 L117 135 L63 135 L55 109 Q48 88 56 77Z" fill="#c9d2d5"/><text id="dollHP1" class="doll-hp" x="90" y="101" fill="#172229"></text><text id="dollFX1" class="doll-fx" x="90" y="118"></text></g><g data-part="2" id="dollPart2" role="button" tabindex="0" aria-label="Abdomen"><title id="dollTitle2">Abdomen</title><path id="dollShape2" class="health-shape" d="M63 141 L117 141 L123 174 Q119 189 109 195 L71 195 Q61 189 57 174Z" fill="#c9d2d5"/><text id="dollHP2" class="doll-hp" x="90" y="164" fill="#172229"></text><text id="dollFX2" class="doll-fx" x="90" y="181"></text></g><g data-part="3" id="dollPart3" role="button" tabindex="0" aria-label="Left arm"><title id="dollTitle3">Left arm</title><path id="dollShape3" class="health-shape" d="M132 80 Q145 76 151 89 L159 117 L165 146 L167 177 L159 188 L147 184 L146 163 L135 135 L127 107 Q123 89 132 80Z" fill="#c9d2d5"/><text id="dollHP3" class="doll-hp" x="147" y="122" fill="#172229"></text><text id="dollFX3" class="doll-fx" x="147" y="137"></text></g><g data-part="4" id="dollPart4" role="button" tabindex="0" aria-label="Right arm"><title id="dollTitle4">Right arm</title><path id="dollShape4" class="health-shape" d="M48 80 Q35 76 29 89 L21 117 L15 146 L13 177 L21 188 L33 184 L34 163 L45 135 L53 107 Q57 89 48 80Z" fill="#c9d2d5"/><text id="dollHP4" class="doll-hp" x="33" y="122" fill="#172229"></text><text id="dollFX4" class="doll-fx" x="33" y="137"></text></g><g data-part="5" id="dollPart5" role="button" tabindex="0" aria-label="Left thigh"><title id="dollTitle5">Left thigh</title><path id="dollShape5" class="health-shape" d="M94 201 L111 197 Q121 197 125 212 L123 248 L117 281 Q107 290 96 280 L91 245Z" fill="#c9d2d5"/><text id="dollHP5" class="doll-hp" x="108" y="237" fill="#172229"></text><text id="dollFX5" class="doll-fx" x="108" y="253"></text></g><g data-part="6" id="dollPart6" role="button" tabindex="0" aria-label="Right thigh"><title id="dollTitle6">Right thigh</title><path id="dollShape6" class="health-shape" d="M86 201 L69 197 Q59 197 55 212 L57 248 L63 281 Q73 290 84 280 L89 245Z" fill="#c9d2d5"/><text id="dollHP6" class="doll-hp" x="72" y="237" fill="#172229"></text><text id="dollFX6" class="doll-fx" x="72" y="253"></text></g><g data-part="7" id="dollPart7" role="button" tabindex="0" aria-label="Left calf"><title id="dollTitle7">Left calf</title><path id="dollShape7" class="health-shape" d="M96 287 Q106 293 117 287 L121 310 L116 339 L115 366 L127 379 Q129 388 120 390 L97 390 Q90 386 94 376 L97 346 L93 316Z" fill="#c9d2d5"/><text id="dollHP7" class="doll-hp" x="107" y="325" fill="#172229"></text><text id="dollFX7" class="doll-fx" x="107" y="341"></text></g><g data-part="8" id="dollPart8" role="button" tabindex="0" aria-label="Right calf"><title id="dollTitle8">Right calf</title><path id="dollShape8" class="health-shape" d="M84 287 Q74 293 63 287 L59 310 L64 339 L65 366 L53 379 Q51 388 60 390 L83 390 Q90 386 86 376 L83 346 L87 316Z" fill="#c9d2d5"/><text id="dollHP8" class="doll-hp" x="73" y="325" fill="#172229"></text><text id="dollFX8" class="doll-fx" x="73" y="341"></text></g></svg><div id="dollSelected">Select a region</div><div class="doll-legend"><span><b>H</b> Heavy</span><span><b>B</b> Bleed</span><span><b>F</b> Fracture</span><span><b>S</b> Swelling</span><span><b>×</b> Lost</span></div></div></div><div class="row" style="margin-top:6px"><button id="front">Front</button><button id="back">Back</button><button id="side">Side</button><span class="grow"></span><button id="minus">−</button><button id="plus">+</button></div><label><input type="checkbox" id="direct" checked> Direct impact</label> <label><input type="checkbox" id="colors" checked> Health-based text colors</label><br><small>Drag to orbit; click a visible surface.</small><div class="row"><label><input type="checkbox" id="marksOn" checked> Hit markers</label><label><input type="checkbox" id="fxOn" checked> Red particles</label><button id="clearMarks">Clear marks</button></div><div class="contactread" id="contactread">LAST CONTACT / Awaiting impact</div><p class="muted">Drag to orbit. Click a body region or health map to inspect it.</p></div></div><div class="studio-side"><div class="panel"><h2>Animation state</h2><label>Hold RMB to aim · Sprint + Z to drop fast</label><label>Held equipment <select id="heldEquipment"><option value="none" selected>Empty hands</option><option value="ak">AK (lab preview)</option></select></label><div class="keylog" id="keyReadout" style="margin:8px 0"></div><label>Replace selected obstacle with <select id="keyObstacle"><option value="low">Low barrier · 0.48 m</option><option value="high" selected>Standard wall · 0.95 m</option><option value="tall">Tall wall · 1.45 m</option><option value="platform">Wide platform · 1.15 m</option></select></label><div class="row" style="margin-top:8px"><button id="generateWall">Generate wall</button><button id="removeWall" disabled>Remove wall</button><button id="wallView" disabled>Face wall</button></div><small id="wallStatus"></small><button id="restoreCourse">Restore four obstacles</button></div><div class="panel"><h2>Animation preview buttons</h2><div class="row" style="margin-bottom:8px"><button id="bankNone" aria-pressed="true">Empty hands</button><button id="bankAK" aria-pressed="false">AK animations</button></div><small id="bankLabel">Unarmed movement / relaxed arms</small><div id="noneClips" class="clips" ><button data-bank="none" data-clip="idle">Idle</button><button data-bank="none" data-clip="walk">Walk forward</button><button data-bank="none" data-clip="backward">Walk backward</button><button data-bank="none" data-clip="strafeL">Strafe left</button><button data-bank="none" data-clip="strafeR">Strafe right</button><button data-bank="none" data-clip="sprint">Sprint</button><button data-bank="none" data-clip="crouch">Crouch idle</button><button data-bank="none" data-clip="crouchWalk">Crouch walk</button><button data-bank="none" data-clip="crouchBack">Crouch backward</button><button data-bank="none" data-clip="crouchL">Crouch left</button><button data-bank="none" data-clip="crouchR">Crouch right</button><button data-bank="none" data-clip="prone">Prone idle</button><button data-bank="none" data-clip="crawl">Prone crawl</button><button data-bank="none" data-clip="crawlBack">Crawl backward</button><button data-bank="none" data-clip="jump">Jump</button><button data-bank="none" data-clip="vault">Vault</button><button data-bank="none" data-clip="climb">Climb wall</button><button data-bank="none" data-clip="slide">Slide</button><button data-bank="none" data-clip="leanL">Lean left (Q)</button><button data-bank="none" data-clip="leanR">Lean right (E)</button><button data-bank="none" data-clip="peekL">Step L</button><button data-bank="none" data-clip="peekR">Step R</button><button data-bank="none" data-clip="dodgeL">Dodge L</button><button data-bank="none" data-clip="dodgeR">Dodge R</button><button data-bank="none" data-clip="melee">Melee</button><button data-bank="none" data-clip="grenade">Grenade</button><button data-bank="none" data-clip="interact">Interact</button></div><div id="akClips" class="clips" hidden><button data-bank="ak" data-clip="idle">Low-ready idle</button><button data-bank="ak" data-clip="walk">Walk forward</button><button data-bank="ak" data-clip="backward">Walk backward</button><button data-bank="ak" data-clip="strafeL">Strafe left</button><button data-bank="ak" data-clip="strafeR">Strafe right</button><button data-bank="ak" data-clip="sprint">Sprint</button><button data-bank="ak" data-clip="crouch">Crouch idle</button><button data-bank="ak" data-clip="crouchWalk">Crouch walk</button><button data-bank="ak" data-clip="crouchBack">Crouch backward</button><button data-bank="ak" data-clip="crouchL">Crouch left</button><button data-bank="ak" data-clip="crouchR">Crouch right</button><button data-bank="ak" data-clip="prone">Prone idle</button><button data-bank="ak" data-clip="crawl">Prone crawl</button><button data-bank="ak" data-clip="crawlBack">Crawl backward</button><button data-bank="ak" data-clip="jump">Jump</button><button data-bank="ak" data-clip="vault">Vault</button><button data-bank="ak" data-clip="climb">Climb wall</button><button data-bank="ak" data-clip="slide">Slide</button><button data-bank="ak" data-clip="leanL">Lean left (Q)</button><button data-bank="ak" data-clip="leanR">Lean right (E)</button><button data-bank="ak" data-clip="peekL">Step L</button><button data-bank="ak" data-clip="peekR">Step R</button><button data-bank="ak" data-clip="dodgeL">Dodge L</button><button data-bank="ak" data-clip="dodgeR">Dodge R</button><button data-bank="ak" data-clip="aim">Aim / lower AK</button><button id="previewShot">Preview shot</button><label style="grid-column:1/-1"><input id="showShotTrails" type="checkbox" checked> Show shot trails (visual only)</label><button data-bank="ak" data-clip="reload">Reload</button><button data-bank="ak" data-clip="quick">Quick reload</button><button data-bank="ak" data-clip="inspect">Inspect</button><button data-bank="ak" data-clip="melee">Melee</button><button data-bank="ak" data-clip="grenade">Grenade</button><button data-bank="ak" data-clip="oneHand" title="MMB + RMB">One-hand hip</button><button data-bank="ak" data-clip="point">Alt point</button><button data-bank="ak" data-clip="interact">Interact</button></div></div><details id="keySettings"><summary>Input settings</summary><label>Look sensitivity <input id="keySens" type="range" min=".2" max="2.5" step=".1" value="1"></label><label><input id="keyInvert" type="checkbox"> Invert Y</label><p class="muted">Esc releases input. Text fields retain ordinary keyboard controls.</p></details><details id="keyBag"><summary>Backpack / equipment</summary><div id="keyBagContent" class="keylog"></div><small><button class="openKit" id="openSlotKit">Open backpack <kbd>Tab</kbd></button></small></details><details><summary>Keybind reference</summary><table><tr><td><kbd>WASD</kbd></td><td>Walk around the shared 3D gym</td></tr><tr><td><kbd>C</kbd></td><td>Cycle first person, rear and front views</td></tr><tr><td><kbd>Caps Lock</kbd> / <kbd>W W</kbd></td><td>Toggle sprint / double-tap and hold W to sprint</td></tr><tr><td><kbd>Shift</kbd></td><td>Crouch / sprint slide</td></tr><tr><td><kbd>Z</kbd></td><td>Toggle prone · press during a sprint for a quick drop</td></tr><tr><td><kbd>Space</kbd></td><td>Tap to jump · hold while approaching an edge to vault or climb</td></tr><tr><td><kbd>Q / E</kbd></td><td>Lean left / right (player perspective)</td></tr><tr><td><kbd>Alt+Q/E</kbd></td><td>Slow lean, including prone</td></tr><tr><td><kbd>Alt+A/D</kbd></td><td>Standing or crouched lunge / prone side peek · Shift changes height while stepping</td></tr><tr><td><kbd>Prone+Q/E+Space</kbd></td><td>Dodge</td></tr><tr><td><kbd>MMB</kbd></td><td>Freelook · hold to aim during an equipped climb</td></tr><tr><td><kbd>MMB+RMB</kbd></td><td>One-hand hip view · look with head and arm</td></tr><tr><td><kbd>H</kbd></td><td>Switch hands, including on a climb</td></tr><tr><td><kbd>Alt+MMB</kbd></td><td>Independent point</td></tr><tr><td><kbd>1–4</kbd></td><td>Equipment slots</td></tr><tr><td><kbd>RMB / LMB</kbd></td><td>Hold to aim (auto-equip) / fire at the Medical dummy</td></tr><tr><td><kbd>R / double R</kbd></td><td>Reload / quick reload with visible drop</td></tr><tr><td><kbd>B</kbd></td><td>Cycle Single / Burst / Auto / Safe</td></tr><tr><td><kbd>G</kbd></td><td>Grenade preview</td></tr><tr><td><kbd>Tab</kbd></td><td>Open or close backpack · drag, R to rotate, Ctrl + click to transfer</td></tr><tr><td><kbd>Esc</kbd></td><td>Settings and release input</td></tr><tr><td><kbd>F</kbd></td><td>Interaction preview</td></tr><tr><td><kbd>T / V / X</kbd></td><td>Inspect / melee / quick melee (provisional)</td></tr></table></details></div></div></section></section><section id="medicalPage" class="appPage" hidden><div class="row pageHeading"><div><h2>Medical system · Range mannequin</h2><small>Inspect injuries, armor and treatment on the practice dummy. Your movement character is separate.</small></div><span class="grow"></span><button id="hideMedical">Hide medical system</button><button id="expandMedical">Expand all</button><button id="collapseMedical">Collapse all</button></div><div id="medicalFpsMount"></div><div class="layout medical-layout"><div class="stack"><section class="panel"><h2>Mannequin &amp; equipment</h2><div id="medicalModelMount"></div></section><details class="panel labPanel" open><summary>Selected region & limb integrity</summary><div class="inside"><div class="sub" id="limbs"></div><div class="sub"><h2 id="selected"></h2><div id="local"></div></div></div></details><details class="panel labPanel" open><summary>Mannequin capabilities</summary><div class="inside"><div id="flags" class="log"></div></div></details></div>
+<div class="stack"><details class="panel labPanel" open><summary>Fictional impact test</summary><div class="inside"><div class="row">Penetration <span class="grow"></span><b id="penval" class="value"></b></div><input id="pen" type="range" min="0" max="50" value="28"><div class="row">Base damage <span class="grow"></span><b id="dmgval" class="value"></b></div><input id="dmg" type="range" min="1" max="80" value="34"><div class="preview"><h2>Cartridge · 3D</h2><canvas id="cartridge" width="400" height="210"></canvas><div class="row"><button id="cside">Side</button><button id="ctip">Tip</button><button id="cbase">Base</button><button id="cspin">Auto orbit</button></div><small>Drag to rotate. Base damage uniformly enlarges or shrinks the entire cartridge without changing its proportions. Fictional visual parameters.</small></div><div class="row"><select id="target" class="grow"></select><select id="surface" class="grow"></select></div><label><input id="through" type="checkbox"> Explicit through-body test</label><button id="hit" class="danger" style="width:100%;margin-top:6px">Apply impact</button><p id="result" class="muted"></p><div class="sub"><h2>Physical condition</h2><div id="vitals"></div></div><div class="sub"><h2>Head / mental condition</h2><div id="mental"></div><small id="special"></small></div></div></details><details class="panel labPanel" open><summary>Medical supplies · Buy &amp; use</summary><div class="inside"><button class="openKit" id="openMedKit">Use packed supplies <kbd>Tab</kbd></button><select id="woundselect" style="width:100%"></select><p id="woundinfo" class="muted"></p><div class="shop" id="shop"></div><p id="treatment" class="muted"></p><div class="bar"><i id="progress"></i></div><div class="row" style="margin-top:6px"><button id="cancel">Cancel treatment</button><button id="advance">+5s</button></div></div></details><details class="panel station labPanel" open><summary>Bloodpack station · 2,500 CR</summary><div class="inside"><small>Seated, no active bleeding. 30 seconds, up to 60 HP. Food, water, painkiller and cigarette can be used during treatment.</small><div class="bar" style="margin:8px 0"><i id="stationbar"></i></div><div class="row"><button id="station" class="grow">Begin bloodpack</button><button id="interrupt">Interrupt</button></div><small id="stationstatus"></small></div></details></div>
 <div class="stack third"><details class="panel labPanel" open><summary>Independent armor</summary><div class="inside"><div class="row"><span id="weight" class="value"></span><span class="grow"></span><button id="repair">Restore all</button></div><small>Front/rear durability independent. Zero HP removes armor.</small><div class="preview"><h2>Armor · 3D inspection</h2><canvas id="plate" width="400" height="210"></canvas><select id="plateChoice" style="width:100%"></select><small>Drag to orbit. Thickness follows max durability; T1 white → T4 black.</small></div><div class="armorline"><small>Equipment</small><small>Tier</small><small>HP</small><small>Max</small></div><div id="armor"></div><div class="row"><small>Helmet ricochet chance</small><span class="grow"></span><b id="ricval" class="value"></b></div><input id="ric" type="range" min="0" max="100" value="25"></div></details><details class="panel labPanel" open><summary>Wound history</summary><div class="inside"><div id="wounds" style="max-height:240px;overflow:auto"></div><div class="sub"><h2>Treated wounds</h2><div class="log" id="treated"></div></div><div class="sub"><h2>Event telemetry</h2><div class="log" id="events"></div></div></div></details><details class="panel labPanel" open><summary>Team assistance</summary><div class="inside"><label><input id="team" type="checkbox"> Teammate available</label><div class="row"><button id="carry">Carry dummy</button><button id="revive">Assist recovery</button><button id="extract">Extract</button></div></div></details></div></div>
-<details class="panel labPanel" style="margin-top:9px" open><summary>Developer controls</summary><div class="inside"><div class="row"><button id="light">+ Light bleed</button><button id="heavy">+ Heavy bleed</button><button id="fracture">Fracture</button><button id="blackpart">Black out region</button><button id="agewound">Age wound 20m</button><button id="swelling">Force swelling</button></div><div class="row" style="margin-top:6px"><button id="bounce">Ricochet</button><button id="rare">Rare 1%</button><button id="positive">Overdrive</button><button id="negative">Blackout</button><label>Global HP <input id="sethp" type="number" min="1" max="100" value="40"></label><button id="applyhp">Set</button><label>Region max <input id="setmax" type="number" min="1" max="200" value="40"></label><button id="applymax">Set</button><button id="checks">Run checks</button></div><div class="log" id="checklog"></div></div></details></section><section id="documentationPage" class="appPage" hidden><details class="docroot" id="frameworkDocs" open><summary>Framework documentation</summary><div class="inside"><div class="row"><small>Open any reference topic.</small><span class="grow"></span><button id="openDocs">Expand all</button><button id="closeDocs">Collapse all</button></div><div class="docgrid" style="margin-top:8px"><details><summary>Overview & scope</summary><div style="margin-top:8px"><p>Offline procedural FPS player laboratory; all health and equipment values are fictional game parameters. Existing simulation state drives the rig, first-person view, health silhouette, impact tests and medical controls. No actual multiplayer, Unreal asset or real medical/ballistic model.</p></div></details><details><summary>Controls & animation</summary><div style="margin-top:8px"><table><tr><td><kbd>WASD</kbd></td><td>Walk around the shared 3D gym</td></tr><tr><td><kbd>C</kbd></td><td>Cycle first person, rear and front views</td></tr><tr><td><kbd>Caps Lock</kbd> / <kbd>W W</kbd></td><td>Toggle sprint / double-tap and hold W to sprint</td></tr><tr><td><kbd>Shift</kbd></td><td>Crouch / sprint slide</td></tr><tr><td><kbd>Z</kbd></td><td>Toggle prone · press during a sprint for a quick drop</td></tr><tr><td><kbd>Space</kbd></td><td>Tap to jump · hold to vault or climb</td></tr><tr><td><kbd>Q / E</kbd></td><td>Lean left / right (player perspective)</td></tr><tr><td><kbd>Alt+Q/E</kbd></td><td>Slow lean, including prone</td></tr><tr><td><kbd>Alt+A/D</kbd></td><td>Standing or crouched lunge / prone side peek · Shift changes height while stepping</td></tr><tr><td><kbd>Prone+Q/E+Space</kbd></td><td>Dodge</td></tr><tr><td><kbd>MMB</kbd></td><td>Freelook</td></tr><tr><td><kbd>MMB+RMB</kbd></td><td>One-hand hip view · look with head and arm</td></tr><tr><td><kbd>Alt+MMB</kbd></td><td>Independent point</td></tr><tr><td><kbd>1–4</kbd></td><td>Equipment slots</td></tr><tr><td><kbd>RMB / LMB</kbd></td><td>Hold to aim (auto-equip) / fire at the Medical dummy</td></tr><tr><td><kbd>R / double R</kbd></td><td>Reload / quick reload with visible drop</td></tr><tr><td><kbd>B</kbd></td><td>Cycle Single / Burst / Auto / Safe</td></tr><tr><td><kbd>G</kbd></td><td>Grenade preview</td></tr><tr><td><kbd>Tab</kbd></td><td>Backpack preview</td></tr><tr><td><kbd>Esc</kbd></td><td>Settings and release input</td></tr><tr><td><kbd>F</kbd></td><td>Interaction preview</td></tr><tr><td><kbd>T / V / X</kbd></td><td>Inspect / melee / quick melee (provisional)</td></tr></table><p>Separate stance, directional gait, upper-body, lean, step, aim, free-look and timed-action layers. Hold the right mouse button over either camera to aim, or use Scope in and Scope out. Aiming from empty hands selects the primary preview. Press C to cycle focus between first person, rear and front. Front view isolates the player so scenery cannot hide the pose.</p><p>The range mannequin is the Medical patient. Its armor, wounds and vital signs stay separate from your movement character. Mirror pose copies the player's animation only. Reset dummy restores the patient and its configured armor without changing the player or the course. Open Medical to inspect the selected region and change the round. Place ahead needs a clear path. The mannequin hides at close range so you can pass through it.</p><p>Fully scoped shots use the sight center. The hip reticle expands with movement and recoil. Hold both middle and right mouse buttons for a one-handed pose with hip spread and stronger recoil. Your head and arms follow the mouse while your torso keeps its heading. Release middle for normal aim or release right for free look.</p><p>Use B or the four mode buttons. Hold Fire in Auto. Safe blocks firing. A double R releases the old magazine during the animation. Auto reload starts when empty and can be turned off. Turning off shot trails only hides the visual effect.</p><p>Press Z during an active sprint to drop quickly and keep moving to crawl. The drop cancels sprint. Footfalls follow distance traveled, with planted feet held in world space. Select a lane to enable the keyboard without capturing the mouse. Hold W + Space to approach and climb. Tap Space for a 0.45 m jump. Hold Space as you approach any clear face of an obstacle to vault or climb. While holding a side step, Shift changes stance with the planted feet in place. Reloads leave the current gait running. Turn in place with the mouse. Small turns keep the feet planted, then the feet step in sequence as the body follows. Prone turns use the knees and elbows. Middle-button free look leaves the feet in place. All four obstacles are available together. Choose a lane to jump to its start. Generate and Remove only change the selected obstacle.</p></div></details><details><summary>Unreal roadmap V0.0–V0.7</summary><div style="margin-top:8px"><p>V0.0 Blueprint-first project, Git LFS, gym and native replication; V0.1 full-body camera/collision; V0.2 walk/run/sprint/crouch/prone/jump/slide/terrain; V0.3 lean/step peek/dodge/freelook/vault/climb; V0.4 inventory/equipment/weight; V0.5 weapon handling/attachments/equipment animations; V0.6A health/trauma/blood/mental/metabolism; V0.6B medical/healing/limb loss/carry; V0.6C armor; V0.6D interactions/AI/UI/settings/VOIP/debug; V0.7 replication/latency/collision/profiling/docs. Reusable shared player/AI character base, PlayerState session data, Controller input/possession, Character disposable body, authoritative backend. Dedicated server and two-client tests from the start. C++ nodes only when needed.</p></div></details><details><summary>Movement configuration & gym</summary><div style="margin-top:8px"><p>Proposed Unreal defaults: 180 cm height, radius 34 cm, mass 80 kg, crouch half-height 55 cm, custom prone collision, walk 150/run 300/sprint 550/crouch 130/prone 60 cm/s; acceleration 600, braking 800, friction 8, jump 350, air control .15, step 35 cm, slope 40°, backward .65, strafe .85. These are design goals. Gym validates terrain, obstacles, collision, camera, injured gait, AI, interactions and networking before maps.</p></div></details><details><summary>Health, limbs & capabilities</summary><div style="margin-top:8px"><p>Global HP 0–100; independent head 25, thorax 85, abdomen 70, arms 60 each, thighs 40 each, calves 25 each. Global/head/thorax zero is fatal. Critical lock below 25%; additional damage to blacked extremity may permanently remove it; thigh loss removes calf. Excess damage distributes across surviving regions. Two fracture levels; splint treats one. Health, trauma, pain and swelling affect movement and handling. Health map colors by HP, mannequin retains materials. Missing legs impair movement; crawl/carry/recovery/extraction depend on existing flags. Blood loss also affects limb integrity, awareness, shock and oxygen. Black abdomen adds 20 HP/min and hunger/thirst drain. Empty food/water add drain.</p></div></details><details><summary>Bleeding & wound history</summary><div style="margin-top:8px"><p>Independent wound records, active/closed state, age, protected/swollen state. Light 24 HP/min; heavy initially 150, increases 5 HP/min per elapsed second to 270. Stacking; one treatment closes one. Heavy 20% swelling roll after 20 min if unprotected. Swelling impairs function and blocks local regeneration. Splash protects/clears swelling, antibiotics clear it. Particles follow wounds; markers track exact mesh surface. Debug age/force swelling.</p></div></details><details><summary>Natural healing & Battle Enhancer</summary><div style="margin-top:8px"><p>Passive limb 1.5 HP/min, global 1.875 HP/min while seated/resting. Battle Enhancer V0.18.12 rates: 3 limb and 3.75 global HP/min for 300s, 500 CR, 3s use, nonstacking. No active bleed; swelling and critical lock block ordinary local recovery. Food .18/water .24 per restored point. Bloodpack 2,500 CR, seated, no active bleed, 30s at 2 HP/s up to 60, then 90s assisted recovery; assisted limb 72 HP/min, global 30 under existing conditions, unlock threshold 25%. Concurrent food/water/painkiller/cigarette; movement/unsafe state interrupts. Assisted takes precedence.</p></div></details><details><summary>Medical supplies</summary><div style="margin-top:8px"><div id='docMedTable'></div><p>CR deducted on start; region/wound and capability restrictions apply. Confusion/dizziness affect timing. Closed wounds remain in history. Cancellation does not refund.</p></div></details><details><summary>Armor & fictional impacts</summary><div style="margin-top:8px"><p>Helmet; 3 front/3 rear independent chest plates; front/rear abdomen, side, shoulder and foot guards. Tier, max/current durability, on/off, weight. T1 white to T4 black; thickness follows max durability; zero HP removes worn protection/geometry/weight. STRIKE FACE surface label. Fictional pen 0–50, damage 1–80, threshold 10×tier; stopped impact gives small blunt trauma. Optional opposite-side test. Rotatable cartridge, hollowpoint visual below 10, dark tip band, uniform 85–100% scale. Surface markers and falling particles.</p></div></details><details><summary>Mental effects & first person</summary><div style="margin-top:8px"><p>Fear, dizziness, confusion, clarity, composure, fatigue, awareness, shock, oxygen, food/water, pain suppression and temporary bonuses. Status icons and hover text. ADS base .35s in/.22s out, scaled by handling; scope/hip crosshair, sway, blur, red vignette, blackout/death. Helmet ricochet rare 1% event; next armed ricochet 90s overdrive or 20s blackout. Forest, wall sitting, ground shadows and IK gait.</p></div></details><details><summary>Economy, team, developer controls</summary><div style="margin-top:8px"><p>5,000 CR, infinite PTS, extraction +500 CR. IS consumed = 100−global HP. 1×/5×/20×/60×, pause, reset, +5s. Developer light/heavy bleed, fracture, blackout, age wound, force swelling, ricochet/rare/positive/negative, global HP/region max and checks. Team assistance, carry, extract, event/wound/treatment histories.</p></div></details><details><summary>Implementation status</summary><div style="margin-top:8px"><p>Browser uses analytic two-link joints, procedural poses and layered controls. Unreal skeletal mesh/retargeting, collision sweeps, true vault/climb, persistent inventory, real AI, map travel and server reconciliation remain planned. T/V/X are provisional additions, not original user-specified bindings.</p></div></details></div></div></details></section><footer>Standalone offline prototype. All injury, armor and medical effects are fictional game abstractions, not medical or ballistic guidance.</footer></main>
+<details class="panel labPanel" style="margin-top:9px" open><summary>Developer controls</summary><div class="inside"><div class="row"><button id="light">+ Light bleed</button><button id="heavy">+ Heavy bleed</button><button id="fracture">Fracture</button><button id="blackpart">Black out region</button><button id="agewound">Age wound 20m</button><button id="swelling">Force swelling</button></div><div class="row" style="margin-top:6px"><button id="bounce">Ricochet</button><button id="rare">Rare 1%</button><button id="positive">Overdrive</button><button id="negative">Blackout</button><label>Global HP <input id="sethp" type="number" min="1" max="100" value="40"></label><button id="applyhp">Set</button><label>Region max <input id="setmax" type="number" min="1" max="200" value="40"></label><button id="applymax">Set</button><button id="checks">Run checks</button></div><div class="log" id="checklog"></div></div></details></section><section id="documentationPage" class="appPage" hidden><details class="docroot" id="frameworkDocs" open><summary>Framework documentation</summary><div class="inside"><div class="row"><small>Open any reference topic.</small><span class="grow"></span><button id="openDocs">Expand all</button><button id="closeDocs">Collapse all</button></div><div class="docgrid" style="margin-top:8px"><details><summary>Overview & scope</summary><div style="margin-top:8px"><p>Offline procedural FPS player laboratory; all health and equipment values are fictional game parameters. Existing simulation state drives the rig, first-person view, health silhouette, impact tests and medical controls. No actual multiplayer, Unreal asset or real medical/ballistic model.</p></div></details><details><summary>Controls & animation</summary><div style="margin-top:8px"><table><tr><td><kbd>WASD</kbd></td><td>Walk around the shared 3D gym</td></tr><tr><td><kbd>C</kbd></td><td>Cycle first person, rear and front views</td></tr><tr><td><kbd>Caps Lock</kbd> / <kbd>W W</kbd></td><td>Toggle sprint / double-tap and hold W to sprint</td></tr><tr><td><kbd>Shift</kbd></td><td>Crouch / sprint slide</td></tr><tr><td><kbd>Z</kbd></td><td>Toggle prone · press during a sprint for a quick drop</td></tr><tr><td><kbd>Space</kbd></td><td>Tap to jump · hold to vault or climb</td></tr><tr><td><kbd>Q / E</kbd></td><td>Lean left / right (player perspective)</td></tr><tr><td><kbd>Alt+Q/E</kbd></td><td>Slow lean, including prone</td></tr><tr><td><kbd>Alt+A/D</kbd></td><td>Standing or crouched lunge / prone side peek · Shift changes height while stepping</td></tr><tr><td><kbd>Prone+Q/E+Space</kbd></td><td>Dodge</td></tr><tr><td><kbd>MMB</kbd></td><td>Freelook · hold to aim during an equipped climb</td></tr><tr><td><kbd>MMB+RMB</kbd></td><td>One-hand hip view · look with head and arm</td></tr><tr><td><kbd>H</kbd></td><td>Switch hands, including on a climb</td></tr><tr><td><kbd>Alt+MMB</kbd></td><td>Independent point</td></tr><tr><td><kbd>1–4</kbd></td><td>Equipment slots</td></tr><tr><td><kbd>RMB / LMB</kbd></td><td>Hold to aim (auto-equip) / fire at the Medical dummy</td></tr><tr><td><kbd>R / double R</kbd></td><td>Reload / quick reload with visible drop</td></tr><tr><td><kbd>B</kbd></td><td>Cycle Single / Burst / Auto / Safe</td></tr><tr><td><kbd>G</kbd></td><td>Grenade preview</td></tr><tr><td><kbd>Tab</kbd></td><td>Open or close backpack · drag, R to rotate, Ctrl + click to transfer</td></tr><tr><td><kbd>Esc</kbd></td><td>Settings and release input</td></tr><tr><td><kbd>F</kbd></td><td>Interaction preview</td></tr><tr><td><kbd>T / V / X</kbd></td><td>Inspect / melee / quick melee (provisional)</td></tr></table><p>Separate stance, directional gait, upper-body, lean, step, aim, free-look and timed-action layers. Hold the right mouse button over either camera to aim, or use Scope in and Scope out. Aiming from empty hands selects the primary preview. Press C to cycle focus between first person, rear and front. Front view isolates the player so scenery cannot hide the pose.</p><p>The range mannequin is the Medical patient. Its armor, wounds and vital signs stay separate from your movement character. Mirror pose copies the player's animation only. An impact can send the mannequin into an articulated fall. Direction follows the impact, and the response uses base damage plus half the penetration value and existing motion. Revive dummy restores health while keeping current armor, credits and inventory. Reset dummy restores the patient and its configured armor without changing the player or the course. Open Medical to inspect the selected region and change the round. Place ahead needs a clear path. The mannequin hides at close range so you can pass through it.</p><p>Fully scoped shots use the sight center. The hip reticle expands with movement and recoil. Hold both middle and right mouse buttons for a one-handed pose with hip spread and stronger recoil. Your head and arms follow the mouse while your torso keeps its heading. Release middle for normal aim or release right for free look.</p><p>Use B or the four mode buttons. Hold Fire in Auto. Safe blocks firing. A double R releases the old magazine during the animation. Auto reload starts when empty and can be turned off. Turning off shot trails only hides the visual effect.</p><p>Press Z during an active sprint to drop quickly and keep moving to crawl. The drop cancels sprint. Footfalls follow distance traveled, with planted feet held in world space. Select a lane to enable the keyboard without capturing the mouse. Hold W + Space to approach and climb. Tap Space for a 0.60 m jump. Hold Space as you approach any clear face of an obstacle to vault or climb. An equipped climb uses one supporting hand. Hold MMB to point independently without zoom. Low vaults keep their existing controls. While holding a side step, Shift changes stance with the planted feet in place. Reloads leave the current gait running. Turn in place with the mouse. Small turns keep the feet planted, then the feet step in sequence as the body follows. Prone turns use the knees and elbows. Middle-button free look leaves the feet in place. All four obstacles are available together. Choose a lane to jump to its start. Generate and Remove only change the selected obstacle.</p></div></details><details><summary>Unreal roadmap V0.0–V0.7</summary><div style="margin-top:8px"><p>V0.0 Blueprint-first project, Git LFS, gym and native replication; V0.1 full-body camera/collision; V0.2 walk/run/sprint/crouch/prone/jump/slide/terrain; V0.3 lean/step peek/dodge/freelook/vault/climb; V0.4 inventory/equipment/weight; V0.5 weapon handling/attachments/equipment animations; V0.6A health/trauma/blood/mental/metabolism; V0.6B medical/healing/limb loss/carry; V0.6C armor; V0.6D interactions/AI/UI/settings/VOIP/debug; V0.7 replication/latency/collision/profiling/docs. Reusable shared player/AI character base, PlayerState session data, Controller input/possession, Character disposable body, authoritative backend. Dedicated server and two-client tests from the start. C++ nodes only when needed.</p></div></details><details><summary>Movement configuration & gym</summary><div style="margin-top:8px"><p>Proposed Unreal defaults: 180 cm height, radius 34 cm, mass 80 kg, crouch half-height 55 cm, custom prone collision, walk 150/run 300/sprint 550/crouch 130/prone 60 cm/s; acceleration 600, braking 800, friction 8, jump 350, air control .15, step 35 cm, slope 40°, backward .65, strafe .85. These are design goals. Gym validates terrain, obstacles, collision, camera, injured gait, AI, interactions and networking before maps.</p></div></details><details><summary>Health, limbs & capabilities</summary><div style="margin-top:8px"><p>Global HP 0–100; independent head 25, thorax 85, abdomen 70, arms 60 each, thighs 40 each, calves 25 each. Global/head/thorax zero is fatal. Critical lock below 25%; additional damage to blacked extremity may permanently remove it; thigh loss removes calf. Excess damage distributes across surviving regions. Two fracture levels; splint treats one. Health, trauma, pain and swelling affect movement and handling. Health map colors by HP, mannequin retains materials. Missing legs impair movement; crawl/carry/recovery/extraction depend on existing flags. Blood loss also affects limb integrity, awareness, shock and oxygen. Black abdomen adds 20 HP/min and hunger/thirst drain. Empty food/water add drain.</p></div></details><details><summary>Bleeding & wound history</summary><div style="margin-top:8px"><p>Independent wound records, active/closed state, age, protected/swollen state. Light 24 HP/min; heavy initially 150, increases 5 HP/min per elapsed second to 270. Stacking; one treatment closes one. Heavy 20% swelling roll after 20 min if unprotected. Swelling impairs function and blocks local regeneration. Splash protects/clears swelling, antibiotics clear it. Particles follow wounds; markers track exact mesh surface. Debug age/force swelling.</p></div></details><details><summary>Natural healing & Battle Enhancer</summary><div style="margin-top:8px"><p>Passive limb 1.5 HP/min, global 1.875 HP/min while seated/resting. Battle Enhancer V0.18.12 rates: 3 limb and 3.75 global HP/min for 300s, 500 CR, 3s use, nonstacking. No active bleed; swelling and critical lock block ordinary local recovery. Food .18/water .24 per restored point. Bloodpack 2,500 CR, seated, no active bleed, 30s at 2 HP/s up to 60, then 90s assisted recovery; assisted limb 72 HP/min, global 30 under existing conditions, unlock threshold 25%. Concurrent food/water/painkiller/cigarette; movement/unsafe state interrupts. Assisted takes precedence.</p></div></details><details><summary>Medical supplies</summary><div style="margin-top:8px"><div id='docMedTable'></div><p>CR deducted on start; region/wound and capability restrictions apply. Confusion/dizziness affect timing. Closed wounds remain in history. Cancellation does not refund.</p></div></details><details><summary>Armor & fictional impacts</summary><div style="margin-top:8px"><p>Helmet; 3 front/3 rear independent chest plates; front/rear abdomen, side, shoulder and foot guards. Tier, max/current durability, on/off, weight. T1 white to T4 black; thickness follows max durability; zero HP removes worn protection/geometry/weight. STRIKE FACE surface label. Fictional pen 0–50, damage 1–80, threshold 10×tier; stopped impact gives small blunt trauma. Optional opposite-side test. Rotatable cartridge, hollowpoint visual below 10, dark tip band, uniform 85–100% scale. Surface markers and falling particles.</p></div></details><details><summary>Mental effects & first person</summary><div style="margin-top:8px"><p>Fear, dizziness, confusion, clarity, composure, fatigue, awareness, shock, oxygen, food/water, pain suppression and temporary bonuses. Status icons and hover text. ADS base .35s in/.22s out, scaled by handling; scope/hip crosshair, sway, blur, red vignette, blackout/death. Helmet ricochet rare 1% event; next armed ricochet 90s overdrive or 20s blackout. Forest, wall sitting, ground shadows and IK gait.</p></div></details><details><summary>Economy, team, developer controls</summary><div style="margin-top:8px"><p>5,000 CR, infinite PTS, extraction +500 CR. IS consumed = 100−global HP. 1×/5×/20×/60×, pause, reset, +5s. Developer light/heavy bleed, fracture, blackout, age wound, force swelling, ricochet/rare/positive/negative, global HP/region max and checks. Team assistance, carry, extract, event/wound/treatment histories.</p></div></details><details><summary>Implementation status</summary><div style="margin-top:8px"><p>Browser uses analytic two-link joints, procedural poses and layered controls. Unreal skeletal mesh/retargeting, collision sweeps, true vault/climb, persistent inventory, real AI, map travel and server reconciliation remain planned. H changes hands. Tab opens your backpack from Medical System or Movement. Drag to move or combine up to four units, hold Ctrl while dragging to split, or use the Split button. Choose supplies below the pack to restock, including empty stacks. Treatment affects the medical dummy only. Using packed items spends one on completion. The clinic sells direct treatments separately. Inventory resets on full Reset or reload.</p></div></details></div></div></details></section><footer>Standalone offline prototype. All injury, armor and medical effects are fictional game abstractions, not medical or ballistic guidance.</footer></main>
+<dialog id="kit" aria-labelledby="kitTitle">
+ <div class="kitTop"><div><small>Survival Lab &nbsp; / &nbsp; Field equipment</small><h2 id="kitTitle">Backpack</h2></div><div class="grow"></div><div class="kitBalance"><span id="kitTotal"></span><b id="kitMoney"></b></div><button type="button" id="closeKit" aria-label="Close backpack">Close <kbd>Tab</kbd> ×</button></div>
+ <div class="kitBody">
+  <div class="kitC kitBelt">
+   <div class="kitTitle">Equipment <small>Quick slots</small></div>
+   <div id="kitSlots"></div>
+   <div class="kitTitle">Chest rig <small id="load-rig"></small></div><div class="kitGrid" id="cells-rig" data-bin="rig"></div>
+   <div class="kitTitle">Pockets <small id="load-pocket"></small></div><div class="kitGrid" id="cells-pocket" data-bin="pocket"></div>
+   <div class="kitTitle">Secure case <small id="load-case"></small></div><div class="kitGrid" id="cells-case" data-bin="case"></div>
+  </div>
+  <div class="kitC kitCenter">
+   <div class="kitTitle"><span>Field pack <small id="load-pack"></small></span><button id="kitSort">Auto-sort</button></div>
+   <div class="kitGrid" id="cells-pack" data-bin="pack"></div>
+   <div class="kitTitle">Resupply <small>Choose a supply</small></div>
+   <div id="kitCatalog"></div>
+   <p id="kitNote" role="status">Select a supply to inspect or use it.</p>
+  </div>
+  <div class="kitC kitInspect">
+   <div class="kitTitle">Inspect <small id="kitSize"></small></div>
+   <div id="kitArt"></div>
+   <div class="kitName"><strong id="kitName"></strong><span id="kitQty"></span></div>
+   <div id="kitDesc"></div>
+   <div class="kitOps"><button id="kitRotate">Rotate <kbd>R</kbd></button><button id="kitSplit">Split</button><button id="kitMove">Quick move</button></div>
+   <div id="kitQuantity" hidden><label for="splitCount">Quantity</label><input type="number" id="splitCount" min="1" value="1"><button id="kitSplitGo">Confirm split</button></div>
+   <div class="kitTitle">Medical dummy <small id="kitHP"></small></div>
+   <div class="kitSelect"><select id="kitBodyPart" aria-label="Body region"></select><select id="kitWound" aria-label="Wound"></select></div>
+   <div id="kitReason"></div><div class="kitTrack"><i id="kitProgress"></i></div>
+   <div class="kitButtons"><button id="kitUse">Use</button><button id="kitBuy"></button></div>
+   <button id="kitRevive" class="reviveAction" hidden>Revive dummy</button>
+  </div>
+ </div>
+ <div class="kitFoot"><span>Drag to move or stack</span><span><kbd>R</kbd> Rotate</span><span><kbd>Ctrl</kbd> + click &nbsp; Quick move</span><span><kbd>Ctrl</kbd> + drag &nbsp; Split</span><span><kbd>Esc</kbd> Back</span><small>Training session only</small></div>
+ <div id="kitGhost" hidden></div><div id="kitMenu" hidden><button data-op="use">Use on dummy</button><button data-op="move">Quick move</button><button data-op="rotate">Rotate</button><button data-op="split">Split stack</button></div>
+</dialog>
 <script>
 // Remove the ChatGPT referral parameter without reloading or changing other URL parameters.
 try { const cleanURL = new URL(window.location.href); if (cleanURL.searchParams.get('utm_source') === 'chatgpt.com') { cleanURL.searchParams.delete('utm_source'); window.history.replaceState(window.history.state, '', cleanURL.pathname + cleanURL.search + cleanURL.hash); } } catch (_) {}
@@ -175,14 +321,14 @@ function log(s){events.unshift(fmt(S.time)+' · '+s);events=events.slice(0,100)}
 function action(showEquipment=true){if(S.dead)return'DEAD';if(S.extracted)return'EXTRACTED';if(carried)return'CARRIED';if(!awake())return'UNCONSCIOUS';if(station)return'BLOODPACK / SEATED';if(extracting)return'EXTRACTING';if(job)return'TREATING';if(seated)return'SEATED';if(showEquipment&&loading())return K.clip.toUpperCase();if(showEquipment&&ads>.99&&weapon())return'AIMING';let a=actorActivity();if(a==='sprint'&&sprint())return'SPRINTING';if(a==='walk'||a==='sprint')return walk()?(Math.min(ll(),rl())<75?'LIMPING':'WALKING'):limp()?'LIMPING':crawl()?'CRAWLING':'IMMOBILE';return a==='crawl'?(crawl()?'CRAWLING':'IMMOBILE'):'STANDING'}
 const zones=i=>i===0?['bare','helmet']:i===1?['bare','front','back','side']:i===2?['bare','abdfront','abdback','side']:i===3||i===4?['bare','shoulder']:i>=7?['bare','foot']:['bare'],zname={bare:'Uncovered',helmet:'Helmet',front:'Front chest',back:'Rear chest',abdfront:'Front abdomen',abdback:'Rear abdomen',side:'Side',shoulder:'Shoulder',foot:'Foot'};
 function selectRegion(i,z){sel=i;wid=0;zone=zones(i).includes(z)?z:i===0?'helmet':i===1?'front':i===2?'abdfront':'bare';syncRegionControls();dirty=true}
-function die(c){if(S.dead)return;if(job)tlog(job.m[1]+' interrupted by death');if(station)tlog('Bloodpack interrupted by death');S.dead=true;K.burst=0;K.fire=K.rmb=false;if(inGym()&&K.on)kEnable(false);S.cause=c;S.run=false;S.aware=0;job=station=null;ads=adsTarget=0;extracting=0;carried=false;log('DEATH / '+c)}function checkDeath(){if(S.hp<=0)die('Fatal global HP loss');else if(S.p[0].h<=0)die('Head integrity destroyed');else if(S.p[1].h<=0)die('Thorax integrity destroyed')}
+function die(c){if(S.dead)return;if(job)tlog(job.m[1]+' interrupted by death');if(station)tlog('Bloodpack interrupted by death');if(actor===patientActor)createFall();S.dead=true;K.burst=0;K.fire=K.rmb=false;if(inGym()&&K.on)kEnable(false);S.cause=c;S.run=false;S.aware=0;job=station=null;ads=adsTarget=0;extracting=0;carried=false;log('DEATH / '+c)}function checkDeath(){if(S.hp<=0)die('Fatal global HP loss');else if(S.p[0].h<=0)die('Head integrity destroyed');else if(S.p[1].h<=0)die('Thorax integrity destroyed')}
 function addWound(i,kind){if(S.p[i].lost)return;let w={id:++serial,kind,age:0,bleeding:true,clean:false,swollen:false,rolled:false};S.p[i].w.push(w);wid=w.id;log(N[i]+' / '+kind+' bleed #'+w.id)}function checkSwelling(w,i,random=R){if(w.kind!=='heavy'||w.rolled||w.age<1200)return;w.rolled=true;if(!w.clean&&random()<.2){w.swollen=true;log(N[i]+' / Swelling on #'+w.id)}else log(N[i]+' / Wound #'+w.id+' complication check clear')}
 function fracture(i){if(S.p[i].lost)return;S.p[i].f=Math.min(2,S.p[i].f+1);log(N[i]+' / '+(S.p[i].f===2?'Broken':'Fractured'))}function damage(i,d){let p=S.p[i],black=p.h===0,extra=Math.max(0,d-p.h);p.h=Math.max(0,p.h-d);p.t=C(p.t+d*.45,0,160);if(p.h/p.max<.25)p.lock=true;if(extra>0){let a=S.p.filter((q,j)=>j!==i&&!q.lost&&q.h>0);a.forEach(q=>{q.h=Math.max(0,q.h-extra/a.length);if(q.h/q.max<.25)q.lock=true})}if(black&&i>=3){addWound(i,'heavy');p.lost=true;if(i===5||i===6){let q=S.p[i+2];q.lost=true;q.h=0;q.w=[];q.lock=true}log(N[i]+' permanently lost')}}
 const layers=z=>(z==='front'||z==='back'?[z+'1',z+'2',z+'3']:z==='bare'?[]:[z]).filter(equipped);function wear(k,n){A[k].hp=Math.max(0,A[k].hp-n);if(A[k].hp===0)log(k+' destroyed / removed')}
 // Abstract game tiers, not a real ballistic model. Opposite-side contact is an explicit debug event.
 function resolve(z,p,d){let contact=false;for(let k of layers(z)){contact=true;let stop=p<A[k].tier*10;wear(k,5+d*.1);log(k+' / '+(stop?'STOP':'PASS'));if(stop)return{stop:true,contact,remaining:0};p=Math.max(0,p-A[k].tier*5)}return{stop:false,contact,remaining:p}}
 function ricochet(mode='normal'){if(!alive()||!equipped('helmet'))return;wear('helmet',4);S.dizzy=Math.max(60,S.dizzy);if(S.armed||mode==='positive'||mode==='negative'){let pos=mode==='positive'||mode!=='negative'&&R()<.5;S.armed=false;if(pos){S.overdrive=90;S.dizzy=S.fear=S.confusion=0;S.clarity=S.composure=100;S.painkiller=120;S.blackout=0;result='MENTAL OVERDRIVE'}else{S.overdrive=0;S.blackout=20;result='TEMPORARY BLACKOUT'}}else{S.overdrive=0;S.fear=R()*100;S.confusion=R()*80;S.clarity=R()*100;S.composure=R()*30;if(mode==='rare'||R()<.01){S.armed=true;S.painkiller=120;result='RARE PAINKILLER RICOCHET'}else result='RICOCHET / DIZZINESS'}log(result);flash=.6;start();render()}
-function impact(hit=null){if(actor!==patientActor)return;if(!alive()||S.p[sel].lost)return;hit=hit||contactFor(sel,zone);let oldSerial=serial;let p=C(+$('pen').value,0,50),d=C(+$('dmg').value,1,80);if(zone==='helmet'&&equipped('helmet')&&R()*100<+$('ric').value){markHit(hit,true,'RICOCHET',oldSerial);ricochet();return}let r=resolve(zone,p,d);if(r.stop){let q=S.p[sel],n=Math.max(.5,d*.065);q.h=Math.max(0,q.h-n);q.t=C(q.t+n*.8,0,160);if(q.h/q.max<.25)q.lock=true;S.shock=C(S.shock+2);result='ARMOR STOP / BLUNT TRAUMA −'+n.toFixed(1);markHit(hit,true,result,oldSerial);log(result);checkDeath();start();render();return}let n=d*(r.contact?.78:1);damage(sel,n);if(sel!==2&&R()<C(.05+d*.009,0,.85))fracture(sel);if(!S.p[sel].lost){if(R()<C(.06+r.remaining*.012,0,.72))addWound(sel,'heavy');else if(R()<C(.32+d*.004,0,.9))addWound(sel,'normal')}if(sel===0){S.overdrive=0;S.dizzy=Math.max(60,S.dizzy);S.fear=C(S.fear+20);S.confusion=C(S.confusion+15);S.clarity=C(S.clarity-15)}let other={front:'back',back:'front',abdfront:'abdback',abdback:'abdfront'}[zone];if(other&&$('through').checked){log('Explicit through-body test / '+zname[other]);resolve(other,r.remaining,d*.5)}S.shock=C(S.shock+5);flash=1;result='BODY IMPACT / −'+n.toFixed(1)+' integrity';markHit(hit,false,result,oldSerial);log(N[sel]+' / '+result);checkDeath();start();render()}
+function impact(hit=null){if(actor!==patientActor)return;if(!alive()||S.p[sel].lost)return;hit=hit||contactFor(sel,zone);let oldSerial=serial;let p=C(+$('pen').value,0,50),d=C(+$('dmg').value,1,80);recordImpact(hit,d,p);if(zone==='helmet'&&equipped('helmet')&&R()*100<+$('ric').value){markHit(hit,true,'RICOCHET',oldSerial);ricochet();return}let r=resolve(zone,p,d);if(r.stop){let q=S.p[sel],n=Math.max(.5,d*.065);q.h=Math.max(0,q.h-n);q.t=C(q.t+n*.8,0,160);if(q.h/q.max<.25)q.lock=true;S.shock=C(S.shock+2);result='ARMOR STOP / BLUNT TRAUMA −'+n.toFixed(1);markHit(hit,true,result,oldSerial);log(result);checkDeath();start();render();return}let n=d*(r.contact?.78:1);damage(sel,n);if(sel!==2&&R()<C(.05+d*.009,0,.85))fracture(sel);if(!S.p[sel].lost){if(R()<C(.06+r.remaining*.012,0,.72))addWound(sel,'heavy');else if(R()<C(.32+d*.004,0,.9))addWound(sel,'normal')}if(sel===0){S.overdrive=0;S.dizzy=Math.max(60,S.dizzy);S.fear=C(S.fear+20);S.confusion=C(S.confusion+15);S.clarity=C(S.clarity-15)}let other={front:'back',back:'front',abdfront:'abdback',abdback:'abdfront'}[zone];if(other&&$('through').checked){log('Explicit through-body test / '+zname[other]);resolve(other,r.remaining,d*.5)}S.shock=C(S.shock+5);flash=1;result='BODY IMPACT / −'+n.toFixed(1)+' integrity';markHit(hit,false,result,oldSerial);log(N[sel]+' / '+result);checkDeath();start();render()}
 // Fractures belong to a region, independently of the selected bleeding wound.
 const splintable=p=>!p.lost && p.f>0;
 function splintHint(p,i){
@@ -195,13 +341,14 @@ function splintHint(p,i){
   if(!(arm(3)||arm(4))&&!$('team').checked)return 'Check “Teammate available” to treat '+name.toLowerCase()+'.';
   return name+(p.f===2?' · Broken → Fractured · 2 uses needed':' · Fractured → Clear · 1 use needed');
 }
-function canTreat(m){let k=m[0],w=selectedWound();if(!alive()||job||extracting||carried||S.money<m[2]||station&&!concurrent.includes(k))return false;if(!(arm(3)||arm(4))&&!$('team').checked)return false;if(k==='splint')return splintable(S.p[sel]);return k==='band'?w?.kind==='normal'&&w.bleeding:k==='cat'?w?.kind==='heavy'&&w.bleeding:k==='splash'?w?.kind==='heavy'&&(!w.clean||w.swollen):k==='antibiotic'?!!w?.swollen:k==='food'?S.food<100:k==='water'?S.water<100:k==='enhancer'?S.enhancer<=0:true}
-function finish(){let {m,i,id}=job,k=m[0],w=S.p[i].w.find(w=>w.id===id);job=null;let s=m[1]+' used';
+function canTreat(m,packed=false){let k=m[0],w=selectedWound();if(!alive()||job||extracting||carried||packed!==true&&S.money<m[2]||station&&!concurrent.includes(k))return false;if(!(arm(3)||arm(4))&&!$('team').checked)return false;if(k==='splint')return splintable(S.p[sel]);return k==='band'?w?.kind==='normal'&&w.bleeding:k==='cat'?w?.kind==='heavy'&&w.bleeding:k==='splash'?w?.kind==='heavy'&&(!w.clean||w.swollen):k==='antibiotic'?!!w?.swollen:k==='food'?S.food<100:k==='water'?S.water<100:k==='enhancer'?S.enhancer<=0:true}
+function finish(){let {m,i,id,stock}=job,k=m[0],w=S.p[i].w.find(w=>w.id===id);job=null;let s=m[1]+' used';
+if(stock&&(k!=='splint'||splintable(S.p[i])))consumeKit(stock);
 if(k==='splint'){
   const p=S.p[i];
   if(!splintable(p)){
-    S.money+=m[2];
-    s=N[i]+' / Splint no longer applicable / Refunded';
+    if(!stock)S.money+=m[2];
+    s=N[i]+' / Splint no longer applicable / '+(stock?'Returned':'Refunded');
   }else{
     p.f--;
     s=N[i]+(p.f?' / Break reduced to fracture / 1 more splint needed':' / Fracture cleared');
@@ -222,7 +369,9 @@ function stationOK(){return active()&&seated&&pose>=.99&&!busy()&&woundLoss()===
 }
 function recover(dt){if(woundLoss()>0)return;let special=!!station||S.regen>0,enhanced=S.enhancer>0,limbRate=special?recoveryRates.limbAssisted:enhanced?recoveryRates.limbEnhanced:recoveryRates.limbBase,globalRate=special?recoveryRates.globalAssisted:enhanced?recoveryRates.globalEnhanced:recoveryRates.globalBase;if(drain()>0&&!(special&&S.p[2].h===0&&S.food>0&&S.water>0))return;let budget=Math.min(S.food/.18,S.water/.24),used=0;S.p.forEach((p,i)=>{if(p.lost||swelling(i)||p.lock&&!special)return;let h=Math.max(0,Math.min(dt*limbRate,p.max-p.h,budget-used));p.h+=h;used+=h;if(special&&p.lock&&p.h/p.max>=.25){p.lock=false;tlog(N[i]+' critical recovery unlocked')}if(p.h/p.max>=.75&&(seated||actorActivity()==='rest'))p.t=Math.max(0,p.t-dt*.45)});if(!station&&!S.hpLock&&(seated||actorActivity()==='rest')&&drain()===0){let h=Math.max(0,Math.min(dt*globalRate,100-S.hp,budget-used));S.hp+=h;used+=h}S.food=C(S.food-used*.18);S.water=C(S.water-used*.24)}
 function step(dt){if(!alive())return;S.time+=dt;let m=dt/60;S.p.forEach((p,i)=>p.w.forEach(w=>{w.age+=dt;checkSwelling(w,i)}));let lost=drain()*m;S.hp=C(S.hp-lost);if(S.hp<25)S.hpLock=true;S.p.forEach(p=>{if(!p.lost){p.h=Math.max(0,p.h-lost*.0035*p.max-p.w.reduce((s,w)=>s+rate(w),0)*m*.08);if(p.h/p.max<.25)p.lock=true}});checkDeath();if(!alive())return;let a=action(currentPage!=='movement'),e=a==='SPRINTING'?25:a==='CRAWLING'?9:a==='WALKING'||a==='LIMPING'?5:-12;S.fatigue=C(S.fatigue+(e+(e>0?weight()*.6:0)+(oxygen()<65?8:0))*m);S.food=C(S.food-(e>0?1:.25)*m);S.water=C(S.water-(e>0?2:.4)*m);if(S.p[2].h<=0){S.food=C(S.food-12*m);S.water=C(S.water-18*m)}if(S.overdrive>0){S.fear=S.dizzy=S.confusion=0;S.clarity=S.composure=100}else{S.dizzy=C(S.dizzy-dt*3.6);S.fear=C(S.fear-dt*(S.alcohol>0||S.smoke>0?2:.5));S.confusion=C(S.confusion-dt*2.5);S.clarity=C(S.clarity+dt*2);S.composure=C(S.composure-dt*.6)}S.shock+=(C((100-S.hp)*.8+S.fatigue*.15)-S.shock)*Math.min(1,m*3);S.aware+=(C(100-S.shock*.72-(100-oxygen())*.55-S.fatigue*.15-S.confusion*.15-Math.min(30,S.p[0].t*.3)-(S.alcohol>0?20:0))-S.aware)*Math.min(1,m*5);if(station&&(!seated||!active()||woundLoss()>0||!(arm(3)||arm(4))))stopStation('Unsafe condition');if(job){if((!active()||!(arm(3)||arm(4)))&&!$('team').checked){tlog(job.m[1]+' interrupted');job=null}else{job.left-=dt*C(1-S.confusion*.004-S.dizzy*.003,.25,1);if(job.left<=0)finish()}}if(station){let h=Math.min(100-S.hp,dt*2);S.hp+=h;station.restored+=h;station.left-=dt;if(S.hp>=25)S.hpLock=false;if(station.left<=0){tlog('Bloodpack complete / +'+station.restored.toFixed(1)+' HP');station=null;S.regen=90}}recover(dt);if(extracting){if(!carried&&(!awake()||!walk()&&!crawl()&&!limp())){extracting=0;log('Extraction interrupted')}else{extracting=Math.max(0,extracting-dt);if(!extracting){S.extracted=true;S.run=false;S.money+=500;log('Extraction complete')}}}for(let k of ['painkiller','alcohol','smoke','overdrive','blackout','regen','enhancer'])S[k]=Math.max(0,S[k]-dt);if(adsTarget&&(!weapon()||currentPage==='movement'&&(seated||!arm(4)))){K.aim=false;adsTarget=0;adsElapsed=0}if(ads!==adsTarget){let duration=adsTarget?adsIn():adsOut();adsElapsed+=Math.min(dt,Math.abs(adsTarget-ads)*duration);ads=C(ads+(adsTarget?1:-1)*dt/duration,0,1);if(ads===adsTarget)adsLast=(adsTarget?'Scope in':'Scope out')+' / '+adsElapsed.toFixed(2)+'s'}}
-function advancePatientTime(t){while(t>1e-7&&alive()){let d=Math.min(.04,t);step(d);t-=d}}
+function advancePatientTime(t){
+ if(actor===patientActor&&actor.motionV)actor.motionV=mul(actor.motionV,Math.exp(-5*t));
+ while(t>1e-7&&alive()){let d=Math.min(.04,t);step(d);t-=d}}
 // The medical mannequin and the controllable actor each own a simulation.
 // The original single-patient routines run against one synchronous context.
 // The course, camera controls and input queue always belong to the player.
@@ -282,6 +431,7 @@ function resetPatient(preserveGear=true){
  dirty=true;lastF=-100;render()
 }
 function reset(){
+ initStock();
  gymReleaseMouse();held.clear();
  G=newGym();runnerActor=newActor();patientActor=newActor();
  useActor(currentPage==='medical'?patientActor:runnerActor);
@@ -296,21 +446,159 @@ function tick(t){
  advancePatientTime(t);
  if(inGym()&&patientActor.S.run)withPatient(()=>advancePatientTime(t))
 }
+// Articulated range dummy. All velocities, geometry and impulses are local
+// to the mannequin so orbiting a camera never changes the direction of a fall.
+function recordImpact(hit,baseDamage,penetration){
+ const a=patientActor;
+ const incoming=hit?.incoming||[Math.sin(yaw)*Math.cos(pitch),-Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)];
+ const dir=unit(incoming),force=baseDamage+penetration*.5;
+ const at=hit?weighted(hit.f.v,hit.idx,hit.w):[0,1.12,0];
+ const previous=a.motionV||[0,0,0];
+ const velocity=add(previous,mul(dir,force*.028));
+ a.lastPush={at,dir,force,velocity,region:sel,rig:hit?.rig,time:S.time};
+ a.motionV=mul(velocity,.54)
+}
+function createFall(){
+ const a=patientActor,hit=a.lastPush&&S.time-a.lastPush.time<.45?a.lastPush:null;
+ const r=hit?.rig||normalRig(),v=hit?.velocity||a.motionV||[0,0,0],pos=hit?.at||r.chest;
+ const dots=[],bars=[];
+ const node=(pt,radius,w=1)=>{
+  const distance=Math.hypot(...sub(pt,pos)),response=.23+.78*Math.exp(-distance*3.6);
+  const vel=mul(v,response*(pt[1]<.20?.12:1));
+  vel[1]-=.38;
+  if(!hit){vel[2]-=.25*pt[1];vel[0]+=.08*pt[1]}
+  const dot={p:[...pt],v:vel,radius,w};dots.push(dot);return dot
+ };
+ const link=(a,b,lo,hi,stiffness=1)=>{
+  const len=Math.hypot(...sub(a.p,b.p));bars.push({a,b,lo:lo??len,hi:hi??len,stiffness})
+ };
+ const hip=node(r.hip,.135,.32),chest=node(r.chest,.176,.29),neck=node(r.neck,.1,.52);
+ const head=node(r.head,.122,.76),core=[hip,chest,neck];
+ const arms=r.arms.map(x=>({sg:x.sg,sh:node(x.sh,.085,.67),el:node(x.el,.065),hand:node(x.hand,.05,1.3)}));
+ const legs=r.legs.map(x=>({sg:x.sg,h:node(x.h,.094,.58),knee:node(x.knee,.083,.89),ankle:node(x.ankle,.067,1.06)}));
+ for(const l of legs)core.push(l.h);
+ for(const b of arms)core.push(b.sh);
+ for(let i=0;i<core.length;i++)for(let j=0;j<i;j++)link(core[i],core[j]);
+ link(neck,head);link(chest,head,.249,.34,.86);
+ for(let i=0;i<2;i++){
+  const b=arms[i],l=legs[i];
+  link(b.sh,b.el);link(b.el,b.hand);link(b.sh,b.hand,.175,.543);
+  link(b.el,chest,.195,.46);link(b.hand,chest,.212,.85);
+  link(b.el,head,.195,.75);link(b.hand,head,.166,.86);
+  link(l.h,l.knee);link(l.knee,l.ankle);link(l.h,l.ankle,.323,.886);
+  link(l.knee,chest,.368,.86);link(l.ankle,chest,.39,1.27);
+  link(l.knee,b.el,.157,1.25);link(l.knee,b.hand,.136,1.45)
+ }
+ link(legs[0].knee,legs[1].knee,.187,.796);
+ link(legs[0].ankle,legs[1].ankle,.146,1.15);
+ link(arms[0].hand,arms[1].hand,.095,1.42);
+ a.fall={dots,bars,hip,chest,neck,head,legs,arms,age:0,bank:0,quiet:0,rest:false,force:hit?.force||0,velocity:v.slice()};
+ a.motionV=[0,0,0];a.lastPush=null;dirty=true
+}
+function resolveBone(b){
+ const p=b.a.p,q=b.b.p;
+ const x=q[0]-p[0],y=q[1]-p[1],z=q[2]-p[2],len=Math.sqrt(x*x+y*y+z*z);
+ if(len<1e-6||len>=b.lo&&len<=b.hi)return;
+ const fix=(len-C(len,b.lo,b.hi))*b.stiffness/(len*(b.a.w+b.b.w));
+ const a=fix*b.a.w,d=fix*b.b.w;
+ p[0]+=a*x;p[1]+=a*y;p[2]+=a*z;q[0]-=d*x;q[1]-=d*y;q[2]-=d*z
+}
+function fallContact(node,space){
+ const p=node.p,r=node.radius;
+ if(p[1]<=r){p[1]=r;node.ground=true}
+ if(currentPage==='medical'&&!G.mirror)return;
+ let [x,y,z]=space.toWorld(p);
+ const bx=C(x,-9.53+r,9.53-r),bz=C(z,-9.53+r,9.53-r);
+ let changed=bx!==x||bz!==z;x=bx;z=bz;
+ for(const w of G.walls){
+  const h=wallHeight(w);
+  if(y>h+r||Math.abs(x-w.x)>3||Math.abs(z-w.z)>3)continue;
+  const [u,v]=gymWallLocal(x,z,w),a=wallWidth(w)/2,d=wallDepth(w);
+  if(u< -a-r||u>a+r||v< -r||v>d+r)continue;
+  const du=u-C(u,-a,a),dv=v-C(v,0,d),dh=y-Math.min(y,h);
+  const len=Math.hypot(du,dv,dh);
+  if(len>r)continue;
+  if(len>.0001){
+   const t=r/len-1;
+   [x,y,z]=gymWallWorld(u+t*du,y+t*dh,v+t*dv,w);if(dh>len*.6)node.ground=true
+  }else{
+   const options=[[u+a,-a-r,v,y],[a-u,a+r,v,y],[v,u,-r,y],[d-v,u,d+r,y],[h-y,u,v,h+r]];
+   const [,U,V,H]=options.sort((a,b)=>a[0]-b[0])[0];[x,y,z]=gymWallWorld(U,H,V,w)
+  }
+  changed=true
+ }
+ if(changed)node.p=space.local([x,y,z])
+}
+function advanceFall(dt){
+ const d=patientActor.fall;
+ if(!d||d.rest)return;
+ const h=1/120,space=mirrorSpace();
+ d.bank+=Math.min(dt,.08);
+ while(d.bank>=h-1e-9&&!d.rest){
+  d.age+=h;d.bank-=h;
+  for(const b of d.dots){
+   b.before=b.p.slice();b.ground=false;
+   b.v[1]-=9.81*h;
+   for(let i=0;i<3;i++)b.p[i]+=b.v[i]*h
+  }
+  for(let pass=0;pass<8;pass++){
+   for(const b of d.bars)resolveBone(b);
+   for(const b of d.dots)fallContact(b,space)
+  }
+  let speed=0;
+  for(const b of d.dots){
+   for(let j=0;j<3;j++){
+    const drag=b.ground?(j===1?.48:.76):.993;
+    b.v[j]=C((b.p[j]-b.before[j])*drag/h,-9,9)
+   }
+   speed=Math.max(speed,Math.hypot(...b.v))
+  }
+  d.quiet=speed<.105?d.quiet+h:0;
+  if(d.quiet>.22||d.age>4){d.rest=true;for(const b of d.dots)b.v=[0,0,0]}
+ }
+ // Compatibility scalar for shadow/camera framing. All joints use the solver.
+ motion.prone=sat(d.age/.62);crawlPose=ease(0,1,motion.prone);
+ pose=Math.max(0,pose-dt*4);motion.stride=motion.pull=motion.run=0;dirty=true
+}
+function fallenRig(d){
+ const hip=d.hip.p,chest=d.chest.p,neck=d.neck.p,head=d.head.p;
+ const right=unit(sub(d.arms[0].sh.p,d.arms[1].sh.p));
+ const front=unit(cross(right,sub(neck,hip))),up=unit(cross(front,right));
+ const hu=unit(sub(head,neck)),hf=unit(cross(right,hu)),hr=unit(cross(hu,hf));
+ const map=(base,x,y,z)=>([a,b,c])=>add(base,add(mul(x,a),add(mul(y,b),mul(z,c))));
+ const f=map(chest,right,up,front),headMap=map(head,hr,hu,hf);
+ const arms=d.arms.map(a=>{
+  const sh=a.sh.p,el=a.el.p,hand=a.hand.p,tip=add(hand,mul(unit(sub(hand,el)),.082));
+  tip[1]=Math.max(.035,tip[1]);return {sg:a.sg,sh,el,hand,tip}
+ });
+ const legs=d.legs.map(l=>({sg:l.sg,h:l.h.p,knee:l.knee.p,ankle:l.ankle.p,goal:l.ankle.p,tilt:0,angle:Math.atan2(front[0],front[2])+l.sg*.26,tuck:0}));
+ return {hip,chest,neck,head,legs,arms,f,headMap,pelvis:Math.atan2(front[0],front[2]),hips:map(hip,right,up,front),collapsed:true}
+}
+function reviveDummy(){
+ if(!patientActor.S.dead)return;
+ withPatient(()=>{
+  const balance=S.money,points=S.points,time=S.time;
+  Object.assign(S,newActor().S,{money:balance,points,time,run:true});
+  actor.fall=null;actor.lastPush=null;actor.motionV=[0,0,0];actor.activity='rest';
+  seated=carried=false;station=job=null;extracting=0;marks=[];drops=[];emit={};flash=pose=phase=0;
+  motion=newMotion();motion.prone=1;crawlPose=1;ads=adsTarget=0;
+  if(currentPage==='medical')$('activity').value='rest';
+  selectRegion(5);log('Dummy revived');result='Dummy revived';updateHealthDoll()
+ });
+ G.contact=null;G.trails=[];$('contactread').textContent='DUMMY / Revived';
+ dirty=true;lastF=-100;render()
+}
 function advanceDummyPose(dt){
  if(actor!==patientActor)return;
- if(S.dead){
-  motion.prone=sat(motion.prone+dt*1.6);
-  crawlPose=ease(0,1,motion.prone);
-  pose=Math.max(0,pose-dt*3);
-  motion.stride=motion.pull=motion.run=0;
-  dirty=true
- }else if(S.run)updateMotion(dt,action(false))
+  if(S.dead)advanceFall(dt);
+  else if(S.run)updateMotion(dt,action(false))
 }
 function renderRunner(){
  $('clock').textContent=fmt(S.time);$('run').textContent=S.run?'Ⅱ Pause':'▶ Start';
  $('hpview').textContent=S.hp.toFixed(1);$('lossview').textContent='';
  $('stance').textContent=stanceText();$('controlview').textContent=Math.round(handling())+'%';
  $('money').textContent='◈ '+S.money.toLocaleString()+' CR';$('points').textContent='∞ PTS';
+ $('revivePatient').hidden=true;
  $('death').querySelector('strong').textContent='YOU DIED';$('respawn').textContent='Restart simulation';$('death').style.display=S.dead?'grid':'none';
  $('cause').textContent=S.cause;$('survived').textContent='Survived '+fmt(S.time);
  $('adstimes').textContent='In: '+(weapon()?adsIn().toFixed(2)+'s':'—')+' / Out: '+adsOut().toFixed(2)+'s';
@@ -658,9 +946,13 @@ function climbTrack(t,ks){for(let i=1;i<ks.length;i++)if(t<=ks[i][0])return mix(
 function climbOffset(t){return traversalDistance()*(K.clip==='vault'?ease(.27,.91,t):ease(.22,.96,t))}
 function traversalActive(){return K.left>0&&['climb','vault'].includes(K.clip)}
 function wallHeight(w=G.wall){return wallSpec(w).height}
-function traversalAllowed(n){return !!G.wall&&n===wallAction()&&gymNearWall()&&K.stance!=='prone'&&walk()&&arm(3)&&arm(4)}
+function traversalAllowed(n){return !!G.wall&&n===wallAction()&&gymNearWall()&&K.stance!=='prone'&&walk()&&(n==='climb'?arm(3)||arm(4):arm(3)&&arm(4))}
 function climbZ(){return climbFront-climbOffset(traversalActive()?kProgress():K.wallCrossed?1:0)}
 function wallVisible(){return currentPage==='movement'&&!!K.wallKind}
+// Keep one hand on the lip independently of the camera and free arm.
+function climbCarry(){return inGym()&&G.trav?.support===1&&K.clip==='climb'&&holdingAK()&&arm(4)}
+function climbPoint(){return climbCarry()&&K.mmb&&K.oneHand}
+function actionAllowsTrigger(){return (!G.trav&&!K.left)||climbPoint()}
 function climbRig(){
  const t=kProgress(),off=climbOffset(t),z=climbFront-off,h=wallHeight(),end=traversalDistance();
  const vault=K.clip==='vault',run=G.trav?.sprint?1:0,arc=Math.sin(Math.PI*t);
@@ -672,7 +964,11 @@ function climbRig(){
  const hip=[vault?0:.048*Math.sin(Math.PI*ease(.29,.83,t)),hipY,0];
  const up=[0,Math.cos(lean),Math.sin(lean)],right=[1,0,0],front=cross(right,up),chest=add(hip,mul(up,.35));
  const f=([x,y,z])=>add(chest,add(mul(right,x),add(mul(up,y),mul(front,z))));
- const neck=f([0,.18,.006]),head=add(neck,[0,.13,0]),headMap=p=>add(head,p),legs=[],arms=[];
+ const neck=f([0,.18,.006]),head=add(neck,[0,.13,0]),headMap=p=>{
+  const tilt=K.oneBlend*.74*C(G.pitch+K.ly,-1.15,1.15);
+  const [x,y,z]=rigYaw(p,-K.lx*(.6+.35*K.oneBlend));
+  return add(head,[x,y*Math.cos(tilt)-z*Math.sin(tilt),z*Math.cos(tilt)+y*Math.sin(tilt)])
+ },legs=[],arms=[];
  for(const sg of [1,-1]){
   const lead=sg===1;
   let goal;
@@ -694,6 +990,14 @@ function climbRig(){
   const [knee,ankle]=solveChain(root,goal,pole,.448,.438,minY);
   legs.push({sg,h:root,knee,ankle,tilt:0,angle:sg*.08,goal,pole,tuck:0});
   const sh=f([sg*.212,.10,0]),relaxed=add(sh,[sg*.025,-.51,.025]),edge=[sg*.215,h+.055,z+.09];
+  if(G.trav?.support&&sg!==G.trav.support){
+   const carry=add(sh,[sg*.076,-.29,.235]);
+   const ready=add(oneTarget(head,sg,sh,relaxed,0),[0,.018*K.recoil,-.026*K.recoil]);
+   const target=climbCarry()?mix(carry,ready,K.oneBlend):relaxed;
+   const [el,hand]=solveChain(sh,target,[sg*.68,-.83,-.54],.29,.255,.06);
+   const tip=add(hand,mul(unit(sub(hand,el)),.082));
+   arms.push({sg,sh,el,hand,tip});continue
+  }
   const grasp=vault?0:ease(0,.20,t)*(1-ease(lead?.525:.55,lead?.695:.72,t));
   const reach=vault?add(sh,[sg*.098,-.23,.31*sg]):edge;
   const target=mix(relaxed,reach,vault?arc:grasp),[el,hand]=solveChain(sh,target,[sg*.55,-.65,-.7],.29,.255,.06);
@@ -737,7 +1041,7 @@ function guardEye(eye){
 function stanceText(){
  const name=action();
  if(currentPage!=='movement'||!K.use||!keyOK())return name;
-  if(traversalActive())return K.clip==='climb'?'CLIMBING':'VAULTING';
+  if(traversalActive())return climbCarry()?'CLIMB · 1H':K.clip==='climb'?'CLIMBING':'VAULTING';
   if(G.falling)return G.jump?'JUMPING':'FALLING';
   if(name==='STANDING'&&(G.turn?.swing||G.proneTurn?.power>.15))return (K.stance==='prone'?'PRONE · ':K.stance==='crouch'?'CROUCHED · ':'')+'TURNING';
  if(K.stance==='prone'&&name==='STANDING')return 'PRONE';
@@ -777,9 +1081,51 @@ function advanceStep(dt,p){
 function stepPreview(){return K.preview==='peekL'||K.preview==='peekR'}
 function stepIntent(){return !!K.peekTime||stepPreview()||(kAlt()&&(held.has('KeyA')||held.has('KeyD')))}
 function blendRig(a,b,t,dy=0){let point=(p,q)=>mix(p,add(q,[0,dy,0]),t),legs=a.legs.map((l,i)=>{let q=b.legs[i];return {...q,h:point(l.h,q.h),knee:point(l.knee,q.knee),ankle:point(l.ankle,q.ankle),goal:point(l.goal||l.ankle,q.goal||q.ankle),tilt:lerp(l.tilt,q.tilt,t),angle:lerp(l.angle,q.angle,t)}}),arms=a.arms.map((l,i)=>{let q=b.arms[i];return {...q,sh:point(l.sh,q.sh),el:point(l.el,q.el),hand:point(l.hand,q.hand),tip:point(l.tip,q.tip)}});return {legs,arms,pelvis:lerp(a.pelvis||0,b.pelvis||0,t),hip:point(a.hip,b.hip),chest:point(a.chest,b.chest),neck:point(a.neck,b.neck),head:point(a.head,b.head),f:p=>point(a.f(p),b.f(p)),headMap:p=>point(a.headMap(p),b.headMap(p))}}
+function swapHand(){
+ if(!inGym()||!active())return;
+ K.leftHand=!K.leftHand;
+ K.msg=(K.leftHand?'Left':'Right')+' hand'+(loading()?' · after reload':'');
+ start();dirty=true;kUI()
+}
+function advanceHands(dt){
+ if(loading())return;
+ K.handProgress=sat(K.handProgress+(K.leftHand?1:-1)*dt/.34)
+}
+// Reflect only the arm targets, then solve both elbows from their original
+// shoulders. The head, view, torso, leg contacts and climb path stay put.
+function handedRig(rig){
+ if(!inGym()||!holdingAK()||!K.handProgress||G.trav&&!climbCarry()||seated)return rig;
+ const arms=rig.arms,m=ease(0,1,K.handProgress),mid=(arms[0].sh[0]+arms[1].sh[0])*.5;
+ const reflect=p=>[2*mid-p[0],p[1],p[2]];
+ const swapped=arms.map((old,i)=>{
+  const {sh,sg}=old,other=arms[1-i];
+  let goal=reflect(other.hand);
+  if(i===1&&climbCarry()){
+   const t=kProgress(),reach=ease(.08,.20,t)*(1-ease(.525,.695,t));
+   goal=mix(goal,[-.215,wallHeight()+.055,climbFront-climbOffset(t)+.09],reach)
+  }
+  if(i===0&&K.oneBlend>0){
+   const dir=oneDirection(),side=unit(cross([0,1,0],dir)),up=cross(dir,side);
+   const aim=add(add(rig.head,mul(side,.11)),add(mul(up,-.182+.044*crawlPose),mul(dir,.446-.14*crawlPose)));
+   goal=mix(goal,aim,K.oneBlend)
+  }
+  const weight=climbCarry()?(i===1?ease(0,.49,m):ease(.51,1,m)):m;
+  let target=mix(old.hand,goal,weight);
+  const arc=Math.sin(Math.PI*weight);
+  if(!climbCarry())target=add(target,[0,-.05*arc,.035*arc]);
+  const elbow=mix(old.el,reflect(other.el),weight);
+  const pole=add(sub(elbow,sh),[sg*.22*arc,-.10*arc,-.18*arc]);
+  const [el,hand]=solveChain(sh,target,pole,.29,.255,.062);
+  const tip=add(hand,mul(unit(mix(sub(old.tip,old.hand),sub(reflect(other.tip),reflect(other.hand)),weight)),.082));
+  return {sg,sh,el,hand,tip}
+ });
+ const anchor=climbCarry()?mix(arms[1].hand,swapped[0].hand,m):mix(swapped[1].hand,swapped[0].hand,m);
+ return {...rig,arms:swapped,propHand:anchor,flip:m}
+}
 function characterRig(){
- if(traversalActive()&&active()&&!busy()&&!seated){let t=kProgress(),target=climbRig();if(G.trav?.entry&&t<.20)target=blendRig(G.trav.entry,target,ease(0,.20,t));if(t>.80){let normal=normalRig();target=blendRig(target,normal,ease(.80,1,t),K.clip==='climb'?wallHeight():0)}return target}
- return normalRig()
+ if(actor===patientActor&&actor.fall)return fallenRig(actor.fall);
+ if(traversalActive()&&active()&&!busy()&&!seated){let t=kProgress(),target=climbRig();if(G.trav?.entry&&t<.20)target=blendRig(G.trav.entry,target,ease(0,.20,t));if(t>.80){let normal=normalRig();target=blendRig(target,normal,ease(.80,1,t),K.clip==='climb'?wallHeight():0)}return handedRig(target)}
+ return handedRig(normalRig())
 }
 function normalRig(){
  const r=motion,s=pose,k=crawlPose,prone=proneSide(),brace=Math.abs(prone);
@@ -791,7 +1137,7 @@ function normalRig(){
   let sway=g*.032*load-.047*favor-.017*run*load;
   const sink=.052*limp*(.5+.5*load*r.weak);
   let height=.941-(inGym()?.058*g:0)+g*(-.03-.018*Math.cos(2*phase-.73))+run*(.025-.035*beat)-sink;
-  let st=stepPhase();let hip=[sway+st.shift+kDodge(),height-K.crouch*.29+kHeight()-.025*st.lift-st.drop,0];
+  let st=stepPhase();let hip=[sway+st.shift+kDodge(),height-K.crouch*.405+kHeight()-.025*st.lift-st.drop,0];
   if(pivot){
     hip[0]+=.031*pivot.weight;hip[1]-=.014*Math.abs(pivot.weight);
     hip=rigYaw(hip,pelvis)
@@ -829,7 +1175,7 @@ function normalRig(){
     leg.h[1]-=lower;
     [leg.knee,leg.ankle]=solveChain(leg.h,leg.goal,leg.pole,.448,.438,.112+kHeight());
   }
-  const forward=.025+.085*g+.21*run+.13*limp+.006*breath+K.crouch*.14+(K.clip==='slide'?.28*kArc():0);
+  const forward=.025+.085*g+.21*run+.13*limp+.006*breath+K.crouch*.21+(K.clip==='slide'?.28*kArc():0);
   let lean=lerp(forward,-.246,s)+.29*Math.sin(Math.PI*s);
   lean=lerp(lean,1.408-.038*beat*pull,k)+(K.fastDrop?.38:.23)*Math.sin(Math.PI*k)-.63*transfer;
   const roll=-.16*transfer-.053*g*load-.11*favor+.11*pull*Math.sin(phase)+playerToRig(K.lean)*.29+st.lean+prone*.47+.086*drive;
@@ -931,7 +1277,7 @@ function bodyMesh(rig=characterRig()){
     transform(m,pad,([x,y,z])=>add(kn,add(mul(across,x),add(mul(dir,y),mul(normal,z)))));
   }
 let t=[];tube(t,[[0,-.34,0,.145,.108],[0,-.26,0,.18,.124],[0,-.11,0,.18,.13],[0,.04,0,.215,.136],[0,.15,0,.20,.105],[0,.19,0,.07,.055]],col(1,cloth),'torso',1,'',24);box(t,0,-.32,0,.32,.16,.23,col(2,pants),'abdomen',2);box(t,0,-.23,0,.35,.045,.245,col(2,trim),'belt',2);transform(m,t,f);const hips=[];box(hips,0,0,0,.296,.196,.216,pants,'hips',2);
-  transform(m,hips,p=>add(hip,rigYaw(p,rig.pelvis||0)));
+  transform(m,hips,rig.hips|| (p=>add(hip,rigYaw(p,rig.pelvis||0))));
   limb(m,neck,head,.065,.06,cloth,'neck',1);
 
 for(let side of ['front','back']){let sg=side==='front'?1:-1,off=.126;for(let j=1;j<=3;j++){let key=side+j;if(!equipped(key))continue;let a=A[key],t=.016+a.max*.00030;plateGeo(m,p=>f([p[0]*sg,p[1]-.01,sg*(off+t/2+p[2])]),.31,.30,t,a.tier,'worn-'+key,1,key);off+=t*.96}let key=sg===1?'abdfront':'abdback';if(equipped(key)){let a=A[key],t=.016+a.max*.00030;plateGeo(m,p=>f([p[0]*sg,p[1]-.23,sg*(.11+t/2+p[2])]),.29,.14,t,a.tier,'worn-'+key,2,key)}}
@@ -945,7 +1291,7 @@ for(let sg of [-1,1]){if(equipped('side')){let t=.016+A.side.max*.00030;for(let 
   limb(m,el,hand,.052,.034,cloth,'fore'+i,i);
   limb(m,hand,tip,.038,.032,trim,'glove'+i,i);
   if(equipped('shoulder')){let q=mix(sh,el,.16);box(m,q[0]+sg*.025,q[1],q[2],.15,.14,.16,colors[A.shoulder.tier-1],'shoulder'+i,i,'shoulder')}}
-let hm=[];tube(hm,[[0,-.117,0,.047,.045],[0,-.076,0,.067,.069],[0,-.015,0,.086,.083],[0,.055,0,.079,.078],[0,.095,0,.042,.043],[0,.105,0,.003,.003]],col(0,[119,129,118]),'faceless',0,'',28);transform(m,hm,headMap);if(equipped('helmet'))helmetGeo(m,headMap,A.helmet.tier,'helmet',0,'helmet');if(!traversalActive()&&holdingAK()&&awake()&&!busy()&&!seated&&(k<.75||motion.pull<.15||ads>0||K.oneBlend>.01||loading())&&arm(4)&&!S.p[4].lost){
+let hm=[];tube(hm,[[0,-.117,0,.047,.045],[0,-.076,0,.067,.069],[0,-.015,0,.086,.083],[0,.055,0,.079,.078],[0,.095,0,.042,.043],[0,.105,0,.003,.003]],col(0,[119,129,118]),'faceless',0,'',28);transform(m,hm,headMap);if(equipped('helmet'))helmetGeo(m,headMap,A.helmet.tier,'helmet',0,'helmet');if((!traversalActive()||climbCarry())&&holdingAK()&&awake()&&!busy()&&!seated&&(k<.75||motion.pull<.15||ads>0||K.oneBlend>.01||loading())&&arm(4)&&!S.p[4].lost){
   const frame=previewPropPose(rig);
   let p=[],metal=[44,49,48],wood=[115,78,50],dark=[30,34,33];
   box(p,0,.043,.06,.065,.075,.24,metal,'ak-body',-1);
@@ -982,6 +1328,10 @@ function draw(){
   let c=ctx,rig=characterRig(),m=bodyMesh(rig);
   const low=crawlPose,viewPitch=pitch+(.39*low+.095*pose)*Math.cos(pitch);
   let climbing=traversalActive(),wall=wallVisible();let pr=project(yaw,viewPitch,200,220,(wall?143:200)*zoom*(1-.13*low),[0,climbing?1.16:.86-pose*.28-low*.59,wall?climbZ()*.35:pose*.40-low*.135]);
+  if(rig.collapsed){
+    const center=mix(rig.hip,rig.chest,.35);
+    pr=project(yaw,viewPitch,200,226,166*zoom,[center[0],Math.max(.24,center[1]),center[2]])
+  }
   let bg=c.createRadialGradient(200,160,10,200,200,280);bg.addColorStop(0,'#4b5b61');bg.addColorStop(1,'#1a262c');c.fillStyle=bg;c.fillRect(0,0,W,H);poly(c,[[-1.6,0,-1.5],[1.6,0,-1.5],[1.6,0,1.5],[-1.6,0,1.5]].map(pr),'#46504d','#78837e');for(let n=-6;n<=6;n++){let x=n*.25;line(c,pr([x,.001,-1.5]),pr([x,.001,1.5]),'#75847c',.6);line(c,pr([-1.5,.001,x]),pr([1.5,.001,x]),'#75847c',.6)}groundShade(c,pr,rig);
   if(pose>.002){
     c.save();c.globalAlpha=ease(.002,.72,pose)*(1-ease(.02,.27,crawlPose));
@@ -1046,7 +1396,7 @@ function render(){
 // Do not recreate an open select while the user is choosing a wound.
 let options=p.w.length?p.w.map(q=>`<option value="${q.id}">#${q.id} ${q.kind} · ${q.bleeding?'bleeding':'closed'}${q.swollen?' · swelling':''}</option>`).join(''):'<option value="0">No wounds on selected region</option>';if($('woundselect').dataset.options!==options){$('woundselect').innerHTML=options;$('woundselect').dataset.options=options}$('woundselect').value=String(wid);$('woundinfo').textContent=w?`${N[sel]} #${w.id} · ${w.bleeding?'Active bleeding':'Bleeding closed'} · ${w.clean?'Protected from swelling':w.swollen?'Swelling active':w.kind==='heavy'&&!w.rolled?'Complication check in '+fmt(Math.max(0,1200-w.age)):'No pending complication'}`:'Choose a wounded region.';$('wounds').innerHTML=all().map(q=>`<div class="wound ${q.id===wid?'selected':''}" data-i="${q.i}" data-w="${q.id}"><b>${N[q.i]} #${q.id} · ${q.kind}</b><small>${q.bleeding?'BLEEDING −'+rate(q).toFixed(0)+' HP/min':'Bleeding treated'} · ${q.swollen?'SWELLING':q.clean?'Protected':q.kind==='heavy'&&!q.rolled?'Check in '+fmt(Math.max(0,1200-q.age)):'Clear'}</small></div>`).join('')||'<small>No recorded wounds</small>';meds.forEach(m=>$('m-'+m[0]).disabled=!canTreat(m));
 $('m-splint').lastElementChild.textContent=splintHint(p,sel);
-$('treatment').textContent=job?job.m[1]+(job.m[0]==='splint'?' · '+N[job.i]:'')+' / '+job.left.toFixed(1)+'s'+(station?' · concurrent':''):'No active treatment';$('progress').style.width=job?C((1-job.left/job.m[3])*100)+'%':'0%';$('cancel').disabled=!job;$('station').disabled=!stationOK();$('interrupt').disabled=!station;$('stationbar').style.width=station?C((1-station.left/30)*100)+'%':'0%';$('stationstatus').textContent=station?'Active / '+station.left.toFixed(1)+'s / +'+station.restored.toFixed(1)+' HP':!seated?'Sit down to unlock station':woundLoss()>0?'Treat every active bleed first':S.regen>0?'Critical recovery '+Math.ceil(S.regen)+'s':'Seated / ready';$('sit').textContent=seated?'Stand up':'Sit down';$('sit').disabled=!active()||!!job&&!station||extracting>0;$('hit').disabled=!alive()||p.lost;$('in').disabled=!weapon()||adsTarget===1||currentPage==='movement'&&(traversalActive()||K.fastDrop||seated||!arm(4));$('out').disabled=!alive()||adsTarget===0;$('adstimes').textContent='In: '+(weapon()?adsIn().toFixed(2)+'s':'—')+' / Out: '+adsOut().toFixed(2)+'s';$('adslast').textContent='Last: '+adsLast;$('hpview').textContent=S.hp.toFixed(1);$('lossview').textContent=loss?'▼ '+loss.toFixed(1)+' HP/min':'';$('controlview').textContent=Math.round(handling())+'%';$('flags').textContent=Object.entries({canMove:move(),canWalk:move()&&walk(),canCrawl:move()&&crawl(),canSprint:sprint(),canJump:sprint(),canCrouch:move()&&walk(),canClimb:move()&&walk()&&arm(3)&&arm(4),canLimp:move()&&limp(),canUseWeapon:weapon(),weaponHandlingAffected:weapon()&&handling()<90,canAim:weapon(),canReload:weapon()&&arm(3)&&arm(4),canUseLeftArm:arm(3),canUseRightArm:arm(4),canUseMedicalItem:meds.some(canTreat),isSeated:seated,isAtBloodpackStation:!!station,isUsingMedicine:!!job,isUnconscious:alive()&&!awake(),isDead:S.dead}).map(([k,v])=>k+' = '+v).join('\n');$('carry').disabled=!$('team').checked||!alive()||busy();$('carry').textContent=carried?'Put down':'Carry dummy';$('revive').disabled=!$('team').checked||!alive()||awake()||S.blackout>0||S.hp<20;$('extract').disabled=!alive()||busy()||(!move()&&!carried);$('treated').textContent=treated.join('\n')||'No treatments recorded.';$('events').textContent=events.join('\n');$('death').querySelector('strong').textContent='DUMMY DOWN';$('respawn').textContent='Reset dummy';$('death').style.display=S.dead?'grid':'none';$('cause').textContent=S.cause;$('survived').textContent='Survived '+fmt(S.time);for(let[k]of spec){$('state-'+k).textContent=A[k].hp===0?'DESTROYED':A[k].on?'Equipped':'Unequipped'}document.querySelectorAll('#armor input[data-f=hp]').forEach(e=>{if(document.activeElement!==e)e.value=A[e.dataset.k].hp.toFixed(1)});iconRender();dirty=true}
+$('treatment').textContent=job?job.m[1]+(job.m[0]==='splint'?' · '+N[job.i]:'')+' / '+job.left.toFixed(1)+'s'+(station?' · concurrent':''):'No active treatment';$('progress').style.width=job?C((1-job.left/job.m[3])*100)+'%':'0%';$('cancel').disabled=!job;$('station').disabled=!stationOK();$('interrupt').disabled=!station;$('stationbar').style.width=station?C((1-station.left/30)*100)+'%':'0%';$('stationstatus').textContent=station?'Active / '+station.left.toFixed(1)+'s / +'+station.restored.toFixed(1)+' HP':!seated?'Sit down to unlock station':woundLoss()>0?'Treat every active bleed first':S.regen>0?'Critical recovery '+Math.ceil(S.regen)+'s':'Seated / ready';$('sit').textContent=seated?'Stand up':'Sit down';$('sit').disabled=!active()||!!job&&!station||extracting>0;$('hit').disabled=!alive()||p.lost;$('in').disabled=!weapon()||adsTarget===1||currentPage==='movement'&&(traversalActive()||K.fastDrop||seated||!arm(4));$('out').disabled=!alive()||adsTarget===0;$('adstimes').textContent='In: '+(weapon()?adsIn().toFixed(2)+'s':'—')+' / Out: '+adsOut().toFixed(2)+'s';$('adslast').textContent='Last: '+adsLast;$('hpview').textContent=S.hp.toFixed(1);$('lossview').textContent=loss?'▼ '+loss.toFixed(1)+' HP/min':'';$('controlview').textContent=Math.round(handling())+'%';$('flags').textContent=Object.entries({canMove:move(),canWalk:move()&&walk(),canCrawl:move()&&crawl(),canSprint:sprint(),canJump:sprint(),canCrouch:move()&&walk(),canClimb:move()&&walk()&&arm(3)&&arm(4),canLimp:move()&&limp(),canUseWeapon:weapon(),weaponHandlingAffected:weapon()&&handling()<90,canAim:weapon(),canReload:weapon()&&arm(3)&&arm(4),canUseLeftArm:arm(3),canUseRightArm:arm(4),canUseMedicalItem:meds.some(canTreat),isSeated:seated,isAtBloodpackStation:!!station,isUsingMedicine:!!job,isUnconscious:alive()&&!awake(),isDead:S.dead}).map(([k,v])=>k+' = '+v).join('\n');$('carry').disabled=!$('team').checked||!alive()||busy();$('carry').textContent=carried?'Put down':'Carry dummy';$('revive').disabled=!$('team').checked||!alive()||awake()||S.blackout>0||S.hp<20;$('extract').disabled=!alive()||busy()||(!move()&&!carried);$('treated').textContent=treated.join('\n')||'No treatments recorded.';$('events').textContent=events.join('\n');$('death').querySelector('strong').textContent='DUMMY DOWN';$('revivePatient').hidden=!S.dead;$('respawn').textContent='Reset dummy';$('death').style.display=S.dead?'grid':'none';$('cause').textContent=S.cause;$('survived').textContent='Survived '+fmt(S.time);for(let[k]of spec){$('state-'+k).textContent=A[k].hp===0?'DESTROYED':A[k].on?'Equipped':'Unequipped'}document.querySelectorAll('#armor input[data-f=hp]').forEach(e=>{if(document.activeElement!==e)e.value=A[e.dataset.k].hp.toFixed(1)});iconRender();dirty=true}
 $('target').innerHTML=N.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('target').onchange=e=>{selectRegion(+e.target.value);render()};$('surface').onchange=e=>{zone=e.target.value;render()};$('limbs').onclick=e=>{let q=e.target.closest('[data-i]');if(q){selectRegion(+q.dataset.i);render()}};$('wounds').onclick=e=>{let q=e.target.closest('[data-w]');if(q){selectRegion(+q.dataset.i);wid=+q.dataset.w;render()}};$('woundselect').onchange=e=>{wid=+e.target.value;render()};for(let k of ['pen','dmg','ric'])$(k).oninput=()=>render();$('hit').onclick=()=>impact();$('repair').onclick=()=>{Object.values(A).forEach(a=>a.hp=a.max);armorEditor();render()};$('shop').innerHTML=meds.map(m=>`<button id="m-${m[0]}"><b>${m[1]}</b><small>${m[2]} CR / ${m[3]}s</small><small>${m[4]}</small></button>`).join('');meds.forEach(m=>$('m-'+m[0]).onclick=()=>{if(!canTreat(m))return;S.money-=m[2];job={m,i:sel,id:wid,left:m[3]};scope(0);start();log(m[1]+' started'+(m[0]==='splint'?' / '+N[sel]:'')+(station?' during bloodpack':''));render()});$('sit').onclick=()=>{if(!active())return;seated=!seated;if(!seated)stopStation('Player stood up');else $('activity').value='rest';log(seated?'Player sitting down':'Player standing up');scope(0);start();render()};$('station').onclick=()=>{if(!stationOK())return;S.money-=2500;station={left:30,restored:0};scope(0);start();log('Bloodpack started / seated');render()};$('interrupt').onclick=()=>{stopStation('Cancelled');render()};$('cancel').onclick=()=>{if(job){tlog(job.m[1]+' cancelled');job=null;render()}};$('activity').onchange=()=>{
  if(currentPage==='movement'&&!K.on&&!traversalActive()){
    const v=$('activity').value;seated=false;stopStation('Movement requested');
@@ -1057,13 +1407,13 @@ $('target').innerHTML=N.map((n,i)=>`<option value="${i}">${n}</option>`).join(''
 $('checks').onclick=()=>{let t=[['Closed wound has no bleed rate',rate({bleeding:false,kind:'heavy',age:10})===0],['Two fresh heavy bleeds total 300 HP/min',2*rate({bleeding:true,kind:'heavy',age:0})===300],['Separate front/rear equipment',A.front1!==A.back1],['Bloodpack requires seated state',!station||seated],['Only authorized concurrent item',!station||!job||concurrent.includes(job.m[0])],['Unique wound identifiers',new Set(all().map(w=>w.id)).size===all().length],['Armor bounds',Object.values(A).every(a=>a.hp>=0&&a.hp<=a.max)]];$('checklog').textContent=t.map(([n,v])=>(v?'PASS / ':'FAIL / ')+n).join('\n')};
 
 const held=new Set(),modes=['Single','Burst','Auto','Safe'],slots=['Primary','Secondary','Sidearm','Utility'],cap=[30,30,12,0];
-function newKeys(){return {on:false,laneReady:false,use:false,rmb:false,mmb:false,altPoint:false,oneHand:false,oneBlend:0,fastDrop:false,equipment:'none',wallAfter:0,wallCrossed:false,wallKind:null,peekDir:0,peekTime:0,stepWidth:null,pronePeek:0,stance:'stand',preview:'',crouch:0,lean:0,peek:0,fwd:0,side:0,lx:0,ly:0,camX:0,camY:0,x:0,z:0,free:false,point:false,aim:false,fire:false,slot:1,mode:0,ammo:cap.slice(),loadingSlot:null,automatic:false,released:false,clip:'',left:0,total:0,recoil:0,cool:0,burst:0,hold:0,spaceUsed:false,sprintToggle:false,sprintTap:false,lastW:-10000,lastR:-10000,msg:'Ready'}}
+function newKeys(){return {on:false,leftHand:false,handProgress:0,laneReady:false,use:false,rmb:false,mmb:false,altPoint:false,oneHand:false,oneBlend:0,fastDrop:false,equipment:'none',wallAfter:0,wallCrossed:false,wallKind:null,peekDir:0,peekTime:0,stepWidth:null,pronePeek:0,stance:'stand',preview:'',crouch:0,lean:0,peek:0,fwd:0,side:0,lx:0,ly:0,camX:0,camY:0,x:0,z:0,free:false,point:false,aim:false,fire:false,slot:1,mode:0,ammo:cap.slice(),loadingSlot:null,automatic:false,released:false,clip:'',left:0,total:0,recoil:0,kick:0,kickV:0,cool:0,burst:0,hold:0,spaceUsed:false,sprintToggle:false,sprintTap:false,lastW:-10000,lastR:-10000,msg:'Ready'}}
 let K=newKeys();const holdingAK=()=>K.use&&K.equipment==='ak'&&K.slot<4;const keyOK=()=>K.use&&active()&&!busy()&&!seated;
 const kAlt=()=>held.has('AltLeft')||held.has('AltRight'),kSprint=()=>K.sprintToggle||K.sprintTap;
 const kProgress=()=>K.total?C(1-K.left/K.total,0,1):0,kArc=()=>K.left>0?Math.sin(Math.PI*kProgress()):0;
 const kHeight=()=>G.trav?0:K.clip==='vault'?.39*kArc():K.clip==='climb'?.52*kArc():0;
 const kDodge=()=>K.clip==='dodge left'?.44*kArc():K.clip==='dodge right'?-.44*kArc():0;
-function kPlay(n,t){if(traversalActive()||loading())return false;if(['vault','climb'].includes(n)){if(!traversalAllowed(n)){K.msg=!K.wallKind?'Generate a wall first':'Approach and face a clear edge of the correct obstacle';return false}if(!arm(3)||!arm(4)){K.msg='Traversal requires both arms';return false}if(!gymBeginTraversal())return false;K.wallCrossed=false;K.wallAfter=0;if(adsTarget)scope(0)}K.use=true;K.clip=n;K.total=K.left=t;if(!loading())K.preview='';K.msg=(G.trav?.sprint?'Sprint-assisted ':'')+n;start();dirty=true}
+function kPlay(n,t){if(traversalActive()||loading())return false;if(['vault','climb'].includes(n)){if(!traversalAllowed(n)){K.msg=!K.wallKind?'Generate a wall first':'Approach and face a clear edge of the correct obstacle';return false}if(!gymBeginTraversal())return false;K.wallCrossed=false;K.wallAfter=0;if(adsTarget)scope(0)}K.use=true;K.clip=n;K.total=K.left=t;if(!loading())K.preview='';K.msg=(G.trav?.sprint?'Sprint-assisted ':'')+n;start();dirty=true}
 function kPose(n){
  if(!keyOK())return;
  const transfer=n==='prone'||K.stance==='prone';
@@ -1102,7 +1452,7 @@ function kReload(quick=false,automatic=false){
  return true
 }
 function kFire(){
- if(!holdingAK()||!keyOK()||!weapon()||K.fastDrop||G.trav||K.left||K.cool||K.mode===3||!arm(4)||K.free)return false;
+ if(!holdingAK()||!keyOK()||!weapon()||K.fastDrop||!actionAllowsTrigger()||K.cool||K.mode===3||!arm(4)||K.free)return false;
  if(!K.ammo[K.slot-1]){
   if($('autoReload').checked)kReload(false,true);else K.msg='Empty · R to reload';
   return false
@@ -1110,17 +1460,27 @@ function kFire(){
  K.ammo[K.slot-1]--;K.cool=.13;K.msg='Fired';
  if(currentPage==='movement')gymSpawnTrail();
  K.recoil=K.oneHand?Math.min(3.45,2.85+.25*K.recoil):1;
+ if(ads>.001){
+  K.kick=Math.min(.104,K.kick+.014*ads);
+  K.kickV=Math.min(2.2,K.kickV+1.08*ads)
+ }
  if(!alive()||!awake()){K.fire=false;K.burst=0;if(K.on)kEnable(false)}
  return true
 }
 function pressTrigger(hold){
  if(K.mode===3){K.msg='Safe';K.fire=false;K.burst=0;return}
- if(!holdingAK()||!keyOK()||K.left||K.burst)return;
+ if(!holdingAK()||!keyOK()||!actionAllowsTrigger()||K.burst)return;
  K.fire=!!hold&&K.mode===2;
  if(kFire()&&K.mode===1&&active())K.burst=2
 }
 function advanceEquipment(dt){
  K.recoil=lerp(K.recoil,0,1-Math.exp(-(K.oneHand?9:18)*dt));
+ // Exact critically damped spring. Never rewrite the raw mouse angles.
+ if(K.kick||K.kickV){
+  const rate=15,d=Math.exp(-rate*dt),v=K.kickV+rate*K.kick;
+  K.kick=C((K.kick+v*dt)*d,0,.12);K.kickV=(K.kickV-rate*v*dt)*d;
+  if(K.kick<.00001&&Math.abs(K.kickV)<.0001)K.kick=K.kickV=0
+ }
  K.cool=Math.max(0,K.cool-dt);
  if(loading()&&(!canReload()||K.slot!==K.loadingSlot)){
   K.left=K.total=0;K.clip='';K.automatic=false;K.loadingSlot=null;K.msg='Reload interrupted';K.burst=0
@@ -1133,11 +1493,11 @@ function advanceEquipment(dt){
   }
   if(!K.left){
    const loaded=K.clip==='reload'||K.clip==='quick reload';
-   if(G.trav){gymEndTraversal();K.wallAfter=1.2;K.wallCrossed=true}
+   const landed=!!G.trav;if(landed){K.fire=false;K.burst=0;gymEndTraversal();K.wallAfter=1.2;K.wallCrossed=true}
    if(loaded&&K.slot===K.loadingSlot)K.ammo[K.slot-1]=cap[K.slot-1];
    K.msg=G.onTop&&!loaded?'Standing on wall — walk off to descend':K.clip+' complete';
    K.clip='';K.total=0;K.automatic=false;K.loadingSlot=null;
-   if(loaded&&K.rmb&&K.on)updateMousePose()
+   if(K.on&&(loaded&&K.rmb||landed&&(K.mmb||K.rmb||K.oneHand)))updateMousePose()
   }
  }
  if(K.mode===3||!holdingAK()||!weapon()||!keyOK()){K.burst=0;K.fire=false;return}
@@ -1146,7 +1506,7 @@ function advanceEquipment(dt){
   if($('autoReload').checked&&canReload())kReload(false,true);
   return
  }
- if(!K.left&&!K.cool){
+ if(actionAllowsTrigger()&&!K.cool){
   if(K.mode===2&&K.fire)kFire();
   else if(K.mode===1&&K.burst>0){K.burst--;kFire()}
  }
@@ -1154,14 +1514,14 @@ function advanceEquipment(dt){
 function kEnable(v){if(v&&!active())return;if(K.laneReady&&!v)$('mouseStatus').textContent='Mouse released · click Capture mouse';K.on=v;K.laneReady=false;if(!v)gymReleaseMouse();K.use=K.use||v;held.clear();clearMousePose();K.fire=K.free=K.point=K.rmb=false;K.aim=!!adsTarget;K.burst=0;if(!v||!stepPreview())K.preview='';K.hold=0;K.spaceUsed=false;K.sprintToggle=K.sprintTap=false;K.lastW=K.lastR=-10000;$('keyFocus').textContent=v?'Release keyboard & mouse':'Enable keyboard & mouse';$('keyFocus').classList.toggle('on',v);$('viewport').classList.toggle('key-active',v);if(v){$('viewport').focus?.();start()}else if(alive()&&!busy()&&!seated){$('activity').value='rest';if(adsTarget)scope(0)}dirty=true}
 function kStop(){gymCancelTraversal();G.turn=G.proneTurn=null;kEnable(false);K.stance='stand';K.pronePeek=K.peekDir=K.peekTime=K.peek=0;K.stepWidth=null;K.fastDrop=K.automatic=false;K.loadingSlot=null;K.clip='';K.left=K.total=0;K.use=true;K.msg='Stopped';start()}
 const movementPresets={walk:['stand',1,0],backward:['stand',-1,0],strafeL:['stand',0,-1],strafeR:['stand',0,1],sprint:['stand',1,0],crouchWalk:['crouch',1,0],crouchBack:['crouch',-1,0],crouchL:['crouch',0,-1],crouchR:['crouch',0,1],crawl:['prone',1,0],crawlBack:['prone',-1,0]};
-function setHeldEquipment(v,fromAim=false){if(G.trav)return;if(!fromAim)clearMousePose();K.loadingSlot=null;K.automatic=false;K.released=false;K.lastR=-10000;K.equipment=v==='ak'?'ak':'none';if(K.equipment==='ak'&&K.slot===4)K.slot=1;K.use=true;K.fire=K.point=false;K.recoil=0;K.aim=!!adsTarget;K.burst=0;K.clip='';K.left=K.total=0;if(K.equipment==='none'&&adsTarget)scope(0);K.msg=K.equipment==='none'?'Empty hands':'AK selected';$('heldEquipment').value=K.equipment;dirty=true;kUI()}
+function setHeldEquipment(v,fromAim=false){if(G.trav)return;if(!fromAim)clearMousePose();K.loadingSlot=null;K.automatic=false;K.released=false;K.lastR=-10000;K.equipment=v==='ak'?'ak':'none';if(K.equipment==='ak'&&K.slot===4)K.slot=1;K.use=true;K.fire=K.point=false;K.kick=K.kickV=K.recoil=0;K.aim=!!adsTarget;K.burst=0;K.clip='';K.left=K.total=0;if(K.equipment==='none'&&adsTarget)scope(0);K.msg=K.equipment==='none'?'Empty hands':'AK selected';$('heldEquipment').value=K.equipment;dirty=true;kUI()}
 $('heldEquipment').onchange=e=>setHeldEquipment(e.target.value);$('bankNone').onclick=()=>setHeldEquipment('none');$('bankAK').onclick=()=>setHeldEquipment('ak');
 function kPreview(v){K.use=true;if(!keyOK()||G.trav||loading()&&v!=='idle')return;start();if(v==='idle'){clearMousePose();K.automatic=false;K.loadingSlot=null;gymCancelTraversal();K.stance='stand';K.preview='';K.clip='';K.left=K.total=0;K.aim=K.point=K.fastDrop=K.fire=false;K.burst=0;K.pronePeek=0;K.peekDir=K.peekTime=K.peek=0;K.stepWidth=null;if(adsTarget)scope(0)}else if(movementPresets[v]){K.stance=movementPresets[v][0];K.preview=v}else if(v==='crouch'||v==='prone')kPose(v);else if(['jump','vault','climb'].includes(v)){K.stance='stand';kJump(v);dirty=true;kUI();return}else if(v==='slide'&&walk())kPlay('slide',.85);else if(v==='dodgeL'||v==='dodgeR'){if(crawl()){kPose('prone');kPlay(v==='dodgeL'?'dodge left':'dodge right',.65)}}else if(['leanL','leanR','peekL','peekR'].includes(v))K.preview=K.preview===v?'':v;else if(v==='aim'){if(holdingAK())scope(adsTarget?0:1)}else if(v==='reload'||v==='quick')kReload(v==='quick');else if(v==='oneHand')setOneHand(!K.oneHand);else if(v==='point'){if(holdingAK()){K.oneHand=false;if(adsTarget)scope(0);K.point=!K.point}}else if(weapon()&&(!['inspect'].includes(v)||holdingAK()))kPlay(v,v==='inspect'?1.15:v==='grenade'?1.05:.55);K.msg=v+' preview';dirty=true}
-const allowed=new Set(['KeyW','KeyA','KeyS','KeyD','CapsLock','ShiftLeft','ShiftRight','KeyQ','KeyE','KeyZ','AltLeft','AltRight','Space','Digit1','Digit2','Digit3','Digit4','KeyR','KeyB','KeyG','Tab','Escape','KeyF','KeyT','KeyV','KeyX','KeyC']);
-function kDown(e){if(!K.on||!allowed.has(e.code)||e.target?.isContentEditable||['INPUT','SELECT','TEXTAREA'].includes(e.target?.tagName))return;e.preventDefault();if(e.repeat)return;held.add(e.code);
+const allowed=new Set(['KeyW','KeyA','KeyS','KeyD','CapsLock','ShiftLeft','ShiftRight','KeyQ','KeyE','KeyZ','AltLeft','AltRight','Space','Digit1','Digit2','Digit3','Digit4','KeyR','KeyB','KeyG','Tab','Escape','KeyF','KeyT','KeyV','KeyX','KeyC','KeyH']);
+function kDown(e){if(!K.on||e.code==='Tab'&&e.shiftKey||!allowed.has(e.code)||e.target?.isContentEditable||['INPUT','SELECT','TEXTAREA'].includes(e.target?.tagName))return;e.preventDefault();if(e.repeat)return;held.add(e.code);
  const shift=e.code==='ShiftLeft'||e.code==='ShiftRight';
- if(e.code!=='KeyR'&&!(stepPreview()&&(shift||e.code==='KeyB'||e.code==='KeyC')))K.preview='';
- if(alive()&&!S.run)start();switch(e.code){case'CapsLock':K.sprintToggle=!K.sprintToggle;K.msg=K.sprintToggle?'Sprint toggle on':'Sprint toggle off';break;case'KeyW':{let now=performance.now();K.sprintTap=now-K.lastW<=300;K.lastW=now;break}case'KeyC':gymSetView(G.view==='first'?'third':G.front?'first':'front');break;case'Escape':$('keySettings').open=true;kEnable(false);break;case'Tab':$('keyBag').open=!$('keyBag').open;break;case'ShiftLeft':case'ShiftRight':if(!stepIntent()&&kSprint()&&$('activity').value==='sprint'&&walk()){K.sprintToggle=K.sprintTap=false;kPlay('slide',.85)}else kPose(K.stance==='crouch'?'stand':'crouch');break;case'KeyZ':
+ if(e.code!=='KeyH'&&e.code!=='KeyR'&&!(stepPreview()&&(shift||e.code==='KeyB'||e.code==='KeyC')))K.preview='';
+ if(alive()&&!S.run)start();switch(e.code){case'CapsLock':K.sprintToggle=!K.sprintToggle;K.msg=K.sprintToggle?'Sprint toggle on':'Sprint toggle off';break;case'KeyW':{let now=performance.now();K.sprintTap=now-K.lastW<=300;K.lastW=now;break}case'KeyH':swapHand();break;case'KeyC':gymSetView(G.view==='first'?'third':G.front?'first':'front');break;case'Escape':$('keySettings').open=true;kEnable(false);break;case'Tab':if(!e.shiftKey)showKit();break;case'ShiftLeft':case'ShiftRight':if(!stepIntent()&&kSprint()&&$('activity').value==='sprint'&&walk()){K.sprintToggle=K.sprintTap=false;kPlay('slide',.85)}else kPose(K.stance==='crouch'?'stand':'crouch');break;case'KeyZ':
  if(!keyOK()||K.fastDrop||G.falling||traversalActive()||['jump','slide','dodge left','dodge right'].includes(K.clip))break;
  K.fastDrop=K.stance==='stand'&&$('activity').value==='sprint'&&G.walkSpeed>3&&sprint();
  if(K.fastDrop){K.sprintToggle=K.sprintTap=false;scope(0);K.msg='Quick prone'}
@@ -1172,7 +1532,7 @@ gymGravity(dt);if(currentPage==='movement'&&!G.trav){gymRecoverOverlap();syncNea
  K.crouch=stepIntent()?K.crouch+C(lower-K.crouch,-dt*3.6,dt*3.6):damp(K.crouch,lower,8);K.lean=damp(K.lean,ok?l:0,alt?2.5:10);const steady=ok&&!traversalActive()&&!G.falling&&!G.onTop&&!K.clip.startsWith('dodge')&&!K.fastDrop;
  advanceStep(dt,steady&&K.stance!=='prone'&&crawlPose<.2?p:0);
  advanceProneSide(dt,steady&&K.stance==='prone'&&crawlPose>.56?p:0);
- K.fwd=damp(K.fwd,ok?f:0,8);K.side=damp(K.side,ok?x:0,8);advanceGesture(dt);
+ K.fwd=damp(K.fwd,ok?f:0,8);K.side=damp(K.side,ok?x:0,8);advanceHands(dt);advanceGesture(dt);
  const looking=K.free||K.oneHand;
  K.lx=damp(K.lx,looking?K.camX:0,K.oneHand?24:13);K.ly=damp(K.ly,looking?K.camY:0,K.oneHand?24:13);advanceEquipment(dt);dirty=true}
 function kUI(){$('previewShot').disabled=!holdingAK()||traversalActive()||K.mode===3||!K.ammo[K.slot-1];$('wallStatus').textContent=traversalActive()?K.clip.toUpperCase()+' / '+Math.round(kProgress()*100)+'%':K.wallKind?(G.onTop?'ON TOP — walk off the edge to descend':G.falling?'FALLING':wallSpec().label+' · '+wallHeight().toFixed(2)+' m · '+(gymNearWall()?obstacleHint().slice(3):'approach and face wall')):'No obstacle — vault and climb unavailable';$('generateWall').disabled=traversalActive()||G.y>.01;$('removeWall').disabled=!G.wall||traversalActive()||G.y>.01;updateCourseUI();$('wallView').disabled=!K.wallKind||!!G.trav;$('keyObstacle').disabled=traversalActive()||G.y>.01;let armed=K.equipment==='ak';$('noneClips').hidden=armed;$('akClips').hidden=!armed;$('bankNone').setAttribute('aria-pressed',String(!armed));$('bankAK').setAttribute('aria-pressed',String(armed));$('bankLabel').textContent=armed?'Armed movement / low ready, aim and sprint carry':'Unarmed movement / relaxed arms';document.querySelectorAll('[data-clip]').forEach(b=>{let v=b.dataset.clip;b.disabled=!!G.trav||loading()&&v!=='idle'||(!holdingAK()&&['aim','reload','quick','inspect','point','oneHand'].includes(v))||(['vault','climb'].includes(v)&&(!traversalAllowed(v)||traversalActive()));b.setAttribute('aria-pressed',String(v==='oneHand'&&K.oneHand||v==='point'&&K.point||v==='quick'&&K.clip==='quick reload'||v==='aim'&&!!adsTarget||K.preview===v||K.clip===v||v==='idle'&&K.stance==='stand'&&!K.preview&&!K.clip&&!held.size&&!K.point&&!K.oneHand&&!adsTarget||v==='crouch'&&K.stance==='crouch'&&!K.preview||v==='prone'&&K.stance==='prone'&&!K.preview))});$('keyReadout').textContent=(K.on?'KEYBOARD ACTIVE':K.use?'BUTTON PREVIEW':'INPUT DISABLED')+'\n'+(K.stance==='crouch'?($('activity').value==='walk'?'CROUCH WALK':'CROUCH IDLE'):K.stance==='prone'?($('activity').value==='crawl'?'PRONE CRAWL':'PRONE IDLE'):action())+' / '+K.stance.toUpperCase()+'\n'+(K.clip?K.clip+' '+Math.round(kProgress()*100)+'%':K.preview||'Idle')+'\n'+(holdingAK()?'AK / '+modes[K.mode]+' / '+K.ammo[K.slot-1]:'EMPTY HANDS')+'\nLean '+(K.lean<-.02?'LEFT (Q)':K.lean>.02?'RIGHT (E)':'NEUTRAL')+' '+Math.abs(K.lean).toFixed(2)+' / step '+K.peek.toFixed(2)+'\nSprint '+(kSprint()?'ON':'OFF')+' (Caps Lock / W W)\n'+(sideStatus()?sideStatus()+'\n':'')+K.msg;updateRange();$('keyBagContent').textContent=slots.map((n,i)=>(i===K.slot-1?'▶ ':'  ')+n+' / '+K.ammo[i]).join('\n')}
@@ -1277,7 +1637,7 @@ function clearMousePose(){
  K.oneBlend=K.camX=K.camY=K.lx=K.ly=0
 }
 function canPoint(){
- return currentPage==='movement'&&keyOK()&&holdingAK()&&weapon()&&arm(4)&&!K.fastDrop&&!K.left&&!G.trav
+ return currentPage==='movement'&&keyOK()&&holdingAK()&&weapon()&&arm(4)&&!K.fastDrop&&(!K.left&&!G.trav||climbCarry())
 }
 function setOneHand(v){
  K.oneHand=!!v&&canPoint();
@@ -1291,11 +1651,12 @@ function updateMousePose(){
  if(K.rmb&&!holdingAK()&&weapon()&&!G.trav&&!K.fastDrop&&!seated){
   K.slot=1;setHeldEquipment('ak',true)
  }
- if(K.mmb&&K.rmb&&canPoint()){
+ if(K.mmb&&(K.rmb||climbCarry())&&canPoint()){
   setOneHand(true);
   K.camX=C(K.camX,-1.04,1.04);K.camY=C(K.camY,-.63,.63);
   return
  }
+ if(G.trav&&K.oneHand){K.fire=false;K.burst=0}
  K.oneHand=false;
  if(K.mmb){
   if(adsTarget)scope(0);
@@ -1308,7 +1669,7 @@ function updateMousePose(){
 }
 function advanceGesture(dt){
  if(K.oneHand&&!canPoint())K.oneHand=false;
- if(K.on&&K.mmb&&K.rmb&&!K.oneHand&&canPoint())updateMousePose();
+ if(K.on&&K.mmb&&(K.rmb||climbCarry())&&!K.oneHand&&canPoint())updateMousePose();
  const t=K.oneHand?1:0;
  K.oneBlend=lerp(K.oneBlend,t,1-Math.exp(-16*dt));
  if(Math.abs(t-K.oneBlend)<.001)K.oneBlend=t
@@ -1351,7 +1712,7 @@ $('viewport').addEventListener('mousedown',e=>{if(!alive()||$('death').contains(
 let currentPage='movement';
 function switchPage(page){
   if(!['movement','medical','docs'].includes(page))return;
-  if(page!==currentPage){clearMousePose();K.recoil=K.cool=0;ads=adsTarget=adsElapsed=0;K.fastDrop=K.aim=K.rmb=K.fire=K.automatic=false;K.burst=0;K.loadingSlot=null;G.trails=[];G.loose=[];G.turn=G.proneTurn=null;G.contacts={};G.palms={}}
+  if(page!==currentPage){clearMousePose();K.kick=K.kickV=K.recoil=K.cool=0;ads=adsTarget=adsElapsed=0;K.fastDrop=K.aim=K.rmb=K.fire=K.automatic=false;K.burst=0;K.loadingSlot=null;G.trails=[];G.loose=[];G.turn=G.proneTurn=null;G.contacts={};G.palms={}}
   if(page!=='movement'&&(K.on||G.trav||K.use)){gymReleaseMouse();gymCancelTraversal();kEnable(false);K.use=false;K.stance='stand';K.preview='';K.clip='';K.left=K.total=0;K.crouch=K.lean=K.peek=K.peekTime=K.peekDir=K.pronePeek=0;K.stepWidth=null;}
   if(page!=='docs')enterActor(page==='medical'?patientActor:runnerActor);
   currentPage=page;$('viewport').classList.toggle('third',false);
@@ -1490,7 +1851,8 @@ function gymBeginTraversal(){
  if(!edge)return false;
  const entry=normalRig(),oldX=G.x,oldZ=G.z,oldYaw=G.yaw;G.turn=null;
  G.contacts={};G.palms={};G.departure=null;G.y=G.vy=0;G.onTop=G.falling=false;
- G.trav={...edge,oldX,oldZ,oldYaw,entry,sprint:kSprint()&&held.has('KeyW')&&sprint()};
+ const support=wallAction()==='vault'?0:!arm(3)?-1:!arm(4)||holdingAK()?1:0;
+ G.trav={...edge,support,oldX,oldZ,oldYaw,entry,sprint:kSprint()&&held.has('KeyW')&&sprint()};
  return true
 }
 function holdSpace(dt){
@@ -1505,7 +1867,7 @@ function holdSpace(dt){
   K.spaceUsed=!!G.trav
  }
 }
-const jumpRise=.45,jumpImpulse=Math.sqrt(2*9.81*jumpRise);
+const jumpRise=.60,jumpImpulse=Math.sqrt(2*9.81*jumpRise);
 function startJump(){
  G.turn=null;G.jump={from:G.onTop?G.wall:null};
  G.vy=jumpImpulse;G.onTop=false;G.falling=true;
@@ -1526,7 +1888,7 @@ function advanceJump(dt){
 }
 function gymTraversalPosition(t){if(!G.trav)return;let q=G.trav,f=gymForward(q.yaw),d=climbOffset(t),a=ease(0,.20,t),dyaw=Math.atan2(Math.sin(q.yaw-q.oldYaw),Math.cos(q.yaw-q.oldYaw));G.x=lerp(q.oldX,q.x+f[0]*d,a);G.z=lerp(q.oldZ,q.z+f[2]*d,a);G.yaw=q.oldYaw+dyaw*a}
 function gymEndTraversal(){gymTraversalPosition(1);G.y=K.clip==='climb'?wallHeight():0;G.vy=0;G.onTop=K.clip==='climb';G.falling=false;G.trav=null;G.contacts={};G.palms={};G.blocked=false;motion.stride=motion.run=motion.pull=0;phase=0}
-function gymCancelTraversal(){if(G.trav){G.x=G.trav.oldX;G.z=G.trav.oldZ;G.yaw=G.trav.oldYaw;G.y=G.vy=0;G.onTop=G.falling=false;G.trav=null;gymRecoverOverlap()}}
+function gymCancelTraversal(){if(G.trav){clearMousePose();K.burst=0;K.fire=false;G.x=G.trav.oldX;G.z=G.trav.oldZ;G.yaw=G.trav.oldYaw;G.y=G.vy=0;G.onTop=G.falling=false;G.trav=null;gymRecoverOverlap()}}
 function supportedWall(){
  return G.walls.find(w=>{const [u,v]=gymWallLocal(G.x,G.z,w);return Math.abs(u)<=wallWidth(w)/2&&v>=0&&v<=wallDepth(w)})||null
 }
@@ -1572,12 +1934,12 @@ function gymSetView(v){G.view=v==='first'?'first':'third';if(v!=='first')G.front
  document.querySelector('.gymObserver .gymLabel').textContent=G.front?'FRONT VIEW · PLAYER ONLY':'REAR VIEW · LIVE';$('gymThirdCanvas').classList.toggle('focusView',G.view==='third');
  $('viewport').classList.toggle('focusView',G.view==='first');
  $('viewport').classList.toggle('third',G.view==='third'&&currentPage==='movement');lastF=-100;dirty=true}
-function gymResetPosition(){if(traversalActive()||G.jump){gymCancelTraversal();K.clip='';K.left=K.total=0;}G.departure=G.jump=null;G.turn=G.proneTurn=null;G.contacts={};G.palms={};G.mirror=initialMirror();$('mirrorStatus').textContent='';G.x=0;G.z=spawnZ;G.yaw=0;G.pitch=0;G.trav=null;G.blocked=false;G.y=G.vy=0;G.onTop=G.falling=false;if(gymSolid(G.x,G.z)){for(let z=-8;z<=8;z++)if(!gymSolid(0,z)){G.z=z;break}}syncNearbyWall(true);G.trails=[];G.loose=[];G.contact=null;lastF=-100;dirty=true;kUI()}
+function gymResetPosition(){if(traversalActive()||G.jump){gymCancelTraversal();K.clip='';K.left=K.total=0;}G.departure=G.jump=null;G.turn=G.proneTurn=null;G.contacts={};G.palms={};G.mirror=initialMirror();$('mirrorStatus').textContent='';G.x=0;G.z=spawnZ;K.kick=K.kickV=0;G.yaw=0;G.pitch=0;G.trav=null;G.blocked=false;G.y=G.vy=0;G.onTop=G.falling=false;if(gymSolid(G.x,G.z)){for(let z=-8;z<=8;z++)if(!gymSolid(0,z)){G.z=z;break}}syncNearbyWall(true);G.trails=[];G.loose=[];G.contact=null;lastF=-100;dirty=true;kUI()}
 function gymFaceWall(){if(!G.wall)return;let dx=G.wall.x-G.x,dz=G.wall.z-G.z;if(K.use&&S.run)beginPivot();
  const diff=Math.atan2(dx,dz)-G.yaw;
  G.yaw+=Math.atan2(Math.sin(diff),Math.cos(diff));G.pitch=0;lastF=-100}
 function gymUpdateUI(){$('gymCoordinates').textContent='X '+G.x.toFixed(2)+' / Y '+G.y.toFixed(2)+' / Z '+G.z.toFixed(2)+' · '+(G.onTop?'ON TOP · ':G.falling?'FALLING · ':'')+(G.view==='first'?'FIRST PERSON':G.front?'FRONT VIEW':'REAR VIEW')+(G.blocked?' · COLLISION':'')+(G.wall?' · '+wallSpec().label.toUpperCase()+' '+wallDistance(G.wall,G.x,G.z).toFixed(1)+' m':'');}
-function gymCamera(rig,view=G.view){let f=gymForward(),r=gymRight(),yaw=G.yaw+K.lx,p=G.pitch+K.ly,eye=gymLocal(add(rig.head,[0,.025,.045]));
+function gymCamera(rig,view=G.view){let f=gymForward(),r=gymRight(),yaw=G.yaw+K.lx,p=G.pitch+K.ly-(view==='first'?K.kick:0),eye=gymLocal(add(rig.head,[0,.025,.045]));
  if(view==='first')eye=guardEye(eye);
  if(view==='front'){
    const center=gymLocal([rig.hip[0]*.35,rig.hip[1]+.04+.12*K.crouch,0]);
@@ -1596,7 +1958,7 @@ function gymShadow(m,rig,world,subject=S,low=crawlPose){
    const points=Array.from({length:18},(_,i)=>world([x+rx*Math.cos(tau*i/18),y,z+rz*Math.sin(tau*i/18)]));
    face(m,points,c,'contact-shadow')
  }
- disk(rig.hip[0],0,.34+.07*low,.24+.84*low,.003,[52,65,56]);
+ disk(rig.hip[0],rig.collapsed?rig.hip[2]:0,.34+.07*low,.24+.84*low,.003,[52,65,56]);
  for(const leg of rig.legs){
    const [x,y,z]=leg.ankle;
    if(y<.13&&!subject.p[leg.sg===1?7:8].lost)disk(x,z+.035,.099,.155,.005,[35,45,39])
@@ -1726,12 +2088,19 @@ function previewPropPose(rig){
  const tilt=(currentPage==='movement'?G.pitch:0)*.83+.16+.11*motion.run*motion.stride;
  const carry=[0,-Math.sin(tilt),Math.cos(tilt)];
  if(loading()){
-  const pose=changePose(rig.head);pose.hand=rig.arms[1].hand.slice();return pose
+  const pose=changePose(rig.head);pose.hand=(rig.propHand||rig.arms[1].hand).slice();
+  if(rig.flip){
+   const axis=pose.axis.slice();axis[0]*=1-2*rig.flip;
+   const roll=ease(.02,.33,pose.phase)*(1-ease(.65,.98,pose.phase))*(K.clip==='quick reload'?.83:.66);
+   Object.assign(pose,previewBasis(pose.hand,unit(axis),roll*(1-2*rig.flip)));
+   pose.offset[0]*=1-2*rig.flip
+  }
+  return pose
  }
- const hand=rig.arms[1].hand.slice(),aim=previewDirection();
+ const hand=(rig.propHand||rig.arms[1].hand).slice(),aim=previewDirection();
  const pointing=unit(mix(mix(carry,aim,K.point?1:ads),oneDirection(),K.oneBlend));
  const axis=unit(mix(add(pointing,[0,K.recoil*(.038+.043*K.oneBlend),0]),[1,.11,.02],rig.fold||0));
- const p=previewBasis(hand,axis,.16*K.oneBlend+K.recoil*.026);
+ const p=previewBasis(hand,axis,(.16*K.oneBlend+K.recoil*.026)*(1-2*(rig.flip||0)));
  p.offset=[0,0,0];p.attached=true;return p
 }
 function magShape(out,offset=[0,0,0],id='ak-mag'){
@@ -1741,11 +2110,11 @@ function magShape(out,offset=[0,0,0],id='ak-mag'){
  box(out,x,y-.13,z+.166,.059,.013,.09,[177,143,85],id+'-band',-1)
 }
 function dropPreviewPart(){
- const rig=characterRig(),p=changePose(rig.head,.28,true),origin=gymLocal(inPreview(p,[0,-.095,.145]));
+ const rig=characterRig(),p=previewPropPose(rig),origin=gymLocal(inPreview(p,[0,-.095,.145]));
  const r=gymRight(),f=gymForward(),base=gymLocal([0,0,0]);
  const tilt=unit(sub(gymLocal(p.axis),base));
  G.loose.push({pos:origin,age:0,tilt,angle:.83,spin:5.2,yaw:G.yaw,
-  velocity:add(add(mul(r,-.81),mul(f,.49)),[0,-.56,0])});
+  velocity:add(add(mul(r,K.handProgress>.5?.81:-.81),mul(f,.49)),[0,-.56,0])});
  if(G.loose.length>6)G.loose.shift()
 }
 function advanceLoose(dt){
@@ -1787,7 +2156,7 @@ function mannequinFrame(playerRig){
  const copy=$('copyPose').checked&&patientActor.S.aware>=25&&!patientActor.S.dead;
  const props=copy?(playerRig.gymMesh??=bodyMesh(playerRig)).filter(p=>p.id.startsWith('ak-')):[];
  playerRig.mannequin=withPatient(()=>{
-  const r=copy?playerRig:normalRig(),mesh=bodyMesh(r);
+  const r=copy?playerRig:characterRig(),mesh=bodyMesh(r);
   if(copy&&arm(4))mesh.push(...props);
   return {rig:r,mesh,prone:crawlPose}
  });
@@ -1878,6 +2247,7 @@ function mirrorContact(rig,origin,direction,limit){
  const world=mirrorSpace(),o=world.local(origin),d=world.vector(direction);
  if(sceneInterval(o,d,[-1.7,-.18,-1.52],[1.7,3.9,1.64])>limit)return null;
  const mesh=mannequinFrame(rig).mesh,hit=meshContact(mesh,o,d,limit,()=>true);
+ if(hit){hit.rig=mannequinFrame(rig).rig;hit.incoming=d}
  if(hit?.f.k)hit.skin=meshContact(mesh,o,d,limit,f=>f.i===hit.f.i&&!f.k);
  return hit
 }
@@ -1937,13 +2307,14 @@ function mirrorMarkers(m,mesh,world){
 function updateRange(){
  if(currentPage!=='movement')return;
  const armed=holdingAK(),ammo=K.ammo[K.slot-1],size=cap[K.slot-1],load=loading(),paused=!!G.trav;
- const safe=K.mode===3,ready=armed&&keyOK()&&weapon()&&arm(4)&&!K.left&&!K.fastDrop&&!paused&&!!ammo&&!safe;
+ const safe=K.mode===3,ready=armed&&keyOK()&&weapon()&&arm(4)&&actionAllowsTrigger()&&!K.fastDrop&&!!ammo&&!safe;
  const set=(id,v)=>{let n=$(id);if(n.textContent!==v)n.textContent=v};
  const pressed=(el,flag)=>{const v=String(flag);if(el.getAttribute('aria-pressed')!==v)el.setAttribute('aria-pressed',v)};
  $('out').disabled=!alive()||adsTarget===0;
  $('in').disabled=!weapon()||adsTarget===1||traversalActive()||loading()||K.fastDrop||seated||!arm(4);
  set('stance',stanceText());
  for(const b of modeButtons)pressed(b,+b.dataset.mode===K.mode);
+ set('swapSide',K.leftHand?'H · Left':'H · Right');pressed($('swapSide'),K.leftHand);
  pressed($('rangeGear'),armed);set('rangeGear',armed?'Stow AK':'Equip AK');
  $('rangeGear').disabled=$('heldEquipment').disabled=$('bankAK').disabled=$('bankNone').disabled=paused;
  $('rangeFire').disabled=$('previewShot').disabled=!ready;
@@ -1958,11 +2329,12 @@ function updateRange(){
  $('magProgress').classList.toggle('running',load);
  $('magProgress').style.width=(armed?(load?pct:ammo/size*100):0)+'%';
  const hud=$('keyHUD');if(hud.dataset.safe!==String(safe))hud.dataset.safe=String(safe);
- set('keyHUD',armed?(K.oneHand?'1H · HIP  /  ':'AK  /  ')+mode.toUpperCase()+'   '+String(ammo).padStart(2,'0')+' / '+size:'');
+ set('keyHUD',armed?(K.oneHand?'1H · HIP  /  ':'AK  /  ')+(K.leftHand?'L':'R')+' / '+mode.toUpperCase()+'   '+String(ammo).padStart(2,'0')+' / '+size:'');
  const feed=G.contact,hit=feed?.region!==undefined;
  const type=hit?(feed.blocked?'armor':'body'):feed?'world':'';
  if($('rangeReport').dataset.kind!==type)$('rangeReport').dataset.kind=type;
  const patient=patientActor.S;
+ if($('reviveDummy').hidden===patient.dead)$('reviveDummy').hidden=!patient.dead;
  const status=patient.dead?'DOWN':patient.extracted?'OFFLINE':patient.aware<25||patient.blackout>0?'UNCONSCIOUS':patient.hp.toFixed(1)+' HP';
  const out=String(patient.dead||patient.extracted);
  if($('rangeReport').dataset.down!==out)$('rangeReport').dataset.down=out;
@@ -1986,6 +2358,8 @@ $('rangeReload').onclick=()=>{kReload();kUI()};
 $('rangeQuick').onclick=()=>{kReload(true);kUI()};
 $('openMedical').onclick=()=>switchPage('medical');
 $('resetDummy').onclick=()=>resetPatient();
+$('reviveDummy').onclick=$('revivePatient').onclick=reviveDummy;
+$('swapSide').onclick=swapHand;
 $('copyPose').onchange=()=>{dirty=true;lastF=-100};
 $('autoReload').onchange=()=>{if($('autoReload').checked&&canReload()&&!K.left&&!K.ammo[K.slot-1])kReload(false,true);kUI()};
 $('previewShot').onclick=()=>{if(!holdingAK())return;start();pressTrigger(false);kUI()};
@@ -2019,6 +2393,394 @@ $('gymFirst').onclick=()=>gymSetView('first');$('gymThirdCanvas').oncontextmenu=
  $('gymThird').onclick=()=>{gymSetView('third')};
  $('gymFront').onclick=()=>{gymSetView('front')};$('gymReset').onclick=gymResetPosition;
 
+// Session inventory. A stack occupies its entire rectangle in exactly one container.
+// Treatment jobs reserve their source stack. Only a completed job spends one unit.
+const containers={pack:[6,5,'Field pack'],rig:[4,2,'Chest rig'],pocket:[4,1,'Pockets'],case:[2,2,'Secure case']};
+const supplies=Object.fromEntries(meds.map((m,i)=>{
+ const [w,h,count,abbr,color,grams]=[
+  [1,2,2,'SPL','#c99c67',310],[1,1,3,'BND','#97c9ba',80],[1,1,2,'CAT','#e37e61',125],
+  [1,1,2,'PNK','#99b6db',70],[2,1,1,'RAT','#c6ae6e',430],[1,2,1,'H₂O','#75bce0',550],
+  [1,1,1,'CIG','#c58e77',40],[1,2,1,'DRK','#c78d4c',490],[1,2,1,'RNS','#8ebabc',280],
+  [1,1,1,'ABX','#c3acda',80],[2,1,1,'ENH','#b0c77a',120]
+ ][i];
+ return [m[0],{m,w,h,count,abbr,color,grams}]
+}));
+const stockLimit=4,kitDialog=$('kit');
+let pack=[],packID=0,kitChosen=0,kitCode='band',kitDrag=null,kitReturn=false,kitClock=0,kitLastJob=null;
+const inPack=id=>pack.find(q=>q.id===id),pickedKit=()=>inPack(kitChosen),reservedKit=q=>!!q&&(actor===patientActor?job:patientActor.job)?.stock===q.id;
+function shape(q){
+ const {w,h}=supplies[q.code];
+ return q.rot?[h,w]:[w,h]
+}
+function measure(q){return shape(q).reduce((w,h)=>w*h)}
+function kitIntersections(q,items=pack){
+ const [w,h]=shape(q),[cols,rows]=containers[q.bin];
+ if(!Number.isInteger(q.x)||!Number.isInteger(q.y)||q.x<0||q.x+w>cols||q.y<0||q.y+h>rows)return null;
+ return items.filter(t=>{
+  if(t.id===q.id||t.bin!==q.bin)return false;
+  const [a,b]=shape(t);return q.x<t.x+a&&q.x+w>t.x&&q.y<t.y+b&&q.y+h>t.y
+ })
+}
+function findCell(q,bins,items=pack){
+ for(const bin of bins){
+  const [cols,rows]=containers[bin];
+  for(const rot of [q.rot,!q.rot]){
+   const cand={...q,rot,bin},[w,h]=shape(cand);
+   for(let y=0;y<=rows-h;y++)for(let x=0;x<=cols-w;x++){
+    cand.x=x;cand.y=y;
+    if(!kitIntersections(cand,items).length)return cand
+   }
+   if(w===h)break
+  }
+ }
+ return null
+}
+function initStock(){
+ pack=[];packID=0;kitLastJob=null;
+ for(const code in supplies){
+  const q=findCell({code,id:++packID,n:supplies[code].count,rot:false},['pack']);
+  if(!q)throw Error('Initial pack layout failed: '+code);
+  pack.push(q)
+ }
+ kitCode='band';kitChosen=pack.find(q=>q.code===kitCode).id
+}
+function kitNote(message,bad=false){
+ $('kitNote').textContent=message;$('kitNote').classList.toggle('bad',bad)
+}
+function kitTarget(q){
+ // Preview and commit share bounds, stack capacity and reservation checks.
+ const overlaps=kitIntersections(q);
+ if(!overlaps)return false;
+ if(!overlaps.length)return true;
+ const d=overlaps[0];
+ return overlaps.length===1&&!reservedKit(d)&&d.code===q.code&&d.n+q.n<=stockLimit?d:false
+}
+function placeKit(q,cand){
+ if(!q||reservedKit(q))return false;
+ const target=kitTarget(cand);
+ if(!target)return false;
+ const split=q.id!==cand.id;
+ if(split&&(!Number.isInteger(cand.n)||cand.n<=0||cand.n>=q.n))return false;
+ if(split)q.n-=cand.n;
+ if(target===true){
+  if(split){cand.id=++packID;pack.push(cand);kitChosen=cand.id}
+  else Object.assign(q,cand)
+ }else{
+  if(!split)pack.splice(pack.indexOf(q),1);
+  target.n+=cand.n;kitChosen=target.id
+ }
+ kitNote(target===true?containers[cand.bin][2]+' · '+supplies[q.code].m[1]:'Stack merged · '+target.n+' / '+stockLimit);
+ return true
+}
+function kitMove(){
+ const q=pickedKit();
+ if(!q||reservedKit(q))return;
+ const bins=q.bin==='pack'?['pocket','rig','case']:['pack'];
+ const dest=bins.map(bin=>pack.find(t=>t.bin===bin&&t.code===q.code&&!reservedKit(t)&&q.n+t.n<=stockLimit)).find(Boolean);
+ const cand=dest?{...dest,id:q.id,n:q.n}:findCell(q,bins);
+ if(!cand||!placeKit(q,cand))kitNote('No space in the other containers.',true)
+}
+function kitSpin(){
+ const q=pickedKit();
+ if(q&&!reservedKit(q)&&!placeKit(q,{...q,rot:!q.rot}))kitNote('No space to rotate here. Drag and press R.',true)
+}
+function kitSplit(){
+ const q=pickedKit();if(!q||q.n<2||reservedKit(q))return;
+ $('kitQuantity').hidden=false;$('splitCount').max=q.n-1;$('splitCount').value=Math.floor(q.n/2)
+}
+function confirmSplit(){
+ const q=pickedKit(),n=+$('splitCount').value;
+ if(!q||reservedKit(q)||!Number.isInteger(n)||n<1||n>=q.n){kitNote('Choose less than the stack total.',true);return}
+ const target=findCell({...q,id:0,n},[q.bin,...Object.keys(containers).filter(k=>k!==q.bin)]);
+ if(!target||!placeKit(q,target))kitNote('No room to split this stack.',true);
+ else $('kitQuantity').hidden=true
+}
+function kitSort(){
+ const items=pack.filter(q=>q.bin!=='pack'||reservedKit(q)),loose=pack.filter(q=>!items.includes(q));
+ loose.sort((a,b)=>measure(b)-measure(a)||meds.indexOf(supplies[a.code].m)-meds.indexOf(supplies[b.code].m));
+ for(const q of loose){
+  const t=findCell({...q,rot:false},['pack'],items);
+  if(!t){kitNote('No better arrangement. Layout unchanged.',true);return}
+  items.push(t)
+ }
+ pack=items;kitNote('Field pack sorted. Other containers unchanged.')
+}
+function consumeKit(id){
+ const q=inPack(id);
+ if(!q)throw Error('Missing reserved supply');
+ if(--q.n===0){
+  pack.splice(pack.indexOf(q),1);
+  if(id===kitChosen)kitChosen=pack.find(t=>t.code===kitCode)?.id||0
+ }
+ kitNote(supplies[q.code].m[1]+' used on dummy.');kitLastJob=null
+}
+function preferKitWound(k,w){
+ return k==='band'?w.kind==='normal'&&w.bleeding:k==='cat'?w.kind==='heavy'&&w.bleeding:k==='splash'?w.kind==='heavy'&&(!w.clean||w.swollen):k==='antibiotic'?w.swollen:false
+}
+function kitSelect(q,code=q.code,guide=true){
+ kitChosen=q?.id||0;kitCode=code;
+ $('kitQuantity').hidden=true;$('kitMenu').hidden=true;
+ if(guide)withPatient(()=>{
+  if(job)return;
+  const order=[sel,...N.map((_,i)=>i).filter(i=>i!==sel)];
+  if(code==='splint'){
+   const i=order.find(i=>splintable(S.p[i]));if(i!==undefined&&i!==sel)selectRegion(i)
+  }else for(const i of order){
+   const wound=S.p[i].w.find(w=>preferKitWound(code,w));
+   if(wound){if(i!==sel)selectRegion(i);wid=wound.id;break}
+  }
+ });
+ kitNote(q?supplies[code].m[1]+' · '+containers[q.bin][2]+' · '+supplies[code].grams+' g each':'Out of stock. Resupply to add one to the pack.');
+ syncKit()
+}
+function kitBuy(){
+ const {m}=supplies[kitCode];
+ const room=pack.find(t=>t.code===kitCode&&t.n<stockLimit&&!reservedKit(t));
+ const q=room||findCell({code:kitCode,id:0,n:1,rot:false},Object.keys(containers));
+ if(!q){kitNote('All containers full. No credits spent.',true);return}
+ if(patientActor.S.money<m[2]){kitNote('Insufficient dummy credits.',true);return}
+ patientActor.S.money-=m[2];
+ if(room)q.n++;else{q.id=++packID;pack.push(q)}
+ withPatient(()=>log('Packed '+m[1]+' / −'+m[2]+' CR'));kitSelect(q);
+ kitNote('Packed '+m[1]+'  ·  −'+m[2]+' CR')
+}
+function kitUse(cancel=false){
+ const q=pickedKit(),m=supplies[kitCode].m;
+ const running=withPatient(()=>{
+  if(job){
+   if(cancel){tlog(job.m[1]+' cancelled');job=null;kitLastJob=null;kitNote('Treatment cancelled. Packed supplies kept.')}
+   return false
+  }
+  if(!q||!canTreat(m,true))return false;
+  job={m,i:sel,id:wid,left:m[3],stock:q.id};kitLastJob=job;
+  scope(0);start();log(m[1]+' started / backpack');kitNote('Treating dummy · one item reserved.');return true
+ });
+ if(running&&inGym())start();
+ syncKit()
+}
+function kitReason(q,m){
+ if(job)return (S.run?'':'Paused · ')+job.m[1]+' · '+N[job.i]+' · '+job.left.toFixed(1)+'s';
+ if(S.dead)return 'Dummy down. Revive to continue.';
+ if(S.extracted)return 'Dummy extracted. Reset in Medical System.';
+ if(!q)return 'Resupply this item first.';
+ if(carried||extracting||station&&!concurrent.includes(m[0]))return 'Wait until the current action ends.';
+ if(!(arm(3)||arm(4))&&!$('team').checked)return 'Enable a teammate in Medical System.';
+ if(canTreat(m,true))return 'Ready · '+m[3]+'s · packed supply';
+ return ({band:'Select a light bleed.',cat:'Select a heavy bleed.',splash:'Select an unprotected heavy wound.',antibiotic:'Select swelling.',food:'Hunger is full.',water:'Hydration is full.',enhancer:'Enhancer already active.',splint:'Select a fractured limb.'})[m[0]]||'Unavailable'
+}
+// Original vector silhouettes, shared between in-grid and inspection views.
+const kitDrawings={
+ band:`<path fill="#b0bca7" d="M17 27l14-12 19 15v10L35 51 17 42Z"/><path d="M17 27q5-12 14-12t18 13l-15 9z" fill="#f1ede0"/><path d="M25 22l16 9v14M20 25l16 9v14" fill="none" stroke="#6aa99d" stroke-width="3"/><ellipse cx="25" cy="36" rx="11" ry="13" fill="#d2d3c3"/><ellipse cx="25" cy="36" rx="7" ry="9" fill="none" stroke="#929b8b" stroke-width="2"/><ellipse cx="25" cy="36" rx="4" ry="5" fill="#3f5048"/>`,
+ cat:`<rect x="14" y="14" width="36" height="36" rx="6" fill="#383b3e"/><path d="M17 20h30m-30 6h30m-30 13h30m-30 5h30" stroke="#5b5c59"/><rect x="21" y="13" width="19" height="38" rx="2" fill="#d9d0b3"/><path fill="#be5537" d="M21 24h19v15H21z"/><rect x="10" y="28" width="44" height="6" rx="2" fill="#232827"/><path d="M12 29h39" stroke="#9b9e8f"/><path fill="#ed7545" d="M41 34l10 2-4 10-6-3z"/>`,
+ splint:`<rect x="19" y="6" width="26" height="52" rx="4" fill="#9f7049"/><rect x="21" y="6" width="20" height="49" rx="4" fill="#d9ac71"/><path d="M24 8v43m7-43v43m6-43v43" stroke="#f3cd95" stroke-width="2"/><path d="M17 14h30v8H17zm0 26h30v8H17z" fill="#414543"/><path d="M21 16h19M21 42h19" stroke="#8a8f83"/><rect x="26" y="26" width="12" height="10" fill="#ede4ce"/><path d="M32 28v6m-3-3h6" stroke="#845932" stroke-width="2"/>`,
+ pain:`<rect x="19" y="17" width="26" height="35" rx="6" fill="#b9c9d3"/><rect x="20" y="11" width="24" height="10" rx="2" fill="#4e78a1"/><path d="M22 14h20M22 18h20" stroke="#98b7d5"/><rect x="18" y="26" width="28" height="18" rx="2" fill="#e8ede9"/><path d="M20 40h24" stroke="#588bb9" stroke-width="4"/><path d="M32 28v8m-4-4h8" stroke="#6388b6" stroke-width="3"/><path d="M24 23v23" stroke="#fff" opacity=".4" stroke-width="3"/>`,
+ food:`<path d="M4 14h55l-2 8v20l2 8H4l2-8V22z" fill="#ac9056"/><rect x="9" y="19" width="46" height="25" rx="2" fill="#746642"/><path d="M12 22h23v19H12z" fill="#d9c59a"/><path d="M14 26h18M14 30h11m-11 7h16" stroke="#696144" stroke-width="2"/><path d="M39 39l5-12 2 6 3-9 4 15z" fill="#c3ae7a"/><path d="M6 16h51M6 47h51" stroke="#e3c786"/>`,
+ water:`<path d="M25 10h14v6l7 9-1 5v24q-13 8-26 0V30l-1-5 7-9z" fill="#88bdc8"/><path d="M22 22h20l2 30q-12 7-24 0z" fill="#326f8d"/><path d="M20 29h24m-24 18h24m-22 5h20" stroke="#afdbdd" stroke-width="2"/><path d="M18 31h28v13H18z" fill="#d6e7df"/><path d="M24 41l6-8 3 4 3-4 5 8z" fill="#287894"/><path d="M26 17l-4 7 2 25" fill="none" stroke="#fff" opacity=".4" stroke-width="3"/><rect x="23" y="5" width="18" height="8" rx="2" fill="#4085ba"/>`,
+ smoke:`<path d="M24 18V8h5v10m5 0V5h5v13" fill="#c99865"/><rect x="17" y="16" width="31" height="37" rx="2" fill="#b7ae96"/><rect x="17" y="16" width="27" height="36" fill="#eae5d2"/><path d="M17 16h27v8l-13 9-14-9zm0 24h27v12H17z" fill="#994837"/><path d="M21 43h17m-17 4h9" stroke="#ca9174"/>`,
+ drink:`<path d="M26 7h12v16q8 4 8 10v21q-14 6-28 0V33q0-5 8-10z" fill="#644224"/><path d="M30 12h5v14l6 5v21H22V32l8-7z" fill="#99663a"/><rect x="25" y="5" width="14" height="9" rx="2" fill="#2a3532"/><path d="M18 33h27v15H18z" fill="#d7bf88"/><path d="M32 35l6 6-6 5-6-5z" fill="#905533"/><path d="M29 15v9l-6 7v20" fill="none" stroke="#fff" opacity=".28" stroke-width="3"/>`,
+ splash:`<rect x="18" y="17" width="28" height="40" rx="7" fill="#b6d5cf"/><rect x="24" y="7" width="16" height="14" rx="2" fill="#38605e"/><path d="M22 10h20" stroke="#609f9e" stroke-width="3"/><path d="M18 27h28v21H18z" fill="#407b7c"/><path d="M32 29q-12 15 0 15t0-15" fill="#f3f4dd"/><path d="M23 22v29" stroke="#fff" opacity=".33" stroke-width="3"/>`,
+ antibiotic:`<rect x="16" y="10" width="32" height="44" rx="3" fill="#a7a9ac"/><path d="M32 12v40M18 24h28M18 39h28" stroke="#767185" stroke-dasharray="2 2"/>`+[0,1,2,3,4,5].map(i=>`<g transform="translate(${24+16*(i%2)} ${17+15*(i>>1)}) rotate(-32)"><rect x="-4" y="-6" width="8" height="12" rx="4" fill="#f4ece6"/><path d="M-4 0h8v2a4 4 0 1 1-8 0z" fill="#836298"/></g>`).join(''),
+ enhancer:`<path d="M6 27h50v10H6z" fill="#b0b9aa"/><rect x="17" y="23" width="31" height="18" rx="3" fill="#e7e3cd"/><path fill="#83a658" d="M23 25h19v14H23z"/><path d="M27 28h11m-11 4h7" stroke="#d7e3a5" stroke-width="2"/><path d="M9 24h9v16H9zm36 0h6v16h-6z" fill="#474d47"/><path d="M51 26h8v12h-8z" fill="#c8a25f"/>`
+};
+function kitIcon(code,rot=false){
+ return `<svg aria-hidden="true" viewBox="0 0 64 64" focusable="false"><g transform="rotate(${rot?90:0} 32 32)">${kitDrawings[code]}</g></svg>`
+}
+function stockFace(q){
+ const {abbr,color}=supplies[q.code];
+ return `<i style="--tint:${color}">${abbr}</i>${kitIcon(q.code,q.rot)}<b>${q.n>1?'×'+q.n:''}</b>`
+}
+function kitHTML(el,html){
+ if(el.kitHTML!==html){el.innerHTML=html;el.kitHTML=html}
+}
+function kitText(id,text){
+ const el=$(id);if(el.textContent!==text)el.textContent=text
+}
+function kitCellHTML(q){
+ const [w,h]=shape(q),{color,m}=supplies[q.code],busy=reservedKit(q);
+ return `<button class="kitItem${busy?' reserved':''}" data-stock="${q.id}" aria-pressed="${kitChosen===q.id}" title="${m[1]} ×${q.n}${busy?' · In use':''}" style="--w:${w};--h:${h};--accent:${color};grid-area:${1+q.y}/${1+q.x}/span ${h}/span ${w}">${stockFace(q)}</button>`
+}
+function syncKit(){
+ if(!kitDialog.open)return;
+ const q=pickedKit(),{m,w,h,grams}=supplies[kitCode],chosen=q?shape(q):[w,h];
+ const total=pack.reduce((t,u)=>t+u.n,0),mass=pack.reduce((t,u)=>t+u.n*supplies[u.code].grams,0);
+ kitText('kitTotal',total+' items · '+(mass/1000).toFixed(2)+' kg');
+ kitText('kitMoney',patientActor.S.money.toLocaleString()+' CR');
+ for(const [bin,[cols,rows]] of Object.entries(containers)){
+  const list=pack.filter(t=>t.bin===bin),el=$('cells-'+bin);
+  kitText('load-'+bin,list.reduce((v,t)=>v+measure(t),0)+' / '+cols*rows);
+  if(!kitDrag)kitHTML(el,list.map(kitCellHTML).join(''))
+ }
+ kitHTML($('kitSlots'),slots.map((name,i)=>{
+  const active=i===runnerActor.K.slot-1&&(runnerActor.K.equipment==='ak')===(i!==3);
+  return `<button data-slot="${i+1}" aria-pressed="${active}" ${!inGym()||G.trav||loading()?'disabled':''}><small>${i+1}</small>${name}<b>${i===3?'Empty hands':runnerActor.K.ammo[i]+' / '+cap[i]}</b></button>`
+ }).join(''));
+ kitHTML($('kitCatalog'),meds.map(([code,name,price])=>`<button data-supply="${code}" aria-pressed="${code===kitCode}" title="${name} · ${price} CR">${kitIcon(code)}<span>${supplies[code].abbr}</span></button>`).join(''));
+ kitText('kitSize',chosen.join(' × ')+' · '+grams+' g');
+ kitText('kitName',m[1]);kitText('kitQty',q?q.n+' / '+stockLimit:'Empty');
+ kitHTML($('kitArt'),kitIcon(kitCode,q?.rot));
+ kitText('kitDesc',m[4]);kitText('kitBuy','Buy  ·  '+m[2]+' CR');
+ $('kitBuy').disabled=patientActor.S.money<m[2];
+ const locked=!q||reservedKit(q);
+ $('kitRotate').disabled=locked||w===h;$('kitSplit').disabled=locked||q.n<2;$('kitMove').disabled=locked;
+ withPatient(()=>{
+  if(kitLastJob&&kitLastJob!==job){kitNote('Treatment interrupted. Packed supplies kept.');kitLastJob=null}
+  if(!S.p[sel].w.some(t=>t.id===wid))wid=S.p[sel].w.at(-1)?.id||0;
+  kitText('kitHP',S.dead?'Down':Math.ceil(S.hp)+' / 100 HP');
+  const region=$('kitBodyPart'),wound=$('kitWound');
+  kitHTML(region,N.map((n,i)=>{
+   const p=S.p[i];
+   return `<option value="${i}">${n}${p.lost?' ×':(p.f?' · F'+p.f:'')+(p.w.some(w=>w.bleeding)?' · bleed':'')+(p.w.some(w=>w.swollen)?' · swelling':'')}</option>`
+  }).join(''));
+  if(+region.value!==sel)region.value=String(sel);
+  kitHTML(wound,S.p[sel].w.map(t=>`<option value="${t.id}">#${t.id} · ${t.kind==='heavy'?'Heavy':'Light'}${t.bleeding?' bleed':' closed'}${t.swollen?' · swelling':t.clean?' · clean':''}</option>`).join('')||'<option value="0">No wounds</option>');
+  if(+wound.value!==wid)wound.value=String(wid);
+  region.disabled=!!job;wound.disabled=!wid||!!job;
+  kitText('kitReason',kitReason(q,m));$('kitProgress').style.width=job?C(100*(1-job.left/job.m[3]))+'%':'0%';
+  kitText('kitUse',job?'Cancel':'Use  ·  '+m[3]+'s');
+  $('kitUse').disabled=!job&&(!q||!canTreat(m,true));
+  $('kitRevive').hidden=!S.dead;
+  document.querySelector('#kitMenu [data-op="use"]').disabled=!!job||$('kitUse').disabled
+ });
+ for(const op of ['Rotate','Move','Split'])document.querySelector('#kitMenu [data-op="'+op.toLowerCase()+'"]').disabled=$('kit'+op).disabled
+}
+function showKit(){
+ if(kitDialog.open)return;
+ if(currentPage==='docs')switchPage('movement');
+ kitReturn=inGym()&&K.on;
+ if(K.on)kEnable(false);else gymReleaseMouse();
+ held.clear();kitDialog.showModal();kitDialog.focus({preventScroll:true});kitDialog.scrollTop=0;
+ kitLastJob=null;kitSelect(pickedKit(),kitCode,false);
+ kitNote('Use on the medical dummy. Right-click a stack for actions.')
+}
+function hideKit(){
+ if(!kitDialog.open)return;
+ cancelKitDrag();$('kitMenu').hidden=$('kitQuantity').hidden=true;kitDialog.close();
+ if(kitReturn&&inGym()&&active()){
+  kEnable(true);K.laneReady=true;
+  $('mouseStatus').textContent='Keyboard ready · click view to capture'
+ }
+ kitReturn=false;render();if(inGym())kUI()
+}
+function kitLocate(q,ev){
+ const g=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.kitGrid');
+ if(!g)return null;
+ const r=g.getBoundingClientRect(),[c,h]=containers[g.dataset.bin],d=kitDrag;
+ return {...q,id:d.split?0:q.id,n:d.split?Math.floor(q.n/2):q.n,bin:g.dataset.bin,rot:d.rot,
+  x:Math.floor((ev.clientX-r.left)*c/r.width)-d.dx,y:Math.floor((ev.clientY-r.top)*h/r.height)-d.dy}
+}
+function kitFollow(ev){
+ const d=kitDrag;if(!d||d.pointer!==ev.pointerId)return;
+ if(!d.moved&&Math.hypot(ev.clientX-d.x,ev.clientY-d.y)<5)return;
+ const q=inPack(d.id);if(!q||reservedKit(q)){cancelKitDrag();return}
+ d.moved=true;d.last=ev;d.split=(ev.ctrlKey||d.ctrl)&&q.n>1;
+ const g=$('kitGhost'),v=kitLocate(q,ev),[w,h]=shape({...q,rot:d.rot});
+ const size=$('cells-pack').getBoundingClientRect().width/containers.pack[0];
+ g.hidden=false;kitHTML(g,stockFace({...q,rot:d.rot,n:d.split?Math.floor(q.n/2):q.n}));
+ Object.assign(g.style,{width:w*size+'px',height:h*size+'px',left:ev.clientX-(d.dx+.5)*size+'px',top:ev.clientY-(d.dy+.5)*size+'px'});
+ g.classList.toggle('invalid',!v||!kitTarget(v));
+ for(const grid of document.querySelectorAll('.kitGrid')){
+  if(grid.dataset.bin!==v?.bin){grid.removeAttribute('data-preview');continue}
+  grid.dataset.preview=kitTarget(v)?'valid':'invalid';
+  for(const [key,n] of Object.entries({x:v.x,y:v.y,w,h}))grid.style.setProperty('--'+key,n)
+ }
+ d.source.classList.add('moving')
+}
+function cancelKitDrag(){
+ const d=kitDrag;kitDrag=null;
+ if(d){
+  d.source.classList.remove('moving');
+  if(d.source.hasPointerCapture(d.pointer))d.source.releasePointerCapture(d.pointer)
+ }
+ $('kitGhost').hidden=true;
+ for(const g of document.querySelectorAll('.kitGrid[data-preview]'))g.removeAttribute('data-preview')
+}
+kitDialog.addEventListener('pointerdown',e=>{
+ if(!e.target.closest('#kitMenu'))$('kitMenu').hidden=true;
+ const b=e.target.closest('[data-stock]');if(e.button!==0||!b||kitDrag)return;
+ const q=inPack(+b.dataset.stock);
+ if(reservedKit(q)){kitSelect(q);return}
+ const el=b;
+ const r=el.getBoundingClientRect(),[w,h]=shape(q);
+ kitDrag={x:e.clientX,y:e.clientY,dx:C(Math.floor((e.clientX-r.left)*w/r.width),0,w-1),dy:C(Math.floor((e.clientY-r.top)*h/r.height),0,h-1),id:q.id,pointer:e.pointerId,source:el,rot:q.rot,moved:false,ctrl:e.ctrlKey};
+ el.setPointerCapture(e.pointerId);
+ kitSelect(q);
+ for(const node of kitDialog.querySelectorAll('[data-stock]'))node.setAttribute('aria-pressed',String(node===el))
+});
+kitDialog.addEventListener('pointermove',kitFollow);
+kitDialog.addEventListener('pointerup',ev=>{
+ const d=kitDrag;if(!d||d.pointer!==ev.pointerId)return;
+ const q=inPack(d.id);cancelKitDrag();
+ if(!q)return;
+ if(d.moved){
+  kitDrag=d;const v=kitLocate(q,ev);kitDrag=null;
+  if(!v||!placeKit(q,v))kitNote('Blocked or out of bounds. Item returned.',true)
+ }else if(ev.ctrlKey||d.ctrl)kitMove();
+ syncKit()
+});
+kitDialog.addEventListener('pointercancel',cancelKitDrag);
+kitDialog.addEventListener('lostpointercapture',e=>{if(kitDrag?.pointer===e.pointerId)cancelKitDrag()});
+window.addEventListener('blur',()=>{if(kitDialog.open)cancelKitDrag()});
+kitDialog.addEventListener('contextmenu',e=>{
+ e.preventDefault();cancelKitDrag();
+ const b=e.target.closest('[data-stock]');if(!b)return;
+ kitSelect(inPack(+b.dataset.stock));
+ const menu=$('kitMenu');menu.hidden=false;
+ menu.style.left=C(e.clientX,4,innerWidth-menu.offsetWidth-6)+'px';menu.style.top=C(e.clientY,4,innerHeight-menu.offsetHeight-6)+'px'
+});
+kitDialog.addEventListener('dblclick',e=>{if(e.target.closest('[data-stock]')&&!e.ctrlKey)kitUse()});
+kitDialog.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.stock&&e.detail===0)kitSelect(inPack(+b.dataset.stock));
+ if(b.dataset.supply)kitSelect(pack.find(t=>t.code===b.dataset.supply),b.dataset.supply);
+ if(b.dataset.slot&&inGym()&&!G.trav&&!loading()){
+  K.slot=+b.dataset.slot;setHeldEquipment(K.slot===4?'none':'ak');kitNote(slots[K.slot-1]+' selected.');syncKit()
+ }
+ if(b.dataset.op){
+  $('kitMenu').hidden=true;
+  ({use:kitUse,move:kitMove,split:kitSplit,rotate:kitSpin})[b.dataset.op]();syncKit()
+ }
+});
+for(const [bin,[cols,rows]] of Object.entries(containers)){
+ const el=$('cells-'+bin);
+ el.style.setProperty('--cols',cols);el.style.setProperty('--rows',rows)
+}
+for(const [key,f] of Object.entries({Rotate:kitSpin,Split:kitSplit,Move:kitMove,SplitGo:confirmSplit,Sort:kitSort,Buy:kitBuy,Use:()=>kitUse(true),Revive:reviveDummy})){
+ $('kit'+key).onclick=()=>{f();syncKit()}
+}
+$('kitBodyPart').onchange=e=>{withPatient(()=>selectRegion(+e.target.value));syncKit()};
+$('kitWound').onchange=e=>{withPatient(()=>wid=+e.target.value);syncKit()};
+$('closeKit').onclick=hideKit;
+for(const id of ['openKit','openMedKit','openSlotKit'])$(id).onclick=showKit;
+kitDialog.addEventListener('cancel',e=>{e.preventDefault();hideKit()});
+window.addEventListener('keydown',e=>{
+ const entry=e.target?.isContentEditable||['INPUT','SELECT','TEXTAREA'].includes(e.target?.tagName);
+ if(kitDialog.open){
+  e.stopPropagation();
+  if(e.code==='Space'&&!entry)e.preventDefault();
+  if(e.code==='Tab'&&!e.shiftKey){e.preventDefault();if(!e.repeat)hideKit()}
+  if(e.code==='Escape'){
+   e.preventDefault();if(e.repeat)return;
+   if(kitDrag)cancelKitDrag();
+   else if(!$('kitMenu').hidden)$('kitMenu').hidden=true;
+   else if(!$('kitQuantity').hidden)$('kitQuantity').hidden=true;
+   else hideKit()
+  }
+  if(e.code==='KeyR'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!entry){
+   e.preventDefault();const d=kitDrag;
+   if(d){
+    const [w,h]=shape({...inPack(d.id),rot:d.rot});
+    if(w!==h){
+     const dx=d.dx;d.dx=d.rot?d.dy:h-1-d.dy;d.dy=d.rot?w-1-dx:dx;d.rot=!d.rot;
+     if(d.last)kitFollow(d.last)
+    }
+   }else{kitSpin();syncKit()}
+  }
+  return
+ }
+ if(entry||e.altKey||e.metaKey||e.ctrlKey||currentPage==='docs')return;
+ if(e.code==='Tab'&&!e.shiftKey){e.preventDefault();e.stopPropagation();if(!e.repeat)showKit()}
+ if(e.code==='KeyH'&&inGym()&&!K.on&&!e.repeat){e.preventDefault();swapHand()}
+},true);
 initCourseUI();
-reset();switchPage('movement');let last=performance.now();function frame(now){let dt=Math.max(0,(now-last)/1000);last=now;if(S.run&&alive()){backlog+=dt*+$('speed').value;let work=Math.min(backlog,4);tick(work);backlog-=work;visual+=dt;ui+=dt;if(ui>.15||!S.run){render();ui=0}}if(!S.run)backlog=0;kFrame(dt);advanceVisual(dt);if(K.use)kUI();else if(currentPage==='movement')updateRange();if(dirty&&(currentPage==='medical'||currentPage==='movement'&&(drops.length||woundLoss()>0)))draw();if(currentPage==='medical'){cartridge(now);inspectPlate()}if(currentPage!=='docs')forest(now);flash=Math.max(0,flash-dt*3);let k=handling(),sway=(100-k)*.18+.8,x=Math.sin(visual*2.8)*sway,y=Math.cos(visual*3.7)*sway*.65;let show=alive()&&awake()&&(arm(3)||arm(4))&&!busy()&&(currentPage!=='movement'||holdingAK()&&!seated&&arm(4))&&!traversalActive()&&!loading();$('hip').setAttribute('opacity',show?1-ads:0);$('sight').setAttribute('opacity',show&&currentPage!=='movement'?ads:0);$('gymSight').setAttribute('opacity',0);let gymAim=show&&currentPage==='movement';$('gymHipMark').style.opacity=gymAim?String(1-ads):'0';$('gymScopeMark').style.opacity=gymAim?String(ads):'0';let tilt=-K.lean*.065+Math.sin(visual*2.4)*.012;$('gymHipMark').style.transform=`translate(-50%,-50%) rotate(${tilt}rad)`;$('gymScopeMark').style.transform=`translate(-50%,-50%) rotate(${tilt}rad) scale(${.88+.12*ads})`;$('hip').setAttribute('transform',`translate(${x},${y})`);$('sight').setAttribute('transform',`translate(${320+x},${120+y}) rotate(${Math.sin(visual*2.4)*S.dizzy*.08}) scale(${.55+.45*ads}) translate(-320,-120)`);$('gymSight').setAttribute('transform',`translate(320,120) scale(${.72+.28*ads}) translate(-320,-120)`);$('optics').style.filter=`blur(${S.dizzy*.035+(S.alcohol>0?1.5:0)+(100-S.aware)*.015}px)`;$('scopeStatus').textContent=currentPage==='movement'&&!holdingAK()?'RMB · AIM':!show?'AIM UNAVAILABLE':K.oneHand?'ONE HAND · HIP':ads>=.999?'SCOPED IN':ads===0?'SCOPED OUT':adsTarget?'SCOPING IN':'SCOPING OUT';$('adsbar').style.width=ads*100+'%';$('adsread').textContent=Math.round(ads*100)+'%'+(ads!==adsTarget?' / '+adsElapsed.toFixed(2)+'s':'');$('red').style.background=`radial-gradient(ellipse,transparent 30%,rgba(116,18,14,${C((100-S.hp)*.009+flash*.55,0,.95)}) 100%)`;$('dark').style.background=`rgba(0,0,0,${!awake()?.97:C((70-S.aware)/80,0,.85)})`;requestAnimationFrame(frame)}requestAnimationFrame(frame);
+reset();switchPage('movement');let last=performance.now();function frame(now){let dt=Math.max(0,(now-last)/1000);last=now;if(S.run&&alive()){backlog+=dt*+$('speed').value;let work=Math.min(backlog,4);tick(work);backlog-=work;visual+=dt;ui+=dt;if(ui>.15||!S.run){render();ui=0}}if(!S.run)backlog=0;kFrame(dt);advanceVisual(dt);if(kitDialog.open&&now-kitClock>90){syncKit();kitClock=now}if(K.use)kUI();else if(currentPage==='movement')updateRange();if(dirty&&(currentPage==='medical'||currentPage==='movement'&&(drops.length||woundLoss()>0)))draw();if(currentPage==='medical'){cartridge(now);inspectPlate()}if(currentPage!=='docs')forest(now);flash=Math.max(0,flash-dt*3);let k=handling(),sway=(100-k)*.18+.8,x=Math.sin(visual*2.8)*sway,y=Math.cos(visual*3.7)*sway*.65;let show=alive()&&awake()&&(arm(3)||arm(4))&&!busy()&&(currentPage!=='movement'||holdingAK()&&!seated&&arm(4))&&(!traversalActive()||climbPoint())&&!loading();$('hip').setAttribute('opacity',show?1-ads:0);$('sight').setAttribute('opacity',show&&currentPage!=='movement'?ads:0);$('gymSight').setAttribute('opacity',0);let gymAim=show&&currentPage==='movement';$('gymHipMark').style.opacity=gymAim?String(1-ads):'0';$('gymScopeMark').style.opacity=gymAim?String(ads):'0';let tilt=-K.lean*.065+Math.sin(visual*2.4)*.012;$('gymHipMark').style.transform=`translate(-50%,-50%) rotate(${tilt}rad)`;$('gymScopeMark').style.transform=`translate(-50%,-50%) rotate(${tilt}rad) scale(${.88+.12*ads})`;$('hip').setAttribute('transform',`translate(${x},${y})`);$('sight').setAttribute('transform',`translate(${320+x},${120+y}) rotate(${Math.sin(visual*2.4)*S.dizzy*.08}) scale(${.55+.45*ads}) translate(-320,-120)`);$('gymSight').setAttribute('transform',`translate(320,120) scale(${.72+.28*ads}) translate(-320,-120)`);$('optics').style.filter=`blur(${S.dizzy*.035+(S.alcohol>0?1.5:0)+(100-S.aware)*.015}px)`;$('scopeStatus').textContent=currentPage==='movement'&&!holdingAK()?'RMB · AIM':climbCarry()&&!K.oneHand?'MMB · AIM':!show?'AIM UNAVAILABLE':K.oneHand?'ONE HAND · HIP':ads>=.999?'SCOPED IN':ads===0?'SCOPED OUT':adsTarget?'SCOPING IN':'SCOPING OUT';$('adsbar').style.width=ads*100+'%';$('adsread').textContent=Math.round(ads*100)+'%'+(ads!==adsTarget?' / '+adsElapsed.toFixed(2)+'s':'');$('red').style.background=`radial-gradient(ellipse,transparent 30%,rgba(116,18,14,${C((100-S.hp)*.009+flash*.55,0,.95)}) 100%)`;$('dark').style.background=`rgba(0,0,0,${!awake()?.97:C((70-S.aware)/80,0,.85)})`;requestAnimationFrame(frame)}requestAnimationFrame(frame);
 </script></body></html>
