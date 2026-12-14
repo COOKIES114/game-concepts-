@@ -1,23 +1,34 @@
 # Agent handoff — Player Framework / Survival Lab
 
-V0.24.0 · 2026-12-13 (Pacific). Continue the original project from the current source. Read the implementation before editing.
+V0.25.0 · 2026-12-13 (Pacific). Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.24.0 Git blob is `e30026af26e4b54ef0d8f5056b014145c8885990`.
+- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.25.0 Git blob is `506adbfd928b77b7110846f1ecddd4b0fc3e3bd4`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
 - All medical, injury, armor and weapon mechanics here are fictional gameplay parameters; this project is a visual game prototype, not a real medical, ballistic or weapons training system.
 
-## V0.24.0 implementation notes
+## V0.25.0 implementation notes
+
+This version builds on 94f250b5. Current behavior supersedes previous inventory, control and animation descriptions below.
+
+- Spawn and full Reset give the runner zero credits, empty hands, four empty pocket cells, no magazines, no armor and no gear. Only the dummy receives the medical simulation budget and default protection. Changing camera, travelling and resetting the position preserve collected items.
+- At Armory use F or the nearby button. Each shelf item can be collected once. Pick a rig, pack, case, individual plates, helmet, magazines, loose stacks, throwables, sights or treatments. Choose a weapon to close the shelf and draw it. It comes empty. If auto reload is checked, it can consume a picked magazine in a rig or pocket. Caches can also be collected from an empty start. Keep the optional Cheats dialog separate.
+- Slots 1–3 store selectors, magazines and sight choices. The game Glock cycles Semi and Safe. The M4A1 interval changed from 108 to 86.4 ms, with frame remainder carried while held. Switching uses a timed holster, draw and cosmetic ready motion. The throwable draw takes 0.51 s. Keep the shared prop, grip and camera frames aligned.
+- wallFold tests the extended prop pose against nearby oriented obstacle bounds on every frame. Query before applying compression. Align the step during weight transfer so turning before Alt+A/D cannot rotate the lunge toward the old heading.
+- The yard uses restrained colors, muted sky and workshop shelving. Original game props and depth-tested optics use shared mesh coordinates. There are 32 embedded original PCM samples. Test sound unlocks the audio context and plays three notes. HTML media is the fallback.
+- Chromium verification covered WebGL and forced Canvas, reset, finite pickups, five cache collections, four traversal presets, auto and quick reload, selector keys, held inputs, timed throw and return, centered sight projection, left and right corner steps at three orientations, dummy revival, nonzero audio output, mute and fallback playback. No guarantee of perfect mesh separation at every extreme angle.
+
+## V0.24.0 implementation notes (historical)
 
 These notes supersede older version descriptions below. This update builds on V0.23.4 (6754aaf3) and retains its independent point gesture, side-button selection and landing recovery.
 
 - Movement shows the selected view large with the alternate camera alongside. J expands it. The right-eye camera, animated look-down carry, body projection, equipment surface constraints and station boundaries share the yard. Check both views when changing a pose. Optical markers are actual depth-tested geometry with per-slot selection. The old Medical overlay is Medical-only.
-- The range starts with an AK. Use Armory then F or the contextual button to pick up the stylized M4A1 or Glock 19X. Slots 1–3 retain separate magazines and optics. The internal equipment flag ak means any armed slot. Do not use that string to infer the model.
+- In V0.24.0 the range started with an AK. Use Armory then F or the contextual button to pick up the stylized M4A1 or Glock 19X. Slots 1–3 retain separate magazines and optics. The internal equipment flag ak means any armed slot. Do not use that string to infer the model.
 - Ammo lab edits the three fictional profiles. Medical shares the selected profile. The three magazine capacities are 30, 24 and 12 game units. Each family has a unique ammo stack code. The standalone Cheats dialog is the only source of extra stock outside ordinary pickups. Backpack contents are finite and reset with the session.
 - Jump onto the five raised parkour platforms along the north edge. Tap Space near each edge while moving east. F collects one gear bundle per platform. The original four lane shortcuts remain separate. A complete route unlocks three total backpack sizes, three total chest rig sizes and alternate front and rear plates. The bag refuses to shrink over occupied cells.
 - Movement HUD uses runnerActor. Landing loss starts above 1 m and is capped at 9. Nearby fictional pulses may also cost player HP and wear the facing plate. The dummy remains its own patient. Its five-second revival pauses while viewing Medical or inventory, when the workshop is open, and in a hidden tab. The checkbox allows manual revival. Audio uses a user-activated Web Audio mix with no external samples.
@@ -89,10 +100,10 @@ Key code:
 | Alt+MMB | Independent point preview |
 | C / J | Cycle the camera / expand or shrink the selected view |
 | 1–4 | AK, M4A1, Glock 19X and empty hands |
-| RMB | Hold aim, release to lower. In Movement this selects the primary preview if empty-handed. Sprinting forces a braking interval and a slower raise. A held direction must be pressed again to move while aimed |
+| RMB | Hold aim, release to lower. In Movement an empty-handed draw requires a collected slot. Sprinting forces a braking interval and a slower raise. A held direction must be pressed again to move while aimed |
 | LMB | Fire in the lab. Only the Medical mannequin takes damage |
 | R / double R | Exchange for a compatible spare in rig or pockets. Double R drops the outgoing magazine. Optional automatic exchange uses the same inventory |
-| B | Cycle Single, Burst, Auto and Safe. The on-screen buttons use the same state |
+| B | Cycle Single, Burst, Auto and Safe on rifles, or Semi and Safe on the Glock. The on-screen buttons use the same state |
 | MB4 / MB5 | Select a training throwable, hold LMB and release to throw |
 | H | Change hands while standing, crouched, prone, stepping, aiming or climbing. Changes requested during a reload wait for the animation to end |
 | Tab | Open or close the session backpack in Movement or Medical. Escape cancels a drag, dismisses menus, or closes the pack |
@@ -137,7 +148,7 @@ V0.20.4 fixed collision trapping via nearest valid overlap recovery (including s
 
 ## 7. Fictional equipment and version history
 
-The AK remains the starter. V0.24.0 adds two more stylized models and independently selectable sights. The Medical patient stays separate.
+All three props require collection. V0.24.0 adds two more stylized models and independently selectable sights. The Medical patient stays separate.
 
 The browser build includes simplified polygon props, separate animation banks, hip and open-sight overlays, mode buttons, ammo and progress readouts, timed reloads, optional auto reload and a short-lived effect using the Medical round profile. Quick reload stages a visual drop, then commits it as a recoverable item when the exchange finishes. Switching slots or pages cannot credit a cancelled reload. Auto reload transfers a matching spare after its animation and requires a fresh press to resume. Impacts can incapacitate only the mannequin. Reset dummy in Movement keeps its armor configuration and leaves player position, action and controls intact. Medical reset restores a default patient. The Movement reset restarts the full exercise. All values are fictional game parameters.
 
@@ -157,7 +168,7 @@ The user clarified in V0.22.1 that every injury and treatment belongs to the Med
 
 V0.22.2 uses a fixed-step articulated mannequin fall. `recordImpact` carries the simulated impact direction and strength (base damage + half penetration) together with residual motion. `advanceFall` solves joint constraints and contact with the floor and obstacles. Revive dummy preserves current armor durability, credits and session inventory. The earlier Reset dummy action remains available.
 
-The Tab dialog holds four containers and the original four equipment shortcuts. It begins with all eleven Medical supplies. Drag between containers, rotate with R, Ctrl+click to transfer, Ctrl+drag or Split to separate a stack, and drop matching medical stacks together to combine up to four. A right-click menu and touch buttons are also available. Medical resupply debits the dummy only after finding room. Packed treatment reserves a stack by ID, spends one item on completion and releases it on cancellation or death. Medical direct purchases retain their original price. Full Reset or a page reload restores starting supplies. Closing the dialog can re-enable the keyboard but never requests pointer lock.
+The Tab dialog holds four containers and the original four equipment shortcuts. All supplies must now be acquired in the scene. Drag between containers, rotate with R, Ctrl+click to transfer, Ctrl+drag or Split to separate a stack, and drop matching medical stacks together to combine up to four. A right-click menu and touch buttons are also available. Medical resupply debits the dummy only after finding room. Packed treatment reserves a stack by ID, spends one item on completion and releases it on cancellation or death. Medical direct purchases retain their original price. Full Reset or a page reload restores starting supplies. Closing the dialog can re-enable the keyboard but never requests pointer lock.
 
 Global HP represents blood/systemic health (0–100), independent limb integrity and trauma. Regions: head 25, thorax 85, abdomen 70, arms 60 each, thighs 40 each, calves 25 each. Global/head/thorax zero fatal. Critical lock below 25%; extra damage to blacked extremity may permanently remove it; thigh loss removes calf. Excess damage distributes across surviving regions. Missing limbs persist during raid and may force crawling/assistance. Health/trauma/pain/swelling determine movement/handling. Health doll colors by HP; mannequin materials stay unchanged. Blood loss also reduces limb integrity, awareness, oxygen and shock. Black abdomen adds 20 HP/min systemic drain plus hunger/thirst; empty food/water add drain.
 
