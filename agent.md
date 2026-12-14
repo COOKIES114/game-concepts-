@@ -1,18 +1,26 @@
 # Agent handoff — Player Framework / Survival Lab
 
-V0.26.0 · 2026-12-13 (Pacific). Continue the original project from the current source. Read the implementation before editing.
+V0.27.0 · 2026-12-13 (Pacific). Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.26.0 Git blob is `8abb4487510113788c66b2008bee03db47eec8a1`.
+- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.27.0 Git blob is `82d3f82f44b18bd702b953828eb5a398c414b0fe`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
 - All medical, injury, armor and weapon mechanics here are fictional gameplay parameters; this project is a visual game prototype, not a real medical, ballistic or weapons training system.
 
-## V0.26.0 implementation notes
+## V0.27.0 implementation notes
+
+This release builds on 5c77f696. The character fitting below supersedes the earlier description of shared proportions.
+
+- Anime style applies to both the player and the Medical dummy. Both have original faces with tapered jaws, layered eyelids, faceted irises and enamel pins. The silver ponytail and blue eyes identify the player. The auburn bob and jade eyes identify the dummy. No downloaded meshes or textures were added.
+- fitCharacter adapts the posed skeleton for bodyMesh without mutating the rig shared with Mirror pose. The shoulders sit closer together and lower. The shorter arm segments retain contact with held items or the ground. The fitted suit has a new back, waist and articulated hip section with separate seams, smaller sleeves and resized gear. Empty harness clips now disappear. Disabling Anime style restores the classic bodies.
+- Preserve the existing camera, action targets, contact region identifiers, Medical head proxies and independent leg guard settings. Test with C or Front view, Mirror pose, Medical and the backpack. Local Chromium checks cover both render paths, stance transitions, pose copying, first person, gear, fall and revive. Extreme poses and stacked equipment may still produce clipping.
+
+## V0.26.0 implementation notes (historical)
 
 This release builds on 5c42f51b. The appearance and equipment changes below supersede the older notes.
 
