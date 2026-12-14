@@ -1,12 +1,12 @@
 # Agent handoff — Player Framework / Survival Lab
 
-V0.22.4 · 2026-12-14. Continue the original project from the current source. Read the implementation before editing.
+V0.23.0 · 2026-12-14. Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.22.4 Git blob is `b8b198d2fa563ab1b6d1699e87dc6435b18ecb24`.
+- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.23.0 Git blob is `7705235d2b0c650aa176fd58d0a3725b5c0d0be5`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
@@ -74,7 +74,7 @@ Key code:
 | Alt+A/D | Standing or crouched lunge, prone side peek. The movement root stays fixed |
 | Prone+Q/E+Space | Dodge left/right |
 | MMB | Freelook on the ground. During an equipped slide it fires in the current mode. While climbing with the preview equipped, hold MMB to aim independently without zoom |
-| MMB+RMB | Quick throw by default, in either order. Choose One-hand hip in the toolbar to rotate the head and arms independently with the previous chord. Climb and slide keep their special MMB actions. |
+| Hold MMB, then RMB | Prepare the selected throwable. A stationary release keeps the item ready. Swipe and release RMB to throw, or G to cancel. Reversing the order never prepares or throws. One-hand hip stays selectable in the toolbar. Climb and slide keep their special MMB actions. |
 | Alt+MMB | Independent point preview |
 | C | Cycle first person, rear and front. First-person feed stays visible |
 | 1–4 | Equipment slot previews; fourth slot is empty hands |
@@ -95,7 +95,7 @@ Keep Caps Lock and double W for sprint. Browsers reserve Ctrl+W for closing a ta
 
 - Full-body shared rig, empty hands by default; separate unarmed/AK preview banks. Keep relaxed arms when unarmed; armed carry, aim, walk/crouch/prone variants. Equipment is a visual placeholder.
 - First-person and third-person exist simultaneously and follow the same world position, stance, motion and health state. Preserve the light camera/crosshair tilt effect, but keep the visual reticle centered and independent of the legacy overlay. The user reported missing scope multiple times; V0.20.7 added an independent HTML/CSS sight ring (`gymReticle`, `gymHipMark`, `gymScopeMark`) with explicit stacking. Verify on a real browser, not just opacity in mocks.
-- V0.22.4 replaces the Movement ring with an original open center mark at the same field of view. The Medical observation overlay stays separate.
+- V0.23.0 uses solid 3D geometry in the Movement prop for both cameras. No sight picture, sprite or magnifier is layered on the screen. The empty gymScopeMark element is a transition hook. Verify the projected model vertices and the rendered view. The Medical observation overlay stays separate.
 - Pointer Lock: click game viewport or capture button, Escape releases. Keyboard/mouse state clears on release/blur. Do not trap the user. Picking a lane arms only the keyboard. Mouse movement is ignored until the player clicks a camera or Capture mouse. That first left click should not fire.
 - Walking must not glide. V0.20.7 measures actual `G.walkDist`, `walkDX`, `walkDZ`, `walkSpeed`, `gaitLength`; phase advances according to actual distance, stops when blocked, directional contact track uses real displacement. V0.21.0 stores feet in G.contacts, updates planted positions once per tick in updatePlants and tracks support hands in G.palms while crawling. Reset contacts on teleports or pose changes. Keep gait, heel-to-toe contact, step cadence, sprint lean, limping weight shift, crawling arm pulls and sitting transitions.
 - V0.22.1 computes locomotion with `action(false)` in Movement. Timed actions, reloads and aiming cannot replace the underlying gait. The first swing starts at the existing foot position. `advancePivot` stores two world headings, moves the turn-side foot first and follows with the other. `leavePivot` hands contacts to the walking gait. `advanceProneTurn` and `proneBrace` provide separate low turns. The view follows input immediately. The free-look and middle/right gestures keep the body heading.
@@ -108,7 +108,9 @@ Keep Caps Lock and double W for sprint. Browsers reserve Ctrl+W for closing a ta
 
 ## 6. Shared gym and traversal
 
-Current gym: 20 m x 20 m, tiled floor, boundary rails and four corner pillars. Player spawns (X=0, Y=0, Z=-5.2), yaw forward +Z. The four obstacles below coexist at startup. The standard wall stays at the origin. Lane shortcuts move the player to a clear approach. Generate and Remove operate on the selected lane. Restore four obstacles resets the course. Obstacles stay at fixed world positions. Camera and geometry use shared coordinates. Gym movement uses normalized directions and browser tuning walk 2.1 m/s, sprint 4.2, crouch 1.25, prone .65 before health modifiers. Current base collision radius .42 m, prone .63; movement substeps <= .035 m. Gym boundary 9.5 m; collision includes pillars. These are prototype values. Lane selection focuses the viewport for immediate keyboard input. Hold W + Space on the approach. Release W as the climb starts to stay on top.
+Current gym: Ridge 06, a 20 m x 20 m alpine training yard. Peripheral buildings and the distant forest are scenery outside the playable course. Player spawns (X=0, Y=0, Z=-5.2), yaw forward +Z. The four obstacles below coexist at startup. The standard wall stays at the origin. Lane shortcuts move the player to a clear approach. Generate and Remove operate on the selected lane. Restore four obstacles resets the course. Obstacles stay at fixed world positions. Camera and geometry use shared coordinates. Gym movement uses normalized directions and browser tuning walk 2.1 m/s, sprint 4.2, crouch 1.25, prone .65 before health modifiers. Current base collision radius .42 m, prone .63; movement substeps <= .035 m. Gym boundary 9.5 m; collision includes pillars. These are prototype values. Lane selection focuses the viewport for immediate keyboard input. Hold W + Space on the approach. Release W as the climb starts to stay on top.
+
+The WebGL path caches static geometry, a panoramic mountain backdrop and a course batch per context. The course key must include all transforms and obstacle types. Both cameras use the same rig and geometry. Canvas 2D is the compatibility renderer. Mesh accessories have no additional hit regions. The dummy has a pale segmented shell with orange joint bands, the player wears a green pack and layered clothing.
 
 | Obstacle | Height | Width | Depth | Behavior | Normal duration |
 |---|---:|---:|---:|---|---:|
@@ -187,6 +189,7 @@ Seven baseline regression checks:
 - V0.22.2 adds H hand changes, single-support climbing and MMB pointing, a 0.60 m jump, lower crouch, visible scoped view response, articulated falls, revival and the Tab medical inventory.
 - V0.22.3 adds persistent session magazines, loose training rounds, recoverable drops, jump fire with visible dispersion and two inventory-backed throwable types with high and low animations.
 - V0.22.4 adds momentum, sprint braking, slide firing, configurable quick throws, timed bouncing orbs, a reduced flash option, a centered open sight and a nine-region Health page.
+- V0.23.0 adds the Ridge 06 yard, articulated player equipment and dummy styling, solid 3D visual markers, and a prepare-only MMB then RMB shortcut. N remains the independent quick throw.
 
 V0.21.0 baseline verification. Local Chromium verification used WebGL and forced Canvas 2D fallback. Tested right-click capture and release, camera cycling, narrow-screen reticle center, both sprint methods, eight planted-foot cases, mannequin visibility and placement, wall climb and seven built-in regression checks. Desktop WebGL screenshots were inspected. Check GitHub Pages separately before claiming the public site is current.
 
@@ -199,6 +202,8 @@ V0.22.2 local tests used isolated headless Edge with pointer lock disabled. Cove
 V0.22.3 was exercised in isolated Edge. Checks included conservation across transfers and partial fills, cancellation, drops after visual cleanup and tab changes, incompatible and empty spares, 24 jump cases across modes and aiming, and 24 throw combinations across both hands, types, arcs and three simulation rates. Cover, effect expiry, dummy revival and the earlier Medical, movement and fallback regressions were checked with pointer lock disabled.
 
 V0.22.4 local verification used isolated headless Edge. Simulated 30, 60 and 120 Hz play checked stopping distance, sprint cancellation, sliding in four modes, 24 timed throw combinations, swipe speed and direction, both chord orders, cover, flash expiry and close dummy collapse. Browser checks included dragging treatments onto the map, all nine selectors and regressions for traversal, planted feet, reloads, stepping and magazine counts. The tests disabled OS pointer capture and fullscreen. Physical mouse side-button routing remains device-dependent.
+
+V0.23.0 was verified locally in isolated Edge. The two cameras were checked for shared geometry and the projected center during standing, crouching, prone, leaning, jumping and hand changes. Movement tests used both press orders, stationary and moving release, cancel, keyboard quick throw and focus loss. Gameplay regression covered traversal, movement, revivals, inventory, timed pulses, Health, and nine responsive widths. Physical pointer lock and hardware button interception were not exercised.
 
 ## 10. How to continue safely
 
