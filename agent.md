@@ -1,16 +1,44 @@
 # Agent handoff — Player Framework / Survival Lab
 
-V0.32.8 · 2026-12-14 (Pacific). Continue the original project from the current source. Read the implementation before editing.
+<!-- SILVER-H-PLAN-BEGIN -->
+## 必读 · Silver H 原创角色美术重制
+
+本节仅适用于 Survival Lab 和《雾线撤离》共用的 Silver H。每次开始、继续、换手或上下文压缩后，先读完本节与当前检查点，再查看目标图、实际版本和未提交变更。玩家后续明确纠正优先。各阶段保留最有用的依据，记录实际通过的项目、退回原因和仍待确认的观感。不能用安装技能、面数、表情数量、自动化通过或示意图代替游戏画面。
+
+**目标和边界**　参照《少女前线 2：追放》的比例、气质、面部表现与战术服装质感，沿用原设定图的原创成年行动员 Silver H。银紫分层高马尾、琥珀眼、双橙发夹、耳麦、橙边砂灰短夹克、深色工装裤是识别特征。先做脸，再扩展全身。保留朋友最新版工作台操作、动作时序、游戏逻辑、存档、独立医疗人偶、旧造型和可选裙装。两模式共用美术源，原站单文件入口及双向切换保留。开始和发布前复核 main 与并发提交，保留独立雾线分支，不覆盖他人的修改。
+
+**必须按顺序推进以下七阶段。** 前一阶段的主要造型问题没有解决就回到对应源件，不用后续细节掩盖。对照使用相近投影、尺度、姿态、光位和曝光，实际有偏差就说明。保留原图与可编辑源。涉及不可见结构的补绘标为推断。
+
+1. **参考与配准。** 以原设定近景和三视图为依据，按 Astra Blender Characters 工作流补齐正、左右前斜、左右侧、左右后斜、背、顶九张独立参考。核对朝向、发夹侧、眼位、颅顶、颏点、发圈与耳机，记录视角冲突、坐标、尺度和取舍。收集或补齐脸部、头发、服装细部。保留 3.4 同角度基线。
+2. **先单独重建头脸。** 从 Blender 可编辑控制网格制作，采用 OpenVibeModel 的分区布线与回看方法，结合 Anime Character Modeling 的眼睑口周与表情检查。先隐藏头发和附件，在正、斜、侧灰模里核对眼窝、上睑、鼻唇、下颌与颅面深度，再看眼神、虹膜层次和中性表情。若仍不像，先修控制点和拓扑。不能只调颜色、堆细分或贴一张脸。脸部成立后才进发型与衣装。
+3. **发型与头部配饰。** 分开主发束、次级发片和零散细发，从发根、发旋、侧鬓到发圈和发尾做自然聚散。消除等宽条纹、成排重复及硬折，检查侧脸遮眼、发夹、耳机与头盔贴合。按发流设计高光，检查转面和动态发尾。
+4. **人体与衣装。** 校正人体比例、肩颈、胯腿和手。以独立裁片构造外套、卷袖、内层、口袋、背带、长裤、手套、靴和背包。褶皱随重力、弯折和受力点组织。检查绑带压布、关节变形和层间穿插。区分织物、皮革、橡胶和金属。
+5. **离线渲染验收。** 在 Blender 中应用 Cycles Hybrid NPR 的分区法线、色阶、发流反射和光照统一思路。至少对照中性及变化光位下的近脸、斜侧和全身，保留源材质与最有价值的真实渲染。脸发与服装未成立先返修，避免过曝、磨皮和滤镜掩盖缺陷。
+6. **实时资产和动作。** 由同一 Blender 原件生成游戏数据，保留可编辑细节、贴图、层级、骨架、权重和表情源。可使用适合网页的精简网格、烘焙与实时材质。确认修改可从源重新进入两个模式。绑定并复核眨眼、视线、头发、装备、站立、行走、跑、蹲、趴等关键动作。检查文件重开、网格和动态体检，区分编辑版和游戏实际使用范围。
+7. **三方对照与回归。** 原设定、离线渲染、两个网页的实际运行画面按同角度复看，覆盖正常玩家距离、近景、背面和连续动作。记录偏差并回到源件修正。验证工作台输入未变、人偶、衣装、装备、切换、存档、出击与撤离及性能。发布按已有授权，核对远端与线上版本和实际入口。分开报告原图、补绘、离线渲染、网页截图、自动化测试和真人未验内容。
+
+**验收原则**　最先看角色是否还原出设定图的气质、轮廓和材质层次。保留原图辨识度，正常光位下经得起转面和动作，近看不靠特定取景遮缺陷。造型与功能分别评估。区分制作判断与玩家认可，不能替玩家宣布达到商业作品水平。
+<!-- SILVER-H-PLAN-END -->
+
+V0.32.9 · 2026-12-14 (Pacific). Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. The training prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.32.8 Git blob is `117662c174bea654afe386f1461a8aadf4cdb49d`.
+- Work on `main` only. The training prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.32.9 Git blob is `12120fa2c470cb7f870b32c5e02f713a3e6c4ee3`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
 - All medical, injury, armor and weapon mechanics here are fictional gameplay parameters; this project is a visual game prototype, not a real medical, ballistic or weapons training system.
+
+## V0.32.9 · Silver H studio and Fogline 3.5.0
+
+Built from `a0233e2c2952c018c3b705fcfbfad4f99b19a122`. Read the seven stages above. Use [the editable character sources and rebuild instructions](fogline/art/studio/README.md) for appearance. The root page is still the training source of truth. Keep the `studio:` markers intact. Rebuild [the embedded game](fogline/README.md) after updating the root or any included source. A Blender installation is only needed when rebaking the character.
+
+- Rebuilt the face, layered hair and ensemble in Blender and exported the same authored surfaces to both modes. The live renderer retains game joints, actions and inventory. The exchange model and the Blender gesture study do not drive gameplay. Shirt cuffs, bent knees, the nape, moving hair against a pack and helmet clearance need visual checks from opposite directions. Pack avoidance is an approximation.
+- Character drawing now shares vertices within each continuous cloth panel. Ordinary non-grid parts keep their own triangle corners. Training skips redundant floor work on faces that are already above the floor. The medical dummy stays independent. No control, action timing, progress format or balance changes.
+- Browser checks include `node tests/run.cjs studio` from `fogline` for seams, pack transitions and equivalence of indexed and ordinary vertex streams. Also run `relay`, `atelier`, `performer`, `portrait`, `bridge`, `final` and `normal`. Recheck the training page, both transitions, previous looks and medical controls after any edit. A completed test suite does not establish player approval.
 
 ## V0.32.8 · Silver H field uniform and Fogline 3.4.0
 

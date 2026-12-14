@@ -238,8 +238,9 @@ const Ridge=(()=>{
   const size=(fit?1:.75)/.654;
   const patrol=relayStyle();
   if(patrol){
-   const [u,v]=relayAxis(el,wrist,[1,0,0]);
-   relayPlace(m,'lower'+sg,p=>relayLower(p,sg),([x,y,z])=>add(mix(el,wrist,y/232),add(mul(u,x*.001),mul(v,z*.001))),sg>0?3:4)
+   const at=studioLower(sg,el,wrist,[1,0,0]);
+   studioPart(m,'lower',sg,at,sg>0?3:4);
+   studioPart(m,'elbow',sg,at,sg>0?3:4)
   }else{
   const sections=[[0,.04],[.22,.041],[.56,.047],[.72,.052],[.91,.054],[1,.051]];
   for(let j=1;j<sections.length;j++){

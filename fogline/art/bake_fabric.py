@@ -75,6 +75,8 @@ if __name__=='__main__':
     else:
         page=Path(__file__).resolve().parents[2]/'index.html'
         old=page.read_bytes()
+        if b"// studio:data / begin" in old:
+            raise RuntimeError("3.4 artifact. Use art/studio/publish.py to update Silver H 3.5.")
         token=rb'const relayShade=\{[^\r\n]*?\};'
         assert len(re.findall(token,old))==1
         page.write_bytes(re.sub(token,b'const relayShade='+table.encode('ascii')+b';',old))

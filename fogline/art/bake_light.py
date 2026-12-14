@@ -70,6 +70,8 @@ if __name__=='__main__':
         import re
         page=Path(__file__).resolve().parents[2]/'index.html'
         data=page.read_bytes()
+        if b"// studio:data / begin" in data:
+            raise RuntimeError("3.4 artifact. Use art/studio/publish.py to update Silver H 3.5.")
         pattern=rb"const silverPacked='[A-Za-z0-9+/=]+';"
         assert len(re.findall(pattern,data))==1
         page.write_bytes(re.sub(pattern,b"const silverPacked='"+out+b"';",data))

@@ -35,7 +35,7 @@ function contactShadow(pose,height,studio){
 const actorLight={value:new T.Vector3(1,1,1)};
 actorRoot.visible=false;
 function silverMesh(){
- const {count,verts,indices,skins}=Ridge.silverData();
+ const {count,verts,indices,skins,details}=Ridge.silverData();
  const points=new Int16Array(verts.buffer,verts.byteOffset,count*7);
  const signs=new Int8Array(verts.buffer,verts.byteOffset,verts.length);
  const pos=new Int16Array(count*3),norm=new Int8Array(count*3),tint=new Uint8Array(count*3),part=new Uint8Array(count*2);
@@ -51,14 +51,25 @@ function silverMesh(){
  geo.setAttribute('normal',new T.BufferAttribute(norm,3,true));
  geo.setAttribute('col',new T.BufferAttribute(tint,3,true));
  geo.setAttribute('mat',new T.BufferAttribute(part,2));
+ geo.setAttribute('detail',new T.BufferAttribute(details,4));
  const maps=skins.map(c=>{const t=new T.CanvasTexture(c);t.flipY=false;return t});
  const u={skin:{value:maps[0]},gaze:{value:new T.Vector2()},pose:{value:new T.Vector4()},
-  lid:{value:0},packRest:{value:0},closed:{value:false},comms:{value:true},envTint:actorLight};
- const shared=`varying vec3 tint,local,axis;varying float part,occlusion;`;
+  neckline:{value:new T.Vector3()},lid:{value:0},drape:{value:0},closed:{value:false},comms:{value:true},envTint:actorLight};
+ // Sample within each strand at subpixel coverage. Extrapolating the
+ // normal to an empty pixel centre can leave white flecks in motion.
+ const shared=`
+ #if __VERSION__ >= 300
+ centroid varying vec3 tint,local,axis,fibre;
+ centroid varying float part,occlusion;
+ #else
+ varying vec3 tint,local,axis,fibre;
+ varying float part,occlusion;
+ #endif
+ `;
  const material=new T.ShaderMaterial({side:T.DoubleSide,uniforms:u,
   vertexShader:shared+`
-   attribute vec3 col;attribute vec2 mat;
-   uniform vec4 pose;uniform float lid,packRest;uniform bool closed,comms;
+   attribute vec3 col;attribute vec2 mat;attribute vec4 detail;
+   uniform vec3 neckline;uniform vec4 pose;uniform float lid,drape;uniform bool closed,comms;
    void main(){
     vec3 pos=position;
     ${Ridge.vertex}
@@ -87,8 +98,8 @@ function placeHead(f){
   e[i]=(x[i]-o[i])*10;e[4+i]=(y[i]-o[i])*10;e[8+i]=(z[i]-o[i])*10;e[12+i]=o[i]
  }
  face.matrixWorldNeedsUpdate=true;
- u.gaze.value.fromArray(h.gaze);u.lid.value=h.shut;u.comms.value=h.comms;
- u.packRest.value=h.packRest;u.closed.value=h.closed;u.pose.value.set(h.sway,h.lift,h.packHeight,+h.cap)
+ u.neckline.value.fromArray(h.neckline);u.gaze.value.fromArray(h.gaze);u.lid.value=h.shut;u.comms.value=h.comms;
+ u.drape.value=h.drape;u.closed.value=h.closed;u.pose.value.set(h.sway,h.lift,h.packHeight,+h.cap)
 }
 
 // Color values in the training mesh are artist-selected sRGB swatches.
@@ -116,6 +127,8 @@ const clothMaterial=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{envTint:ac
 const pageLimit=18000,bodyPages=[];
 function makePage(parent,pages){
  const g=new T.BufferGeometry(),grain=new Int16Array(pageLimit*3);
+ const ids=new Uint16Array(pageLimit);
+ g.setIndex(new T.BufferAttribute(ids,1).setUsage(T.DynamicDrawUsage));
  g.setAttribute('weave',new T.BufferAttribute(grain,3,true).setUsage(T.DynamicDrawUsage));
  const p=new Float32Array(pageLimit*3),n=new Int8Array(pageLimit*3),c=new Uint8ClampedArray(pageLimit*4);
  g.setAttribute('position',new T.BufferAttribute(p,3).setUsage(T.DynamicDrawUsage));
@@ -123,18 +136,45 @@ function makePage(parent,pages){
  g.setAttribute('dye',new T.BufferAttribute(new Uint8Array(c.buffer),4,true).setUsage(T.DynamicDrawUsage));
  g.setDrawRange(0,0);
  const m=new T.Mesh(g,clothMaterial);m.frustumCulled=m.visible=false;parent.add(m);
- const page={m,g,p,n,c,grain};pages.push(page);return page
+ const page={m,g,p,n,c,grain,ids};pages.push(page);return page
 }
 const actorGeo=makePage(actorPack,bodyPages).g;
-function finishPage(page,count){
+function finishPage(page,count,used){
  page.m.visible=count>0;page.g.setDrawRange(0,count);
  if(!count)return;
+ const ids=page.g.index;
+ ids.clearUpdateRanges();ids.addUpdateRange(0,count);ids.needsUpdate=true;
  for(const attr of Object.values(page.g.attributes)){
-  attr.clearUpdateRanges();attr.addUpdateRange(0,count*attr.itemSize);attr.needsUpdate=true
+  attr.clearUpdateRanges();attr.addUpdateRange(0,used*attr.itemSize);attr.needsUpdate=true
  }
 }
+// The studio's cut panels share the position, normal, grain and dye of each
+// lattice point. Keep the cut edges split, including the open right edge.
+function writePanel(faces,fi,page,first,cursor,normals){
+ const [rows,cols,open]=faces[fi].grid,stride=open?cols+1:cols;
+ const {p,n,c,grain,ids}=page;
+ for(let j=0;j<=rows;j++)for(let i=0;i<stride;i++){
+  const end=j===rows,right=i===cols;
+  const f=faces[fi+(end?j-1:j)*cols+(right?i-1:i)];
+  const corner=end?(right?2:3):(right?1:0);
+  const q=f.v[corner],t=f.grain[corner],d=f.dye[corner];
+  const node=j*stride+i,v=first+node,at=3*v,k=4*v,h=3*node;
+  p[at]=q[0];p[at+1]=q[1];p[at+2]=q[2];
+  n[at]=127*normals[h];n[at+1]=127*normals[h+1];n[at+2]=127*normals[h+2];
+  grain[at]=32767*t[0];grain[at+1]=32767*t[1];grain[at+2]=32767*t[2];
+  c[k]=d[0];c[k+1]=d[1];c[k+2]=d[2];c[k+3]=f.finish;
+  if(end||right)continue;
+  const b=i+1===stride?v+1-stride:v+1;
+  ids[cursor++]=v;ids[cursor++]=b;ids[cursor++]=b+stride;
+  ids[cursor++]=v;ids[cursor++]=b+stride;ids[cursor++]=v+stride
+ }
+ return (rows+1)*stride
+}
 function writeSkin(faces,parent,pages){
- let page=pages[0]||makePage(parent,pages),index=0,count=0,head;
+ let page=pages[0]||makePage(parent,pages),index=0,count=0,used=0,head;
+ function nextPage(){
+  finishPage(page,count,used);page=pages[++index]||makePage(parent,pages);count=used=0
+ }
  const e1=V(),e2=V();
  const {shadeWeave,clothNormals,weaveIndex,softIndex,shadeRing}=Ridge.design;
  let soft,columns;
@@ -143,19 +183,25 @@ function writeSkin(faces,parent,pages){
   if(f.ring)soft=shadeRing(faces,fi,f.ring);
   if(f.proxy)continue;
   if(f.silver){head=f;continue}
+  if(f.panel){
+   const cells=f.grid[0]*f.grid[1];
+   if(cells*6<=pageLimit){
+    if(count+cells*6>pageLimit)nextPage();
+    used+=writePanel(faces,fi,page,used,count,clothNormals);
+    count+=cells*6;fi+=cells-1;continue
+   }
+  }
   const a=f.v,col=f.c;
   const mat=f.finish||(f.toon===12||f.id.startsWith('anime-')?8:f.k||/^(ruck|clip|comms|boot|belt|guard|strap)/.test(f.id)?2:1);
   for(let j=2;j<a.length;j++){
-   if(count===pageLimit){
-    finishPage(page,count);page=pages[++index]||makePage(parent,pages);count=0
-   }
+   if(count===pageLimit)nextPage();
    const A=a[0],B=a[j-1],D=a[j];
    e1.set(B[0]-A[0],B[1]-A[1],B[2]-A[2]);e2.set(D[0]-A[0],D[1]-A[1],D[2]-A[2]);
    e1.cross(e2);const length=e1.lengthSq();if(length<1e-18)continue;
    e1.multiplyScalar(127/Math.sqrt(length));
    const {p,n,c}=page;
    for(let i=0;i<3;i++){
-    const q=i===0?A:i===1?B:D,at=count*3,k=count*4;
+    const q=i===0?A:i===1?B:D,at=used*3,k=used*4;
     p[at]=q[0];p[at+1]=q[1];p[at+2]=q[2];
     if(f.stitch){
      const ix=weaveIndex(f.stitch,columns,i===0?0:i===1?j-1:j);
@@ -168,14 +214,14 @@ function writeSkin(faces,parent,pages){
     if(f.grain){
      const t=f.grain[idx];
      page.grain[at]=t[0]*32767;page.grain[at+1]=t[1]*32767;page.grain[at+2]=t[2]*32767
-    }
+    }else page.grain[at]=page.grain[at+1]=page.grain[at+2]=0;
     const color=f.grain&&f.dye?f.dye[idx]:col;
-    c[k]=color[0];c[k+1]=color[1];c[k+2]=color[2];c[k+3]=mat;count++
+    c[k]=color[0];c[k+1]=color[1];c[k+2]=color[2];c[k+3]=mat;page.ids[count++]=used++
    }
   }
  }
- finishPage(page,count);
- while(++index<pages.length)finishPage(pages[index],0);
+ finishPage(page,count,used);
+ while(++index<pages.length)finishPage(pages[index],0,0);
  return head
 }
 const fieldProp=group(actorPack);
@@ -202,7 +248,7 @@ function poseProp(frame){
 }
 function skinAvatar(r,studio=false){
  const v=r.p,{faces,pose,mount}=Ridge.frame(studio?null:v);
- actorLight.value.set(...(studio?[1.08,1.09,1.1]:polar()?[.79,.89,1.03]:coastal()?[1.04,1,.96]:[1,1.015,1.035]));
+ actorLight.value.set(...(studio?[.986,.979,.991]:polar()?[.79,.89,1.03]:coastal()?[1.04,1,.96]:[1,1.015,1.035]));
  placeHead(writeSkin(faces,actorPack,bodyPages));poseProp(mount);
  actorPack.position.y=.017+(v.traverse?.onLip?0:v.air);
  contactShadow(pose,v.air,studio);

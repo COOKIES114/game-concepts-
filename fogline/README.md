@@ -1,4 +1,4 @@
-# 雾线撤离 / FOGLINE 3.4.0
+# 雾线撤离 / FOGLINE 3.5.0
 
 [从训练基地进入](https://cookies114.github.io/game-concepts-/)　·　[直接进入雾线撤离](https://cookies114.github.io/game-concepts-/#fogline)
 
@@ -89,7 +89,7 @@ COOKIES114 的 [game-concepts-](https://github.com/COOKIES114/game-concepts-) �
 | [original/current.html](original/current.html) | [V0.20.6](https://github.com/COOKIES114/game-concepts-/commit/bdf6a5aee32b2f9f855a5c6c756f5a1b0752c559)，含双视角训练场 |
 | [original/index.html](original/index.html) | [V0.19.3](https://github.com/COOKIES114/game-concepts-/commit/321c8396115b07025c39506cfc8605dee59e6485)，开始开发时的基线 |
 
-构建时从仓库根目录的 [训练页](../index.html) 读取 V0.32.8 的人物模型、服装、表情、步态、转身、姿势、换手与攀爬代码。ridge_source.py 按声明检查边界，源代码结构变化时需要重新核对。performer.js 将碰撞后的实际位移和角色状态传给这些函数。character.js 用 Three.js 绘制结果，portrait.js 与 portrait.css 在整备页复用同一个角色和画布。页面运行时无需联网下载模型。
+构建时从仓库根目录的 [训练页](../index.html) 读取 V0.32.9 的人物模型、服装、表情、步态、转身、姿势、换手与攀爬代码。ridge_source.py 按声明检查边界，源代码结构变化时需要重新核对。performer.js 将碰撞后的实际位移和角色状态传给这些函数。character.js 用 Three.js 绘制结果，portrait.js 与 portrait.css 在整备页复用同一个角色和画布。页面运行时无需联网下载模型。
 
 9 个身体部位、12 件护甲和伤情模拟仍通过 adapter.js 在 V0.19.3 的隔离文档上运行。两个原版快照作为完整页面嵌入，与行动存档分开。每次构建都会检查快照的 Git 对象哈希。
 
@@ -97,21 +97,9 @@ world.js、districts.js、aurora.js、freight.js 和 character.js 负责场景�
 
 ## 修改角色素材
 
-头部截面、头发曲线、眼睑和耳机见 [silver.py](art/silver.py)。外套、袖子、工装裤、靴子与背带的裁片在父目录的 index.html 中，搜索 `relayCoat`、`relayWalk` 和 `relayStraps`。两种模式共用这份源码。请在修改后重新构建撤离页。
+本版从同一个 Blender 角色导出两种模式使用的头部、虹膜、妆色、发束和服装。工装裤在髋部和膝部缝合，跑动时马尾按背包位置调整。轻装和穿戴装备共用角色，医疗人偶保留独立外壳。
 
-以下是可选的美术工作流，在本目录执行。使用 Blender 5.2、Node.js、Playwright 和 Edge。输出路径可改成自己的临时目录。关闭浏览器捕获并使用独立上下文。只要常规构建就可以玩游戏。
-
-```sh
-blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P art/bake_light.py
-python build.py
-node art/snapshot.cjs ../../silver-pose.json
-blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P art/bake_fabric.py -- ../../silver-pose.json
-python build.py
-node art/snapshot.cjs ../../silver-pose.json
-blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P art/author.py -- ../../silver-pose.json ../../SilverH
-```
-
-第一次采样提供裁片坐标，第二次采样包含烘焙后的颜色。前两个烘焙脚本会更新父目录 index.html 内的对应数据。最后一步生成轻装站姿的 .blend 和 .glb，自带骨架、贴图和表情键。模型文件供编辑与检查，材质使用便于交换的近似值。网页继续使用实时布料和发丝着色、眼睑与眼神动画及原动作求解器。请勿将临时 JSON 提交到仓库。
+[角色制作与导出](art/studio/README.md) 说明如何调整头脸、发型、衣装、绑定和着色，再生成两个网页。要改界面、玩法或直接离线运行，按下方命令构建即可，无需安装 Blender。
 
 ## 构建和检查
 
@@ -145,7 +133,10 @@ node tests/logic.cjs freight
 以下浏览器测试另需 Playwright 和 Edge。它们使用临时无头浏览器环境，提前禁用指针锁定和全屏并静音。portrait 检查四款外观鉴赏、轻装预览、旋转放大、姿势、换手、出击视角存档和穿戴隔离。bridge 用实际页面按钮和键盘事件检查训练页、正式局、历史实验室、返回与重开。final 检查两版实验室与界面，normal 用页面内事件按实际时间走完一次搜箱、撤离和重开。后者会受到机器帧率及随机巡逻的影响。
 
 ```sh
+node tests/run.cjs studio
 node tests/run.cjs relay
+node tests/run.cjs atelier
+node tests/run.cjs performer
 node tests/run.cjs bridge
 node tests/run.cjs portrait
 node tests/run.cjs final
