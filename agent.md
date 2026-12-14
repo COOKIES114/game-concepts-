@@ -1,12 +1,12 @@
 # Agent handoff — Player Framework / Survival Lab
 
-V0.22.2 · 2026-12-13. Continue the original project from the current source. Read the implementation before editing.
+V0.22.3 · 2026-12-13. Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.22.2 Git blob is `b72554fc94cadb9ecf1c0601766b088b54ff3a43`.
+- Work on `main` only. The browser prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.22.3 Git blob is `4fa076da68b284cf79e70e2ee425d3151bc2e2aa`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
@@ -17,6 +17,8 @@ V0.22.2 · 2026-12-13. Continue the original project from the current source. Re
 Build a reusable Unreal player framework first, before committing to the final extraction game or maps. Blueprint-first, use C++ custom nodes when necessary. The browser lab is a rapidly editable proof of concept, not Unreal itself.
 
 Desired Unreal architecture: BP_PlayerCharacter / shared player and AI base, modular movement, vitals, equipment, inventory, animation, interaction and replication components; BP_Weapon_AK_Test as the single starter visual weapon. PlayerState holds session/player data; Controller owns possession/input; Character is replaceable. Authoritative backend/dedicated server, two-client testing from the outset. Git LFS for binary assets. Test AI and terrain/obstacle gym before level production.
+
+Multiplayer is a future idea only. The current single-file lab runs an isolated session.
 
 Roadmap (design, not implemented Unreal milestones):
 - V0.0 project setup, source control, test gym, replication.
@@ -64,7 +66,7 @@ Key code:
 | Double tap W and hold | Sprint while held; release W ends temporary sprint |
 | Shift | Toggle crouch. Slide when sprinting. A side step in progress keeps its reach, planted feet and aim while changing height |
 | Z | Toggle prone, quick drop from an active sprint (~.28 s vs ~1.04 s). Continues crawling with directional input and clears sprint. |
-| Space tap | Jump 0.60 m above the current surface. Release to launch if no traversal has begun |
+| Space tap | Jump 0.60 m above the current surface. Release to launch if no traversal has begun. Jump shots have additional spread, including ADS, until grounded |
 | Hold Space | Approach any clear face of an obstacle. Vault a low barrier or climb onto a higher wall. A lane shortcut enables W + Space without pointer capture |
 | Sprint + W + hold Space near obstacle | Faster sprint-assisted traversal |
 | Q/E | Lean left/right (player perspective) |
@@ -78,12 +80,12 @@ Key code:
 | 1–4 | Equipment slot previews; fourth slot is empty hands |
 | RMB | Hold aim, release to lower. In Movement this selects the primary preview if empty-handed |
 | LMB | Fire in the lab. Only the Medical mannequin takes damage |
-| R / double R | Regular or quick reload. Quick drops one visible magazine. Auto reload on empty is optional |
+| R / double R | Exchange for a compatible spare in rig or pockets. Double R drops the outgoing magazine. Optional automatic exchange uses the same inventory |
 | B | Cycle Single, Burst, Auto and Safe. The on-screen buttons use the same state |
-| G | Grenade preview |
+| G | Open throw choices or cancel. 1 selects frag and 2 selects flash. LMB uses a high arc and RMB a low arc |
 | H | Change hands while standing, crouched, prone, stepping, aiming or climbing. Changes requested during a reload wait for the animation to end |
 | Tab | Open or close the session backpack in Movement or Medical. Escape cancels a drag, dismisses menus, or closes the pack |
-| F | Interact preview |
+| F | Collect nearby dropped magazines, otherwise preview interaction |
 | T / V / X | Inspect / melee / quick melee, provisional bindings |
 
 Keep Caps Lock and double W for sprint. Browsers reserve Ctrl+W for closing a tab. C keeps both views visible. Standing and crouched lunges use the original planted-foot sequence. The prone peek uses a separate elbow and shoulder shift. Both actions return through neutral on direction changes and are unavailable on a ledge, during traversal or while falling.
@@ -122,11 +124,15 @@ V0.20.4 fixed collision trapping via nearest valid overlap recovery (including s
 
 User wants a single AK as the starter for all their planned weapon animations, not multiple distinct weapon assets yet. Preserve original input contract above. Planned visual/gameplay abstraction includes equip/unequip, ready/aim transitions, reload and quick reload, inspect, mode selection, one-handed pointing and freelook, melee/quick melee, grenade animation (pin/throw), tactical-device and attachment UI/animation, inventory and interaction previews. Earlier planning also mentioned empty reload, ammo/chamber check animations, durability/malfunction presentation, audio and locomotion overlays as future placeholders; not verified as complete. The full attachment system and weapon animation bank remain unfinished. T/V/X provisional, don't invent user-approved bindings.
 
-The browser build includes simplified polygon props, separate animation banks, hip and scope overlays, mode buttons, ammo and progress readouts, timed reloads, optional auto reload and a short-lived effect using the Medical round profile. Quick reload releases one visual part that settles and expires. Switching slots or pages cannot credit a cancelled reload. Auto reload refills an empty slot after its animation and requires a fresh press to resume. Impacts can incapacitate only the mannequin. Reset dummy in Movement keeps its armor configuration and leaves player position, action and controls intact. Medical reset restores a default patient. The Movement reset restarts the full exercise. All values are fictional game parameters.
+The browser build includes simplified polygon props, separate animation banks, hip and scope overlays, mode buttons, ammo and progress readouts, timed reloads, optional auto reload and a short-lived effect using the Medical round profile. Quick reload stages a visual drop, then commits it as a recoverable item when the exchange finishes. Switching slots or pages cannot credit a cancelled reload. Auto reload transfers a matching spare after its animation and requires a fresh press to resume. Impacts can incapacitate only the mannequin. Reset dummy in Movement keeps its armor configuration and leaves player position, action and controls intact. Medical reset restores a default patient. The Movement reset restarts the full exercise. All values are fictional game parameters.
 
 MMB + RMB is a separate hip pose. `K.oneHand` is the input intent, `K.oneBlend` animates the pose, and `K.lx` / `K.ly` turn the head. The initial visual kick is 2.85 times the two-hand value and settles more slowly. Free look, Alt+MMB, RMB alone, the four mode buttons and the animation previews remain available. The one-hand preview button can demonstrate the pose without capturing a pointer.
 
 V0.22.2 adds a damped response to the first-person view during ADS. It never rewrites the input angles. The hand preference belongs to the runner. `handedRig` blends the solved arm targets over 0.34 seconds, and transfers the support hand first when climbing. A crouched head is about 1.18 m high when at rest.
+
+V0.22.3 uses a unique ID and visible serial for each game magazine. `K.ammo` reads the mounted magazine on each equipment slot. `finishExchange` atomically trades the reserved spare for the old magazine or creates a persistent ground item. The transient `G.loose` visuals can expire independently of `G.dropped`. A valid spare in the rig or pockets is required, even for automatic exchange. Use Tab to stow the current magazine, choose an individual spare, or move training rounds between a stack and a magazine. Filling and emptying run over time and can stop partway. Range purchases debit the movement session balance.
+
+The airborne indicator uses the current camera magnification. Grounded ADS stays centered. Both throwable types use the shared inventory, arm pose and scene contacts. Only the release animation spends an item. The orange pulse changes mannequin health. A blue pulse dazes the dummy and suspends mirroring for three seconds without changing player health or flashing the whole screen.
 
 ## 8. Medical and survival system (do not regress)
 
@@ -134,7 +140,7 @@ The user clarified in V0.22.1 that every injury and treatment belongs to the Med
 
 V0.22.2 uses a fixed-step articulated mannequin fall. `recordImpact` carries the simulated impact direction and strength (base damage + half penetration) together with residual motion. `advanceFall` solves joint constraints and contact with the floor and obstacles. Revive dummy preserves current armor durability, credits and session inventory. The earlier Reset dummy action remains available.
 
-The Tab dialog holds four containers and the original four equipment shortcuts. It begins with all eleven Medical supplies. Drag between containers, rotate with R, Ctrl+click to transfer, Ctrl+drag or Split to separate a stack, and drop matching stacks together to combine up to four. A right-click menu and touch buttons are also available. Resupply debits the dummy only after finding room. Packed treatment reserves a stack by ID, spends one item on completion and releases it on cancellation or death. Medical direct purchases retain their original price. Full Reset or a page reload restores starting supplies. Closing the dialog can re-enable the keyboard but never requests pointer lock.
+The Tab dialog holds four containers and the original four equipment shortcuts. It begins with all eleven Medical supplies. Drag between containers, rotate with R, Ctrl+click to transfer, Ctrl+drag or Split to separate a stack, and drop matching medical stacks together to combine up to four. A right-click menu and touch buttons are also available. Medical resupply debits the dummy only after finding room. Packed treatment reserves a stack by ID, spends one item on completion and releases it on cancellation or death. Medical direct purchases retain their original price. Full Reset or a page reload restores starting supplies. Closing the dialog can re-enable the keyboard but never requests pointer lock.
 
 Global HP represents blood/systemic health (0–100), independent limb integrity and trauma. Regions: head 25, thorax 85, abdomen 70, arms 60 each, thighs 40 each, calves 25 each. Global/head/thorax zero fatal. Critical lock below 25%; extra damage to blacked extremity may permanently remove it; thigh loss removes calf. Excess damage distributes across surviving regions. Missing limbs persist during raid and may force crawling/assistance. Health/trauma/pain/swelling determine movement/handling. Health doll colors by HP; mannequin materials stay unchanged. Blood loss also reduces limb integrity, awareness, oxygen and shock. Black abdomen adds 20 HP/min systemic drain plus hunger/thirst; empty food/water add drain.
 
@@ -174,6 +180,7 @@ Seven baseline regression checks:
 - V0.22.0 restores prone Alt+A/D, adds the joint middle/right gesture, visible shoulders, timed magazine changes, mode controls and shared Medical impacts. The scope uses the camera center. Hip spread responds to movement, posture, handling and recent recoil. Four fixed test lanes share collision, contact and rendering geometry. Single-surface wall caps and a gradual edge departure replace overlapping faces and abrupt sideways recovery.
 - V0.22.1 separates the Medical patient, preserves gait through reloads and Shift through side steps, animates turns in place, increases jump height and fixes keyboard focus and approach detection for all four lanes.
 - V0.22.2 adds H hand changes, single-support climbing and MMB pointing, a 0.60 m jump, lower crouch, visible scoped view response, articulated falls, revival and the Tab medical inventory.
+- V0.22.3 adds persistent session magazines, loose training rounds, recoverable drops, jump fire with visible dispersion and two inventory-backed throwable types with high and low animations.
 
 V0.21.0 baseline verification. Local Chromium verification used WebGL and forced Canvas 2D fallback. Tested right-click capture and release, camera cycling, narrow-screen reticle center, both sprint methods, eight planted-foot cases, mannequin visibility and placement, wall climb and seven built-in regression checks. Desktop WebGL screenshots were inspected. Check GitHub Pages separately before claiming the public site is current.
 
@@ -182,6 +189,8 @@ V0.22.0 local verification used isolated headless Edge, WebGL and forced Canvas 
 V0.22.1 verification used an isolated browser with synthetic events and pointer capture disabled. Compared 54 gait/reload runs to their no-reload counterparts and exercised 40 Shift/lunge combinations. Covered 36 standing or crouched turns, 18 prone turns, repeated rapid turns, 18 starts, both mouse-button orders, dummy injury, collapse, treatment, selective reset and all seven Medical checks. Entered each lane from its button and used W + Space. Sampled 48 face and edge positions, 96 angled approaches on rotated obstacles, 36 jumps on top and 36 jumps off. The jump apex was approximately 0.45 m at 30, 60 and 120 simulated frames/s. Sampled hands, knee clearance and foot height at 100 points per front/side traversal. These are joint samples, not an exhaustive mesh collision check. Real pointer capture and physical mouse feel still need player feedback.
 
 V0.22.2 local tests used isolated headless Edge with pointer lock disabled. Covered hand changes across eight poses, three climbing lanes, quick reversals and both reload animations. Compared 24 fall cases, all eleven packed treatments and their effects, cancellation/death, stack operations, rotation, placement, full containers and spending. Rechecked movement, input, Medical, 96 approach combinations and nine responsive widths. Controlled input does not verify physical mouse feel.
+
+V0.22.3 was exercised in isolated Edge. Checks included conservation across transfers and partial fills, cancellation, drops after visual cleanup and tab changes, incompatible and empty spares, 24 jump cases across modes and aiming, and 24 throw combinations across both hands, types, arcs and three simulation rates. Cover, effect expiry, dummy revival and the earlier Medical, movement and fallback regressions were checked with pointer lock disabled.
 
 ## 10. How to continue safely
 
