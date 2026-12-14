@@ -1,6 +1,6 @@
 # Agent handoff — Player Framework / Survival Lab
 
-V0.32.5 · 2026-12-14 (Pacific). Continue the original project from the current source. Read the implementation before editing.
+V0.32.6 · 2026-12-14 (Pacific). Continue the original project from the current source. Read the implementation before editing.
 
 ## 1. Repository and non-negotiable boundaries
 
@@ -11,6 +11,11 @@ V0.32.5 · 2026-12-14 (Pacific). Continue the original project from the current 
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
 - All medical, injury, armor and weapon mechanics here are fictional gameplay parameters; this project is a visual game prototype, not a real medical, ballistic or weapons training system.
+
+## V0.32.6 · First-person motion
+
+- Two hand-keyed first-person reload takes follow the supplied video references. Select the take at reload start using player adrenaline. Keep that take through a quick upgrade. The pressure take has a visual hesitation and correction. The observer retains the world pose. Both views use the existing action clock and one inventory transaction.
+- Keep the close camera offsets local to appendFirstArms. Training adds a smoothed clearance offset for backing up, turning and stowing. This is a pose adjustment with no collision guarantee in extreme poses.
 
 ## V0.32.5 · Player wound awareness
 

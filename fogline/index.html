@@ -2117,7 +2117,7 @@ function truckDetails(x,z,c){
 // Rendering boundary. Only cosmetic values may enter from the training host.
 // The rig never owns a second simulation, input listener, save or game loop.
 const Ridge=(()=>{
- const version='V0.32.5';
+ const version='V0.32.6';
  const controls={animeHeads:{checked:true},headStyle:{value:'silver'},
   commsOn:{checked:true},skirtOn:{checked:true},activity:{value:'rest'}};
  const $=key=>controls[key],C=(n,a=0,b=100)=>Math.max(a,Math.min(b,n));
@@ -2612,7 +2612,9 @@ function handedRig(rig){
 function characterRig(){
  if(actor===patientActor&&actor.fall)return fallenRig(actor.fall);
  if(traversalActive()&&active()&&!busy()&&!seated){let t=kProgress(),target=climbRig();if(G.trav?.entry&&t<.20)target=blendRig(G.trav.entry,target,ease(0,.20,t));if(t>.80){let normal=normalRig();target=blendRig(target,normal,ease(.80,1,t),K.clip==='climb'?wallHeight():0)}return carryRig(handedRig(target))}
- return carryRig(throwPose(handedRig(normalRig())))
+ const rig=throwPose(handedRig(normalRig()));
+ if(inGym())rig.carryClearance=K.carryClearance||0;
+ return carryRig(rig)
 }
 function normalRig(){
  const r=motion,s=pose,k=crawlPose,prone=proneSide(),brace=Math.abs(prone);
@@ -2784,6 +2786,12 @@ function carryRig(rig){
    axis=unit(mix(axis,[side*.14,-.94+.85*low,.35+.58*low],travel));
    frame=previewBasis(hand,axis,side*(.24*travel-.55*show));
   }
+ }
+ if(rig.carryClearance!==undefined&&!free&&!loading()){
+  // Arc the carried prop away from the coat during turns and stowing.
+  const arc=switching()?Math.sin(Math.PI*travel):0;
+  const space=Math.max(arc,rig.carryClearance)*blend*(1-low);
+  hand=add(hand,[side*.036*space,0,(small?.038:.078)*space]);
  }
  frame.hand=hand;
  const compression=rig.fold=wallFold(frame,model);
@@ -5187,10 +5195,10 @@ for(let sg of [-1,1]){if(equipped('side')){let t=.016+A.side.max*.00030;for(let 
   }
   fieldSleeve(m,sh,el,hand,tip,sg,dummy,!!joint.grasp||fitted&&!dummy,width);
   if(fitted&&!dummy)jacketTrim(m,sh,el,hand,sg,width);
-  if(fitted&&joint.grasp){
+  if(joint.grasp){
    // Keep the actor's local arm frame available to the close camera.
    for(let n=armStart;n<m.length;n++){
-    if(/^(upper|fore|glove-cuff|glove-edge)/.test(m[n].id))m[n].armFrame=joint
+    m[n].armFrame=joint
    }
   }
   if(equipped('shoulder')){let q=mix(sh,el,.16);box(m,q[0]+sg*.025*width,q[1],q[2],.15*width,.14*width,.16*width,colors[A.shoulder.tier-1],'shoulder'+i,i,'shoulder')}}
