@@ -16,7 +16,10 @@ const Ridge=(()=>{
  // No lab DOM refresh during posture changes. The HUD and footstep mixer
  // are already advanced once per frame by the field host.
  function render(){dirty=true}
- function sfx(){}
+ // Exposure of the existing swing-to-stance event is read-only. Fitting
+ // previews can advance the pose, but only the live raid plays the sound.
+ let plant=0;
+ function sfx(key,power,pan){if(key==='step')plant=pan}
 
  /*RIDGE_RIG*/
 
@@ -132,6 +135,7 @@ const Ridge=(()=>{
   K.slot=4;K.equipment='none';depot.wear.pack=depot.wear.rig=-1
  }
  function advance(dt,v,dx,dz,axis){
+  plant=0;
   held.clear();for(const key of axis)held.add(key);
   seated=!!Lab.med;
   ads=Lab.ads;visual+=dt;fabricClock+=dt;
@@ -270,7 +274,7 @@ const Ridge=(()=>{
   return {faces,pose,mount:faces.mount}
  }
  return {version,look,dress,reset,advance,rig,frame,contact,unladen,traverse,mountLedge,climbFront,entry:normalRig,forearm,fit:fitCharacter,mesh:bodyMesh,
-  get motion(){return motion},get prone(){return crawlPose},get sit(){return pose},
+  get plant(){return plant},get motion(){return motion},get prone(){return crawlPose},get sit(){return pose},
   get phase(){return phase},get course(){return G},get yaw(){return G.yaw},
   get time(){return visual},get step(){return stepPhase()},
   silverData,portraitPaint:silverPaint,frostGL,design:{fieldSculpture,artwork,relayCuts,shadeWeave,clothNormals,weaveIndex,softIndex,shadeRing,facet,enamel,jewel,piping,compass,plumage},vertex:`/*RIDGE_HEAD*/`,fragment:`/*RIDGE_FACE*/`}

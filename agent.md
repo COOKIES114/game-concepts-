@@ -26,11 +26,19 @@ V0.32.9 · 2026-12-14 (Pacific). Continue the original project from the current 
 
 - Repository: https://github.com/COOKIES114/game-concepts-
 - Original website: https://cookies114.github.io/game-concepts-/
-- Work on `main` only. The training prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.32.9 Git blob is `12120fa2c470cb7f870b32c5e02f713a3e6c4ee3`.
+- Work on `main` only. The training prototype remains a single standalone `index.html` file with embedded CSS and JavaScript. The V0.32.10 Git blob is `84c8d0b78c14c0a8f15db7a6220fce34da13e055`.
 - **Preserve `feature/fogline-extraction` indefinitely.** It is the friend's separate project and the user wants to consult it as a reference. Do not merge, reset, delete, rename, overwrite or redeploy that branch without explicit instructions. Its observed head was `c17fc6a9be9a9568e5acfbead457c55ce4af1984`; its implementation lives in `fogline/` (HTML, JS modules, CSS, vendor, tests, original source). Read it if useful; selectively adapt ideas to main only. A separate Fogline website/repository was discussed but not created.
 - GitHub Pages should publish main / root for the original URL. Pages previously returned 404 and a successful deployment was later observed on the Fogline branch; main's source was intact. Do not claim Pages settings have changed or deployment succeeded without checking. The previous GitHub connector could not configure Pages or create a repo.
 - User prefers implementation and testing over advice alone. Keep the existing site and all medical functionality; no gratuitous rewrites, deletions or silent changes of bindings. Report exact version, changed behavior, tests and limitations. Never claim live visual verification if only running mocked JavaScript.
 - All medical, injury, armor and weapon mechanics here are fictional gameplay parameters; this project is a visual game prototype, not a real medical, ballistic or weapons training system.
+
+## V0.32.10 · Field audio and Fogline 3.6.0
+
+Built from `df337801c84acda1ecda638acd19da76a4a67523`. The user found the previous effects distracting. This pass is confined to sound, its event bindings, release labels and checks. Keep the friend’s controls, motion timings, inventories, patient, workbench artwork, existing versions in `fogline/original` and independent branch intact. Training V0.32.9 is available at blob `12120fa2c470cb7f870b32c5e02f713a3e6c4ee3`.
+
+- Read [audio sources, licenses and rebuild steps](fogline/audio/README.md). Training holds the embedded bank. Edit `fogline/audio/stage.js` and `training.js`, then from `fogline` run `python audio/publish.py` followed by `python build.py`. The builder checks that the embedded code matches and inlines the shared module in Fogline. No remote audio fetches.
+- Preserve actual left/right stance contacts and the separate simulation distance counter for NPC hearing. A previous check limited to slow walking lost footsteps at the normal field speed. Jump audio is emitted once by the action clip. Preserve the three-note sound check, independent volume controls, silent previews and parked-mode shutdown.
+- Run `node tests/run.cjs audio` and `node tests/run.cjs bridge` in addition to movement and normal-raid regression. They check signal, fallback playback, gaits, surface changes, stereo direction including free look, idle processing, switching and persistence. For the standalone edition set `GAME_PATH` to the bundled page and run the bridge test. Subjective balance on the player's own hardware still needs player judgment.
 
 ## V0.32.9 · Silver H studio and Fogline 3.5.0
 

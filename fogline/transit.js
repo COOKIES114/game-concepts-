@@ -189,7 +189,9 @@ function advanceDispatch(r){
  if(r.dispatch.step!==2)return;
  const d=r.dispatch,diff=d.due+timetable.dwell-r.time;
  if(!d.arrived&&r.time>=d.due){
-  d.arrived=true;say(district().trip+'已到站 · 绿圈内停留 4 秒',5);sound(coastal()?'ferry':'train')
+  d.arrived=true;say(district().trip+'已到站 · 绿圈内停留 4 秒',5);
+  const [x,z]=district().platform;
+  sound(coastal()?'ferry':'train',1,.72*listenerPan({x,z},12))
  }
  if(diff<=10&&!d.warning){d.warning=true;say('接驳即将结束 · 保留常规出口',3);sound('time')}
  if(diff<=0&&!d.left){

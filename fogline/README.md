@@ -1,4 +1,4 @@
-# 雾线撤离 / FOGLINE 3.5.0
+# 雾线撤离 / FOGLINE 3.6.0
 
 [从训练基地进入](https://cookies114.github.io/game-concepts-/)　·　[直接进入雾线撤离](https://cookies114.github.io/game-concepts-/#fogline)
 
@@ -89,11 +89,17 @@ COOKIES114 的 [game-concepts-](https://github.com/COOKIES114/game-concepts-) �
 | [original/current.html](original/current.html) | [V0.20.6](https://github.com/COOKIES114/game-concepts-/commit/bdf6a5aee32b2f9f855a5c6c756f5a1b0752c559)，含双视角训练场 |
 | [original/index.html](original/index.html) | [V0.19.3](https://github.com/COOKIES114/game-concepts-/commit/321c8396115b07025c39506cfc8605dee59e6485)，开始开发时的基线 |
 
-构建时从仓库根目录的 [训练页](../index.html) 读取 V0.32.9 的人物模型、服装、表情、步态、转身、姿势、换手与攀爬代码。ridge_source.py 按声明检查边界，源代码结构变化时需要重新核对。performer.js 将碰撞后的实际位移和角色状态传给这些函数。character.js 用 Three.js 绘制结果，portrait.js 与 portrait.css 在整备页复用同一个角色和画布。页面运行时无需联网下载模型。
+构建时从仓库根目录的 [训练页](../index.html) 读取 V0.32.10 的人物模型、服装、表情、步态、转身、姿势、换手与攀爬代码。ridge_source.py 按声明检查边界，源代码结构变化时需要重新核对。performer.js 将碰撞后的实际位移和角色状态传给这些函数。character.js 用 Three.js 绘制结果，portrait.js 与 portrait.css 在整备页复用同一个角色和画布。页面运行时无需联网下载模型。
 
 9 个身体部位、12 件护甲和伤情模拟仍通过 adapter.js 在 V0.19.3 的隔离文档上运行。两个原版快照作为完整页面嵌入，与行动存档分开。每次构建都会检查快照的 Git 对象哈希。
 
-world.js、districts.js、aurora.js、freight.js 和 character.js 负责场景、物资箱与角色。expedition.js 负责回声档案与空运，instruments.js 管理随身工具和巡逻机分工。transit.js 驱动联运站点及接驳，air.js 负责天气和空投，sound.js 合成音效。play.js 处理行动和巡逻机，model.js 管理物品、经济和存档。interface.js、field.js、atlas.js、style.css、field.css 和 summit.css 绘制界面。main.js 驱动输入和主循环。bridge.js 与上一级训练页交换显示、暂停、返回通知及角色外观选项。渲染使用 Three.js 0.160.1，随附 [MIT 许可](vendor/LICENSE)。
+world.js、districts.js、aurora.js、freight.js 和 character.js 负责场景、物资箱与角色。expedition.js 负责回声档案与空运，instruments.js 管理随身工具和巡逻机分工。transit.js 驱动联运站点及接驳，air.js 负责天气和空投，sound.js 将现场事件接到两页共用的混音代码。play.js 处理行动和巡逻机，model.js 管理物品、经济和存档。interface.js、field.js、atlas.js、style.css、field.css 和 summit.css 绘制界面。main.js 驱动输入和主循环。bridge.js 与上一级训练页交换显示、暂停、返回通知及角色外观选项。渲染使用 Three.js 0.160.1，随附 [MIT 许可](vendor/LICENSE)。
+
+## 声音与试听
+
+工作台的 **Test sound** 从左、中、右依次试听。出击时可在「设置」调节声音。两边保留各自音量。左右脚在落地时发声，路面、土路、雪地和金属停机坪有不同的脚步层。风声、浪声和鸟鸣随地点变化，进屋后外界声音变轻。切换模式会停止上一页的声音。
+
+[音频来源、编辑和验证](audio/README.md) 包含素材许可和离线构建步骤。日常构建直接读训练页内的采样，无须另装音频工具。
 
 ## 修改角色素材
 
@@ -133,6 +139,7 @@ node tests/logic.cjs freight
 以下浏览器测试另需 Playwright 和 Edge。它们使用临时无头浏览器环境，提前禁用指针锁定和全屏并静音。portrait 检查四款外观鉴赏、轻装预览、旋转放大、姿势、换手、出击视角存档和穿戴隔离。bridge 用实际页面按钮和键盘事件检查训练页、正式局、历史实验室、返回与重开。final 检查两版实验室与界面，normal 用页面内事件按实际时间走完一次搜箱、撤离和重开。后者会受到机器帧率及随机巡逻的影响。
 
 ```sh
+node tests/run.cjs audio
 node tests/run.cjs studio
 node tests/run.cjs relay
 node tests/run.cjs atelier

@@ -124,7 +124,7 @@ function interact(){
  if(o.kind==='vault'&&!o.opened&&!(r.bag.key||r.safe.key)){say('需要橙色通行证 · 配电室的通行证柜内可找到',4);return}
  if(o.opened){openOverlay('bag',o);return}
  const t=o.station!=null?1.45:o.id==='signal'?3:o.kind==='vault'?2.4:o.kind==='body'?.75:1.05;
- r.use={o,t,left:t};Lab.clips('interact',t);sound('scan')
+ r.use={o,t,left:t};Lab.clips('interact',t);sound(o.id==='signal'?'scan':'search')
 }
 function finishUse(){
  let r=raid,o=r.use.o;r.use=null;
@@ -198,7 +198,7 @@ function changeSlot(slot){
  const r=raid;if(!slot){say('该栏未装备 · 2 使用短波，背包中可装备缴获设备');return}
  if(r.slot===slot||!Lab.weapon()||r.use||r.aid||r.swap||r.p.traverse)return;
  r.reload=null;r.burst=0;r.inspect=0;r.slot=slot;r.swap=.42;r.mode=['pulse','drift'].includes(slot)?2:0;
- Lab.K.slot=slot==='side'?3:slot===r.field?2:1;Lab.clips('equip',.42);equipment(slot);sound('lock')
+ Lab.K.slot=slot==='side'?3:slot===r.field?2:1;Lab.clips('equip',.42);equipment(slot);sound('equip')
 }
 function reload(quick=false){
  const r=raid,s=r.slot,g=guns[s];
@@ -206,12 +206,12 @@ function reload(quick=false){
  if(!canAct())return;
  if(r.mag[s]>=g[4]){say('能量已满');return}
  if(!r.reserve[s]&&(s==='side'||!r.bag.cell)){say(s==='side'?'备用能量耗尽 · V 近身冲击':'能量耗尽 · 2 切换短波');return}
- let t=g[7]*(Lab.arm(3)&&Lab.arm(4)?1:1.5);r.reload={duration:t,left:t,quick:false};r.burst=0;Lab.clips('reload',t);sound('lock')
+ let t=g[7]*(Lab.arm(3)&&Lab.arm(4)?1:1.5);r.reload={duration:t,left:t,quick:false};r.burst=0;Lab.clips('reload',t);sound('reload')
 }
 function reloadDone(r){
  let s=r.slot,g=guns[s];if(r.reload.quick)r.mag[s]=0;
  while(s!=='side'&&r.reserve[s]<g[4]-r.mag[s]&&r.bag.cell){add(r.bag,'cell',-1);r.reserve[s]+=30}
- let n=Math.min(g[4]-r.mag[s],r.reserve[s]);r.mag[s]+=n;r.reserve[s]-=n;r.reload=null;sound('click')
+ let n=Math.min(g[4]-r.mag[s],r.reserve[s]);r.mag[s]+=n;r.reserve[s]-=n;r.reload=null;sound('lock')
 }
 function alertNoise(range){
  let r=raid;
@@ -265,7 +265,7 @@ function fire(single=false){
 }
 function shove(quick=false){
  let r=raid,v=r.p;if(!canAct()||r.cool>0)return;
- r.cool=quick?.35:.66;Lab.clips(quick?'quick melee':'melee',r.cool);v.kick=.95;sound('side',.45);alertNoise(8);
+ r.cool=quick?.35:.66;Lab.clips(quick?'quick melee':'melee',r.cool);v.kick=.95;sound('melee',.86);alertNoise(8);
  let b=r.bots.filter(b=>!b.dead&&dist(b,v)<2.65&&Math.abs(turn(Math.atan2(b.x-v.x,v.z-b.z)-v.yaw))<.93&&clear(v,b,v.eye,1.1)).sort((a,b)=>dist(a,v)-dist(b,v))[0];
  if(b){hitBot(b,quick?27:56);b.stun=Math.max(.19,b.stun)}
 }
@@ -393,12 +393,12 @@ function jump(){
   v.traverse={x:v.x,z:v.z,dx:d*ux,dz:d*uz,distance:d,t:0,duration,h,height:h,high,
    span,depth:span,width:hit.w,support:high?(Lab.arm(3)?1:-1):0,heading:v.yaw,sprint:run,poseProgress:0,
    entry:Ridge.entry(),onLip:true,carry:hold/duration,approach:Math.max(0,contact.limit-Ridge.climbFront)};
-  v.vx=v.vz=v.slide=0;Ridge.mountLedge(v.traverse);return
+  v.vx=v.vz=v.slide=0;Ridge.mountLedge(v.traverse);sound(high?'climb':'vault');return
  }
  }
  }
  if(v.stam<12)return;
- v.stam-=12;v.vy=4.05;Lab.clips('jump',.72);sound('step')
+ v.stam-=12;v.vy=4.05;Lab.clips('jump',.72);sound('jump')
 }
 function drive(dt){
  let r=raid,v=r.p,k=Lab.K,s=Lab.S;
@@ -430,16 +430,17 @@ function drive(dt){
  v.vx=damp(v.vx,(b*x+a*f)*speed/n,14,dt);v.vz=damp(v.vz,(a*x-b*f)*speed/n,14,dt);
  const px=v.x,pz=v.z;
  if(v.traverse){
- if(Ridge.traverse(v,dt))sound('step')
+ if(Ridge.traverse(v,dt))sound('land')
  }else{
- if(v.air>0||v.vy){v.vy-=dt*11.94;v.air=Math.max(0,v.air+v.vy*dt);if(v.air<=0){v.vy=0;sound('step')}}
+ if(v.air>0||v.vy){v.vy-=dt*11.94;v.air=Math.max(0,v.air+v.vy*dt);if(v.air<=0){v.vy=0;sound('land')}}
  if(can)stride(v,v.vx*dt,v.vz*dt)
  }
  for(let bot of r.bots)if(!bot.dead&&dist(v,bot)<.82&&!v.traverse)stride(bot,(bot.x-v.x)*dt*6,(bot.z-v.z)*dt*6,.31);
  Ridge.advance(dt,v,v.x-px,v.z-pz,axis);
  let delta=Math.hypot(px-v.x,pz-v.z);v.step+=delta;r.walked+=delta;
+ soundMotion(v,delta,k);
  if(v.step>(v.sprinting?2.13:1.57)&&v.air<.02&&!v.traverse){
- v.step=0;sound('step',k.stance==='stand'?v.sprinting?1.16:.82:.39);
+ v.step=0;
  alertNoise(v.sprinting?20:k.stance==='stand'?8:3)
  }
  v.base=damp(v.base,!Lab.awake()?.42:1.66-k.crouch*.52-Lab.crawl*1.22-Lab.pose*.63,11,dt);

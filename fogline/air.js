@@ -106,7 +106,7 @@ function airdrop(r,dt){
   carrier.visible=true;carrier.position.set(d.x+(t+9)*9.2,36+Math.sin(t*.48)*.61,d.z);carrier.rotation.x=Math.sin(t*.41)*.05;
   for(let [i,q] of props.entries())q.rotation.y+=dt*(i%2?50:-50);
   if(!d.sound||r.time>d.sound){d.sound=r.time+.31;let vol=clamp(1-dist(carrier.position,r.p)/135)*.29;
-   note(90,65,.79,vol,'triangle',0,clamp((carrier.position.x-r.p.x)/60,-1,1));note(550,420,.53,vol*.7,'noise')
+   sound('flyby',vol,listenerPan(carrier.position,42))
   }
  }else carrier.visible=false;
  if(t>=-9&&t<0){

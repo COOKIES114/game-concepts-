@@ -48,12 +48,26 @@ module.exports=async({p,ev,wait})=>{
   }finally{G.pitch=start}
  });
  assert.ok(views.every(q=>q.ok)&&views[1].skipped>0,JSON.stringify(views));
+ // The workbench must remain silent until activation, support its
+ // documented test/mute controls and give up the output when parked.
+ assert.equal(await ev(()=>mixer),null);
+ await p.locator('#mixTest').click();
+ await p.waitForFunction(()=>mixer?.ac?.state==='running');
+ await p.waitForFunction(()=>{
+  const v=new Float32Array(mixer.meter.fftSize);mixer.meter.getFloatTimeDomainData(v);
+  return v.some(x=>Math.abs(x)>.012)
+ },null,{polling:26,timeout:5000});
+ await p.locator('#mixToggle').click();
+ assert.deepEqual(await ev(()=>[volume(),mixer.voices.size]),[0,0]);
+ await p.locator('#mixLevel').fill('36');
+ assert.equal(await ev(()=>volume()),.36);
  await p.locator('#headStyle').selectOption('original');
  await p.locator('#run').click();
  await wait(200);
  let f=await enter();
  await wait(220);
  const before=await lab();
+ assert.deepEqual(await ev(()=>[mixer.parked,mixer.voices.size,mixer.beds.size]),[true,0,0]);
  assert.equal(await f.evaluate(()=>Ridge.look().headStyle),'original');
  assert.equal(await f.evaluate(()=>typeof window.focus==='function'&&inLab&&state==='lobby'),true);
  await click('district:bay');await click('nav:box');await click('remember:0');await click('nav:base');
@@ -62,9 +76,15 @@ module.exports=async({p,ev,wait})=>{
  await p.keyboard.press('Escape');
  await f.waitForFunction(()=>state==='pause'&&overlay==='pause');
  const first=await progress();
+ await p.waitForFunction(()=>mixer.ac.state==='suspended',null,{polling:51,timeout:4500});
+ assert.deepEqual(await f.evaluate(()=>[stage.parked,stage.beds.size,audio.state]),[false,0,'running']);
  assert.ok(first[5]);assert.equal(first[6],0);
  assert.deepEqual(await lab(),before);
  await back();await wait(400);
+ await p.waitForFunction(()=>!mixer.parked&&mixer.ac.state==='running');
+ assert.equal(await ev(()=>volume()),.36);
+ await f.waitForFunction(()=>stage.parked&&audio.state==='suspended',null,{polling:51,timeout:4500});
+ assert.deepEqual(await f.evaluate(()=>[stage.voices.size,stage.beds.size]),[0,0]);
  assert.equal((await lab())[5],'original');
  assert.ok((await lab())[1]>before[1]);
  await p.locator('#headStyle').selectOption('silver');
@@ -74,6 +94,7 @@ module.exports=async({p,ev,wait})=>{
  assert.deepEqual(await progress(),first);
  await click('resume');
  await f.waitForFunction(t=>raid.left<t-.2,first[1]);
+ assert.deepEqual(await f.evaluate(()=>[stage.parked,audio.state,stage.scene,stage.beds.size]),[false,'running','bay',3]);
  await p.keyboard.press('p');
  await click('abandon');await click('yes:abandon');
  await f.waitForFunction(()=>state==='result');
@@ -92,5 +113,5 @@ module.exports=async({p,ev,wait})=>{
  await p.reload();f=await enter();
  assert.deepEqual(await f.evaluate(()=>[state,districtId,profile.stats.raids,profile.pending,profile.kits[0].plan.band]),['lobby','bay',1,null,2]);
  await back();
- console.log('PASS lazy mount, formal pause, timer, medical, old lab, result, one debit and reload')
+ console.log('PASS sound controls, parked audio, lazy mount, formal pause, timer, medical, old lab, result, one debit and reload')
 }

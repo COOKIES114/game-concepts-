@@ -25,9 +25,7 @@ function echoMusic(id,index,short=false){
  if(!short)listen();
  notes.slice(0,short?3:6).forEach((f,i)=>{
   const d=i*.173+Math.floor(i/3)*.21;
-  note(f,f,.58,.113,'sine',d);
-  note(f*2,f*1.998,.39,.032,'triangle',d+.045);
-  note(f,f,.42,.037,'sine',d+.263,i%2?.35:-.35)
+  stage?.memory(f,.267,d,i%2?.17:-.17);
  })
 }
 function recoveryAircraft(){
@@ -83,7 +81,8 @@ function buildRecovery(){
  const paint=new T.MeshBasicMaterial({color:0xe9964f,side:T.DoubleSide});
  const ring=mesh(world,new T.RingGeometry(3.03,3.16,72),paint,x,.079,z,1,1,1,-PI/2);
  const lamp=block(world,paint,x,.14,z+4.4,.98,.19,.16);
- pole(x,.027,z,5.12,.047,dark,24,1,iron);
+ const radius=5.12;
+ pole(x,.027,z,radius,.047,dark,24,1,iron);
  for(let i=0;i<20;i++){
   const a=i/20*TAU,s=Math.sin(a),c=Math.cos(a);
   box(x+s*4.69,.057,z+c*4.69,1.18,.009,.13,i%5===0?0xff984d:edge,plain,false,0,a);
@@ -91,7 +90,7 @@ function buildRecovery(){
  }
  for(let s of [-1,1])box(x+s*.91,.06,z,.42,.011,3.33,stripe);
  box(x,.061,z,1.6,.011,.38,stripe);
- const pad={id:'sky',n:'空运坪',x,z,dir:0,ring,lamp};exits.push(pad);
+ const pad={id:'sky',n:'空运坪',x,z,dir:0,ring,lamp,radius};exits.push(pad);
  const cabinets=nodes.map(([x,z],i)=>{
   const wall=collider(x,z,1.34,.86,1.71,0,'terminal');
   box(x,.087,z,1.86,.162,1.35,dark,iron);
@@ -201,7 +200,10 @@ function advanceExpedition(r,dt){
  }
  if(stage!=='gone'&&(!e.nextSound||e.nextSound<r.time)){
   const d=dist(r.p,pad),vol=.116*clamp(1-d/64)*clamp(1-(e.due-r.time)/17);
-  if(vol>.002){note(95,79,.49,vol,'triangle');note(390,230,.28,vol*.32,'noise')}
+  if(vol>.002){
+   const craft=siteArt.recovery.craft.g;
+   sound('flyby',vol,listenerPan(craft.visible?craft.position:pad,22))
+  }
   e.nextSound=r.time+.21
  }
 }

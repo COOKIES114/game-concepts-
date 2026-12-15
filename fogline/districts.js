@@ -23,7 +23,7 @@ function switchDistrict(id){
   lists.forEach((list,i)=>list.push(...siteArt.data[i]));
  }else{
   const first=world.children.length;
-  siteArt={root:new T.Group(),lamps:[],rotors:[],beacons:[]};
+  siteArt={root:new T.Group(),lamps:[],rotors:[],beacons:[],paving:[]};
   if(coastal()||polar()){
     const saved=rand;rand=randomSeries(polar()?72019:84291);
     if(polar())buildPolar();else buildBay();

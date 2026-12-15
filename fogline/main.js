@@ -56,6 +56,7 @@ function relativeMouse(dx,dy,t){
 }
 function resumeGame(){
  if(!raid||raid.ended)return;
+ if(overlay==='bag')sound('closeBag',.75);
  hidePanel();state='play';el('hud').hidden=false;nextHud=0;lastFrame=performance.now();clearInput();ambience();updateHud(true)
 }
 function turnCamera(dx,dy,relative=false){

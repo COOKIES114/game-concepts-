@@ -88,6 +88,7 @@ function flush(){
 function collider(x,z,w,d,h,y=0,tag=''){let o={x,z,w,d,h,y,tag,x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2};walls.push(o);return o}
 function box(x,y,z,w,h,d,c,m=plain,collide=false,rz=0,ry=0,rx=0){
  stamp(cubeGeo,m,c,x,y,z,w,h,d,rx,ry,rz);
+ if((m===road||m===floor)&&y<.04&&!ry)siteArt.paving.push({x,z,w,d});
  if(collide)return collider(x,z,w,d,h,y-h/2,collide===true?'wall':collide)
 }
 function pole(x,y,z,r,h,c,n=10,top=1,m=plain){stamp(cylinder(n,top),m,c,x,y,z,r,h,r)}

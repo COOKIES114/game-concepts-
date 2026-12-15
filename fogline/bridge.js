@@ -4,7 +4,7 @@
 const inLab=window.parent && window.parent!==window;
 // A bundled about:srcdoc inherits the parent origin. Local files are opaque.
 const hostOrigin=inLab&&(window.origin==='null'||location.protocol==='file:')?'*':window.origin;
-let hostParked=false,parkedAudio=false;
+let hostParked=false;
 function notifyLab(kind){
  if(inLab)window.parent.postMessage({channel:'fogline',kind},hostOrigin)
 }
@@ -33,13 +33,12 @@ window.addEventListener('message',e=>{
  if(!on){
   if(state==='play')openOverlay('pause');
   clearInput();releaseCursor();
-  parkedAudio=audio?.state==='running';
-  if(parkedAudio)audio.suspend().catch(()=>{});
+  fieldVisibility();
   if(frameRequest!==null){cancelAnimationFrame(frameRequest);frameRequest=null}
  }else{
   if(state==='lab'&&labFrame)labFrame.hidden=false;
   lastFrame=performance.now();lastLobby=-1;resize();
-  if(parkedAudio&&audio)audio.resume().catch(()=>{});
+  fieldVisibility();
   if(frameRequest===null)frameRequest=requestAnimationFrame(loop)
  }
 });

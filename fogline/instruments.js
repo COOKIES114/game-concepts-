@@ -93,7 +93,7 @@ function activateTool(){
   for(const b of r.bots)if(!b.boss&&!b.dead&&dist(b,q.point)<=26)b.charge=0;
   say('虚像已部署 · 持续 9 秒，巡守长免疫')
  }
- sound('scan');note(280,590,.35,.09,'triangle',.14)
+ sound('scan')
 }
 function advanceTool(r){
  const q=r.tool;
