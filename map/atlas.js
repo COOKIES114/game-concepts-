@@ -1,6 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const icons={
+train:'M5 17V6Q5 2 12 2T19 6V17Q19 19 17 19H7Q5 19 5 17Z M5 7h14M5 13h14M12 7v6M8 16h.5M15.5 16h.5M8 19l-3 3M16 19l3 3',
 sun:'M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5L19 19 M5 19l1.5-1.5 M17.5 6.5L19 5 M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',rain:'M6 14a4 4 0 0 1 0-8 6 6 0 0 1 11 2 3 3 0 1 1 1 6 M9 13l-2 6 M14 13l-2 6 M18 16l-2 5',pines:'M9 2 2 13h3l-3 5h14l-3-5h3L9 2ZM9 18v4 M15 8l2-3 5 9h-2l2 4h-3',peaks:'M1 19 9 5l8 14H1ZM12.8 11.9 16 7l7 12h-6 M6 11l3 1 2.8-1',crop:'M3 4h18v16H3z M8 4v16m5-16v16 M3 12h10 M13 9h8 M13 15h8',river:'M2 6q5-4 10 0t10 0 M2 12q5-4 10 0t10 0 M2 18q5-4 10 0t10 0',
 pen:'M4 16 16 4Q18 2 20 4Q22 6 20 8L8 20 3 21Z M14 6l4 4 M13 21h8',home:'M2 12 12 3 22 12M5 10V21H19V10M10 21V15H14V21',
 search:'M20 20l-4.5-4.5 M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0',
@@ -18,9 +19,9 @@ function icon(k){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 const areas=Object.fromEntries(AREAS.map(a=>[a.id,a])),exits=Object.fromEntries(EXITS.map(e=>[e.code,e]));
 const stage=$('stage'),surface=$('surface'),map=$('map'),pins=$('pins'),small=()=>stage.clientWidth<650;
-const modes={all:'全域',core:'中心区',wild:'无人区'};
-const layerNames={risk:['危险区','#ff6359'],exitkey:['撤离点','#a3f2cb'],safe:['安全区','#5fdb91'],un:['UN控制区域','#4fd8ff'],transit:['转运线','#d6baff'],text:['区域名称','text'],names:['撤离点全名','out'],plan:['外围建议点','eye'],trace:['区内动线','eye'],grid:['参考网格','grid'],climate:['季节地貌','peaks'],levels:['庇护所等级线','home'],notes:['我的批注','pen']};
-const visible={risk:true,exitkey:true,safe:true,un:true,transit:true,text:true,names:false,plan:true,trace:true,grid:false,climate:true,levels:true,notes:true};
+const modes={all:'全域',core:'中心区',wild:'无人区',caltrain:'Caltrain'};
+const layerNames={risk:['危险区','#ff6359'],exitkey:['撤离点','#a3f2cb'],safe:['安全区','#5fdb91'],un:['UN控制区域','#4fd8ff'],transit:['转运线','#d6baff'],rail:['Caltrain 线路','train'],text:['区域名称','text'],names:['撤离点全名','out'],plan:['外围建议点','eye'],trace:['区内动线','eye'],grid:['参考网格','grid'],climate:['季节地貌','peaks'],levels:['庇护所等级线','home'],notes:['我的批注','pen']};
+const visible={risk:true,exitkey:true,safe:true,un:true,transit:true,rail:true,text:true,names:false,plan:true,trace:true,grid:false,climate:true,levels:true,notes:true};
 let mode='core',area=null,exit=null,tab='areas',filter='all',hot='',listOffset=0;
 let width=1,height=1,view={x:610,y:621,z:1.5},target=view,anim=0,toastTimer;
 const initial={core:[611,625,423,372],all:[2300,220,17800,20100],near:[748.5,536,1775,1204],wild:areas.wild.cam};
@@ -94,7 +95,7 @@ function paintBase(){
  s+='<g id="selected" pointer-events="none"></g><g fill="transparent" stroke="transparent" style="cursor:pointer" id="hits">';
  for(let id of ['blast','forest','street','lab','test','gold','campus','under','bridge','port','west','carrier'])s+=path(zonePaths[id],'transparent',0,'transparent','data-area="'+id+'" data-layer="'+(areas[id].tint==='un'?'un':'risk')+'"');
  s+=coast.map((d,i)=>path(d,'transparent',17,'none','pointer-events="stroke" data-layer="exitkey" data-exit="E'+(i+15)+'"')).join('')+'</g></g>';
- map.innerHTML=s;
+ map.innerHTML=s+train.layer();
 }
 function highlight(){
  let a=area,el=$('selected'),s='';
@@ -135,6 +136,7 @@ function position(){
  function place(el,x,y,w,h){boxes.push([x,y,w,h]);el.style.left=x+'px';el.style.top=y+'px';el.hidden=false}
  function fits(x,y,p=3){return x>=p&&x<=width-p&&y>=p&&y<=height-p}
  for(let p of pins.children)p.hidden=true;
+ if(mode!=='caltrain'){
  const grouped=z<1.12&&(!area||area.tint==='outer')&&mode!=='core';
  if(grouped&&visible.exitkey){let [i,j]=project(602,618);if(fits(i,j,24))place(cluster,i,j,110,33)}
  const isHot=e=>exit===e||hot===e.code;
@@ -188,7 +190,9 @@ function position(){
   if(!fits(u,v,20))continue;
   for(let d of [0,18,-18])if(!blocked(u,v+d,w,18,2)){place(p,u,v+d,w,18);break}
  }
- shelter.paint(boxes,blocked);terrain.labels(boxes,blocked);notes.paint();
+ }
+ train.paint(boxes,blocked,place);shelter.paint(boxes,blocked);
+ if(mode!=='caltrain')terrain.labels(boxes,blocked);notes.paint();
  $('mag').textContent=(z/fit(initial.all).z).toFixed(1)+'×';
 }
 function bounds(v){
@@ -214,7 +218,7 @@ function fly(dest,animate=true){
  if(duration)anim=requestAnimationFrame(step);else step(t0)
 }
 function fitCurrent(smooth=true){
- const frame=exit?[exit.x,exit.y,exit.proposed?290:exit.shore!=null?122:79,exit.proposed?210:exit.shore!=null?110:66]:area?area.cam:initial[mode];
+ const frame=mode==='caltrain'?train.frame():exit?[exit.x,exit.y,exit.proposed?290:exit.shore!=null?122:79,exit.proposed?210:exit.shore!=null?110:66]:area?area.cam:initial[mode];
  fly(fit(frame),smooth)
 }
 function zoomBy(k,x=width/2,y=height/2){
@@ -253,7 +257,8 @@ function drawList(){
  if(found.length)s+=groupTitle('撤离位置 · '+found.length);
  s+=found.map(erow).join('')
  }
- $('list').innerHTML=s||'<div class="empty">没有找到匹配的区域或撤离点。<button data-act="clear">清除搜索</button></div>';
+ if(q)s+=train.search(has);
+ $('list').innerHTML=s||'<div class="empty">没有找到匹配的区域、撤离点或车站。<button data-act="clear">清除搜索</button></div>';
  $('list').scrollTop=0;
 }
 function detail(){
@@ -279,7 +284,7 @@ function applyLayers(){
  document.querySelectorAll('#map [data-layer]').forEach(g=>g.style.display=visible[g.dataset.layer]?'':'none')
  const btn=(id,pop=false)=>{let [t,c]=layerNames[id];return '<button data-toggle="'+id+'" aria-pressed="'+visible[id]+'" title="'+(visible[id]?'隐藏':'显示')+t+'">'+(c[0]==='#'?'<i class="key '+id+'" style="--k:'+c+'">'+(id==='exitkey'?icon('out'):'')+'</i>':icon(c))+t+(pop?'<em></em>':'')+'</button>'};
  const worldMode=(mode==='wild'||mode==='all')&&!exit&&area?.id!=='edge';
- $('legend').innerHTML=worldMode&&visible.levels?'<div class="keyHelp"><i></i>可建陆地<i></i>当前等级<i></i>更高等级</div>':Object.keys(visible).slice(0,5).map(k=>btn(k)).join('');
+ $('legend').innerHTML=mode==='caltrain'?btn('rail'):worldMode&&visible.levels?'<div class="keyHelp"><i></i>可建陆地<i></i>当前等级<i></i>更高等级</div>':Object.keys(visible).slice(0,5).map(k=>btn(k)).join('');
  $('atlas').classList.toggle('wilderness',worldMode);
  terrain.refresh();shelter.refresh();
  $('layers').innerHTML=Object.keys(visible).map(k=>btn(k,true)).join('')+'<button data-act="default">恢复默认图层</button>';let tr=document.querySelector('.showTrace');if(tr)tr.innerHTML='<span class="traceKey"></span>'+(visible.trace?'隐藏':'显示')+'区内动线';highlight();position()
@@ -289,30 +294,35 @@ function select(id,write=true,animate=true){
  hot='';hideLayers();terrain.reset();$('probe').hidden=true;
  if(!area)listOffset=$('list').scrollTop;
  exit=exits[id]||null;area=areas[exit?exit.area:id]||null;
- if(!area)mode=modes[id]?id:'core';else mode=area.id==='wild'?'wild':area.id==='edge'?'all':'core';
+ train.read(id);
+ if(!area)mode=train.station?'caltrain':modes[id]?id:'core';else mode=area.id==='wild'?'wild':area.id==='edge'?'all':'core';
  visible.levels=(id==='wild'||id==='all');
  if(area){
  $('atlas').classList.remove('closed');
  visible[area.tint==='outer'?'safe':area.tint]=true;visible.text=visible.exitkey=true;if(exit?.proposed||area.tint==='outer')visible.plan=true;
  if(!area.exits.length)visible.transit=true;
  }
- $('detail').hidden=!area;$('browse').hidden=!!area;
- if(area)detail();else{drawList();$('list').scrollTop=listOffset}
+ const onRail=mode==='caltrain';
+ $('atlas').classList.toggle('railMode',onRail);
+ if(onRail){visible.rail=true;$('atlas').classList.remove('closed')}
+ $('detail').hidden=!(area||onRail);$('browse').hidden=!!area||onRail;
+ if(onRail)train.panel();else if(area)detail();else{drawList();$('list').scrollTop=listOffset}
  const current=area?.id==='edge'?'edge':mode;
  document.querySelectorAll('[data-view]').forEach(p=>{p.classList.toggle('active',p.dataset.view===current);p.setAttribute('aria-pressed',p.dataset.view===current)});
- const name=exit?exit.code+' '+exit.name:area?area.title:modes[mode];$('where').textContent=name;$('announce').textContent=name;document.title=name+' · 撤离地图';
+ const name=train.station?'Caltrain · '+train.station.name:exit?exit.code+' '+exit.name:area?area.title:modes[mode];$('where').textContent=name;$('announce').textContent=name;document.title=name+' · 撤离地图';
  if(write&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
  width=stage.clientWidth;height=stage.clientHeight;
  applyLayers();fitCurrent(animate)
 }
 function back(){
- if(exit)select(area.id);
+ if(mode==='caltrain')select(train.station?'caltrain':'core');
+ else if(exit)select(area.id);
  else if(area)select(mode==='wild'?'all':mode);
  else if($('query').value){$('query').value='';drawList()}
  else select('core')
 }
 async function share(){try{await navigator.clipboard.writeText(location.href);tip('已复制当前位置链接')}catch{window.prompt('复制当前位置链接',location.href)}}
-const terrain=makeTerrain(),notes=makeNotes(),shelter=makeShelter();
+const train=makeCaltrain(),terrain=makeTerrain(),notes=makeNotes(),shelter=makeShelter();
 const actions={
  collapse(){ $('atlas').classList.toggle('closed');resize()},
  layers(){let open=$('layers').hidden;$('layers').hidden=!open;$('layerBtn').setAttribute('aria-expanded',open)},
@@ -344,7 +354,7 @@ document.addEventListener('keydown',e=>{
  if($('editNote').open||$('info').open||e.altKey||e.ctrlKey||e.metaKey)return;
  if(e.key==='Escape'){if(!$('layers').hidden)hideLayers();else if(e.target===$('query')){actions.clear();e.target.blur()}else back();return}
  if(e.target.tagName==='INPUT')return;
- if(e.key==='/'){e.preventDefault();if(area)select('core');$('atlas').classList.remove('closed');$('query').focus();return}
+ if(e.key==='/'){e.preventDefault();if(area||mode==='caltrain')select('core');$('atlas').classList.remove('closed');$('query').focus();return}
  const keys={'+':'in','=':'in','-':'out',r:'fit',R:'fit'};if(keys[e.key])actions[keys[e.key]]();
  let d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d&&stage.contains(e.target)){e.preventDefault();fly({x:view.x+d[0]*70/view.z,y:view.y+d[1]*70/view.z,z:view.z},false)}
 });
@@ -388,5 +398,5 @@ for(let parent of [$('rail'),pins]){
  });
  parent.addEventListener('pointerleave',()=>{if(hot){hot='';position();document.querySelectorAll('.row.hot').forEach(b=>b.classList.remove('hot'))}})
 }
-paintBase();makePins();terrain.pins();terrain.load();select(shelter.read(location.hash.slice(1))||'wild',false,false);
+paintBase();makePins();train.markers();terrain.pins();terrain.load();select(shelter.read(location.hash.slice(1))||'wild',false,false);
 new ResizeObserver(resize).observe(stage);

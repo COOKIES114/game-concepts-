@@ -1,0 +1,58 @@
+:root{--gold:#ffcd70}
+#presets .railTab{color:var(--gold);gap:5px}
+#presets .railTab.active,#presets .railTab.active:hover{color:#2f2005;background:var(--gold)}
+#presets .railTab svg{width:16px;height:16px}
+#layers button[data-toggle=rail] .ico,#legend button[data-toggle=rail]{color:var(--gold)}
+#map.noTrain #caltrainTrack,.railMode #hits{display:none}
+.railMode #map :is([data-layer=risk],[data-layer=safe],[data-layer=transit],[data-layer=un],[data-layer=exitkey]){opacity:.19;pointer-events:none}
+.railMode #caltrainTrack path:first-child{stroke-width:6px}
+.railMode #caltrainTrack path:nth-child(2){stroke-width:3.4px}
+#caltrainTrack path:first-child{stroke-opacity:.9}
+.trainStop{width:var(--dot);height:var(--dot);background:#172028;border:2px solid var(--gold);border-radius:50%;box-shadow:0 0 0 1.5px #1a130a}
+.trainStop b{position:absolute;transform:translate(-50%,-50%);top:50%;white-space:nowrap;padding:4px 6px;border-radius:4px;color:var(--gold);background:#121719ed;font-weight:600;box-shadow:0 0 0 1px #ffce6d45}
+.railMode .trainStop{background:#ffe6aa;border:1px solid #ffe6aa}
+.railMode .trainStop b{color:#fff7e1}
+.trainStop:hover,.trainStop:focus-visible,.trainStop.hot,.trainStop.selected{background:#fff;border:2px solid #271b0d;box-shadow:0 0 0 2px var(--gold),0 0 0 6px #ffcd705e;z-index:1}
+.trainStop:is(:hover,:focus-visible,.hot,.selected) b{color:#19140a;background:var(--gold)}
+.trainCard{padding:18px var(--pad) 16px;background:linear-gradient(115deg,#332e20,#191e21);border-bottom:1px solid #645533}
+.trainTag,.trainCard a,.trainStep{display:flex;align-items:center;gap:7px}
+.trainTag{color:var(--gold);font-weight:600;font-size:15px}
+.trainTag span{font:12px var(--mono);margin-left:auto}
+.trainCard h2{font-size:clamp(17px,1.35vw,20px);font-weight:600;margin:10px 0 5px}
+.trainCard h2 span{color:var(--gold)}
+.trainCard p{margin:3px 0 8px;color:#c5cdd1;font-size:13px;line-height:1.7}
+.trainCard a{justify-content:space-between;color:var(--gold);font-size:12px;text-decoration:none;flex-wrap:wrap}
+.trainCard a span{font:11.5px var(--mono);color:#f4e5c9}
+.trainCard a:hover{text-decoration:underline}
+.trainStep{margin-top:14px}
+.trainStep button{flex:1;border:1px solid #ffcd7045;border-radius:5px;padding:7px 1px;font-size:12px}
+.trainStep button:hover,.trainRow:hover .ico{color:var(--gold)}
+.row.trainRow{min-height:44px;padding-block:7px;margin-block:0;gap:10px}
+.trainRow .copy{gap:1px}
+.trainRow strong{font-size:13.5px;white-space:normal;line-height:1.2}
+.trainRow small{color:#e8c380;font-size:11px}
+.trainRow[aria-current],.row.trainRow.hot,.row.trainRow:hover{background:#ffcd7014;color:var(--gold)}
+.fare,.stopNum{font:12px var(--mono);color:#94a5ad}
+.stopNum{display:flex;align-items:center;color:var(--gold);gap:10px}
+.stopNum:after{content:"";width:7px;height:7px;border:2px solid var(--gold);background:#1b2024;border-radius:50%;z-index:1}
+.trainList .trainRow:not(:last-child):before,.trainList .trainRow:not(:first-child):after{content:"";position:absolute;left:calc(var(--pad) + 19px);height:50%;width:1.5px;background:#a68750;top:50%}
+.trainList .trainRow:not(:first-child):after{top:0}
+.trainNote{font-size:12px;color:var(--muted);margin-top:14px}
+@media(min-width:1261px) and (max-width:1370px){#presets button{padding:0 12px}}
+@media(min-width:791px) and (max-width:950px){#presets{left:43%}#presets button{padding:0 7px}#presets .railTab i{display:none}}
+@media(max-width:790px){
+ .trainCard{padding:10px var(--pad)}
+ .trainCard p{margin:2px 0;font-size:12px}
+ .trainCard h2{margin:5px 0 3px}
+ .trainStep{margin-top:8px}
+ #presets button{padding:0 6px}
+}
+@media(max-width:520px){
+ #presets .railTab i{display:none}
+ #presets,#atlas.closed #presets{left:calc(50% - 18px)}
+ #presets button{padding:0 5px;font-size:11px}
+}
+@media(max-width:380px){#presets button{padding:0 3px}}
+@media(max-width:350px){#presets button{padding:0 2px}}
+.trainStop i{position:absolute;top:50%;left:50%;height:1.4px;background:var(--gold);box-shadow:0 0 2px #000;transform-origin:0 0;pointer-events:none;z-index:-1}
+.trainStop b{z-index:1}

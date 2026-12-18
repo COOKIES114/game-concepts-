@@ -6,7 +6,8 @@
 <meta name="theme-color" content="#10161b">
 <meta name="description" content="拖动等级查看无人区的庇护所建造范围。点选地块、绘制批注，查看 14 个区域和 28 处撤离位置。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230e171b'/%3E%3Cpath fill='%2397f4cb' d='m20 4 16 31-16-8-16 8z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="atlas.css?v=2.3">
+<link rel="stylesheet" href="atlas.css?v=2.4">
+<link rel="stylesheet" href="caltrain.css?v=2.4">
 </head>
 <body>
 <main id="atlas">
@@ -17,13 +18,13 @@
 <button class="square" data-act="collapse" title="收起侧栏" aria-label="收起侧栏" data-icon="collapse"></button>
 </header>
 <section id="browse">
-<div class="search"><span data-icon="search"></span><input id="query" type="search" placeholder="搜索区域、撤离点或编号" aria-label="搜索区域、撤离点或编号" autocomplete="off"><kbd>/</kbd></div>
+<div class="search"><span data-icon="search"></span><input id="query" type="search" placeholder="搜索区域、撤离点或车站" aria-label="搜索区域、撤离点或车站" autocomplete="off"><kbd>/</kbd></div>
 <div class="tabs" aria-label="地图索引"><button data-tab="areas">区域<span>14</span></button><button data-tab="exits">撤离点<span>28</span></button></div>
 <div id="filters" hidden></div>
 <div id="list" class="scroll"></div>
 </section>
 <section hidden id="detail" class="scroll"></section>
-<footer><button data-act="info"><i data-icon="help"></i>地图说明</button><span>V2.3</span></footer>
+<footer><button data-act="info"><i data-icon="help"></i>地图说明</button><span>V2.4</span></footer>
 </aside>
 <div id="stage" tabindex="0" role="region" aria-label="交互地图。滚轮缩放，拖动或方向键平移。">
 <div id="surface">
@@ -32,7 +33,7 @@
 <canvas id="ink" aria-hidden="true"></canvas><div id="probe" hidden></div></div>
 <button id="reopen" class="float square" data-act="collapse" title="展开侧栏" aria-label="展开侧栏" data-icon="menu"></button>
 <div id="north" aria-hidden="true">N<svg width="29" height="38" viewBox="0 0 30 38"><path fill="#f3f6f5" d="M15 1 28 35l-13-8-13 8Z"/><path d="m15 1 13 34-13-8Z" fill="#899ca2"/></svg></div>
-<nav id="presets" class="float" aria-label="视野"><button data-view="all">全域</button><button data-view="core">中心区</button><button data-view="edge" title="郊外过渡区">郊外</button><button data-view="wild">无人区</button></nav>
+<nav id="presets" class="float" aria-label="视野"><button data-view="all">全域</button><button data-view="core">中心区</button><button data-view="edge" title="郊外过渡区">郊外</button><button data-view="wild">无人区</button><button data-view="caltrain" class="railTab" title="查看 Caltrain 全线"><i data-icon="train"></i>Caltrain</button></nav>
 <div id="top">
 <button id="penBtn" class="float" data-act="annotate" aria-label="批注" title="地图批注 (B)" aria-pressed="false"><i data-icon="pen"></i><span>批注</span></button>
 <button class="float" id="layerBtn" data-act="layers" aria-expanded="false"><i data-icon="layers"></i><span>图层</span></button>
@@ -68,11 +69,13 @@
 <p>无人区内，角色等级决定可建庇护所的最远距离。以核爆中心为圆心，1 级半径 296，每升一级增加 88，114 级达到 10,240。单位沿用游戏地图坐标。点选地图查看要求。等级线只显示在无人区陆地上。海面、中心区和过渡区不可建造。</p>
 <p>郊外和无人区可切换旱季、雨季与原图。地貌参考加州沿岸和内陆的植被与地形，水道按游戏地图绘制。季节只改变地表颜色和说明，不改变建造等级。</p>
 <p>批注模式中可画线、画圈、画箭头、放置文字与标记。选择移动工具拖动批注，点按可编辑。批注只存在当前浏览器，建议导出 JSON 备份。分享链接仅包含地图位置与预览等级。</p>
+<p>选择顶部 Caltrain，查看从 San Francisco 到 Gilroy 的列车线路。点站名查看现实站址。金色实线按照历史 GTFS 轨迹适配游戏底图，可在图层菜单中隐藏。线路仅供位置参考。</p>
 <p>核爆中心的三层圆是范围示意。蓝色实线表示 UN 控制区域，虚线表示航母周边水域。网格只用于游戏内定位。</p>
 <div class="shortcuts"><b>滚轮 / 双指</b>缩放地图<b>拖动 / 方向键</b>移动视野<b>B</b>批注<b>/</b>搜索<b>R</b>复位视野<b>Esc</b>返回</div>
 </dialog>
-<script src="geometry.js?v=2.3"></script><script src="data.js?v=2.3"></script>
-<script src="biomes.js?v=2.3"></script><script src="terrain.js?v=2.3"></script>
-<script src="land.js?v=2.3"></script><script src="shelter.js?v=2.3"></script>
-<script src="notes.js?v=2.3"></script><script src="atlas.js?v=2.3"></script>
+<script src="geometry.js?v=2.4"></script><script src="data.js?v=2.4"></script>
+<script src="biomes.js?v=2.4"></script><script src="terrain.js?v=2.4"></script>
+<script src="land.js?v=2.4"></script><script src="shelter.js?v=2.4"></script>
+<script src="caltrain-data.js?v=2.4"></script><script src="caltrain.js?v=2.4"></script>
+<script src="notes.js?v=2.4"></script><script src="atlas.js?v=2.4"></script>
 </body></html>

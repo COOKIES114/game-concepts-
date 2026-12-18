@@ -10,6 +10,16 @@
 
 方形为点状撤离口，圆形标注指向连续撤离带。虚线边框代表外围建议点。黄色虚线为所选区域的建议动线，可单独隐藏。紫色转运通道和撤离位置分开显示。
 
+## Caltrain
+
+[全线](https://cookies114.github.io/game-concepts-/map/#caltrain) · [Palo Alto](https://cookies114.github.io/game-concepts-/map/#caltrain/palo-alto) · [San Jose Diridon](https://cookies114.github.io/game-concepts-/map/#caltrain/san-jose-diridon)
+
+金色实线代表 Caltrain。顶部可直达全线，侧栏可按英文站名搜索。点击站点可查看现实站址并分享。线路可在图层中单独显示或隐藏。
+
+轨迹和站址以 [Caltrain GTFS 存档](https://github.com/parshap/nextcaltrain/tree/a01c57b82352a799df51ea153ee56bafa47ad53b/data) 中的 p_787751 和车站数据为基础。移除 Atherton，更新 Hillsdale 与 South San Francisco 的位置。31 站的顺序、票区与特殊停靠说明按 [Caltrain 官方目录](https://www.caltrain.com/stations-zones) 核对。[数据使用说明](https://www.caltrain.com/developer-resources)。
+
+caltrain-data.js 保存 WGS 84 经纬度和站点在线路上的插值位置。caltrain.js 将轨迹投影至游戏坐标并按半岛岸线局部调整。现实站址链接使用原始经纬度。此图不代表实时班次或精确轨道测绘。
+
 ## 地貌和水系
 
 在郊外过渡区或无人区选择旱季、雨季或原图。点击地貌速览可以定位到沿海雾林、河口湿地、丘陵、农田等不同环境。季节预览只改变地表配色和说明。水面和河道均不开放建造。等级半径从核爆中心向外递增，1 级为 296 个地图单位，114 级为 10,240。
