@@ -1,6 +1,6 @@
 # 撤离地图
 
-[打开交互地图](https://cookies114.github.io/game-concepts-/map/) · [全域](https://cookies114.github.io/game-concepts-/map/#all) · [无人区](https://cookies114.github.io/game-concepts-/map/#wild)
+[打开交互地图](https://cookies114.github.io/game-concepts-/map/) · [全域](https://cookies114.github.io/game-concepts-/map/#all) · [郊外过渡区](https://cookies114.github.io/game-concepts-/map/#edge) · [无人区](https://cookies114.github.io/game-concepts-/map/#wild)
 
 游戏地图设计草案。沿用手绘分区和五色图例，地形与线路只作玩法示意。前 22 处撤离位置来自原始标注，E23 至 E28 是外围和无人区的新增建议。所有撤离名称、地标和通行路径均可继续调整。
 
@@ -9,6 +9,12 @@
 选择地名或侧栏条目打开局部地图。滚轮、双指或加减按钮缩放，拖动平移。按 `/` 搜索，按 `R` 回到所选位置，按 `Esc` 返回。区域及撤离点可单独分享链接。
 
 方形为点状撤离口，圆形标注指向连续撤离带。虚线边框代表外围建议点。黄色虚线为所选区域的建议动线，可单独隐藏。紫色转运通道和撤离位置分开显示。
+
+## 地貌和水系
+
+在郊外过渡区或无人区选择旱季、雨季或原图。点击地貌速览可以定位到沿海雾林、河口湿地、丘陵、农田等不同环境。季节预览只改变地表配色和说明。水面和河道均不开放建造。等级半径从核爆中心向外递增，1 级为 296 个地图单位，114 级为 10,240。
+
+游戏借鉴了[沿海雾林](https://www.nps.gov/redw/learn/nature/about-the-trees.htm)、[季节性草坡](https://www.nps.gov/samo/learn/nature/valley-grassland.htm)和[加州中央谷地河网与农田](https://www.usgs.gov/centers/california-water-science-center/central-valley-regional-overview)的分布。地貌分区、支流和季节差异为游戏设计示意。
 
 ## 撤离目录
 
@@ -51,3 +57,8 @@
 - `geometry.js` 保存边界、岸线和转运通道的 SVG 路径。撤离带的编号索引对应 `GEO.shore`。
 - `atlas.js` 负责投影、图层、避让、搜索、拖动与分享链接。`atlas.css` 控制桌面和触屏布局。
 - `world.webp`、`city.webp` 使用同一坐标系。`places.webp` 按区域列表顺序纵向排列缩略图。
+
+
+- `terrain.js` 统一定义河道宽度、中心线、地貌分类、季节色表和速览位置。河道绘制、等级线裁切和选址检测都使用相同的路径。
+- `biomes.js` 提供远近两档地貌分类数据。`land.js` 储存陆地掩模和西部海岸外缘。
+- `shelter.js` 管理等级和建造选址。`notes.js` 管理当前浏览器中的批注及 JSON 导入和导出。

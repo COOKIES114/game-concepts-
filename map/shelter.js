@@ -11,7 +11,7 @@ function mapCanvas(canvas) {
 }
 function makeShelter(){
  const {cx,cy,max,extent}=PLOT,limit=radius(max),canvas=$('rings'),probe=$('probe');
- const district=new Path2D(smooth(GEO.borders[2],4)+' L490 1060 L410 830 L383 555 L135 430 L60 195 Z');
+ const district=new Path2D(GEO.borders[2]+' L490 1060 L410 830 L383 555 L135 430 L60 195 Z');
  const ctx=document.createElement('canvas').getContext('2d'),tiles=[];
  const isWild=()=>area?.id==='wild'&&!exit;
  const fmt=n=>Math.round(n).toLocaleString('en-US');
@@ -35,7 +35,7 @@ function makeShelter(){
  function check(x,y){
   const dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy),need=requirement(d);
   if(d>limit+1e-6)return {d,reason:'超出无人区'};
-  if(x<pacificWest(y))return {d,reason:'水域'};
+  if(x<pacificWest(y)||terrain.riverAt(x,y))return {d,reason:'水域'};
   const tile=(Math.max(Math.abs(dx),Math.abs(dy))<2048&&tiles[1])||tiles[0];
   if(!tile)return {d,reason:'正在读取地形'};
   const {bits,s,step}=tile;
@@ -57,7 +57,7 @@ function makeShelter(){
   if(isWild())history.replaceState(null,'','#wild?lv='+level+(site?'&x='+site[0]+'&y='+site[1]:''))
  }
  function panel(){
-  return '<section id="shelterPanel"><div class="plannerTitle"><i>'+icon('home')+'</i><div><small>无人区 · 无缝地图</small><h2>庇护所选址</h2></div></div>'+
+  return '<section id="shelterPanel"><div class="plannerTitle"><i>'+icon('home')+'</i><div><small>无人区 · 无缝地图</small><h2>庇护所选址</h2></div></div>'+terrain.panel()+
    '<div id="levelBlock"><div class="lvrow"><label for="lv">角色等级</label><div><button data-act="lvlDown" aria-label="降低一级">−</button><input id="lvNum" aria-label="输入角色等级" type="number" min="1" max="114" step="1" inputmode="numeric" value="'+level+'"><button data-act="lvlUp" aria-label="提高一级">+</button></div></div>'+
    '<input id="lv" type="range" min="1" max="114" value="'+level+'" step="1" aria-label="角色等级"><div class="ticks">'+[1,30,60,90,114].map(i=>'<button data-level="'+i+'">'+i+'</button>').join('')+'</div>'+
    '<div class="radiusRow"><span>可建半径</span><b id="radiusValue"></b></div>'+
@@ -75,7 +75,7 @@ function makeShelter(){
    if(site){
     const {d,need,ok,reason}=check(...site);
     t='<div class="plot '+(ok?'available':'held')+'"><div><strong>'+(reason?'不可建造':ok?'可建庇护所':'还差 '+(need-level)+' 级')+'</strong><button title="清除选址" aria-label="清除选址" data-act="clearSite">'+icon('x')+'</button></div>'+
-    '<p>'+(reason||'需要 Lv. '+need)+'　·　距圆心 '+fmt(d)+'</p><div class="xy">X '+site[0]+'　Y '+site[1]+'</div><div class="tools"><button data-act="zoomSite">放大地块</button>'+(need&&!ok?'<button data-level="'+need+'">预览 '+need+' 级</button>':'')+'</div></div>'
+    '<p>'+(reason||'需要 Lv. '+need)+'　·　距圆心 '+fmt(d)+'</p>'+(need?terrain.describe(...site):'')+'<div class="xy">X '+site[0]+'　Y '+site[1]+'</div><div class="tools"><button data-act="zoomSite">放大地块</button>'+(need&&!ok?'<button data-level="'+need+'">预览 '+need+' 级</button>':'')+'</div></div>'
    }
    $('siteResult').innerHTML=t
   }
@@ -102,9 +102,10 @@ function makeShelter(){
    let p=check(...world(u,v));
    if(p.reason){probe.hidden=true;return}
    probe.hidden=false;
-   probe.textContent=p.reason||('Lv. '+p.need+'  ·  '+(p.ok?'可建造':'还差 '+(p.need-level)+' 级'));
+   const ground=visible.climate&&terrain.at(...world(u,v));
+   probe.textContent=(ground&&ground!==HABITATS[0]?ground[0]+'  ·  ':'')+'Lv. '+p.need+'  ·  '+(p.ok?'可建造':'还差 '+(p.need-level)+' 级');
    probe.classList.toggle('ok',!!p.ok);
-   probe.style.left=clamp(u+14,5,width-155)+'px';probe.style.top=(v<58?v+20:v-40)+'px'
+   probe.style.left=clamp(u+14,5,width-probe.offsetWidth-8)+'px';probe.style.top=(v<58?v+20:v-40)+'px'
  }
  surface.addEventListener('pointerleave',()=>probe.hidden=true);
  surface.addEventListener('pointerdown',()=>probe.hidden=true,{capture:true});
@@ -127,7 +128,7 @@ function makeShelter(){
    c.save();c.translate(ox-cx*z,oy-cy*z);c.scale(z,z);
    const clip=new Path2D(district);clip.rect(cx-extent,cy-extent,2*extent,2*extent);
    c.clip(clip,'evenodd');c.scale(1/z,1/z);c.translate(cx*z-ox,cy*z-oy);
-   c.save();arc(r);c.fillStyle="rgba(85,245,172,.21)";c.fill();c.restore();
+   c.save();arc(r);c.fillStyle="rgba(85,245,172,.155)";c.fill();c.restore();
    const spacing=PLOT.step*z,minor=spacing>6?1:spacing>2.3?5:10;
    const major=spacing>34?1:spacing>8?5:spacing>3?15:30;
    const levels=Array.from({length:max},(_,i)=>i+1).filter(l=>l===level||l===max||l===1||l%minor===0||l%major===0);
@@ -159,6 +160,7 @@ function makeShelter(){
      c.imageSmoothingEnabled=m.step*z<1.25;
      c.drawImage(m.t,ax,ay,size,size);c.restore()
    }
+   terrain.eraseWater(c,z,ox,oy);
    const label=(txt,x,y,fg,bg,dim=1)=>{
       c.font='bold '+(small()?10.5:12)+'px Consolas, "Microsoft YaHei", sans-serif';
       const w=Math.ceil(c.measureText(txt).width+14),h=small()?18:21;
@@ -183,7 +185,7 @@ function makeShelter(){
      for(let off=1;off<=10;off++)angles.push(mid-off*29/d,mid+off*29/d);
      for(let a of angles){
        const [x,y]=toScreen(i,a);
-       if(!check(...world(x,y)).need)continue;
+       if(x<18||x>width-18||y<50||y>height-40||!check(...world(x,y)).need)continue;
        // When possible keep the entire badge on dry ground, including at the coast.
        if([[23,0],[-23,0],[0,9],[0,-9]].some(([dx,dy])=>{
          const [u,v]=world(x+dx,y+dy);return u<pacificWest(v)||check(u,v).reason==='水域';

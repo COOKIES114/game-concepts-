@@ -1,6 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const icons={
+sun:'M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5L19 19 M5 19l1.5-1.5 M17.5 6.5L19 5 M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',rain:'M6 14a4 4 0 0 1 0-8 6 6 0 0 1 11 2 3 3 0 1 1 1 6 M9 13l-2 6 M14 13l-2 6 M18 16l-2 5',pines:'M9 2 2 13h3l-3 5h14l-3-5h3L9 2ZM9 18v4 M15 8l2-3 5 9h-2l2 4h-3',peaks:'M1 19 9 5l8 14H1ZM12.8 11.9 16 7l7 12h-6 M6 11l3 1 2.8-1',crop:'M3 4h18v16H3z M8 4v16m5-16v16 M3 12h10 M13 9h8 M13 15h8',river:'M2 6q5-4 10 0t10 0 M2 12q5-4 10 0t10 0 M2 18q5-4 10 0t10 0',
 pen:'M4 16 16 4Q18 2 20 4Q22 6 20 8L8 20 3 21Z M14 6l4 4 M13 21h8',home:'M2 12 12 3 22 12M5 10V21H19V10M10 21V15H14V21',
 search:'M20 20l-4.5-4.5 M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0',
 collapse:'M4 4h16v16H4z M9 4v16 M16 9l-3 3 3 3',menu:'M3 6h18M3 12h18M3 18h18',
@@ -18,8 +19,8 @@ document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.datase
 const areas=Object.fromEntries(AREAS.map(a=>[a.id,a])),exits=Object.fromEntries(EXITS.map(e=>[e.code,e]));
 const stage=$('stage'),surface=$('surface'),map=$('map'),pins=$('pins'),small=()=>stage.clientWidth<650;
 const modes={all:'全域',core:'中心区',wild:'无人区'};
-const layerNames={risk:['危险区','#ff6359'],exitkey:['撤离点','#a3f2cb'],safe:['安全区','#5fdb91'],un:['UN控制区域','#4fd8ff'],transit:['转运线','#d6baff'],text:['区域名称','text'],names:['撤离点全名','out'],plan:['外围建议点','eye'],trace:['区内动线','eye'],grid:['参考网格','grid'],levels:['庇护所等级线','home'],notes:['我的批注','pen']};
-const visible={risk:true,exitkey:true,safe:true,un:true,transit:true,text:true,names:false,plan:true,trace:true,grid:false,levels:true,notes:true};
+const layerNames={risk:['危险区','#ff6359'],exitkey:['撤离点','#a3f2cb'],safe:['安全区','#5fdb91'],un:['UN控制区域','#4fd8ff'],transit:['转运线','#d6baff'],text:['区域名称','text'],names:['撤离点全名','out'],plan:['外围建议点','eye'],trace:['区内动线','eye'],grid:['参考网格','grid'],climate:['季节地貌','peaks'],levels:['庇护所等级线','home'],notes:['我的批注','pen']};
+const visible={risk:true,exitkey:true,safe:true,un:true,transit:true,text:true,names:false,plan:true,trace:true,grid:false,climate:true,levels:true,notes:true};
 let mode='core',area=null,exit=null,tab='areas',filter='all',hot='',listOffset=0;
 let width=1,height=1,view={x:610,y:621,z:1.5},target=view,anim=0,toastTimer;
 const initial={core:[611,625,423,372],all:[2300,220,17800,20100],near:[748.5,536,1775,1204],wild:areas.wild.cam};
@@ -49,7 +50,7 @@ function casing(d,c,w,fill='none',extra=''){return path(d,'#030e16ac',w+1.65,fil
 const zonePaths={};
 const zoneOrder=['street','lab','test','gold','forest','campus','under','bridge'];
 GEO.areas.forEach((p,i)=>zonePaths[zoneOrder[i]]=p);
-zonePaths.port=GEO.un[0];zonePaths.west=GEO.un[1];zonePaths.carrier=GEO.un[2]+' L605 697 L605 690 L600 684Z';
+zonePaths.port=GEO.un[0];zonePaths.west=GEO.un[1];zonePaths.carrier=GEO.un[2]+GEO.waters.slice('M614 705.6'.length);
 zonePaths.blast='M539.5 623a51.5 51.5 0 1 1 103 0a51.5 51.5 0 1 1 -103 0Z';
 const gatePaths=GEO.gates,linkPaths=GEO.links,coast=GEO.shore;
 // The offshore mask is below the original survey and above the two extended terrain tiles.
@@ -72,23 +73,24 @@ function paintBase(){
  s+='<g id="pacific" pointer-events="none">'+path(edgeD,'none',0,'#081b2b')+'</g>';
  s+='<image href="world.webp" x="-139" y="-66" width="1775" height="1204" '+blend+'/>';
  s+='<image href="city.webp" x="335" y="413" width="570" height="430" preserveAspectRatio="none" style="mask-image:linear-gradient(to right,transparent,black 18%,black 81%,transparent),linear-gradient(to bottom,transparent,black 14%,black 84%,transparent);mask-composite:intersect;mask-size:100% 100%;transform-box:fill-box"/>';
+ s+=terrain.layer();
  s+='<rect x="-11697" y="-11665" width="24576" height="24576" fill="url(#fall)"/>';
  s+='<defs><clipPath id="surveyGrid"><path clip-rule="evenodd" d="M-11697 -11665h24576v24576h-24576Z '+edgeD+'"/></clipPath></defs>';
  s+=group('grid','<rect x="-11697" y="-11665" width="24576" height="24576" clip-path="url(#surveyGrid)" fill="url(#grid)"/>');
- s+=group('safe',casing(smooth(rim,4),'#60dc97',2.05)+'<g class="cityDetail">'+casing(coastal,'#60dc97',1.7)+'</g>');
- let danger=[edge,west].map(x=>casing(smooth(x,5),'#ff6456',2.15)).join('')+'<g class="cityDetail">';
+ s+=group('safe',casing(rim,'#60dc97',2.05)+'<g class="cityDetail">'+casing(coastal,'#60dc97',1.7)+'</g>');
+ let danger=[edge,west].map(x=>casing(x,'#ff6456',2.15)).join('')+'<g class="cityDetail">';
  for(let a of zoneOrder.map(id=>areas[id])){let d=zonePaths[a.id];danger+=casing(d,a.id==='lab'?'#ff554e':'#ff8272',a.id==='lab'?2:1.15,a.id==='lab'?'#ef58434f':'#ec50301c')}
- danger+=path('M510 523L530 523 530 541 510 541Z','#ff7162',1.15);
+ danger+=path('M511 532L525.2 530 526 541.4 511.9 543.15Z','#ff7162',1.15);
  for(let r of [51.5,19.4,6.5])danger+='<circle cx="591" cy="623" r="'+r+'" fill="#ff854115" stroke="'+(r>7?'#ffad68':'#ff6a59')+'" stroke-width="'+(r>7?1.45:2)+'"/>';
  s+=group('risk',danger+'</g>')+'<g class="cityDetail">';
  let blue=casing(zonePaths.port,'#56dafe',1.85,'#10bade33')+casing(zonePaths.west,'#56dafe',1.85,'#10bade33')+path(zonePaths.port+' '+zonePaths.west,'none',0,'url(#stripes)')+path(GEO.un[2],'#60dcff',1.85,'#15b3dc1f','stroke-dasharray="5 5"');
- blue+=path('M633 671L637 673 642.5 687 640 689 637 686 633 674Z','#94edff',1.7,'#167395')+path('M634.8 673.6L640.7 686.9M636.5 678.2L640 680.4','#abdce7',1);
+ blue+=path('M632.4 680.55 L641.85 675.85 644.1 676.65 643.4 679 634.3 683.8 632.2 683.1Z','#94edff',1.7,'#167395')+path('M633.9 681.9L642.6 677.45M636.3 679.9L638.7 680.85','#abdce7',1);
  s+=group('un',blue);
  let links=gatePaths.map(d=>casing(d,'#decbff',1.4,'#bca3fb37')).join('');
  for(let d of linkPaths)links+=casing(d,'#d7baff',4.3)+path(d,'#433c66',1.8,'none','stroke-dasharray="6 5"');
- for(let [x,y] of [[519,530],[565,525],[519,540],[642,594]])links+='<circle cx="'+x+'" cy="'+y+'" r="1.7" stroke-width="1.65" stroke="#f7e6ff" fill="#624694"/>';
+ for(let [x,y] of [[519,530],[565,525],[519,540],[645.6,590.1]])links+='<circle cx="'+x+'" cy="'+y+'" r="1.7" stroke-width="1.65" stroke="#f7e6ff" fill="#624694"/>';
  s+=group('transit',links)+group('risk','<circle cx="591" cy="623" r="3.3" stroke="white" fill="#ff504b" stroke-width="1.6"/>');
- s+=group('exitkey',coast.map((d,i)=>'<g id="shore'+i+'">'+casing(d,'#a3f2cb',5)+path(d,'#38876a',1.4,'none','stroke-dasharray="2 4"')+'</g>').join(''));
+ s+=group('exitkey',coast.map((d,i)=>'<g id="shore'+i+'">'+casing(d,'#a3f2cb',4.1)+path(d,'#38876a',1.15,'none','stroke-dasharray="2 4"')+'</g>').join(''));
  s+='<g id="selected" pointer-events="none"></g><g fill="transparent" stroke="transparent" style="cursor:pointer" id="hits">';
  for(let id of ['blast','forest','street','lab','test','gold','campus','under','bridge','port','west','carrier'])s+=path(zonePaths[id],'transparent',0,'transparent','data-area="'+id+'" data-layer="'+(areas[id].tint==='un'?'un':'risk')+'"');
  s+=coast.map((d,i)=>path(d,'transparent',17,'none','pointer-events="stroke" data-layer="exitkey" data-exit="E'+(i+15)+'"')).join('')+'</g></g>';
@@ -97,8 +99,8 @@ function paintBase(){
 function highlight(){
  let a=area,el=$('selected'),s='';
  if(a&&zonePaths[a.id]&&visible[a.tint])s+=path(zonePaths[a.id],a.tint==='un'?'#8be9ff':'#ffad92',2.35,a.tint==='un'?'#3ad4ff21':'#ff724712');
- if(a&&visible.trace&&(!exit||exit.proposed)&&(!exit||visible.plan))s+=casing(a.id==='blast'?GEO.links.slice(3).join(' '):smooth(TRACES[a.id],a.tint==='outer'?18:3),'#ffe0a4',1.9,'none','stroke-dasharray="5 5"');
- if(exit&&visible.exitkey){if(exit.shore!=null)s+=path(coast[exit.shore],'#e6fff4',7);s+='<circle id="focusRing" cx="'+exit.x+'" cy="'+exit.y+'" stroke="#adffcf" fill="#abfbd314" stroke-width="1.4" stroke-dasharray="4 4"/>'}
+ if(a&&visible.trace&&(!exit||exit.proposed)&&(!exit||visible.plan))s+=casing(a.id==='blast'?GEO.links.slice(3).join(' '):smooth(TRACES[a.id],a.tint==='outer'?6.5:2),'#ffe0a4',1.9,'none','stroke-dasharray="5 5"');
+ if(exit&&visible.exitkey){if(exit.shore!=null)s+=path(coast[exit.shore],'#caffdc',6)+path(coast[exit.shore],'#208067',1.65,'none','stroke-dasharray="2 4"');s+='<circle id="focusRing" cx="'+exit.x+'" cy="'+exit.y+'" stroke="#adffcf" fill="#abfbd314" stroke-width="1.4" stroke-dasharray="4 4"/>'}
  el.innerHTML=s;
 }
 let cluster;const pinAreas=[],pinExits=[],pinMarks=[];
@@ -186,7 +188,7 @@ function position(){
   if(!fits(u,v,20))continue;
   for(let d of [0,18,-18])if(!blocked(u,v+d,w,18,2)){place(p,u,v+d,w,18);break}
  }
- shelter.paint(boxes,blocked);notes.paint();
+ shelter.paint(boxes,blocked);terrain.labels(boxes,blocked);notes.paint();
  $('mag').textContent=(z/fit(initial.all).z).toFixed(1)+'×';
 }
 function bounds(v){
@@ -265,6 +267,8 @@ function detail(){
  s+=groupTitle('所在区域')+row(a)+groupTitle('附近撤离位置');
  s+=EXITS.filter(p=>p!==e).sort((u,v)=>Math.hypot(e.x-u.x,e.y-u.y)-Math.hypot(e.x-v.x,e.y-v.y)).slice(0,3).map(erow).join('')
  }else{
+ if(a.id==='edge')s+=terrain.panel();
+ if(a.tint==='outer')s+=groupTitle('地貌速览')+terrain.guide(a.id);
  s+=groupTitle('地形概况')+para(a.summary)+groupTitle('通行与撤离')+para(a.travel)+'<div class="links"><button data-toggle="trace" class="showTrace"></button></div>';
  s+=groupTitle((a.exits.length?'区内撤离':'转运后撤离')+' · '+connections.length)+connections.map(n=>erow(byNum(n))).join('');
  s+=groupTitle('相邻区域')+'<div class="links">'+a.near.map(k=>'<button data-area="'+k+'">'+areas[k].title+icon('next')+'</button>').join('')+'</div>';
@@ -277,12 +281,12 @@ function applyLayers(){
  const worldMode=(mode==='wild'||mode==='all')&&!exit&&area?.id!=='edge';
  $('legend').innerHTML=worldMode&&visible.levels?'<div class="keyHelp"><i></i>可建陆地<i></i>当前等级<i></i>更高等级</div>':Object.keys(visible).slice(0,5).map(k=>btn(k)).join('');
  $('atlas').classList.toggle('wilderness',worldMode);
- shelter.refresh();
+ terrain.refresh();shelter.refresh();
  $('layers').innerHTML=Object.keys(visible).map(k=>btn(k,true)).join('')+'<button data-act="default">恢复默认图层</button>';let tr=document.querySelector('.showTrace');if(tr)tr.innerHTML='<span class="traceKey"></span>'+(visible.trace?'隐藏':'显示')+'区内动线';highlight();position()
 }
 function hideLayers(){$('layers').hidden=true;$('layerBtn').setAttribute('aria-expanded','false')}
 function select(id,write=true,animate=true){
- hot='';hideLayers();$('probe').hidden=true;
+ hot='';hideLayers();terrain.reset();$('probe').hidden=true;
  if(!area)listOffset=$('list').scrollTop;
  exit=exits[id]||null;area=areas[exit?exit.area:id]||null;
  if(!area)mode=modes[id]?id:'core';else mode=area.id==='wild'?'wild':area.id==='edge'?'all':'core';
@@ -294,7 +298,8 @@ function select(id,write=true,animate=true){
  }
  $('detail').hidden=!area;$('browse').hidden=!!area;
  if(area)detail();else{drawList();$('list').scrollTop=listOffset}
- document.querySelectorAll('[data-view]').forEach(p=>{p.classList.toggle('active',p.dataset.view===mode);p.setAttribute('aria-pressed',p.dataset.view===mode)});
+ const current=area?.id==='edge'?'edge':mode;
+ document.querySelectorAll('[data-view]').forEach(p=>{p.classList.toggle('active',p.dataset.view===current);p.setAttribute('aria-pressed',p.dataset.view===current)});
  const name=exit?exit.code+' '+exit.name:area?area.title:modes[mode];$('where').textContent=name;$('announce').textContent=name;document.title=name+' · 撤离地图';
  if(write&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
  width=stage.clientWidth;height=stage.clientHeight;
@@ -307,7 +312,7 @@ function back(){
  else select('core')
 }
 async function share(){try{await navigator.clipboard.writeText(location.href);tip('已复制当前位置链接')}catch{window.prompt('复制当前位置链接',location.href)}}
-const notes=makeNotes(),shelter=makeShelter();
+const terrain=makeTerrain(),notes=makeNotes(),shelter=makeShelter();
 const actions={
  collapse(){ $('atlas').classList.toggle('closed');resize()},
  layers(){let open=$('layers').hidden;$('layers').hidden=!open;$('layerBtn').setAttribute('aria-expanded',open)},
@@ -323,6 +328,8 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!e.target.closest('#layers,#layerBtn'))hideLayers();if(!b)return;
  if(b.closest('#surface')&&performance.now()<blockClick)return;
  let d=b.dataset;
+ if(d.season!=null){terrain.change(+d.season);return}
+ if(d.scenery!=null){terrain.explore(d.scenery);return}
  if(d.act){actions[d.act]?.();return}
  if(d.view){$('query').value='';filter='all';listOffset=0;select(d.view);return}
  if(d.area||d.exit){select(d.area||d.exit);return}
@@ -381,5 +388,5 @@ for(let parent of [$('rail'),pins]){
  });
  parent.addEventListener('pointerleave',()=>{if(hot){hot='';position();document.querySelectorAll('.row.hot').forEach(b=>b.classList.remove('hot'))}})
 }
-paintBase();makePins();select(shelter.read(location.hash.slice(1))||'wild',false,false);
+paintBase();makePins();terrain.pins();terrain.load();select(shelter.read(location.hash.slice(1))||'wild',false,false);
 new ResizeObserver(resize).observe(stage);
