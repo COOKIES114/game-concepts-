@@ -22,7 +22,7 @@ const layerNames={risk:['危险区','#ff6359'],exitkey:['撤离点','#a3f2cb'],s
 const visible={risk:true,exitkey:true,safe:true,un:true,transit:true,text:true,names:false,plan:true,trace:true,grid:false,levels:true,notes:true};
 let mode='core',area=null,exit=null,tab='areas',filter='all',hot='',listOffset=0;
 let width=1,height=1,view={x:610,y:621,z:1.5},target=view,anim=0,toastTimer;
-const initial={core:[611,625,423,372],all:[591,623,22900,22900],near:[748.5,536,1775,1204],wild:areas.wild.cam};
+const initial={core:[611,625,423,372],all:[2300,220,17800,20100],near:[748.5,536,1775,1204],wild:areas.wild.cam};
 const clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),svg=(tag,atts,child='')=>'<'+tag+' '+atts+'>'+child+'</'+tag+'>';
 function path(d,stroke,thick=1,fill='none',more=''){
 return '<path d="'+d+'" stroke="'+stroke+'" stroke-width="'+thick+'" fill="'+fill+'" '+more+'/>'}
@@ -52,6 +52,15 @@ GEO.areas.forEach((p,i)=>zonePaths[zoneOrder[i]]=p);
 zonePaths.port=GEO.un[0];zonePaths.west=GEO.un[1];zonePaths.carrier=GEO.un[2]+' L605 697 L605 690 L600 684Z';
 zonePaths.blast='M539.5 623a51.5 51.5 0 1 1 103 0a51.5 51.5 0 1 1 -103 0Z';
 const gatePaths=GEO.gates,linkPaths=GEO.links,coast=GEO.shore;
+// The offshore mask is below the original survey and above the two extended terrain tiles.
+// Clip the western edge independently of the zoom or visibility of the shelter layer.
+function pacificWest(y) {
+ const a=PACIFIC_EDGE;
+ let lo=0,hi=a.length-1;
+ while(hi-lo>1){const k=(lo+hi)>>1;if(a[k][1]>y)hi=k;else lo=k}
+ const [x0,y0]=a[lo],[x1,y1]=a[hi];
+ return x0+(x1-x0)*clamp((y-y0)/(y1-y0),0,1)
+}
 function paintBase(){
  const [edge,west,rim,coastal]=GEO.borders;
  let s='<defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M0 50V0H50" stroke="#e0f6ff44" stroke-width="1" fill="none"/></pattern><pattern id="stripes" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0V5" stroke="#35d8fe50" stroke-width="1.2"/></pattern></defs>';
@@ -59,11 +68,14 @@ function paintBase(){
  s+='<image id="farTile" href="frontier.webp" x="-11697" y="-11665" width="24576" height="24576"/>';
  const blend='preserveAspectRatio="none" style="mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent),linear-gradient(to bottom,transparent,black 10%,black 90%,transparent);mask-composite:intersect;mask-size:100% 100%;transform-box:fill-box"';
  s+='<image id="midTile" href="approach.webp" x="-1457" y="-1425" width="4096" height="4096" '+blend+'/>';
+ const edgeD='M-11702 -11670 L'+PACIFIC_EDGE.map(p=>p.join(' ')).join(' ')+' L-11702 12916Z';
+ s+='<g id="pacific" pointer-events="none">'+path(edgeD,'none',0,'#081b2b')+'</g>';
  s+='<image href="world.webp" x="-139" y="-66" width="1775" height="1204" '+blend+'/>';
  s+='<image href="city.webp" x="335" y="413" width="570" height="430" preserveAspectRatio="none" style="mask-image:linear-gradient(to right,transparent,black 18%,black 81%,transparent),linear-gradient(to bottom,transparent,black 14%,black 84%,transparent);mask-composite:intersect;mask-size:100% 100%;transform-box:fill-box"/>';
  s+='<rect x="-11697" y="-11665" width="24576" height="24576" fill="url(#fall)"/>';
- s+=group('grid','<rect x="-11697" y="-11665" width="24576" height="24576" fill="url(#grid)"/>');
- s+=group('safe',casing(smooth(rim,4),'#60dc97',2.05)+'<g class="cityDetail">'+casing(coastal,'#60dc97',1.7)+path('M465 686 Q436 680 412 684 M455 823 Q483 814 507 805','#70efae',1.3,'none','stroke-dasharray="6 5"')+'</g>');
+ s+='<defs><clipPath id="surveyGrid"><path clip-rule="evenodd" d="M-11697 -11665h24576v24576h-24576Z '+edgeD+'"/></clipPath></defs>';
+ s+=group('grid','<rect x="-11697" y="-11665" width="24576" height="24576" clip-path="url(#surveyGrid)" fill="url(#grid)"/>');
+ s+=group('safe',casing(smooth(rim,4),'#60dc97',2.05)+'<g class="cityDetail">'+casing(coastal,'#60dc97',1.7)+'</g>');
  let danger=[edge,west].map(x=>casing(smooth(x,5),'#ff6456',2.15)).join('')+'<g class="cityDetail">';
  for(let a of zoneOrder.map(id=>areas[id])){let d=zonePaths[a.id];danger+=casing(d,a.id==='lab'?'#ff554e':'#ff8272',a.id==='lab'?2:1.15,a.id==='lab'?'#ef58434f':'#ec50301c')}
  danger+=path('M510 523L530 523 530 541 510 541Z','#ff7162',1.15);
@@ -180,12 +192,16 @@ function position(){
 function bounds(v){
  const {cx,cy,extent}=PLOT,min=Math.min(width,height)/24576;
  const z=clamp(v.z,min,Math.max(28,width/64)),rx=Math.min(extent,width/(2*z)),ry=Math.min(extent,height/(2*z));
- return {x:clamp(v.x,cx-extent+rx,cx+extent-rx),y:clamp(v.y,cy-extent+ry,cy+extent-ry),z}
+ const y=clamp(v.y,cy-extent+ry,cy+extent-ry);
+ // Keep the Pacific as negative space. Only limited off-shore panning is useful.
+ const minX=Math.max(cx-extent+rx,pacificWest(y)-rx*.15);
+ const maxX=cx+extent-Math.min(rx,extent*.74);
+ return {x:clamp(v.x,Math.min(minX,maxX),maxX),y,z}
 }
 function fit(frame){
  let [x,y,w,h]=frame,all=frame===initial.all;
  let sy=small()?119:165,sx=small()?42:106;
- if(all)return bounds({x,y,z:Math.min((width-sx*.4)/w,(height-sy*.65)/h)});
+ if(all)return bounds({x,y,z:Math.min((width-sx*.62)/w,(height-sy*.92)/h)});
  return bounds({x,y,z:Math.min(Math.max(width*.7,width-sx)/w,Math.max(height*.57,height-sy)/h)})}
 function fly(dest,animate=true){
  cancelAnimationFrame(anim);const start=view,t0=performance.now();target=bounds(dest);
@@ -296,7 +312,7 @@ const actions={
  collapse(){ $('atlas').classList.toggle('closed');resize()},
  layers(){let open=$('layers').hidden;$('layers').hidden=!open;$('layerBtn').setAttribute('aria-expanded',open)},
  fullscreen:async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{tip('当前窗口不支持全屏')}},
- annotate(){notes.toggle()},near(){fly(fit(initial.near))},fitLevel:shelter.fitLevel,zoomSite:shelter.zoomSite,clearSite:shelter.clearSite,
+ annotate(){notes.toggle()},panorama(){fly(fit(initial.all))},near(){fly(fit(initial.near))},fitLevel:shelter.fitLevel,zoomSite:shelter.zoomSite,clearSite:shelter.clearSite,
  lvlDown(){shelter.changeLevel(shelter.level-1)},lvlUp(){shelter.changeLevel(shelter.level+1)},
  in(){zoomBy(1.4)},out(){zoomBy(1/1.4)},fit(){fitCurrent()},share,back,
  info(){$('info').showModal()},closeInfo(){$('info').close()},clear(){$('query').value='';drawList();$('query').focus()},

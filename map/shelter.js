@@ -34,12 +34,13 @@ function makeShelter(){
  }
  function check(x,y){
   const dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy),need=requirement(d);
-  if(d>limit)return {d,reason:'超出无人区'};
-  if(ctx.isPointInPath(district,x,y))return {d,reason:'中心区或过渡区'};
+  if(d>limit+1e-6)return {d,reason:'超出无人区'};
+  if(x<pacificWest(y))return {d,reason:'水域'};
   const tile=(Math.max(Math.abs(dx),Math.abs(dy))<2048&&tiles[1])||tiles[0];
   if(!tile)return {d,reason:'正在读取地形'};
   const {bits,s,step}=tile;
   if(!bits[Math.floor(dy/step+s/2)*s+Math.floor(dx/step+s/2)])return {d,reason:'水域'};
+  if(ctx.isPointInPath(district,x,y))return {d,reason:'中心区或过渡区'};
   return {d,need,ok:level>=need}
  }
  function read(hash){
@@ -61,7 +62,7 @@ function makeShelter(){
    '<input id="lv" type="range" min="1" max="114" value="'+level+'" step="1" aria-label="角色等级"><div class="ticks">'+[1,30,60,90,114].map(i=>'<button data-level="'+i+'">'+i+'</button>').join('')+'</div>'+
    '<div class="radiusRow"><span>可建半径</span><b id="radiusValue"></b></div>'+
    '<div class="tools"><button class="eyeLevel" data-toggle="levels"></button><button data-act="fitLevel">'+icon('locate')+'查看范围</button></div></div>'+
-   '<div id="siteResult" aria-live="polite"></div><div class="tools"><button data-act="near">原图范围</button><button data-act="fit">无人区全景</button></div></section>'
+   '<div id="siteResult" aria-live="polite"></div><div class="tools"><button data-act="near">原图范围</button><button data-act="panorama">无人区全景</button></div></section>'
  }
  function refresh(){
   if($('lv')){
@@ -70,7 +71,7 @@ function makeShelter(){
    $('lv').style.setProperty('--value',((level-1)/113*100)+'%');
    $('radiusValue').innerHTML=fmt(radius(level))+' <small>/ 10,240</small>';
    document.querySelector('.eyeLevel').innerHTML=icon('eye')+(enabled()?'隐藏':'显示')+'等级线';
-   let t='<div class="hint"><strong>点地图查看地块要求</strong><p>绿线内高亮的陆地可建庇护所。离中心区越远，建造所需等级越高。满级为 114 级。</p></div>';
+   let t='<div class="hint"><strong>点地图查看地块要求</strong><p>绿色高亮为当前可建陆地。离中心区越远，所需等级越高。海面不显示等级线。</p></div>';
    if(site){
     const {d,need,ok,reason}=check(...site);
     t='<div class="plot '+(ok?'available':'held')+'"><div><strong>'+(reason?'不可建造':ok?'可建庇护所':'还差 '+(need-level)+' 级')+'</strong><button title="清除选址" aria-label="清除选址" data-act="clearSite">'+icon('x')+'</button></div>'+
@@ -90,6 +91,7 @@ function makeShelter(){
  }
  function pick(x,y){
    if(!isWild())return;
+   if(check(x,y).reason==='水域'||Math.hypot(x-cx,y-cy)>limit){probe.hidden=true;return}
    site=[x,y].map(q=>Math.round(q*10)/10);
    if(!enabled()){visible.levels=true;applyLayers()}
    refresh();position();saveLink();probe.hidden=true;
@@ -97,7 +99,9 @@ function makeShelter(){
  }
  function peek(u,v,e){
    if(!isWild()||!enabled()||e.pointerType==='touch'||e.buttons||notes.active||e.target.closest('button')||u<10||v<8){probe.hidden=true;return}
-   let p=check(...world(u,v));probe.hidden=false;
+   let p=check(...world(u,v));
+   if(p.reason){probe.hidden=true;return}
+   probe.hidden=false;
    probe.textContent=p.reason||('Lv. '+p.need+'  ·  '+(p.ok?'可建造':'还差 '+(p.need-level)+' 级'));
    probe.classList.toggle('ok',!!p.ok);
    probe.style.left=clamp(u+14,5,width-155)+'px';probe.style.top=(v<58?v+20:v-40)+'px'
@@ -109,11 +113,11 @@ function makeShelter(){
  });
  document.addEventListener('change',e=>{if(e.target.id==='lvNum'){if(e.target.value)changeLevel(+e.target.value);e.target.value=level}});
  document.addEventListener('click',e=>{const el=e.target.closest('[data-level]');if(el)changeLevel(+el.dataset.level)});
- function fitLevel(){const size=radius(level)*2;fly(fit([cx,cy,size,size]))}
+ function fitLevel(){const r=radius(level);fly(fit([cx+.16*r,cy-.035*r,1.8*r,2*r]))}
  function zoomSite(){if(site)fly(fit([...site,740,545]))}
  function clearSite(){site=null;refresh();position();saveLink()}
  function paint(boxes,blocked){
-   canvas.hidden=!enabled();if(!enabled())return;
+   canvas.hidden=!enabled()||!tiles[0]||!tiles[1];if(canvas.hidden)return;
    const c=mapCanvas(canvas),[ox,oy]=project(cx,cy),z=view.z,limitPx=z*limit,r=z*radius(level);
    const toScreen=(i,a)=>[ox+Math.cos(a)*radius(i)*z,oy+Math.sin(a)*radius(i)*z];
    const arc=(r)=>{c.beginPath();c.arc(ox,oy,r,0,Math.PI*2)};
@@ -123,13 +127,7 @@ function makeShelter(){
    c.save();c.translate(ox-cx*z,oy-cy*z);c.scale(z,z);
    const clip=new Path2D(district);clip.rect(cx-extent,cy-extent,2*extent,2*extent);
    c.clip(clip,'evenodd');c.scale(1/z,1/z);c.translate(cx*z-ox,cy*z-oy);
-   c.save();arc(r);c.clip();c.globalAlpha=.22;
-   for(const [i,m] of tiles.entries())if(m){
-     let size=m.s*m.step*z,ax=ox-size/2,ay=oy-size/2;
-     if(i===1)c.clearRect(ax,ay,size,size);
-     c.drawImage(m.t,ax,ay,size,size)
-   }
-   c.restore();
+   c.save();arc(r);c.fillStyle="rgba(85,245,172,.21)";c.fill();c.restore();
    const spacing=PLOT.step*z,minor=spacing>6?1:spacing>2.3?5:10;
    const major=spacing>34?1:spacing>8?5:spacing>3?15:30;
    const levels=Array.from({length:max},(_,i)=>i+1).filter(l=>l===level||l===max||l===1||l%minor===0||l%major===0);
@@ -148,6 +146,19 @@ function makeShelter(){
      c.beginPath();c.moveTo(ox+r*Math.cos(a),oy+r*Math.sin(a));c.lineTo(ox+(r+d)*Math.cos(a),oy+(r+d)*Math.sin(a));c.lineWidth=1.4;c.strokeStyle='#adffdc';c.stroke()
    }
    c.restore();
+   // Apply the same two-scale land mask to the fill, rings, outer edge and tick marks.
+   // Use the near mask exclusively inside its tile. This also removes the joins over water.
+   const side=tiles[1].s*tiles[1].step*z,nearX=ox-side/2,nearY=oy-side/2;
+   for(const [i,m] of tiles.entries()){
+     const size=m.s*m.step*z,ax=ox-size/2,ay=oy-size/2;
+     if(ax>width||ay>height||ax+size<0||ay+size<0)continue;
+     if(i===0&&nearX<0&&nearY<0&&nearX+side>=width&&nearY+side>=height)continue;
+     c.save();c.beginPath();if(!i)c.rect(-1,-1,width+2,height+2);
+     c.rect(nearX,nearY,side,side);c.clip('evenodd');
+     c.globalCompositeOperation='destination-in';
+     c.imageSmoothingEnabled=m.step*z<1.25;
+     c.drawImage(m.t,ax,ay,size,size);c.restore()
+   }
    const label=(txt,x,y,fg,bg,dim=1)=>{
       c.font='bold '+(small()?10.5:12)+'px Consolas, "Microsoft YaHei", sans-serif';
       const w=Math.ceil(c.measureText(txt).width+14),h=small()?18:21;
@@ -156,7 +167,7 @@ function makeShelter(){
       boxes.push([x,y,w,h]);c.globalAlpha=dim;c.beginPath();c.roundRect(x-w/2,y-h/2,w,h,4);c.fillStyle=bg;c.fill();
       c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';c.fillText(txt,x,y+.6);c.globalAlpha=1;return true
    };
-   if(site&&isWild()){
+   if(site&&isWild()&&check(...site).reason!=='水域'){
      const [a,b]=project(...site),p=check(...site),col=p.ok?'#84ffcc':'#ffd091';
      c.beginPath();c.arc(a,b,7,0,Math.PI*2);c.fillStyle='#0d1c26';c.fill();c.lineWidth=2;c.strokeStyle=col;c.stroke();c.beginPath();c.arc(a,b,2.3,0,7);c.fillStyle=col;c.fill();
      const t=p.reason||'Lv.'+p.need+(p.ok?' 可建造':' 未解锁');
@@ -166,13 +177,17 @@ function makeShelter(){
      const focus=i===level,d=z*radius(i);
      if(d<minD||d>maxD||d<(focus?8:22))continue;
      const mid=Math.atan2(height/2-oy,width/2-ox);
-     let angles=[-.73,-2.40,.73,2.40,0,Math.PI,-1.57,1.57,mid];
+     let angles=[-.73,-.12,.54,-1.20,-1.79,.93,-2.15,1.23,mid];
      if(focus)angles.unshift(-.33);
      // A cropped high-zoom ring may only present a very small arc on screen.
      for(let off=1;off<=10;off++)angles.push(mid-off*29/d,mid+off*29/d);
      for(let a of angles){
        const [x,y]=toScreen(i,a);
-       if(ctx.isPointInPath(district,...world(x,y)))continue;
+       if(!check(...world(x,y)).need)continue;
+       // When possible keep the entire badge on dry ground, including at the coast.
+       if([[23,0],[-23,0],[0,9],[0,-9]].some(([dx,dy])=>{
+         const [u,v]=world(x+dx,y+dy);return u<pacificWest(v)||check(u,v).reason==='水域';
+       }))continue;
        if(label('Lv.'+i,x,y,focus?'#0b241b':i<level?'#a5ffde':'#ffe0b7',focus?'#8affc9':'#0b141bef'))break
      }
    }
