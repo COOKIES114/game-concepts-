@@ -1,6 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const icons={
+pen:'M4 16 16 4Q18 2 20 4Q22 6 20 8L8 20 3 21Z M14 6l4 4 M13 21h8',home:'M2 12 12 3 22 12M5 10V21H19V10M10 21V15H14V21',
 search:'M20 20l-4.5-4.5 M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0',
 collapse:'M4 4h16v16H4z M9 4v16 M16 9l-3 3 3 3',menu:'M3 6h18M3 12h18M3 18h18',
 help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9.3 9a2.7 2.7 0 1 1 4.2 2.2Q12 12 12 14M12 17h.01',
@@ -17,11 +18,11 @@ document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.datase
 const areas=Object.fromEntries(AREAS.map(a=>[a.id,a])),exits=Object.fromEntries(EXITS.map(e=>[e.code,e]));
 const stage=$('stage'),surface=$('surface'),map=$('map'),pins=$('pins'),small=()=>stage.clientWidth<650;
 const modes={all:'全域',core:'中心区',wild:'无人区'};
-const layerNames={risk:['危险区','#ff6359'],exitkey:['撤离点','#a3f2cb'],safe:['安全区','#5fdb91'],un:['UN控制区域','#4fd8ff'],transit:['转运线','#d6baff'],text:['区域名称','text'],names:['撤离点全名','out'],plan:['外围建议点','eye'],trace:['区内动线','eye'],grid:['参考网格','grid']};
-const visible={risk:true,exitkey:true,safe:true,un:true,transit:true,text:true,names:false,plan:true,trace:true,grid:false};
+const layerNames={risk:['危险区','#ff6359'],exitkey:['撤离点','#a3f2cb'],safe:['安全区','#5fdb91'],un:['UN控制区域','#4fd8ff'],transit:['转运线','#d6baff'],text:['区域名称','text'],names:['撤离点全名','out'],plan:['外围建议点','eye'],trace:['区内动线','eye'],grid:['参考网格','grid'],levels:['庇护所等级线','home'],notes:['我的批注','pen']};
+const visible={risk:true,exitkey:true,safe:true,un:true,transit:true,text:true,names:false,plan:true,trace:true,grid:false,levels:true,notes:true};
 let mode='core',area=null,exit=null,tab='areas',filter='all',hot='',listOffset=0;
 let width=1,height=1,view={x:610,y:621,z:1.5},target=view,anim=0,toastTimer;
-const initial={core:[611,625,423,372],all:[748.5,526,1775,1204],wild:areas.wild.cam};
+const initial={core:[611,625,423,372],all:[591,623,22900,22900],near:[748.5,536,1775,1204],wild:areas.wild.cam};
 const clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),svg=(tag,atts,child='')=>'<'+tag+' '+atts+'>'+child+'</'+tag+'>';
 function path(d,stroke,thick=1,fill='none',more=''){
 return '<path d="'+d+'" stroke="'+stroke+'" stroke-width="'+thick+'" fill="'+fill+'" '+more+'/>'}
@@ -47,25 +48,28 @@ function group(id,s){return '<g data-layer="'+id+'">'+s+'</g>'}
 function casing(d,c,w,fill='none',extra=''){return path(d,'#030e16ac',w+1.65,fill)+path(d,c,w,'none',extra)}
 const zonePaths={};
 const zoneOrder=['street','lab','test','gold','forest','campus','under','bridge'];
-GEO.areas.forEach((p,i)=>zonePaths[zoneOrder[i]]=smooth(p,i===1?.65:3.25));
-zonePaths.port=smooth(GEO.un[0]);zonePaths.west=smooth(GEO.un[1]);zonePaths.carrier=smooth(GEO.un[2]+'Z');
+GEO.areas.forEach((p,i)=>zonePaths[zoneOrder[i]]=p);
+zonePaths.port=GEO.un[0];zonePaths.west=GEO.un[1];zonePaths.carrier=GEO.un[2]+' L605 697 L605 690 L600 684Z';
 zonePaths.blast='M539.5 623a51.5 51.5 0 1 1 103 0a51.5 51.5 0 1 1 -103 0Z';
-const gatePaths=GEO.gates.map(d=>smooth(d)),linkPaths=GEO.links.map(d=>smooth(d,6));
-const coast=GEO.shore.map(d=>smooth(d,2));
+const gatePaths=GEO.gates,linkPaths=GEO.links,coast=GEO.shore;
 function paintBase(){
  const [edge,west,rim,coastal]=GEO.borders;
  let s='<defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M0 50V0H50" stroke="#e0f6ff44" stroke-width="1" fill="none"/></pattern><pattern id="stripes" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0V5" stroke="#35d8fe50" stroke-width="1.2"/></pattern></defs>';
- s+='<image href="world.webp" x="-139" y="-66" width="1775" height="1204" preserveAspectRatio="none"/>';
+ s+='<defs><radialGradient id="fall"><stop offset="0%" stop-color="#040c1b" stop-opacity=".16"/><stop offset="83.3%" stop-color="#040c1b" stop-opacity=".16"/><stop offset="83.4%" stop-color="#09151e" stop-opacity=".5"/><stop offset="100%" stop-color="#09151e" stop-opacity="1"/></radialGradient></defs>';
+ s+='<image id="farTile" href="frontier.webp" x="-11697" y="-11665" width="24576" height="24576"/>';
+ const blend='preserveAspectRatio="none" style="mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent),linear-gradient(to bottom,transparent,black 10%,black 90%,transparent);mask-composite:intersect;mask-size:100% 100%;transform-box:fill-box"';
+ s+='<image id="midTile" href="approach.webp" x="-1457" y="-1425" width="4096" height="4096" '+blend+'/>';
+ s+='<image href="world.webp" x="-139" y="-66" width="1775" height="1204" '+blend+'/>';
  s+='<image href="city.webp" x="335" y="413" width="570" height="430" preserveAspectRatio="none" style="mask-image:linear-gradient(to right,transparent,black 18%,black 81%,transparent),linear-gradient(to bottom,transparent,black 14%,black 84%,transparent);mask-composite:intersect;mask-size:100% 100%;transform-box:fill-box"/>';
- s+='<rect x="-139" y="-66" width="1775" height="1204" fill="#030e1d" opacity=".18"/>';
- s+=group('grid','<rect x="-139" y="-66" width="1775" height="1204" fill="url(#grid)"/>');
- s+=group('safe',[rim,coastal,'M70 63 L67 45 86 51'].map(x=>casing(smooth(x,4),'#60dc97',2.05)).join('')+path('M458 684 L436 680 412 684 M455 823L484 812 510 800','#70efae',1.3,'none','stroke-dasharray="6 5"'));
- let danger=[edge,west].map(x=>casing(smooth(x,5),'#ff6456',2.15)).join('');
+ s+='<rect x="-11697" y="-11665" width="24576" height="24576" fill="url(#fall)"/>';
+ s+=group('grid','<rect x="-11697" y="-11665" width="24576" height="24576" fill="url(#grid)"/>');
+ s+=group('safe',casing(smooth(rim,4),'#60dc97',2.05)+'<g class="cityDetail">'+casing(coastal,'#60dc97',1.7)+path('M465 686 Q436 680 412 684 M455 823 Q483 814 507 805','#70efae',1.3,'none','stroke-dasharray="6 5"')+'</g>');
+ let danger=[edge,west].map(x=>casing(smooth(x,5),'#ff6456',2.15)).join('')+'<g class="cityDetail">';
  for(let a of zoneOrder.map(id=>areas[id])){let d=zonePaths[a.id];danger+=casing(d,a.id==='lab'?'#ff554e':'#ff8272',a.id==='lab'?2:1.15,a.id==='lab'?'#ef58434f':'#ec50301c')}
- danger+=path('M505 521L503 547 524 547M508 523L508 541 530 541 530 521','#ff7162',1.15);
+ danger+=path('M510 523L530 523 530 541 510 541Z','#ff7162',1.15);
  for(let r of [51.5,19.4,6.5])danger+='<circle cx="591" cy="623" r="'+r+'" fill="#ff854115" stroke="'+(r>7?'#ffad68':'#ff6a59')+'" stroke-width="'+(r>7?1.45:2)+'"/>';
- s+=group('risk',danger);
- let blue=casing(zonePaths.port,'#56dafe',1.85,'#10bade33')+casing(zonePaths.west,'#56dafe',1.85,'#10bade33')+path(zonePaths.port+' '+zonePaths.west,'none',0,'url(#stripes)')+path(smooth(GEO.un[2]),'#60dcff',1.85,'#15b3dc1f','stroke-dasharray="5 5"');
+ s+=group('risk',danger+'</g>')+'<g class="cityDetail">';
+ let blue=casing(zonePaths.port,'#56dafe',1.85,'#10bade33')+casing(zonePaths.west,'#56dafe',1.85,'#10bade33')+path(zonePaths.port+' '+zonePaths.west,'none',0,'url(#stripes)')+path(GEO.un[2],'#60dcff',1.85,'#15b3dc1f','stroke-dasharray="5 5"');
  blue+=path('M633 671L637 673 642.5 687 640 689 637 686 633 674Z','#94edff',1.7,'#167395')+path('M634.8 673.6L640.7 686.9M636.5 678.2L640 680.4','#abdce7',1);
  s+=group('un',blue);
  let links=gatePaths.map(d=>casing(d,'#decbff',1.4,'#bca3fb37')).join('');
@@ -75,13 +79,13 @@ function paintBase(){
  s+=group('exitkey',coast.map((d,i)=>'<g id="shore'+i+'">'+casing(d,'#a3f2cb',5)+path(d,'#38876a',1.4,'none','stroke-dasharray="2 4"')+'</g>').join(''));
  s+='<g id="selected" pointer-events="none"></g><g fill="transparent" stroke="transparent" style="cursor:pointer" id="hits">';
  for(let id of ['blast','forest','street','lab','test','gold','campus','under','bridge','port','west','carrier'])s+=path(zonePaths[id],'transparent',0,'transparent','data-area="'+id+'" data-layer="'+(areas[id].tint==='un'?'un':'risk')+'"');
- s+=coast.map((d,i)=>path(d,'transparent',17,'none','pointer-events="stroke" data-layer="exitkey" data-exit="E'+(i+15)+'"')).join('')+'</g>';
+ s+=coast.map((d,i)=>path(d,'transparent',17,'none','pointer-events="stroke" data-layer="exitkey" data-exit="E'+(i+15)+'"')).join('')+'</g></g>';
  map.innerHTML=s;
 }
 function highlight(){
  let a=area,el=$('selected'),s='';
  if(a&&zonePaths[a.id]&&visible[a.tint])s+=path(zonePaths[a.id],a.tint==='un'?'#8be9ff':'#ffad92',2.35,a.tint==='un'?'#3ad4ff21':'#ff724712');
- if(a&&visible.trace&&(!exit||exit.proposed)&&(!exit||visible.plan))s+=casing(smooth(TRACES[a.id],a.tint==='outer'?18:3),'#ffe0a4',1.9,'none','stroke-dasharray="5 5"');
+ if(a&&visible.trace&&(!exit||exit.proposed)&&(!exit||visible.plan))s+=casing(a.id==='blast'?GEO.links.slice(3).join(' '):smooth(TRACES[a.id],a.tint==='outer'?18:3),'#ffe0a4',1.9,'none','stroke-dasharray="5 5"');
  if(exit&&visible.exitkey){if(exit.shore!=null)s+=path(coast[exit.shore],'#e6fff4',7);s+='<circle id="focusRing" cx="'+exit.x+'" cy="'+exit.y+'" stroke="#adffcf" fill="#abfbd314" stroke-width="1.4" stroke-dasharray="4 4"/>'}
  el.innerHTML=s;
 }
@@ -105,7 +109,11 @@ function makePins(){
 function project(x,y){return [width/2+(x-view.x)*view.z,height/2+(y-view.y)*view.z]}
 function world(x,y){return [view.x+(x-width/2)/view.z,view.y+(y-height/2)/view.z]}
 function position(){
- const z=view.z,mini=small(),boxes=[],{x,y}=view;
+ const z=view.z,mini=small(),boxes=[],{x,y}=view,far=z<.19;
+ map.classList.toggle('overview',far);
+ map.classList.toggle('distant',z<.09);
+ const step=z<.12?2000:z<.5?500:50;
+ if(visible.grid){let g=$('grid');g.setAttribute('width',step);g.setAttribute('height',step);g.firstChild.setAttribute('d','M0 '+step+'V0H'+step)}
  map.setAttribute('viewBox',[x-width/2/z,y-height/2/z,width/z,height/z].join(' '));
  if($('focusRing'))$('focusRing').setAttribute('r',27/z);
  function blocked(x,y,w,h,pad=0){
@@ -121,7 +129,7 @@ function position(){
  const order=pinExits.slice().sort((a,b)=>rank(a[1])-rank(b[1]));
  const labels=[];
  for(let [p,e,b] of order){
-  if(!visible.exitkey||grouped&&!e.proposed&&!isHot(e)||e.proposed&&!visible.plan)continue;
+  if(far&&!isHot(e)||!visible.exitkey||grouped&&!e.proposed&&!isHot(e)||e.proposed&&!visible.plan)continue;
   const [u,v]=project(e.x,e.y);if(!fits(u,v,5)||!isHot(e)&&((v<57&&(Math.abs(u-width/2)<124||u>width-122))||v>height-(mini?50:85)&&u<(mini?width:465)))continue;
   const selected=isHot(e);
   if(!selected&&blocked(u,v,mini?17:20,mini?17:20,1.5))continue;
@@ -148,7 +156,7 @@ function position(){
  for(let k of labels)if(k[5])nameExit(...k);
  const sortA=a=>(active(a)?0:a.id==='blast'?1:a.id==='wild'||a.id==='edge'?2:3);
  if(visible.text)for(let [p,a] of pinAreas.slice().sort((a,b)=>sortA(a[1])-sortA(b[1]))){
-  let [u,v]=project(...a.pos);let focus=active(a);
+  if(far)continue;let [u,v]=project(...a.pos);let focus=active(a);
   if(!fits(u,v)||!focus&&(v<(mini?55:72)||v>height-(mini?52:74))||(!focus&&a.tint!=='outer'&&grouped))continue;
   if(a.id==='wild')p.textContent=mini?'无人区':'无人区（无缝地图）';
   let w=a.id==='wild'&&!mini?217:a.name.length*(mini?11:14)+(mini?21:29),h=mini?22:26;
@@ -161,22 +169,23 @@ function position(){
   }
  }
  for(let k of labels)if(!k[5])nameExit(...k);
- if(visible.text&&area&&!exit)for(let [p,a,x0,y0]of pinMarks){
+ if(!far&&visible.text&&area&&!exit)for(let [p,a,x0,y0]of pinMarks){
   if(area!==a)continue;let [u,v]=project(x0,y0),w=p.textContent.length*12+14;
   if(!fits(u,v,20))continue;
   for(let d of [0,18,-18])if(!blocked(u,v+d,w,18,2)){place(p,u,v+d,w,18);break}
  }
+ shelter.paint(boxes,blocked);notes.paint();
  $('mag').textContent=(z/fit(initial.all).z).toFixed(1)+'×';
 }
 function bounds(v){
- const min=Math.min(width/1775,height/1204);
- const z=clamp(v.z,min,Math.max(28,min*42)),rx=Math.min(887.5,width/(2*z)),ry=Math.min(602,height/(2*z));
- return {x:clamp(v.x,-139+rx,1636-rx),y:clamp(v.y,-66+ry,1138-ry),z}
+ const {cx,cy,extent}=PLOT,min=Math.min(width,height)/24576;
+ const z=clamp(v.z,min,Math.max(28,width/64)),rx=Math.min(extent,width/(2*z)),ry=Math.min(extent,height/(2*z));
+ return {x:clamp(v.x,cx-extent+rx,cx+extent-rx),y:clamp(v.y,cy-extent+ry,cy+extent-ry),z}
 }
 function fit(frame){
  let [x,y,w,h]=frame,all=frame===initial.all;
- let sy=small()?104:150,sx=small()?24:106;
- if(all)return bounds({x,y,z:Math.min(width/w,height/h)});
+ let sy=small()?119:165,sx=small()?42:106;
+ if(all)return bounds({x,y,z:Math.min((width-sx*.4)/w,(height-sy*.65)/h)});
  return bounds({x,y,z:Math.min(Math.max(width*.7,width-sx)/w,Math.max(height*.57,height-sy)/h)})}
 function fly(dest,animate=true){
  cancelAnimationFrame(anim);const start=view,t0=performance.now();target=bounds(dest);
@@ -197,7 +206,7 @@ function zoomBy(k,x=width/2,y=height/2){
 function resize(){
  width=stage.clientWidth;height=stage.clientHeight;
  if(width<1||height<1)return;
- fitCurrent(false)
+ fitCurrent(false);shelter.refresh()
 }
 const tip=s=>{clearTimeout(toastTimer);$('toast').textContent=s;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,1650)};
 const code=n=>'E'+String(n).padStart(2,'0'),byNum=n=>exits[code(n)];
@@ -233,7 +242,7 @@ function detail(){
  let a=area,e=exit,connections=e?[]:a.exits.length?a.exits:TRANSFERS[a.id],heroTitle=e?e.name:a.title;
  let extra=e?(e.proposed?'外围建议点':e.kind)+'　/　'+e.code:a.type;
  let s='<div class="backline"><button data-act="back">'+icon('back')+(e?'返回区域':'返回目录')+'</button><button data-act="share" title="复制当前位置链接">'+icon('link')+'分享</button></div>';
- s+='<div class="hero" style="--tint:var(--'+(e?'green':a.tint)+');'+thumb(a)+'"><small><i></i>'+extra+'</small><h2>'+heroTitle+'</h2></div>';
+ if(a.id==='wild'&&!e)s+=shelter.panel();else s+='<div class="hero" style="--tint:var(--'+(e?'green':a.tint)+');'+thumb(a)+'"><small><i></i>'+extra+'</small><h2>'+heroTitle+'</h2></div>';
  const para=t=>'<p class="desc">'+t+'</p>';
  if(e){
  s+=groupTitle('到达方式')+para(e.note)+para(e.shore!=null?'高亮的整段岸线都可用于撤离，圆形箭头是这段岸线的定位标记。':e.proposed?'这是给外围地图补充的建议点，使用虚线边框标记。':'在方形箭头标记的位置撤离。');
@@ -249,15 +258,19 @@ function detail(){
 function applyLayers(){
  document.querySelectorAll('#map [data-layer]').forEach(g=>g.style.display=visible[g.dataset.layer]?'':'none')
  const btn=(id,pop=false)=>{let [t,c]=layerNames[id];return '<button data-toggle="'+id+'" aria-pressed="'+visible[id]+'" title="'+(visible[id]?'隐藏':'显示')+t+'">'+(c[0]==='#'?'<i class="key '+id+'" style="--k:'+c+'">'+(id==='exitkey'?icon('out'):'')+'</i>':icon(c))+t+(pop?'<em></em>':'')+'</button>'};
- $('legend').innerHTML=Object.keys(visible).slice(0,5).map(k=>btn(k)).join('');
+ const worldMode=(mode==='wild'||mode==='all')&&!exit&&area?.id!=='edge';
+ $('legend').innerHTML=worldMode&&visible.levels?'<div class="keyHelp"><i></i>可建陆地<i></i>当前等级<i></i>更高等级</div>':Object.keys(visible).slice(0,5).map(k=>btn(k)).join('');
+ $('atlas').classList.toggle('wilderness',worldMode);
+ shelter.refresh();
  $('layers').innerHTML=Object.keys(visible).map(k=>btn(k,true)).join('')+'<button data-act="default">恢复默认图层</button>';let tr=document.querySelector('.showTrace');if(tr)tr.innerHTML='<span class="traceKey"></span>'+(visible.trace?'隐藏':'显示')+'区内动线';highlight();position()
 }
 function hideLayers(){$('layers').hidden=true;$('layerBtn').setAttribute('aria-expanded','false')}
 function select(id,write=true,animate=true){
- hot='';hideLayers();
+ hot='';hideLayers();$('probe').hidden=true;
  if(!area)listOffset=$('list').scrollTop;
  exit=exits[id]||null;area=areas[exit?exit.area:id]||null;
  if(!area)mode=modes[id]?id:'core';else mode=area.id==='wild'?'wild':area.id==='edge'?'all':'core';
+ visible.levels=(id==='wild'||id==='all');
  if(area){
  $('atlas').classList.remove('closed');
  visible[area.tint==='outer'?'safe':area.tint]=true;visible.text=visible.exitkey=true;if(exit?.proposed||area.tint==='outer')visible.plan=true;
@@ -278,13 +291,16 @@ function back(){
  else select('core')
 }
 async function share(){try{await navigator.clipboard.writeText(location.href);tip('已复制当前位置链接')}catch{window.prompt('复制当前位置链接',location.href)}}
+const notes=makeNotes(),shelter=makeShelter();
 const actions={
  collapse(){ $('atlas').classList.toggle('closed');resize()},
  layers(){let open=$('layers').hidden;$('layers').hidden=!open;$('layerBtn').setAttribute('aria-expanded',open)},
  fullscreen:async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{tip('当前窗口不支持全屏')}},
+ annotate(){notes.toggle()},near(){fly(fit(initial.near))},fitLevel:shelter.fitLevel,zoomSite:shelter.zoomSite,clearSite:shelter.clearSite,
+ lvlDown(){shelter.changeLevel(shelter.level-1)},lvlUp(){shelter.changeLevel(shelter.level+1)},
  in(){zoomBy(1.4)},out(){zoomBy(1/1.4)},fit(){fitCurrent()},share,back,
  info(){$('info').showModal()},closeInfo(){$('info').close()},clear(){$('query').value='';drawList();$('query').focus()},
- default(){Object.keys(visible).forEach(k=>visible[k]=k!=='grid'&&k!=='names');applyLayers()}
+ default(){Object.keys(visible).forEach(k=>visible[k]=k!=='grid'&&k!=='names'&&(k!=='levels'||(mode==='all'||mode==='wild')&&!exit));applyLayers()}
 };
 document.addEventListener('fullscreenchange',()=>{let b=document.querySelector('[data-act="fullscreen"]');b.innerHTML=icon(document.fullscreenElement?'shrink':'expand');b.title=document.fullscreenElement?'退出全屏':'全屏'});
 document.addEventListener('click',e=>{
@@ -296,13 +312,13 @@ document.addEventListener('click',e=>{
  if(d.area||d.exit){select(d.area||d.exit);return}
  if(d.tab){tab=d.tab;$('query').value='';filter='all';drawList();position()}
  if(d.filter){filter=d.filter;drawList()}
- if(d.toggle){let id=d.toggle;visible[id]=!visible[id];if((id==='names'||id==='plan')&&visible[id])visible.exitkey=true;applyLayers()}
+ if(d.toggle){let id=d.toggle;visible[id]=!visible[id];if(id==='notes'&&notes.active&&!visible.notes)notes.toggle();if((id==='names'||id==='plan')&&visible[id])visible.exitkey=true;applyLayers()}
 });
 $('query').oninput=drawList;
 $('query').onkeydown=e=>{if(e.key==='Enter')$('list').querySelector('.row')?.click()};
-addEventListener('popstate',()=>select(location.hash.slice(1),false));
+addEventListener('popstate',()=>select(shelter.read(location.hash.slice(1))||'wild',false));
 document.addEventListener('keydown',e=>{
- if($('info').open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if($('editNote').open||$('info').open||e.altKey||e.ctrlKey||e.metaKey)return;
  if(e.key==='Escape'){if(!$('layers').hidden)hideLayers();else if(e.target===$('query')){actions.clear();e.target.blur()}else back();return}
  if(e.target.tagName==='INPUT')return;
  if(e.key==='/'){e.preventDefault();if(area)select('core');$('atlas').classList.remove('closed');$('query').focus();return}
@@ -310,7 +326,7 @@ document.addEventListener('keydown',e=>{
  let d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d&&stage.contains(e.target)){e.preventDefault();fly({x:view.x+d[0]*70/view.z,y:view.y+d[1]*70/view.z,z:view.z},false)}
 });
 const point=e=>{let r=stage.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
-surface.addEventListener('wheel',e=>{e.preventDefault();zoomBy(Math.exp(-clamp(e.deltaY*(e.deltaMode===1?16:1),-300,300)*.0017),...point(e))},{passive:false});
+surface.addEventListener('wheel',e=>{e.preventDefault();if(notes.drawing)return;$('probe').hidden=true;zoomBy(Math.exp(-clamp(e.deltaY*(e.deltaMode===1?16:1),-300,300)*.0017),...point(e))},{passive:false});
 const pointers=new Map();let drag=null,blockClick=0,pressed=null;
 function gesture(){
  const [a,b]=pointers.values(),[u,v]=b?[(a[0]+b[0])/2,(a[1]+b[1])/2]:a;
@@ -322,12 +338,12 @@ function resetGesture(){
 }
 surface.addEventListener('pointerdown',e=>{
  if(e.button!==0)return;hideLayers();cancelAnimationFrame(anim);
- let t=e.target.closest('[data-area],[data-exit]');if(!pointers.size){pressed=t?.dataset.area||t?.dataset.exit;blockClick=0}else{pressed=null;blockClick=Infinity}
+ let t=e.target.closest('[data-area],[data-exit]');if(!pointers.size){pressed=notes.active?null:t?.dataset.area||t?.dataset.exit||(area?.id==='wild'&&!exit?'@site':null);blockClick=0}else{pressed=null;blockClick=Infinity}
  pointers.set(e.pointerId,point(e));surface.setPointerCapture(e.pointerId);resetGesture()
 });
 surface.addEventListener('pointermove',e=>{
  let pt=point(e),[x,y]=world(...pt);$('coords').textContent='X '+Math.round(x)+'   Y '+Math.round(y);
- if(!pointers.has(e.pointerId)||!drag)return;
+ if(!pointers.has(e.pointerId)||!drag){shelter.peek(...pt,e);return}
  pointers.set(e.pointerId,pt);let p=gesture();
  if(!blockClick&&Math.hypot(p.u-drag.u,p.v-drag.v)<4)return;
  pressed=null;blockClick=Infinity;surface.classList.add('moving');hot='';
@@ -337,7 +353,7 @@ surface.addEventListener('pointermove',e=>{
 function release(e){
  if(!pointers.delete(e.pointerId))return;
  let pick=pressed;pressed=null;resetGesture();
- if(!pointers.size){blockClick=performance.now()+250;if(pick&&e.type==='pointerup')select(pick)}
+ if(!pointers.size){blockClick=performance.now()+250;if(pick&&e.type==='pointerup'){if(pick==='@site')shelter.pick(...world(...point(e)));else select(pick)}}
 }
 surface.addEventListener('pointerup',release);surface.addEventListener('pointercancel',release);
 surface.addEventListener('lostpointercapture',release);
@@ -349,5 +365,5 @@ for(let parent of [$('rail'),pins]){
  });
  parent.addEventListener('pointerleave',()=>{if(hot){hot='';position();document.querySelectorAll('.row.hot').forEach(b=>b.classList.remove('hot'))}})
 }
-paintBase();makePins();select(location.hash.slice(1)||'core',false,false);
+paintBase();makePins();select(shelter.read(location.hash.slice(1))||'wild',false,false);
 new ResizeObserver(resize).observe(stage);
