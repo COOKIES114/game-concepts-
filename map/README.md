@@ -1,0 +1,53 @@
+# 撤离地图
+
+[打开交互地图](https://cookies114.github.io/game-concepts-/map/) · [全域](https://cookies114.github.io/game-concepts-/map/#all) · [无人区](https://cookies114.github.io/game-concepts-/map/#wild)
+
+游戏地图设计草案。沿用手绘分区和五色图例，地形与线路只作玩法示意。前 22 处撤离位置来自原始标注，E23 至 E28 是外围和无人区的新增建议。所有撤离名称、地标和通行路径均可继续调整。
+
+## 浏览方式
+
+选择地名或侧栏条目打开局部地图。滚轮、双指或加减按钮缩放，拖动平移。按 `/` 搜索，按 `R` 回到所选位置，按 `Esc` 返回。区域及撤离点可单独分享链接。
+
+方形为点状撤离口，圆形标注指向连续撤离带。虚线边框代表外围建议点。黄色虚线为所选区域的建议动线，可单独隐藏。紫色转运通道和撤离位置分开显示。
+
+## 撤离目录
+
+| 编号 | 名称 | 区域 | 类型 |
+| --- | --- | --- | --- |
+| [E01](https://cookies114.github.io/game-concepts-/map/#E01) | 北站后门 | 街区 | 撤离点 |
+| [E02](https://cookies114.github.io/game-concepts-/map/#E02) | 钟楼巷口 | 街区 | 撤离点 |
+| [E03](https://cookies114.github.io/game-concepts-/map/#E03) | 旧渡口 | 街区 | 撤离点 |
+| [E04](https://cookies114.github.io/game-concepts-/map/#E04) | 南街车库 | 街区 | 撤离点 |
+| [E05](https://cookies114.github.io/game-concepts-/map/#E05) | 西门岗亭 | 校区 | 撤离点 |
+| [E06](https://cookies114.github.io/game-concepts-/map/#E06) | 北看台 | 校区 | 撤离点 |
+| [E07](https://cookies114.github.io/game-concepts-/map/#E07) | 东侧水闸 | 校区 | 撤离点 |
+| [E08](https://cookies114.github.io/game-concepts-/map/#E08) | 图书馆后梯 | 校区 | 撤离点 |
+| [E09](https://cookies114.github.io/game-concepts-/map/#E09) | 试车道西口 | 测试区 | 撤离点 |
+| [E10](https://cookies114.github.io/game-concepts-/map/#E10) | 山脚缆站 | 黄金山脉 | 撤离点 |
+| [E11](https://cookies114.github.io/game-concepts-/map/#E11) | 白塔滩头 | UN控制区域 · 西岸 | 撤离点 |
+| [E12](https://cookies114.github.io/game-concepts-/map/#E12) | 南井升降台 | 地下城 | 撤离点 |
+| [E13](https://cookies114.github.io/game-concepts-/map/#E13) | 西桥墩 | 断桥 | 撤离点 |
+| [E14](https://cookies114.github.io/game-concepts-/map/#E14) | 断桥东哨 | 断桥 | 撤离点 |
+| [E15](https://cookies114.github.io/game-concepts-/map/#E15) | 西街海堤 | 街区 | 撤离带 |
+| [E16](https://cookies114.github.io/game-concepts-/map/#E16) | 松崖海岸 | 森林 | 撤离带 |
+| [E17](https://cookies114.github.io/game-concepts-/map/#E17) | 北岬栈桥 | 测试区 | 撤离带 |
+| [E18](https://cookies114.github.io/game-concepts-/map/#E18) | 东堤引道 | 测试区 | 撤离带 |
+| [E19](https://cookies114.github.io/game-concepts-/map/#E19) | 回声岸线 | 黄金山脉 | 撤离带 |
+| [E20](https://cookies114.github.io/game-concepts-/map/#E20) | 南堤泊位 | UN控制区域 · 内港 | 撤离带 |
+| [E21](https://cookies114.github.io/game-concepts-/map/#E21) | 盐池海角 | 黄金山脉 | 撤离带 |
+| [E22](https://cookies114.github.io/game-concepts-/map/#E22) | 林口栈道 | UN控制区域 · 西岸 | 撤离带 |
+| [E23](https://cookies114.github.io/game-concepts-/map/#E23) | 北堤泵站 | 郊外过渡区 | 外围建议 |
+| [E24](https://cookies114.github.io/game-concepts-/map/#E24) | 东岭隘口 | 郊外过渡区 | 外围建议 |
+| [E25](https://cookies114.github.io/game-concepts-/map/#E25) | 北渠闸门 | 无人区 · 无缝地图 | 外围建议 |
+| [E26](https://cookies114.github.io/game-concepts-/map/#E26) | 东原货站 | 无人区 · 无缝地图 | 外围建议 |
+| [E27](https://cookies114.github.io/game-concepts-/map/#E27) | 水库南坝 | 无人区 · 无缝地图 | 外围建议 |
+| [E28](https://cookies114.github.io/game-concepts-/map/#E28) | 山前公路 | 无人区 · 无缝地图 | 外围建议 |
+
+## 维护
+
+打开 `index.html` 即可运行，不需要构建。所有背景和缩略图都从本目录加载。底图由玩家提供的卫星截图与扩绘地形组成，原始卫星图标注 © 2026 Google。
+
+- `data.js` 保存地名、局部视野、动线、相邻区域、撤离编号和说明。坐标沿用 1497 × 1052 原图的像素系，向右为正 X，向下为正 Y。
+- `geometry.js` 保存边界、岸线和转运通道的 SVG 路径。撤离带的编号索引对应 `GEO.shore`。
+- `atlas.js` 负责投影、图层、避让、搜索、拖动与分享链接。`atlas.css` 控制桌面和触屏布局。
+- `world.webp`、`city.webp` 使用同一坐标系。`places.webp` 按区域列表顺序纵向排列缩略图。
