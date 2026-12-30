@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN" data-threat="0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#040404">
+  <title>仁勋号 · 雾线撤离 | FOGLINE · Renxun</title>
+  <meta name="description" content="登上仁勋号，切换战区难度、规划撤离路线、调整配装，或进入航母甲板独立训练。Explore the interactive Fogline UI prototype.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FOGLINE · Renxun | 雾线撤离 · 仁勋号">
+  <meta property="og:description" content="Explore the carrier, gear up, and choose an extraction route in this interactive UI prototype.">
+  <meta property="og:image" content="https://cookies114.github.io/game-concepts-/fogline/renxun/assets/risk.jpg">
+  <meta property="og:image:width" content="1280"><meta property="og:image:height" content="720">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/operator.webp">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/display.woff2">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+  <symbol id="i-mark" viewBox="0 0 42 35"><path d="M3 31 15 6l7 15M12 31 27 4l12 27H20" stroke-width="3.5" stroke-linecap="square" stroke-linejoin="bevel"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-diag" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="i-guide" viewBox="0 0 24 24"><path d="M2.5 5q5-2 9.5 1 4.5-3 9.5-1v14q-5-2-9.5 1-4.5-3-9.5-1ZM12 6v14M6 9l3 .4M6 13l3 .4m6-4 3-.4m-3 4.4 3-.4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><rect x="8" y="4.5" width="9" height="15" rx="1.4" transform="rotate(43 12.5 12)"/><path d="M2 10V5h5m15 9v5h-5"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+  <symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+  <symbol id="i-reticle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24"><path d="M8.4 21v-2.9c-2.2.6-3.2-.1-4.1-1.2l-1.1-1.4M16 21v-3.7c0-1-.4-1.7-1.1-2.2 3.2-.4 5.8-2 5.8-6 0-1.5-.5-2.7-1.5-3.8.2-.7.3-2-.2-3.1-1.4-.1-2.6.6-3.7 1.4a13 13 0 0 0-6.6 0C7.5 2.8 6.2 2.1 5 2.2c-.5 1.1-.5 2.4-.2 3.1a5.3 5.3 0 0 0-1.5 3.8c0 4 2.6 5.6 5.8 6-.6.6-1 1.2-1 2.2V21"/></symbol>
+</svg>
+<div id="landing">
+  <header class="mast wrap">
+    <a class="wordmark" href="./" aria-label="Fogline · 雾线撤离"><svg class="icon mark" aria-hidden="true"><use href="#i-mark"/></svg><span>FOGLINE</span><b>雾线撤离</b></a>
+    <nav aria-label="Resources">
+      <button class="guide-open" data-guide aria-label="操作指南"><svg class="icon guide" aria-hidden="true"><use href="#i-guide"/></svg><span data-en="Controls">操作指南</span></button>
+      <button id="language" aria-label="English"><svg class="icon globe" aria-hidden="true"><use href="#i-globe"/></svg><span>EN</span></button>
+      <a class="repository" aria-label="GitHub" href="https://github.com/COOKIES114/game-concepts-#readme" target="_blank" rel="noopener"><svg class="icon git" aria-hidden="true"><use href="#i-git"/></svg><span>GitHub</span><svg class="icon diag" aria-hidden="true"><use href="#i-diag"/></svg></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="vessel">
+      <div class="sky" aria-hidden="true"></div>
+      <div class="hero-inner wrap">
+        <div class="portrait" aria-hidden="true">
+          <div class="radar">
+            <svg viewBox="0 0 600 600" fill="none">
+              <g stroke="currentColor" stroke-width="1" opacity=".45">
+                <circle cx="300" cy="300" r="266" stroke-dasharray="1 10" stroke-width="7"/>
+                <circle cx="300" cy="300" r="250" stroke-dasharray="36 4 2 4"/>
+                <path d="M300 0v63m0 474v63M0 300h63m474 0h63M86 86l31 31m366 366 31 31m0-428-31 31M117 483l-31 31"/>
+              </g>
+              <g stroke="var(--signal)" stroke-width="2">
+                <path d="M54 267A248 248 0 0 1 96 159M504 159a248 248 0 0 1 42 108M54 333a248 248 0 0 0 42 108m408 0a248 248 0 0 0 42-108"/>
+                <path d="M17 300h22m522 0h22M296 33h8"/>
+              </g>
+            </svg>
+          </div>
+          <img src="assets/operator.webp" alt="" width="1024" height="1536" fetchpriority="high" draggable="false">
+          <div class="id-tag"><i></i>OP&nbsp; / &nbsp;06</div>
+        </div>
+        <div class="intro">
+          <div class="overline"><i></i><span>CV-06</span><em>/</em><span data-en="Carrier interface">航母整备界面</span></div>
+          <h1 id="vessel"><span data-en="RENXUN">仁勋号</span><i aria-hidden="true"></i></h1>
+          <p data-en="Plan your route, check your gear, and train on the flight deck in this interactive Fogline prototype.">在雾线撤离的交互原型中规划路线、调整配装，<br>或前往航母飞行甲板训练。</p>
+          <div class="actions">
+            <a class="launch" href="#bridge" data-scene="bridge"><span data-en="Open prototype">进入原型</span><svg aria-hidden="true" viewBox="0 0 54 24"><path d="M1 12h49M31 2l10 10-10 10M41 2l10 10-10 10"/></svg></a>
+            <a class="download" href="Fogline-Renxun.html" download="Fogline-Renxun.html"><svg class="icon download" aria-hidden="true"><use href="#i-download"/></svg><span><span data-en="Download">离线下载</span><small>HTML · 7.2 MB</small></span></a>
+          </div>
+        </div>
+        <div class="threat">
+          <div class="threat-head"><svg class="icon reticle" aria-hidden="true"><use href="#i-reticle"/></svg><span data-en="Threat level">行动难度</span><i></i><span id="tier" aria-hidden="true">01 / 03</span></div>
+          <div class="levels" role="group" aria-label="行动难度 / Threat level">
+            <button type="button" data-level="0" aria-pressed="true"><i aria-hidden="true"><b></b></i><span data-en="Normal">常规</span></button>
+            <button type="button" data-level="1" aria-pressed="false"><i aria-hidden="true"><b></b><b></b></i><span data-en="Alert">警戒</span></button>
+            <button type="button" data-level="2" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b></i><span data-en="Risk">风险</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="shortcuts wrap" aria-labelledby="jump">
+      <div class="section-head"><h2 id="jump"><span data-en="Quick access">界面直达</span></h2><i></i><a href="Fogline-Renxun.html"><span data-en="Browse all 68 screens">查看全部 68 个界面</span><svg class="icon diag" aria-hidden="true"><use href="#i-diag"/></svg></a></div>
+      <div class="scenes">
+        <a class="scene" href="#map" data-scene="map">
+          <img src="assets/overview.jpg" width="1280" height="720" alt="">
+          <span class="scene-code" aria-hidden="true">01 <i>/</i> <span class="scene-en">AREA MAPS</span></span>
+          <strong data-en="Area maps">区域地图</strong><svg class="icon diag" aria-hidden="true"><use href="#i-diag"/></svg>
+        </a>
+        <a class="scene" href="#loadout" data-scene="loadout">
+          <img src="assets/loadout.jpg" width="1280" height="720" alt="">
+          <span class="scene-code" aria-hidden="true">02 <i>/</i> <span class="scene-en">LOADOUT</span></span>
+          <strong data-en="Loadout">行动配装</strong><svg class="icon diag" aria-hidden="true"><use href="#i-diag"/></svg>
+        </a>
+        <a class="scene" href="#training" data-scene="training">
+          <img src="assets/training.jpg" width="1280" height="720" alt="">
+          <span class="scene-code" aria-hidden="true">03 <i>/</i> <span class="scene-en">TRAINING</span></span>
+          <strong data-en="Training">独立训练</strong><svg class="icon diag" aria-hidden="true"><use href="#i-diag"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>FOGLINE <i>/</i> CV-06</span><span data-en="Desktop recommended · In-game interface in Chinese">建议使用桌面浏览器</span><a href="https://github.com/COOKIES114/game-concepts-/tree/main/fogline/renxun#readme"><span data-en="Implementation notes">开发交接说明</span><svg class="icon diag" aria-hidden="true"><use href="#i-diag"/></svg></a></footer>
+</div>
+
+<section id="viewer" hidden aria-label="Fogline UI">
+  <nav class="viewer-tools" aria-label="Preview tools">
+    <a href="#home" id="leave"><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg><span data-en="Home">返回首页</span></a>
+    <div class="screen-label" id="screen-label" aria-live="polite"></div>
+    <button class="guide-open" data-guide aria-label="操作指南 / Controls"><svg class="icon guide" aria-hidden="true"><use href="#i-guide"/></svg><span data-en="Controls">操作指南</span></button>
+    <button id="reset-ui" aria-label="重置状态 / Reset" title="重置状态 / Reset"><svg class="icon reset" aria-hidden="true"><use href="#i-reset"/></svg></button>
+    <button id="full" aria-label="全屏 / Fullscreen" title="全屏 / Fullscreen"><svg class="icon full" aria-hidden="true"><use href="#i-full"/></svg><svg class="icon exit" aria-hidden="true"><use href="#i-exit"/></svg></button>
+  </nav>
+  <div class="frame-shell">
+    <div id="loading" role="status"><i></i><span data-en="Loading Renxun">载入仁勋号</span></div>
+    <iframe title="雾线撤离 · 仁勋号交互原型" id="prototype" allowfullscreen></iframe>
+  </div>
+  <div class="rotate-tip"><svg class="icon rotate" aria-hidden="true"><use href="#i-rotate"/></svg><span data-en="Turn your phone sideways for a larger view.">将手机转为横屏，放大操作界面。</span></div>
+</section>
+
+<dialog id="guide" aria-labelledby="guide-title">
+  <form method="dialog"><button aria-label="关闭 / Close"><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+  <div class="overline"><i></i>FOGLINE / CV-06</div>
+  <h2 id="guide-title"><span data-en="Controls">操作指南</span></h2>
+  <p data-en="Click the operator to change gear and the map name to change areas. Hover over objectives or deployment to see details. Tap a heading to pin it. The in-game text is in Chinese.">点击角色打开配装，点击区域名称切换地图。悬停「本次目标」或「空手出击」查看详情，点击面板标题可固定展开。</p>
+  <dl>
+        <div><dt><kbd>O</kbd></dt><dd data-en="Area maps">区域地图</dd></div>
+        <div><dt><kbd>← →</kbd></dt><dd data-en="Change threat level">切换难度</dd></div>
+        <div><dt><kbd>Q</kbd></dt><dd data-en="Contracts and operations">查看委托与行动任务</dd></div>
+        <div><dt><kbd>Tab</kbd></dt><dd data-en="Locker">储物柜</dd></div>
+        <div><dt><kbd>B</kbd></dt><dd data-en="Market">市场</dd></div>
+        <div><dt><kbd>P</kbd></dt><dd data-en="Settings and LAN">设置与局域网</dd></div>
+        <div><dt><kbd>F1</kbd></dt><dd data-en="Field guide">行动指南</dd></div>
+        <div><dt><kbd>F2</kbd></dt><dd data-en="Item catalog">图鉴</dd></div>
+        <div><dt><kbd>F3</kbd></dt><dd data-en="Profile">个人档案</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd data-en="Go back or collapse">返回或收起</dd></div>
+  </dl>
+  <p class="tips" data-en="Choose map 7 to train aboard Renxun. Your combat map is saved for your return.">地图第 7 项为航母独立训练，离开训练后保留已选作战地图。</p>
+</dialog>
+<noscript><a href="Fogline-Renxun.html" download>下载 HTML · Download HTML</a></noscript>
+</body>
+</html>
